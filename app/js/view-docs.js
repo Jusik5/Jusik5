@@ -34,10 +34,19 @@
       ${long ? `<textarea data-f="${k}" placeholder="${esc(ph)}" style="${opts ? 'margin-top:.4rem' : ''}">${esc(val)}</textarea>` : `<input data-f="${k}" value="${esc(val)}" placeholder="${esc(ph)}" style="${opts ? 'margin-top:.4rem' : ''}">`}</label>`;
   };
 
+  /** Подробное пояснение к письму простыми словами. */
+  function moreHtml(t) {
+    const m = (window.DOC_MORE || {})[t.id];
+    if (!m) return `<div class="note info no-print">${ico('info')}<div>${esc(t.ru)}</div></div>`;
+    const row = (icon, cls, title, text) => `<div class="explain-row"><span class="badge-ico ${cls}">${ico(icon)}</span><div><b>${title}</b><p>${esc(text)}</p></div></div>`;
+    return `<div class="card no-print explain"><p class="lead">${esc(t.ru)}</p>
+      ${row('circle-help', '', 'Что это и зачем', m.what)}${row('clock', 'amber', 'Когда подавать', m.when)}${row('arrow-right', 'green', 'Что будет дальше', m.next)}${row('triangle-alert', 'red', 'На что обратить внимание', m.warn)}</div>`;
+  }
+
   function renderTemplate(el, t) {
     const v = values(t), p = Store.s.profile;
     el.innerHTML = `
-      <div class="note info no-print">${ico('info')}<div>${esc(t.ru)}</div></div>
+      ${moreHtml(t)}
       <div class="grid g2">
         <div class="stack no-print">
           <div class="card"><h2>1. Мои данные</h2>

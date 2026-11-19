@@ -89,7 +89,18 @@
     },
   };
 
+  /** Выбор языка: при первом запуске и из настроек. Текст окна — сразу на двух языках. */
+  App.chooseLang = () => UI.modal({
+    title: 'Язык · Мова',
+    body: `<p>Выберите язык приложения. · Оберіть мову застосунку.</p>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem"><button class="btn ${window.LANG === 'ru' ? '' : 'soft'}" data-lang="ru" style="min-height:4.5rem;font-size:1.2rem">Русский</button>
+      <button class="btn ${window.LANG === 'uk' ? '' : 'soft'}" data-lang="uk" style="min-height:4.5rem;font-size:1.2rem">Українська</button></div>
+      <p class="muted small" style="margin-top:.9rem">Язык можно поменять в настройках. · Мову можна змінити в налаштуваннях.</p>`,
+    onMount(el, close) { el.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => { close(); window.setLang(b.dataset.lang); window.LANG_CHOSEN = true; }; }); },
+  });
+
   applySettings();
   render();
+  if (!window.LANG_CHOSEN) setTimeout(App.chooseLang, Store.s.settings.motion ? 1300 : 100);
   setTimeout(() => document.getElementById('splash').classList.add('hide'), Store.s.settings.motion ? 1100 : 0);
 })();

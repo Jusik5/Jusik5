@@ -102,6 +102,8 @@
       const s = Store.s.settings;
       const seg = (k, opts) => `<div class="seg" style="margin:0">${opts.map(o => `<button data-act="set" data-k="${k}" data-v="${o[0]}" class="${String(s[k]) === String(o[0]) ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
       el.innerHTML = `
+        <div class="card"><h2>Язык · Мова</h2>
+          <div class="seg" style="margin:0"><button data-act="lang" data-v="ru" class="${window.LANG === 'ru' ? 'on' : ''}">Русский</button><button data-act="lang" data-v="uk" class="${window.LANG === 'uk' ? 'on' : ''}">Українська</button></div></div>
         <div class="card"><h2>Вид</h2>
           <label class="field"><span>Размер шрифта</span></label>${seg('font', [[0, 'Обычный'], [1, 'Крупный'], [2, 'Очень крупный']])}
           <label class="field" style="margin-top:1rem"><span>Оформление</span></label>${seg('theme', [['light', 'Светлое'], ['dark', 'Тёмное']])}
@@ -115,6 +117,7 @@
     },
     actions: {
       set(el) { let v = el.dataset.v; const k = el.dataset.k; if (k === 'font') v = Number(v); if (k === 'motion') v = v === 'true'; Store.s.settings[k] = v; Store.save(); App.applySettings(); App.refresh(); },
+      lang(el) { window.setLang(el.dataset.v); },
       backup() { UI.saveFile(`opora-kopija-${Store.today()}.json`, 'application/json', Store.exportJSON()); UI.toast('Копия сохранена'); },
       csv() { UI.saveFile(`opora-finansy-${Store.today()}.csv`, 'text/csv', Store.exportCSV()); },
       restore() { UI.pickFile('.json,application/json', t => { try { Store.importJSON(t); App.applySettings(); App.refresh(); UI.toast('Данные восстановлены'); } catch (e) { UI.toast(e.message || 'Не удалось прочитать файл', 'circle-alert'); } }); },
