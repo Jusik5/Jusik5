@@ -18,7 +18,6 @@
   "build": {
     "appId": "de.opora.trier",
     "productName": "Opora",
-    "artifactName": "Opora-${version}-${os}-${arch}-${target}.${ext}",
     "directories": { "output": "dist" },
     "files": ["main.js", { "from": "../app", "to": "app" }],
     "win": { "icon": "icon.png" },
