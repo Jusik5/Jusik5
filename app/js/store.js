@@ -26,7 +26,7 @@
   const blank = () => ({
     v: 1,
     settings: { font: 1, theme: 'light', motion: true, welcomed: false },
-    profile: {}, docs: {},
+    profile: {}, docs: {}, situation: {}, remDone: {},
     tx: [], budgets: {}, recurring: [], goals: [], shopping: [], events: [], favs: [],
   });
 

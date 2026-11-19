@@ -3,6 +3,7 @@
   const { ico, esc } = UI;
   const NAV = [
     ['home', 'Главная', 'house'],
+    ['remind', 'Напоминания', 'bell'],
     ['money', 'Финансы', 'wallet'],
     ['dir', 'Справочник', 'map-pin'],
     ['sos', 'Экстренная помощь', 'siren'],
@@ -34,7 +35,7 @@
     const inMore = !TABS.some(t => t[0] === root);
     document.getElementById('side').innerHTML =
       `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помощник в Трире</span></div></div>` +
-      NAV.map((n, i) => `${i === 4 || i === 13 ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
+      NAV.map((n, i) => `${i === 5 || i === 14 ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
     document.getElementById('tabs').innerHTML =
       TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
   }
@@ -85,7 +86,7 @@
   App.views.more = {
     title: 'Ещё',
     render(el) {
-      el.innerHTML = `<div class="grid g2 stagger">${NAV.slice(4).map(n => `<button class="tile" data-go="${n[0]}"><span class="badge-ico">${ico(n[2])}</span><b>${n[1]}</b></button>`).join('')}</div>`;
+      el.innerHTML = `<div class="grid g2 stagger">${NAV.filter(n => !TABS.some(t => t[0] === n[0])).map(n => `<button class="tile" data-go="${n[0]}"><span class="badge-ico">${ico(n[2])}</span><b>${n[1]}</b></button>`).join('')}</div>`;
     },
   };
 

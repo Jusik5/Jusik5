@@ -13,7 +13,7 @@
   }
   var shared = ['icons', 'audio-index'];
   var local = ['data-phrases', 'data-directory', 'data-guides', 'data-docs', 'data-kur', 'data-docs-more', 'data-city', 'data-p24', 'data-region',
-    'store', 'ui', 'view-home', 'view-money', 'view-directory', 'view-sos', 'view-info', 'view-docs', 'app'];
+    'store', 'ui', 'view-home', 'view-money', 'view-directory', 'view-sos', 'view-info', 'view-docs', 'view-remind', 'app'];
   var base = window.LANG === 'uk' ? 'js/uk/' : 'js/', html = '';
   for (var i = 0; i < shared.length; i++) html += '<script src="js/' + shared[i] + '.js"><\/script>';
   for (var j = 0; j < local.length; j++) html += '<script src="' + base + local[j] + '.js"><\/script>';

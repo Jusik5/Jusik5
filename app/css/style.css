@@ -369,6 +369,11 @@ details.acc .in { padding: 0 0 1rem; animation: rise .35s var(--ease) both; }
 .idcard dt { color: var(--muted); font-size: .86rem; }
 .idcard dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 
+.remind { border-left: .35rem solid var(--line); }
+.remind.over, .remind.now { border-left-color: var(--danger); }
+.remind.soon { border-left-color: var(--accent); }
+.remind.tip { border-left-color: var(--primary); }
+.wizard { max-width: 40rem; margin: 0 auto; }
 .explain .lead { font-size: 1.05rem; font-weight: 600; margin-bottom: .9rem; }
 .explain-row { display: flex; gap: .8rem; padding: .7rem 0; border-top: 1px solid var(--line); }
 .explain-row p { margin: .15rem 0 0; }
