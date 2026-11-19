@@ -51,12 +51,12 @@
         <div class="idcard"><div class="hd">${ico('briefcase-medical')}NOTFALLKARTE · Medizinische Angaben</div>
           ${filled.length ? `<dl>${filled.map(f => `<dt>${f[1]}</dt><dd>${esc(p[f[0]]).replace(/\n/g, '<br>')}</dd>`).join('')}</dl>` : `<div class="empty">Карточка пока пустая. Нажмите «Заполнить».</div>`}</div>
         <div class="row no-print"><button class="btn" data-act="edit">${ico('pencil')}${filled.length ? 'Изменить' : 'Заполнить'}</button>
-          ${filled.length && !UI.isAndroid() ? `<button class="btn ghost" data-act="print">${ico('file-text')}Распечатать</button>` : ''}
+          ${filled.length ? `<button class="btn ghost" data-act="print">${ico('file-text')}Распечатать</button>` : ''}
           ${p.contactPhone ? `<a class="btn accent" href="${telHref(p.contactPhone)}">${ico('phone')}Позвонить: ${esc(p.contactName || 'близкому')}</a>` : ''}</div>`;
       el.classList.add('stack');
     },
     actions: {
-      print: () => window.print(),
+      print: () => UI.print(),
       edit: () => UI.form({
         title: 'Моя карточка', values: Store.s.profile,
         fields: FIELDS.map(f => ({ k: f[0], label: `${f[2]} — ${f[1]}`, type: f[3] ? 'textarea' : f[0] === 'birth' ? 'text' : 'text', placeholder: f[0] === 'birth' ? '31.12.1950' : '' })),

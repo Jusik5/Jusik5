@@ -5,6 +5,8 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.speech.tts.TextToSpeech;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -103,6 +105,14 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (ttsReady) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "opora");
                 else Toast.makeText(MainActivity.this, "Немецкий голос не установлен: Настройки → Синтез речи", Toast.LENGTH_LONG).show();
+            });
+        }
+
+        @JavascriptInterface
+        public void print() {
+            runOnUiThread(() -> {
+                PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
+                if (pm != null) pm.print("Opora", web.createPrintDocumentAdapter("Opora"), new PrintAttributes.Builder().build());
             });
         }
 

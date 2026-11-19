@@ -129,8 +129,9 @@
     inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => cb(String(r.result)); r.readAsText(f); };
     inp.click();
   }
+  function print() { if (isAndroid() && window.AndroidBridge.print) window.AndroidBridge.print(); else window.print(); }
   function copy(text) {
-    const ok = () => toast('Скопировано: ' + text, 'copy');
+    const ok = () => toast(text.length > 40 ? 'Текст скопирован' : 'Скопировано: ' + text, 'copy');
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, () => fallback());
     else fallback();
     function fallback() { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { } t.remove(); }
@@ -174,7 +175,7 @@
     return h;
   }
 
-  window.UI = { cap, esc, ico, eur, eur0, parseAmount, fmtDate, monthName, telHref, mapHref, isAndroid, toast, modal, confirmBox, form, speak, saveFile, pickFile, copy, animateCounts, contactButtons };
+  window.UI = { cap, esc, ico, eur, eur0, parseAmount, fmtDate, monthName, telHref, mapHref, isAndroid, toast, modal, confirmBox, form, speak, print, saveFile, pickFile, copy, animateCounts, contactButtons };
 })();
 
 window.App = { views: {} };

@@ -8,6 +8,7 @@
     ['sos', 'Экстренная помощь', 'siren'],
     ['german', 'Немецкий язык', 'languages'],
     ['guides', 'Как поступить', 'file-text'],
+    ['docs', 'Письма и анкеты', 'notebook-pen'],
     ['telecom', 'Связь и интернет', 'wifi'],
     ['benefits', 'Пособия и льготы', 'badge-euro'],
     ['card', 'Моя карточка', 'id-card'],
@@ -29,7 +30,7 @@
     const inMore = !TABS.some(t => t[0] === root);
     document.getElementById('side').innerHTML =
       `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помощник в Трире</span></div></div>` +
-      NAV.map((n, i) => `${i === 4 || i === 8 ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
+      NAV.map((n, i) => `${i === 4 || i === 9 ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
     document.getElementById('tabs').innerHTML =
       TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
   }
