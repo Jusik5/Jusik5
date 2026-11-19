@@ -2,7 +2,7 @@
 (function () {
   const { ico, esc, telHref } = UI;
 
-  const stepsHtml = steps => `<ol class="steps">${steps.map(s => `<li>${s.t}${s.say ? `<span class="say"><span class="row" style="flex-wrap:nowrap"><span style="flex:1">${esc(s.say)}<small>${esc(s.ru || '')}</small></span><button class="btn soft icon sm" data-say="${esc(s.say)}" aria-label="Прослушать">${ico('volume-2')}</button></span></span>` : ''}</li>`).join('')}</ol>`;
+  const stepsHtml = steps => `<ol class="steps">${steps.map(s => `<li>${s.t}${s.say ? `<span class="say"><span class="row" style="flex-wrap:nowrap"><span style="flex:1" class="tap" data-say="${esc(s.say)}">${esc(s.say)}<small>${esc(s.ru || '')}</small></span><button class="btn soft icon sm" data-say="${esc(s.say)}" aria-label="Прослушать">${ico('volume-2')}</button></span></span>` : ''}</li>`).join('')}</ol>`;
   App.stepsHtml = stepsHtml;
 
   App.views.sos = {

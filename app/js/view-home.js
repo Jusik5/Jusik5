@@ -68,7 +68,7 @@
         </div>
         <div class="grid g2">
           <div class="card phrase-card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">ФРАЗА ДНЯ</div>
-            <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><div class="de">${esc(ph[0])}</div><div class="muted small">[${esc(ph[2])}]</div><div>${esc(ph[1])}</div></div>
+            <div class="row" style="flex-wrap:nowrap"><div style="flex:1" class="tap" data-say="${esc(ph[0])}"><div class="de">${esc(ph[0])}</div><div class="muted small">[${esc(ph[2])}]</div><div>${esc(ph[1])}</div></div>
             <button class="btn soft icon" data-say="${esc(ph[0])}" aria-label="Прослушать">${ico('volume-2')}</button></div></div>
           <div class="card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">СОВЕТ ДНЯ</div><div>${tip}</div></div>
         </div>`;

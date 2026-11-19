@@ -101,9 +101,29 @@
   }
 
   /* ---- озвучка немецких фраз ---- */
+  /** Хеш FNV-1a — по нему ищется готовый звуковой файл фразы (app/audio/<хеш>.mp3). */
+  const hash = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };
+  const ready = new Set(window.AUDIO || []);
+  let player = null;
+
+  /** Произнести немецкую фразу: сначала заранее записанный голос, если его нет — голос устройства. */
   function speak(text, btn) {
     const done = () => btn && btn.classList.remove('speaking');
-    if (btn) { btn.classList.add('speaking'); setTimeout(done, 4000); }
+    if (btn) btn.classList.add('speaking');
+    if (player) { player.pause(); player = null; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    const h = hash(text);
+    if (ready.has(h)) {
+      player = new Audio('audio/' + h + '.mp3');
+      player.onended = done;
+      player.onerror = () => { player = null; synth(text, done); };
+      player.play().catch(() => synth(text, done));
+      return;
+    }
+    synth(text, done);
+  }
+  function synth(text, done) {
+    setTimeout(done, 5000);
     if (isAndroid() && window.AndroidBridge.speak) { window.AndroidBridge.speak(text); return; }
     if (!('speechSynthesis' in window)) { toast('Озвучка недоступна на этом устройстве', 'circle-alert'); done(); return; }
     const u = new SpeechSynthesisUtterance(text);
@@ -112,8 +132,10 @@
     if (voice) u.voice = voice;
     else if (speechSynthesis.getVoices().length) toast('Немецкий голос не установлен: Параметры Windows → Время и язык → Речь', 'info');
     u.onend = done; u.onerror = done;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    speechSynthesis.speak(u);
   }
+  /** Открыть ссылку во внешней программе: браузер, почта. */
+  function openUrl(url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
   /* ---- файлы ---- */
@@ -175,7 +197,7 @@
     return h;
   }
 
-  window.UI = { cap, esc, ico, eur, eur0, parseAmount, fmtDate, monthName, telHref, mapHref, isAndroid, toast, modal, confirmBox, form, speak, print, saveFile, pickFile, copy, animateCounts, contactButtons };
+  window.UI = { cap, esc, ico, eur, eur0, parseAmount, fmtDate, monthName, telHref, mapHref, isAndroid, toast, modal, confirmBox, form, speak, openUrl, print, saveFile, pickFile, copy, animateCounts, contactButtons };
 })();
 
 window.App = { views: {} };

@@ -314,3 +314,6 @@ window.TIPS = [
   'Сохраняйте резервную копию данных раз в месяц: «Настройки → Сохранить копию».',
   'В магазине смотрите Grundpreis — цену за килограмм или литр: так легче сравнить упаковки разного размера.',
 ];
+
+/* Постоянные фразы экрана «Экстренная помощь» — для них готовится звуковой файл. */
+window.SOS_SAY = ['Ich brauche einen Krankenwagen. Verdacht auf Herzinfarkt.', 'Eine Person.', 'Ich spreche wenig Deutsch. Bitte langsam. Russisch?', 'Hilfe!'];

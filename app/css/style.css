@@ -278,6 +278,9 @@ button.item:hover { padding-left: .4rem; }
 .phrase .de { font-style: normal; font-weight: 700; font-size: 1.1rem; color: var(--primary); display: block; }
 .phrase .pr { font-size: .9rem; color: var(--muted); display: block; }
 .phrase .ru { display: block; }
+.tap { cursor: pointer; border-radius: .5rem; transition: background .2s; }
+.tap:hover { background: var(--primary-soft); }
+.tap:active { opacity: .7; }
 .speaking { animation: speak .5s ease-in-out infinite alternate; }
 @keyframes speak { to { transform: scale(1.15); } }
 .show-big { font-family: var(--display); font-size: clamp(2rem, 7vw, 4rem); font-weight: 700; line-height: 1.15; text-align: center; padding: 1.5rem .5rem; color: var(--primary); }

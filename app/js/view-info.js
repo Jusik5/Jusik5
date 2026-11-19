@@ -3,7 +3,7 @@
   const { ico, esc } = UI;
   let gq = '';
 
-  const phraseRow = p => `<div class="phrase"><div class="body"><span class="de">${esc(p[0])}</span><span class="pr">[${esc(p[2])}]</span><span class="ru">${esc(p[1])}</span></div>
+  const phraseRow = p => `<div class="phrase"><div class="body tap" data-say="${esc(p[0])}" role="button" tabindex="0" title="Нажмите, чтобы прослушать"><span class="de">${esc(p[0])}</span><span class="pr">[${esc(p[2])}]</span><span class="ru">${esc(p[1])}</span></div>
     <button class="btn ghost icon sm" data-act="show" data-t="${esc(p[0])}" data-r="${esc(p[1])}" aria-label="Показать крупно">${ico('eye')}</button>
     <button class="btn soft icon" data-say="${esc(p[0])}" aria-label="Прослушать">${ico('volume-2')}</button></div>`;
   const findPhrases = q => { const w = q.toLowerCase(); return window.PHRASES.flatMap(c => c.list).filter(p => (p[0] + ' ' + p[1]).toLowerCase().includes(w)); };
@@ -22,7 +22,7 @@
         <div id="gcats" ${gq ? 'hidden' : ''}><div class="grid g3 stagger">${window.PHRASES.map(x => `<button class="tile" data-go="german/${x.id}"><span class="badge-ico amber">${ico(x.ic)}</span><b>${esc(x.n)}</b><span>${x.list.length} фраз</span></button>`).join('')}
           <button class="tile" data-go="german/words"><span class="badge-ico">${ico('notebook-pen')}</span><b>Слова из писем</b><span>Bescheid, Frist, Antrag…</span></button>
           <button class="tile" data-go="german/numbers"><span class="badge-ico">${ico('calculator')}</span><b>Числа</b><span>цены, время, телефоны</span></button></div>
-          <div class="note info" style="margin-top:1rem">${ico('volume-2')}<div>Нажмите на динамик — телефон или компьютер произнесёт фразу по-немецки. Кнопка с глазом покажет фразу крупно: можно просто показать экран собеседнику.</div></div></div>`;
+          <div class="note info" style="margin-top:1rem">${ico('volume-2')}<div>Нажмите на любую фразу — она прозвучит по-немецки (голос записан заранее, интернет не нужен). Кнопка с глазом покажет фразу крупно: можно просто показать экран собеседнику.</div></div></div>`;
       el.classList.add('stack');
     },
     onInput(e) {

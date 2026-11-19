@@ -8,6 +8,7 @@
   function values(t) {
     const d = docs(), v = Object.assign({}, d[t.id] || {});
     if (v.to == null) v.to = window.RECIPIENTS[t.to];
+    if (v.mail == null) v.mail = (window.RECIPIENT_MAIL || {})[t.to] || '';
     if (v.az == null) v.az = (d._az || {})[t.to] || '';
     for (const f of t.fields) if (v[f[0]] == null) v[f[0]] = '';
     return v;
@@ -47,7 +48,8 @@
             <label class="field" style="margin:0"><span>Номер дела (Aktenzeichen) — из их писем</span><input data-f="az" value="${esc(v.az)}" placeholder="если есть"></label></div>
           <div class="card"><h2>2. Что написать</h2>
             ${t.fields.map(f => fieldHtml(f, v)).join('') || '<p class="muted">В этом письме ничего дополнять не нужно.</p>'}
-            <label class="field" style="margin:0"><span>Кому (адрес получателя)</span><textarea data-f="to" rows="4">${esc(v.to)}</textarea></label></div>
+            <label class="field"><span>Кому (почтовый адрес получателя)</span><textarea data-f="to" rows="4">${esc(v.to)}</textarea></label>
+            <label class="field" style="margin:0"><span>Электронная почта получателя (для отправки e-mail)</span><input data-f="mail" type="email" value="${esc(v.mail)}" placeholder="name@beispiel.de"></label></div>
           ${t.attach ? `<div class="card"><h2>Что приложить</h2><ul class="in" style="margin:0;padding-left:1.2rem">${t.attach.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
           ${t.tip ? `<div class="note">${ico('info')}<div>${esc(t.tip)}</div></div>` : ''}
         </div>
@@ -55,6 +57,9 @@
           <div class="row no-print"><h2 style="flex:1">3. Готовое письмо</h2></div>
           <pre class="letter" id="letter">${esc(letter(t, v))}</pre>
           <div class="row no-print"><button class="btn" data-act="print">${ico('file-text')}Печать</button><button class="btn soft" data-act="copy">${ico('copy')}Копировать</button><button class="btn ghost" data-act="save">${ico('download')}Сохранить</button></div>
+          <div class="card no-print"><h3 style="margin-bottom:.6rem">Отправить по электронной почте</h3>
+            <div class="row"><button class="btn accent" data-act="mail">${ico('mail')}Почтовая программа</button><button class="btn soft" data-act="gmail">${ico('mail')}Gmail</button></div>
+            <p class="small muted" style="margin:.7rem 0 0">Откроется новое письмо с готовым текстом и темой — проверьте и нажмите «Отправить». E-mail годится для вопросов, сообщений и записи на приём. <b>Заявления со сроком и Widerspruch</b> отправляйте на бумаге с подписью (или приложите к e-mail фото подписанного письма и всё равно отнесите оригинал).</p></div>
           <div class="note no-print">${ico('pencil')}<div>Распечатайте, <b>подпишите от руки</b>, сделайте копию для себя. Сдайте лично под штамп или отправьте заказным письмом (Einschreiben). Текст в «…» и [скобках] замените своими данными.</div></div>
         </div>
       </div>`;
@@ -68,6 +73,13 @@
     document.querySelectorAll('#view [data-p]').forEach(i => { Store.s.profile[i.dataset.p] = i.value.trim(); });
     (d._az = d._az || {})[t.to] = v.az; Store.save();
     document.getElementById('letter').textContent = letter(t, values(t));
+  }
+
+  function sendMail(gmail) {
+    const t = current(), v = values(t), e = encodeURIComponent;
+    const subject = t.subj + (v.az ? ' – Aktenzeichen ' + v.az : ''), body = document.getElementById('letter').textContent, to = (v.mail || '').trim();
+    if (!to) UI.toast('Адрес получателя не указан — впишите его в письме', 'info');
+    UI.openUrl(gmail ? `https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${e(subject)}&body=${e(body)}` : `mailto:${e(to)}?subject=${e(subject)}&body=${e(body.replace(/\n/g, '\r\n'))}`);
   }
 
   App.views.docs = {
@@ -93,6 +105,7 @@
       if (e.target.closest('[data-f],[data-p],[data-preset]')) sync();
     },
     actions: {
+      mail: () => sendMail(false), gmail: () => sendMail(true),
       print: () => UI.print(),
       copy: () => { UI.copy(document.getElementById('letter').textContent); },
       save: () => { const t = current(); UI.saveFile(`${t.id}-${Store.today()}.txt`, 'text/plain', document.getElementById('letter').textContent); },

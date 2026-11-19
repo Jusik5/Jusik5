@@ -8,6 +8,9 @@ window.RECIPIENTS = {
   free: '[Name / Firma]\n[Straße, Hausnummer]\n[PLZ Ort]',
 };
 
+/* Электронные адреса ведомств (подтверждены по сайту города Трир) */
+window.RECIPIENT_MAIL = { soz: 'grundsicherung@trier.de', gesund: 'hilfeantrag@trier.de', abh: 'ukraine-in-trier@trier.de' };
+
 window.DOC_GROUPS = [['soz', 'В Sozialamt', 'landmark'], ['med', 'Медицина и уход', 'stethoscope'], ['abh', 'В Ausländerbehörde', 'id-card'], ['other', 'Договоры, жильё, счета', 'file-text']];
 
 window.TEMPLATES = [
