@@ -23,6 +23,14 @@
   });
   const evActions = { 'add-event': () => eventForm(), 'edit-event': el => eventForm(Store.s.events.find(x => x.id === el.dataset.id)) };
 
+  /** Блок «Что нужно сделать» на главной. */
+  function remindBlock() {
+    if (!App.remindReady()) return `<button class="tile" data-go="remind/setup" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico amber">${ico('bell')}</span><span style="flex:1"><b>Налаштуйте нагадування</b><br><span>Дайте відповідь на кілька простих запитань — застосунок підкаже, який лист і коли подати.</span></span>${ico('chevron-right')}</button>`;
+    const list = App.reminders().filter(r => r.lvl === 'over' || r.lvl === 'now' || r.lvl === 'soon');
+    if (!list.length) return `<button class="tile" data-go="remind" style="flex-direction:row;align-items:center;min-height:0"><span class="badge-ico green">${ico('circle-check')}</span><span style="flex:1"><b>Термінових справ немає</b><br><span>Усі строки під контролем. Натисніть, щоб переглянути нагадування.</span></span>${ico('chevron-right')}</button>`;
+    return `<div class="sec-title" style="margin:0"><h2>Що потрібно зробити</h2><a class="btn ghost sm" href="#remind">Усі нагадування</a></div><div class="grid g2">${list.slice(0, 4).map(r => App.remindCard(r)).join('')}</div>`;
+  }
+
   App.views.home = {
     title: 'Головна',
     render(el) {
@@ -59,6 +67,7 @@
             <div class="hero-stat"><small>Витрачено цього місяця</small><b data-count="${s.exp}"></b></div>
           </div>`}
         </div>
+        ${remindBlock()}
         <div class="grid g4 stagger">${tiles.map(t => `<button class="tile" ${t[0] === 'add' ? 'data-act="add"' : `data-go="${t[0]}"`}><span class="badge-ico ${t[4]}">${ico(t[1])}</span><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
         <div class="grid g2">
           <div class="card"><div class="row"><h2 style="flex:1;margin:0">Найближчі зустрічі</h2><a class="btn ghost sm" href="#events">Усі</a></div>
@@ -75,7 +84,7 @@
         </div>`;
       el.classList.add('stack');
     },
-    actions: Object.assign({ add: () => App.addTx() }, evActions),
+    actions: Object.assign({ add: () => App.addTx(), 'rem-done': el => App.remindDone(el) }, evActions),
   };
 
   App.views.events = {
