@@ -1,0 +1,87 @@
+/* Главная и календарь встреч (Termine). */
+(function () {
+  const { ico, esc, eur, fmtDate } = UI;
+
+  const upcoming = () => Store.s.events.filter(e => e.date >= Store.today()).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  const eventRow = e => {
+    const d = Math.round((new Date(e.date + 'T12:00') - new Date(Store.today() + 'T12:00')) / 864e5);
+    return `<button class="item" data-act="edit-event" data-id="${e.id}"><span class="badge-ico amber">${ico('calendar')}</span>
+      <span class="body"><b>${esc(e.title)}</b><span>${fmtDate(e.date, { weekday: 'short', day: 'numeric', month: 'long' })}${e.time ? ', ' + esc(e.time) : ''}${e.place ? ' · ' + esc(e.place) : ''}</span></span>
+      ${d === 0 ? '<span class="pill red">сегодня</span>' : d === 1 ? '<span class="pill amber">завтра</span>' : d > 1 && d < 8 ? `<span class="pill">через ${d} дн.</span>` : ''}</button>`;
+  };
+  const eventForm = e => UI.form({
+    title: e ? 'Изменить запись' : 'Новая встреча (Termin)', values: e || { date: Store.today() },
+    fields: [
+      { k: 'title', label: 'Что', required: true, autofocus: true, placeholder: 'например: Hausarzt, Sozialamt' },
+      { k: 'date', label: 'Дата', type: 'date', required: true }, { k: 'time', label: 'Время', type: 'time' },
+      { k: 'place', label: 'Где', placeholder: 'адрес или кабинет' },
+      { k: 'note', label: 'Что взять с собой', type: 'textarea', placeholder: 'паспорт, Versichertenkarte, письмо…' },
+    ],
+    onSave(v) { Store.upsert('events', v); App.refresh(); },
+    onDelete: e ? v => { Store.remove('events', v.id); App.refresh(); } : null,
+  });
+  const evActions = { 'add-event': () => eventForm(), 'edit-event': el => eventForm(Store.s.events.find(x => x.id === el.dataset.id)) };
+
+  App.views.home = {
+    title: 'Главная',
+    render(el) {
+      const now = new Date(), h = now.getHours(), name = (Store.s.profile.name || '').trim().split(/\s+/)[0];
+      const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+      const m = Store.ym(now), s = App.monthSummary(m);
+      const all = window.PHRASES.flatMap(c => c.list), ph = all[Math.floor(now / 864e5) % all.length];
+      const tip = window.TIPS[Math.floor(now / 864e5) % window.TIPS.length];
+      const pays = Store.recurringFor(m).filter(r => !r.paid && r.type !== 'inc').slice(0, 3), evs = upcoming().slice(0, 3);
+      const empty = !Store.s.tx.length && !Store.s.recurring.length;
+      const tiles = [
+        ['add', 'plus', 'Записать расход', 'или доход', ''],
+        ['sos', 'siren', 'Экстренная помощь', '112 · 110 · 116 117', 'red'],
+        ['dir', 'map-pin', 'Справочник Трира', 'врачи, ведомства, магазины', ''],
+        ['german', 'languages', 'Немецкий', 'фразы с озвучкой', 'amber'],
+        ['guides', 'file-text', 'Как поступить', 'пошаговые инструкции', ''],
+        ['telecom', 'wifi', 'Связь и интернет', 'операторы и тарифы', ''],
+        ['benefits', 'badge-euro', 'Пособия и льготы', 'суммы и права', 'green'],
+        ['card', 'id-card', 'Моя карточка', 'данные для врачей', 'red'],
+      ];
+      el.innerHTML = `
+        <div class="hero"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2>
+          <p>${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))} · <span class="de">${now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</span></p>
+          ${empty ? `<p style="margin-top:.9rem">Начните с раздела «Финансы → Платежи»: внесите пенсию, пособие и аренду — и приложение покажет, сколько можно тратить в день.</p>
+          <div class="row" style="margin-top:.8rem;position:relative;z-index:1"><a class="btn accent" href="#money/pay">${ico('repeat')}Внести платежи</a><a class="btn" style="background:rgba(255,255,255,.18)" href="#card">${ico('id-card')}Заполнить карточку</a></div>` : `
+          <div class="hero-stats">
+            <div class="hero-stat"><small>Свободно до конца месяца</small><b data-count="${s.free}"></b></div>
+            ${s.daysLeft ? `<div class="hero-stat"><small>Можно тратить в день</small><b data-count="${s.perDay}"></b></div>` : ''}
+            <div class="hero-stat"><small>Потрачено в этом месяце</small><b data-count="${s.exp}"></b></div>
+          </div>`}
+        </div>
+        <div class="grid g4 stagger">${tiles.map(t => `<button class="tile" ${t[0] === 'add' ? 'data-act="add"' : `data-go="${t[0]}"`}><span class="badge-ico ${t[4]}">${ico(t[1])}</span><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
+        <div class="grid g2">
+          <div class="card"><div class="row"><h2 style="flex:1;margin:0">Ближайшие встречи</h2><a class="btn ghost sm" href="#events">Все</a></div>
+            <div class="list">${evs.map(eventRow).join('') || `<div class="muted" style="padding:.8rem 0">Нет записей. Внесите приём у врача или в ведомстве, чтобы не забыть.</div>`}</div>
+            <button class="btn soft sm" data-act="add-event" style="margin-top:.4rem">${ico('plus')}Добавить</button></div>
+          <div class="card"><div class="row"><h2 style="flex:1;margin:0">Скоро платить</h2><a class="btn ghost sm" href="#money/pay">Все</a></div>
+            <div class="list">${pays.map(r => `<div class="item"><span class="badge-ico">${ico(Store.CATS[r.cat].ic)}</span><span class="body"><b>${esc(r.name)}</b><span>${r.day}-го числа</span></span><span class="amt num">${eur(r.amount)}</span></div>`).join('') || `<div class="muted" style="padding:.8rem 0">Все платежи месяца отмечены или ещё не внесены.</div>`}</div></div>
+        </div>
+        <div class="grid g2">
+          <div class="card phrase-card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">ФРАЗА ДНЯ</div>
+            <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><div class="de">${esc(ph[0])}</div><div class="muted small">[${esc(ph[2])}]</div><div>${esc(ph[1])}</div></div>
+            <button class="btn soft icon" data-say="${esc(ph[0])}" aria-label="Прослушать">${ico('volume-2')}</button></div></div>
+          <div class="card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">СОВЕТ ДНЯ</div><div>${tip}</div></div>
+        </div>`;
+      el.classList.add('stack');
+    },
+    actions: Object.assign({ add: () => App.addTx() }, evActions),
+  };
+
+  App.views.events = {
+    title: 'Встречи и приёмы', back: 'home',
+    render(el) {
+      const up = upcoming(), past = Store.s.events.filter(e => e.date < Store.today()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+      el.innerHTML = `<div class="card"><h2>Предстоящие</h2><div class="list">${up.map(eventRow).join('') || `<div class="empty">${ico('calendar')}<div>Ничего не запланировано</div></div>`}</div></div>
+        <div class="row"><button class="btn" data-act="add-event">${ico('plus')}Добавить встречу</button></div>
+        ${past.length ? `<div class="card flat"><h2>Прошедшие</h2><div class="list">${past.map(eventRow).join('')}</div></div>` : ''}
+        <div class="note info">${ico('info')}<div>В Германии на приём (Termin) принято приходить на 5–10 минут раньше. Если не можете прийти — обязательно позвоните и отмените: «Ich muss meinen Termin leider absagen».</div></div>`;
+      el.classList.add('stack');
+    },
+    actions: evActions,
+  };
+})();

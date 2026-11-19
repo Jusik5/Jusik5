@@ -1,0 +1,21 @@
+// Генерирует app/js/icons.js из набора Lucide (лицензия ISC).
+// Запуск: npm i lucide-static && node tools/build-icons.js <путь к node_modules/lucide-static/icons>
+const fs = require('fs'), path = require('path');
+const dir = process.argv[2] || 'node_modules/lucide-static/icons';
+const names = `house wallet book-open siren languages smartphone wifi settings phone map-pin globe clock plus trash-2 pencil check x
+chevron-right chevron-left chevron-down search star heart-pulse hospital shield landmark shopping-cart fuel pill users bus stethoscope scale
+file-text volume-2 download upload sun moon type calendar piggy-bank target list-checks repeat triangle-alert info copy trending-up
+trending-down hand-heart church utensils banknote receipt zap shirt gift circle-help user id-card flame droplets lock credit-card mail
+accessibility ambulance cross life-buoy message-circle external-link sparkles coins chart-pie bell menu shopping-basket train-front
+package building-2 scissors tv car graduation-cap bone eye ear brain smile thermometer key wrench bug cloud-rain door-open hand-coins
+arrow-right arrow-left navigation briefcase-medical badge-euro calculator notebook-pen play circle-check circle-alert flag library`.split(/\s+/);
+const out = {};
+for (const n of names) {
+  const f = path.join(dir, n + '.svg');
+  if (!fs.existsSync(f)) { console.error('нет иконки:', n); continue; }
+  const svg = fs.readFileSync(f, 'utf8');
+  out[n] = svg.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/\s*\n\s*/g, '');
+}
+fs.writeFileSync(path.join(__dirname, '../app/js/icons.js'),
+  '/* Иконки Lucide (https://lucide.dev), лицензия ISC. Файл сгенерирован tools/build-icons.js */\nwindow.ICONS = ' + JSON.stringify(out) + ';\n');
+console.log('иконок:', Object.keys(out).length);

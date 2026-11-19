@@ -1,0 +1,90 @@
+/* Навигация и запуск приложения. Экраны регистрируются в App.views. */
+(function () {
+  const { ico, esc } = UI;
+  const NAV = [
+    ['home', 'Главная', 'house'],
+    ['money', 'Финансы', 'wallet'],
+    ['dir', 'Справочник Трира', 'map-pin'],
+    ['sos', 'Экстренная помощь', 'siren'],
+    ['german', 'Немецкий язык', 'languages'],
+    ['guides', 'Как поступить', 'file-text'],
+    ['telecom', 'Связь и интернет', 'wifi'],
+    ['benefits', 'Пособия и льготы', 'badge-euro'],
+    ['card', 'Моя карточка', 'id-card'],
+    ['settings', 'Настройки', 'settings'],
+  ];
+  const TABS = [['home', 'Главная', 'house'], ['money', 'Финансы', 'wallet'], ['dir', 'Справочник', 'map-pin'], ['sos', 'SOS', 'siren'], ['more', 'Ещё', 'menu']];
+
+  const App = window.App;
+  let current = null;
+
+  function applySettings() {
+    const s = Store.s.settings, h = document.documentElement;
+    h.dataset.font = s.font; h.dataset.theme = s.theme; h.dataset.motion = s.motion ? 'on' : 'off';
+  }
+  App.applySettings = applySettings;
+
+  function drawNav(route) {
+    const root = route.split('/')[0];
+    const inMore = !TABS.some(t => t[0] === root);
+    document.getElementById('side').innerHTML =
+      `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помощник в Трире</span></div></div>` +
+      NAV.map((n, i) => `${i === 4 || i === 8 ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
+    document.getElementById('tabs').innerHTML =
+      TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
+  }
+
+  function render() {
+    const route = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const [name, ...rest] = route.split('/');
+    const view = App.views[name] || App.views.home;
+    current = view;
+    const param = rest.join('/');
+    const el = document.getElementById('view');
+    const title = typeof view.title === 'function' ? view.title(param) : view.title;
+    const back = typeof view.back === 'function' ? view.back(param) : view.back;
+    document.getElementById('top').innerHTML =
+      (back ? `<button class="btn ghost icon back" data-go="${back}" aria-label="Назад">${ico('arrow-left')}</button>` : '') +
+      `<h1>${esc(title)}</h1><span id="top-extra" class="row"></span>`;
+    document.title = title + ' — Опора';
+    drawNav(route);
+    el.innerHTML = '<div class="wrap enter"></div>';
+    view.render(el.firstChild, param);
+    el.scrollTop = 0;
+    UI.animateCounts(el);
+  }
+  /** Перерисовать текущий экран без прокрутки вверх и без анимации появления. */
+  App.refresh = () => {
+    const el = document.getElementById('view'), y = el.scrollTop;
+    const [, ...rest] = (decodeURIComponent(location.hash.slice(1)) || 'home').split('/');
+    el.innerHTML = '<div class="wrap"></div>';
+    current.render(el.firstChild, rest.join('/'));
+    el.scrollTop = y; UI.animateCounts(el);
+  };
+  App.go = r => { if (location.hash.slice(1) === r) render(); else location.hash = r; };
+
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); App.go(go.dataset.go); return; }
+    const act = e.target.closest('[data-act]');
+    if (act && current && current.actions && current.actions[act.dataset.act]) { e.preventDefault(); current.actions[act.dataset.act](act, e); return; }
+    const say = e.target.closest('[data-say]');
+    if (say) { UI.speak(say.dataset.say, say); return; }
+    const cp = e.target.closest('[data-copy]');
+    if (cp) UI.copy(cp.dataset.copy);
+  });
+  document.addEventListener('input', e => { if (current && current.onInput) current.onInput(e); });
+  window.addEventListener('hashchange', render);
+
+  /* экран «Ещё» для телефона */
+  App.views.more = {
+    title: 'Ещё',
+    render(el) {
+      el.innerHTML = `<div class="grid g2 stagger">${NAV.slice(4).map(n => `<button class="tile" data-go="${n[0]}"><span class="badge-ico">${ico(n[2])}</span><b>${n[1]}</b></button>`).join('')}</div>`;
+    },
+  };
+
+  applySettings();
+  render();
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), Store.s.settings.motion ? 1100 : 0);
+})();

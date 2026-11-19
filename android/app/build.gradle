@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+
+// Подпись: если заданы переменные окружения с ключом — подписываем им (обновления ставятся поверх),
+// иначе используется отладочный ключ.
+def ksFile = System.getenv('OPORA_KEYSTORE_FILE')
+
+android {
+    namespace 'de.opora.trier'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'de.opora.trier'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        if (ksFile) {
+            release {
+                storeFile file(ksFile)
+                storePassword System.getenv('OPORA_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('OPORA_KEY_ALIAS')
+                keyPassword System.getenv('OPORA_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    // Общее веб-приложение из папки /app попадает в APK как assets
+    sourceSets { main { assets.srcDirs = ['../../app'] } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
