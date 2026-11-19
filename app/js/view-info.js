@@ -75,6 +75,27 @@
     },
   };
 
+  /** Универсальная страница из разворачивающихся разделов: window[KEY] = { updated, intro, facts, sections }. */
+  App.infoView = (name, title, key, footer) => {
+    App.views[name] = {
+      title,
+      render(el) {
+        const B = window[key];
+        el.innerHTML = `${B.intro ? `<div class="note info">${ico('info')}<div>${B.intro}</div></div>` : ''}
+          ${B.facts ? `<div class="kpis stagger">${B.facts.map(f => `<div class="kpi"><small>${esc(f.n)}</small><b>${esc(f.v)}</b><span class="small muted">${esc(f.note || '')}</span></div>`).join('')}</div>` : ''}
+          ${(B.links || []).length ? `<div class="grid g3">${B.links.map(l => `<button class="tile" data-go="${l[0]}" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico ${l[3] || ''}">${ico(l[2])}</span><b style="flex:1">${esc(l[1])}</b></button>`).join('')}</div>` : ''}
+          <div class="card">${acc(B.sections)}</div>
+          <p class="muted small">${footer || 'Проверено'}: ${esc(B.updated)}. Правила и цены меняются — уточняйте перед визитом.</p>`;
+        el.classList.add('stack');
+      },
+    };
+  };
+  App.infoView('city', 'Город и досуг', 'CITY');
+  App.infoView('p24', '§ 24: статус и права', 'P24');
+  App.infoView('kur', 'Санатории', 'KUR');
+  App.infoView('lux', 'Люксембург', 'LUX');
+  window.CITY.links = [['dir/sights', 'Достопримечательности', 'library', 'amber'], ['dir/church', 'Церкви и общины', 'church', ''], ['dir/cheap', 'Бесплатно и недорого', 'hand-coins', 'green']];
+
   App.views.settings = {
     title: 'Настройки',
     render(el) {

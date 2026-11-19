@@ -24,7 +24,7 @@
   const results = () => { const r = search(query); return r.map(([p, c]) => placeCard(p, c)).join('') || `<div class="empty">${ico('search')}<div>Ничего не найдено. Попробуйте другое слово — по-русски или по-немецки.</div></div>`; };
 
   App.views.dir = {
-    title: p => { const c = D().cats.find(x => x.id === p); return c ? c.n : p === 'fav' ? 'Избранное' : 'Справочник Трира'; },
+    title: p => { const c = D().cats.find(x => x.id === p); return c ? c.n : p === 'fav' ? 'Избранное' : 'Справочник'; },
     back: p => p ? 'dir' : null,
     render(el, p) {
       const c = D().cats.find(x => x.id === p);

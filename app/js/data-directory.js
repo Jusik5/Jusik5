@@ -1,6 +1,6 @@
 /* Справочник Трира и окрестностей. Проверено по официальным сайтам 19.11.2026.
    Поля: id, name, addr, phone, web, hours, note, tag, ru (говорят по-русски), kw (слова для поиска). */
-window.APP_VERSION = '1.0.0';
+window.APP_VERSION = '1.1.0';
 window.DIRECTORY = {
   updated: 'ноябрь 2026',
   cats: [
@@ -75,7 +75,7 @@ window.DIRECTORY = {
         { id: 'buergeramt', name: 'Bürgeramt — прописка, справки', addr: 'Viehmarktplatz 20, 54290 Trier', phone: '115', web: 'https://termine-reservieren.de/termine/trier/', hours: 'Пн 10–16, Вт, Ср, Пт 7–12:30, Чт 10–18', note: 'Регистрация по адресу (Anmeldung), справка о прописке (Meldebescheinigung), заверение копий. Запишитесь онлайн.', kw: 'прописка регистрация anmeldung справка' },
         { id: 'rathaus', name: 'Stadtverwaltung Trier — ратуша', addr: 'Am Augustinerhof, 54290 Trier', phone: '0651 718-0', web: 'https://www.trier.de/', note: 'Общий коммутатор городской администрации.', kw: 'мэрия rathaus' },
         { id: 'drv', name: 'Deutsche Rentenversicherung — пенсионная консультация', addr: 'Herzogenbuscher Straße 54, 54292 Trier', phone: '0651 14550-0', phone2: 'бесплатная линия 0800 1000 480 16', web: 'https://www.deutsche-rentenversicherung.de/', hours: 'Пн–Ср 8–15:30, Чт 8–18, Пт 8–13 — личный приём по записи', note: 'Вопросы о немецкой пенсии, пенсии из-за границы, Grundrente.', kw: 'пенсия rente' },
-        { id: 'lsjv', name: 'Landesamt für Soziales (удостоверение инвалида)', addr: 'In der Reichsabtei 6, 54292 Trier', phone: '0651 1447-0', web: 'https://lsjv.rlp.de/', note: 'Заявление на Schwerbehindertenausweis, знаки G, aG, B, RF; проездная марка (Wertmarke).', kw: 'инвалидность schwerbehindertenausweis' },
+        { id: 'lsjv', name: 'Landesamt für Soziales (удостоверение инвалида)', addr: 'Moltkestraße 19, 54292 Trier', phone: '0651 1447-0', web: 'https://lsjv.rlp.de/', note: 'Заявление на Schwerbehindertenausweis, знаки G, aG, B, RF; проездная марка (Wertmarke).', kw: 'инвалидность schwerbehindertenausweis' },
         { id: 'jobcenter', name: 'Jobcenter Trier Stadt', addr: 'Gneisenaustraße 38, 54294 Trier', phone: '0651 205 7000', web: 'https://jobcenter-trier-stadt.de/', hours: 'Пн–Пт 8–12:30; телефон Пн–Чт 8–18, Пт 8–14', note: 'Только для тех, кто ещё не достиг пенсионного возраста. Пенсионерам — в Sozialamt.', kw: 'бюргергельд работа' },
         { id: 'finanzamt', name: 'Finanzamt Trier — налоговая', addr: 'Hubert-Neuerburg-Straße 1, 54290 Trier', phone: '0651 9360-0', web: 'https://fa-trier.rlp.de/', kw: 'налоги steuer' },
         { id: 'amtsgericht', name: 'Amtsgericht Trier — суд (Beratungshilfe)', addr: 'Justizstraße 2-6, 54290 Trier', phone: '0651 466-0', web: 'https://agtr.justiz.rlp.de/', hours: 'Пн–Пт 9–12; Rechtsantragstelle — Вт и Чт 9–12', note: 'Здесь выдают Beratungshilfeschein — талон на почти бесплатную консультацию адвоката при низком доходе. Возьмите Bescheid о пособии и письмо, из-за которого нужен юрист.', kw: 'суд адвокат бесплатно юрист' },
@@ -107,7 +107,7 @@ window.DIRECTORY = {
         { id: 'kleider', name: 'Caritas Kleiderladen & Mehr', addr: 'Paulinstraße 19, 54292 Trier', phone: '0651 2096-210', hours: 'Пн 9–12 и 13–16, Вт, Чт, Пт 9–13, Ср закрыто', note: 'Недорогая одежда, обувь, постельное бельё, посуда. Открыто для всех.', kw: 'одежда секонд дёшево' },
         { id: 'kleider-konz', name: 'Caritas Kleiderladen & Mehr Konz', addr: 'Am Markt 16, 54329 Konz', phone: '06501 80238-05', hours: 'Пн, Вт, Чт 9–13; первая суббота месяца 8:30–12', kw: 'одежда секонд конц' },
         { id: 'solidar', name: 'SolidarKarte Trier — карта скидок', addr: 'Am Augustinerhof, 54290 Trier', mapq: 'Rathaus Trier', phone: '115', web: 'https://www.trier.de/leben-in-trier/kultur-freizeit/solidarkarte/', note: 'Бесплатная карта для получателей Grundsicherung и Wohngeld. Возьмите буклет в Sozialamt или Wohngeldstelle. Скидки: театр −50 %, курсы VHS −20 %, библиотека 10 € в год, бассейн «Das Bad», музеи (Karl-Marx-Haus бесплатно).', kw: 'скидки льготы театр бассейн' },
-        { id: 'buecherei', name: 'Stadtbücherei Trier — городская библиотека', addr: 'Domfreihof 1b, 54290 Trier', phone: '0651 718-2422', web: 'https://www.stadtbuecherei-trier.de/', note: 'Книги, газеты, фильмы; есть литература на русском. С SolidarKarte — 10 € в год.', kw: 'книги библиотека' },
+        { id: 'buecherei', name: 'Stadtbücherei Trier — городская библиотека', addr: 'Domfreihof 1b, 54290 Trier', phone: '0651 718-2422', web: 'https://www.stadtbuecherei-trier.de/', note: 'Книги, газеты, фильмы. Стоимость читательского билета уточните на месте (с SolidarKarte — льготная).', kw: 'книги библиотека' },
       ] },
 
     { id: 'shops', n: 'Магазины', sub: 'продукты, хозтовары, аптечные товары', ic: 'shopping-cart', col: '',
