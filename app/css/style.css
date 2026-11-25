@@ -387,7 +387,45 @@ details.acc .in { padding: 0 0 1rem; animation: rise .35s var(--ease) both; }
 .verdict { display: flex; gap: .7rem; align-items: center; padding: .7rem .9rem; border-radius: .8rem; background: var(--ok-soft); margin-top: .5rem; }
 .verdict.bad { background: var(--danger-soft); }
 .verdict.warn { background: var(--accent-soft); }
-.hello h2 { font-size: 1.7rem; }
+.hello { display: flex; align-items: center; gap: .6rem; }
+.hello h2 { font-size: 1.6rem; }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.quick-btn { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; padding: 1rem; min-height: 7.4rem; border-radius: 1.3rem; border: 0; color: #fff; text-decoration: none; text-align: left; box-shadow: var(--shadow); transition: transform .2s var(--ease); position: relative; overflow: hidden; }
+.quick-btn:active { transform: scale(.97); }
+.quick-btn.sos { background: linear-gradient(140deg, #dc4a3e, #a3241c); }
+.quick-btn.call { background: linear-gradient(140deg, #2f9a5f, #1f6e43); }
+.quick-btn.call.off { background: var(--surface); color: var(--ink); border: 1.5px dashed var(--line); box-shadow: none; }
+.quick-btn.call.off .pulse { background: var(--ok-soft); color: var(--ok); }
+.quick-btn.call.off span:last-child { color: var(--muted); }
+.quick-btn .pulse { width: 3rem; height: 3rem; border-radius: 50%; background: rgba(255, 255, 255, .22); display: grid; place-items: center; margin-bottom: .5rem; position: relative; }
+.quick-btn.sos .pulse::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); animation: pulse 1.8s ease-out infinite; }
+.quick-btn .pulse .ico { width: 1.6rem; height: 1.6rem; }
+.quick-btn b { font-size: 1.12rem; line-height: 1.2; }
+.quick-btn span:last-child { font-size: .9rem; opacity: .95; overflow-wrap: anywhere; }
+.launcher { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .8rem; }
+.launch { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 1.2rem; padding: .95rem; min-height: 6.6rem; min-width: 0; box-shadow: var(--shadow); transition: transform .25s var(--ease), border-color .25s; }
+.launch:hover { border-color: var(--primary); transform: translateY(-2px); }
+.launch:active { transform: scale(.97); }
+.launch .badge-ico { width: 3rem; height: 3rem; border-radius: .95rem; margin-bottom: .2rem; }
+.launch .badge-ico .ico { width: 1.6rem; height: 1.6rem; }
+.launch b { font-size: 1.05rem; line-height: 1.2; }
+.launch span:last-child { font-size: .85rem; color: var(--muted); line-height: 1.25; }
+.launch .pos { color: var(--ok) !important; font-weight: 800; font-size: 1.1rem !important; }
+.launch .neg { color: var(--danger) !important; font-weight: 800; font-size: 1.1rem !important; }
+.launch.sos { border-color: var(--danger-soft); }
+.todo .item .dot { width: .7rem; height: .7rem; }
+.dot.red { background: var(--danger); } .dot.amber { background: var(--accent); }
+.todo-ok { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; padding: .8rem 1rem; border-radius: 1rem; border: 0; background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.steps-card .item { padding: .6rem 0; }
+.steps-card .check { pointer-events: none; }
+@media (max-width: 860px) {
+  .launcher { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #tabs .tab.sos { position: relative; color: #fff; }
+  #tabs .tab.sos .ico { background: linear-gradient(140deg, #dc4a3e, #a3241c); color: #fff; width: 3.3rem; height: 3.3rem; padding: .8rem; border-radius: 50%; margin-top: -1.5rem; box-shadow: 0 6px 16px rgba(163, 36, 28, .45); border: 3px solid var(--surface); }
+  #tabs .tab.sos { color: var(--danger); }
+  #tabs .tab.sos.on .ico { transform: scale(1.06); }
+  #tabs { overflow: visible; }
+}
 .hello p { margin: .1rem 0 0; }
 .sos-bar { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 1.2rem; background: linear-gradient(135deg, #d8453a, #a3241c); color: #fff; text-decoration: none; box-shadow: var(--shadow); transition: transform .2s var(--ease); }
 .sos-bar:active { transform: scale(.98); }

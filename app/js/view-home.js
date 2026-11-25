@@ -37,29 +37,58 @@
     return `<a class="call-bar" href="${UI.telHref(p.contactPhone)}">${ico('phone')}<span style="flex:1"><b>Позвонить: ${esc(p.contactName || 'близкому')}</b><span class="num">${esc(p.contactPhone)}</span></span></a>`;
   }
 
+  /** «Первые шаги»: короткий список, пока человек не настроил главное. */
+  function firstSteps() {
+    const p = Store.s.profile, steps = [
+      [!!(p.name && p.address), 'Вписать имя и адрес', 'card', 'для писем и вызова скорой'],
+      [!!p.contactPhone, 'Вписать телефон близкого', 'card', 'появится кнопка быстрого звонка'],
+      [App.remindReady(), 'Ответить на вопросы о себе', 'remind/setup', 'приложение напомнит о сроках'],
+      [Store.s.tx.length > 0 || Store.s.recurring.length > 0, 'Записать пенсию и пособие', 'money', 'увидите, сколько можно тратить'],
+    ], done = steps.filter(x => x[0]).length;
+    if (done === steps.length || Store.s.settings.stepsHidden) return '';
+    return `<div class="card steps-card"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">Первые шаги</h2><span class="pill">${done} из ${steps.length}</span><button class="btn ghost icon sm" data-act="hide-steps" aria-label="Скрыть">${ico('x')}</button></div>
+      <div class="bar" style="margin:.7rem 0 .3rem"><i style="width:${done / steps.length * 100}%"></i></div>
+      <div class="list">${steps.map(x => `<button class="item ${x[0] ? 'done' : ''}" data-go="${x[2]}"><span class="check ${x[0] ? 'on' : ''}">${ico('check')}</span><span class="body"><b>${x[1]}</b><span>${x[3]}</span></span>${x[0] ? '' : ico('chevron-right')}</button>`).join('')}</div></div>`;
+  }
+
+  /** Ближайшие дела одной строкой каждое. */
+  function todoBlock() {
+    if (!App.remindReady()) return '';
+    const list = App.reminders().filter(r => r.lvl === 'over' || r.lvl === 'now' || r.lvl === 'soon');
+    if (!list.length) return `<button class="todo-ok" data-go="remind">${ico('circle-check')}<span style="flex:1">Срочных дел нет — все сроки под контролем</span>${ico('chevron-right')}</button>`;
+    return `<div class="card todo"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">Что нужно сделать</h2><span class="pill red">${list.length}</span></div>
+      <div class="list">${list.slice(0, 3).map(r => `<button class="item" data-go="${r.tpl ? 'docs/' + r.tpl : r.go || 'remind'}"><span class="dot ${r.lvl === 'soon' ? 'amber' : 'red'}"></span><span class="body"><b>${esc(r.title)}</b><span>${r.due ? 'до ' + fmtDate(r.due) : 'сделать сейчас'}${r.tpl ? ' · готовое письмо' : ''}</span></span>${ico('chevron-right')}</button>`).join('')}</div>
+      <button class="btn soft sm block" data-go="remind" style="margin-top:.5rem">Все напоминания</button></div>`;
+  }
+
   /** Простой вид главной: только самое нужное, крупно. */
   function simpleHome(el) {
-    const now = new Date(), h = now.getHours(), name = (Store.s.profile.name || '').trim().split(/\s+/)[0];
+    const now = new Date(), h = now.getHours(), p = Store.s.profile, name = (p.name || '').trim().split(/\s+/)[0];
     const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
     const s = App.monthSummary(Store.ym(now)), hasMoney = Store.s.tx.length || Store.s.recurring.length;
-    const big = [
-      ['money', 'wallet', '', 'Мои деньги', hasMoney ? 'Свободно до конца месяца:' : 'Доходы, расходы и план на месяц', hasMoney ? s.free : null],
-      ['docs', 'notebook-pen', 'amber', 'Написать письмо', 'Готовые письма в ведомства на немецком'],
-      ['dir', 'map-pin', '', 'Врачи и адреса', 'Больницы, ведомства, магазины, помощь'],
-      ['guides/termin', 'calendar', 'green', 'Записаться к врачу', 'Как получить приём (Termin) — по шагам'],
-      ['german', 'languages', 'amber', 'Сказать по-немецки', 'Нажмите на фразу — она прозвучит'],
-      ['guides', 'file-text', '', 'Что делать, если…', 'Пришло письмо, заболел, потерял документы'],
-      ['housing', 'house', 'amber', 'Найти жильё', 'Какую квартиру оплатит Sozialamt'],
-      ['save', 'piggy-bank', 'green', 'Как экономить', 'Что можно получить и где дешевле'],
+    const tiles = [
+      ['money', 'wallet', '', 'Мои деньги', hasMoney ? null : 'расходы и доходы', hasMoney ? s.free : null],
+      ['docs', 'notebook-pen', 'amber', 'Написать письмо', 'готовые на немецком'],
+      ['dir', 'map-pin', '', 'Врачи и адреса', 'больницы, ведомства'],
+      ['guides/termin', 'calendar', 'green', 'Запись к врачу', 'по шагам'],
+      ['german', 'languages', 'amber', 'По-немецки', 'фразы с голосом'],
+      ['guides', 'file-text', '', 'Что делать, если…', 'инструкции'],
+      ['housing', 'house', 'amber', 'Найти жильё', 'что оплатит Sozialamt'],
+      ['save', 'piggy-bank', 'green', 'Как экономить', 'что можно получить'],
     ];
     el.innerHTML = `
-      <div class="hello"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
-      <a class="sos-bar" href="#sos"><span class="pulse">${ico('siren')}</span><span style="flex:1"><b>Экстренная помощь</b><span>Скорая 112 · Полиция 110 · Врач 116 117</span></span>${ico('chevron-right')}</a>
-      ${callBar()}
-      <button class="search fake" data-go="search">${ico('search')}<span>Найти: врач, письмо, слово…</span></button>
-      ${remindBlock(2)}
-      <div class="big-tiles stagger">${big.map(t => `<button class="big-tile" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><span class="tx"><b>${t[3]}</b><span>${t[4]}${t[5] != null ? ` <b class="num ${t[5] < 0 ? 'neg' : 'pos'}" data-count="${t[5]}"></b>` : ''}</span></span>${ico('chevron-right')}</button>`).join('')}</div>
-      <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.4rem">${ico('menu')}Все разделы</button><button class="btn ghost" data-act="add" style="min-height:3.4rem">${ico('plus')}Записать расход</button></div>`;
+      <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
+        <button class="btn ghost icon" data-go="settings" aria-label="Настройки">${ico('settings')}</button></div>
+      <div class="quick">
+        <a class="quick-btn sos" href="#sos"><span class="pulse">${ico('siren')}</span><b>Экстренная помощь</b><span>112 · 110 · врач</span></a>
+        ${p.contactPhone ? `<a class="quick-btn call" href="${UI.telHref(p.contactPhone)}"><span class="pulse">${ico('phone')}</span><b>Позвонить</b><span>${esc(p.contactName || p.contactPhone)}</span></a>`
+          : `<button class="quick-btn call off" data-go="card"><span class="pulse">${ico('phone')}</span><b>Позвонить близкому</b><span>впишите номер</span></button>`}
+      </div>
+      <button class="search fake" data-go="search">${ico('search')}<span>Найти врача, письмо, слово</span></button>
+      ${firstSteps()}
+      ${todoBlock()}
+      <div class="launcher stagger">${tiles.map(t => `<button class="launch" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><b>${t[3]}</b>${t[5] != null ? `<span class="num ${t[5] < 0 ? 'neg' : 'pos'}" data-count="${t[5]}"></span>` : `<span>${t[4]}</span>`}</button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.2rem">${ico('menu')}Все разделы</button><button class="btn ghost" data-act="add" style="min-height:3.2rem">${ico('plus')}Записать расход</button></div>`;
     el.classList.add('stack');
   }
 
@@ -100,7 +129,7 @@
             <div class="hero-stat"><small>Потрачено в этом месяце</small><b data-count="${s.exp}"></b></div>
           </div>`}
         </div>
-        <button class="search fake" data-go="search">${ico('search')}<span>Найти: врач, письмо, слово…</span></button>
+        <button class="search fake" data-go="search">${ico('search')}<span>Найти врача, письмо, слово</span></button>
         ${remindBlock()}
         <div class="grid g4 stagger">${tiles.map(t => `<button class="tile" ${t[0] === 'add' ? 'data-act="add"' : `data-go="${t[0]}"`}><span class="badge-ico ${t[4]}">${ico(t[1])}</span><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
         <div class="grid g2">
@@ -118,7 +147,7 @@
         </div>`;
       el.classList.add('stack');
     },
-    actions: Object.assign({ add: () => App.addTx(), 'rem-done': el => App.remindDone(el) }, evActions),
+    actions: Object.assign({ add: () => App.addTx(), 'rem-done': el => App.remindDone(el), 'hide-steps': () => { Store.s.settings.stepsHidden = true; Store.save(); App.refresh(); } }, evActions),
   };
 
   App.views.events = {

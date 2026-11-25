@@ -168,10 +168,12 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** «Назад»: страница сама решает — закрыть окно, вернуться на шаг или выйти из приложения. */
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        web.evaluateJavascript("window.__back ? window.__back() : 'exit'", result -> {
+            if (result == null || result.contains("exit")) finish();
+        });
     }
 
     @Override

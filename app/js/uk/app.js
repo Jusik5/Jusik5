@@ -24,7 +24,7 @@
   ];
   /* В простом виде слева показываются только главные разделы, остальные — в «Все разделы». */
   const MAIN = ['home', 'remind', 'money', 'dir', 'sos', 'german', 'docs'];
-  const TABS = [['home', 'Головна', 'house'], ['money', 'Фінанси', 'wallet'], ['dir', 'Довідник', 'map-pin'], ['sos', 'SOS', 'siren'], ['more', 'Ще', 'menu']];
+  const TABS = [['home', 'Головна', 'house'], ['docs', 'Листи', 'notebook-pen'], ['sos', 'SOS', 'siren'], ['dir', 'Довідник', 'map-pin'], ['more', 'Ще', 'menu']];
 
   const App = window.App;
   App.NAV = NAV;
@@ -91,10 +91,21 @@
   window.addEventListener('hashchange', render);
 
   /* экран «Ещё» для телефона */
+  /* «Все разделы»: по смыслу, чтобы легко найти нужное. */
+  const GROUPS = [
+    ['Щодня', ['remind', 'money', 'events', 'german']],
+    ['Документи й відомства', ['docs', 'guides', 'benefits', 'p24', 'housing']],
+    ['Здоров’я', ['sos', 'card', 'kur']],
+    ['Місто і життя', ['dir', 'city', 'save', 'telecom', 'lux']],
+    ['Застосунок', ['search', 'settings']],
+  ];
+  const EXTRA = { events: ['Зустрічі та прийоми', 'calendar'], search: ['Пошук', 'search'] };
   App.views.more = {
     title: 'Усі розділи',
     render(el) {
-      el.innerHTML = `<div class="grid g2 stagger">${NAV.filter(n => !TABS.some(t => t[0] === n[0])).map(n => `<button class="tile" data-go="${n[0]}"><span class="badge-ico">${ico(n[2])}</span><b>${n[1]}</b></button>`).join('')}</div>`;
+      const item = id => { const n = NAV.find(x => x[0] === id); return n ? [n[1], n[2]] : EXTRA[id]; };
+      el.innerHTML = GROUPS.map(g => `<div class="sec-title" style="margin-top:.4rem"><h2>${g[0]}</h2></div><div class="launcher">${g[1].map(id => { const it = item(id); return `<button class="launch ${id === 'sos' ? 'sos' : ''}" data-go="${id}"><span class="badge-ico ${id === 'sos' ? 'red' : ''}">${ico(it[1])}</span><b>${it[0]}</b></button>`; }).join('')}</div>`).join('');
+      el.classList.add('stack');
     },
   };
 
@@ -108,9 +119,20 @@
     onMount(el, close) { el.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => { close(); window.setLang(b.dataset.lang); window.LANG_CHOSEN = true; }; }); },
   });
 
+  /** Вызывается из Android при нажатии «Назад». Возвращает 'exit', если пора закрыть приложение. */
+  window.__back = () => {
+    const ov = document.querySelector('.overlay:not(.out) [data-close]');
+    if (ov) { ov.click(); return 'done'; }
+    const route = decodeURIComponent(location.hash.slice(1)) || 'home';
+    if (route === 'home') return 'exit';
+    const [name, ...rest] = route.split('/'), view = App.views[name] || {};
+    const back = typeof view.back === 'function' ? view.back(rest.join('/')) : view.back;
+    App.go(back || 'home'); return 'done';
+  };
+
   applySettings();
   render();
   setTimeout(() => App.syncNotify && App.syncNotify(), 1500);
   if (!window.LANG_CHOSEN) setTimeout(App.chooseLang, Store.s.settings.motion ? 1300 : 100);
-  setTimeout(() => document.getElementById('splash').classList.add('hide'), Store.s.settings.motion ? 1100 : 0);
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), Store.s.settings.motion ? 600 : 0);
 })();
