@@ -30,6 +30,13 @@
     return `<div class="sec-title" style="margin:0"><h2>Что нужно сделать</h2><a class="btn ghost sm" href="#remind">Все напоминания</a></div><div class="grid g2">${list.slice(0, max || 4).map(r => App.remindCard(r, !!max)).join('')}</div>`;
   }
 
+  /** Кнопка «Позвонить близкому» — номер берётся из «Моей карточки». */
+  function callBar() {
+    const p = Store.s.profile;
+    if (!p.contactPhone) return `<button class="call-bar off" data-go="card">${ico('phone')}<span style="flex:1"><b>Позвонить близкому</b><span>Впишите номер сына, дочери или друга — нажмите сюда</span></span>${ico('chevron-right')}</button>`;
+    return `<a class="call-bar" href="${UI.telHref(p.contactPhone)}">${ico('phone')}<span style="flex:1"><b>Позвонить: ${esc(p.contactName || 'близкому')}</b><span class="num">${esc(p.contactPhone)}</span></span></a>`;
+  }
+
   /** Простой вид главной: только самое нужное, крупно. */
   function simpleHome(el) {
     const now = new Date(), h = now.getHours(), name = (Store.s.profile.name || '').trim().split(/\s+/)[0];
@@ -42,10 +49,14 @@
       ['guides/termin', 'calendar', 'green', 'Записаться к врачу', 'Как получить приём (Termin) — по шагам'],
       ['german', 'languages', 'amber', 'Сказать по-немецки', 'Нажмите на фразу — она прозвучит'],
       ['guides', 'file-text', '', 'Что делать, если…', 'Пришло письмо, заболел, потерял документы'],
+      ['housing', 'house', 'amber', 'Найти жильё', 'Какую квартиру оплатит Sozialamt'],
+      ['save', 'piggy-bank', 'green', 'Как экономить', 'Что можно получить и где дешевле'],
     ];
     el.innerHTML = `
       <div class="hello"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
       <a class="sos-bar" href="#sos"><span class="pulse">${ico('siren')}</span><span style="flex:1"><b>Экстренная помощь</b><span>Скорая 112 · Полиция 110 · Врач 116 117</span></span>${ico('chevron-right')}</a>
+      ${callBar()}
+      <button class="search fake" data-go="search">${ico('search')}<span>Найти: врач, письмо, слово…</span></button>
       ${remindBlock(2)}
       <div class="big-tiles stagger">${big.map(t => `<button class="big-tile" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><span class="tx"><b>${t[3]}</b><span>${t[4]}${t[5] != null ? ` <b class="num ${t[5] < 0 ? 'neg' : 'pos'}" data-count="${t[5]}"></b>` : ''}</span></span>${ico('chevron-right')}</button>`).join('')}</div>
       <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.4rem">${ico('menu')}Все разделы</button><button class="btn ghost" data-act="add" style="min-height:3.4rem">${ico('plus')}Записать расход</button></div>`;
@@ -89,6 +100,7 @@
             <div class="hero-stat"><small>Потрачено в этом месяце</small><b data-count="${s.exp}"></b></div>
           </div>`}
         </div>
+        <button class="search fake" data-go="search">${ico('search')}<span>Найти: врач, письмо, слово…</span></button>
         ${remindBlock()}
         <div class="grid g4 stagger">${tiles.map(t => `<button class="tile" ${t[0] === 'add' ? 'data-act="add"' : `data-go="${t[0]}"`}><span class="badge-ico ${t[4]}">${ico(t[1])}</span><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
         <div class="grid g2">

@@ -39,7 +39,7 @@
     const dated = (key, end, before, lead, r) => {
       if (!end) return;
       const due = iso(addDays(end, -before)), left = daysTo(due), toEnd = daysTo(end);
-      if (left > lead) { add(Object.assign({ key: key + end, lvl: 'later', due }, r)); return; }
+      if (left > lead) { add(Object.assign({ key: key + end, lvl: 'later', due, from: iso(addDays(due, -lead)) }, r)); return; }
       add(Object.assign({ key: key + end, due, lvl: toEnd < 0 ? 'over' : left <= 14 ? 'now' : 'soon', end }, r));
     };
 
@@ -79,6 +79,12 @@
     return out.sort((a, b) => order[a.lvl] - order[b.lvl] || (a.due || '9').localeCompare(b.due || '9'));
   }
   App.reminders = compute;
+  /** Передать список дел телефону: Android покажет уведомление, даже если приложение закрыто. */
+  App.syncNotify = () => {
+    if (!(window.AndroidBridge && window.AndroidBridge.setReminders)) return;
+    const items = compute().filter(r => r.lvl !== 'tip').map(r => ({ t: r.title, from: r.from || Store.today() }));
+    try { window.AndroidBridge.setReminders(JSON.stringify({ title: 'Опора: пора заняться делами', more: 'и ещё', items })); } catch (e) { }
+  };
   App.remindReady = () => Object.keys(sit()).length > 0;
 
   const LVL = { over: ['red', 'triangle-alert', 'Срок прошёл'], now: ['red', 'bell', 'Сделать сейчас'], soon: ['amber', 'clock', 'Скоро'], tip: ['', 'info', 'Совет'], later: ['green', 'calendar', 'Позже'] };
@@ -99,7 +105,7 @@
       <div class="row" style="margin-top:.7rem">${r.tpl ? `<a class="btn sm" href="#docs/${r.tpl}">${ico('notebook-pen')}Открыть готовое письмо</a>` : ''}${r.go ? `<a class="btn soft sm" href="#${r.go}">${esc(r.goLabel)}</a>` : ''}
       ${r.lvl === 'later' ? '' : `<button class="btn ghost sm" data-act="rem-done" data-key="${esc(r.key)}">${ico('check')}Сделано</button>`}</div></div>`;
   };
-  App.remindDone = el => { doneMap()[el.dataset.key] = Store.today(); Store.save(); UI.toast('Отмечено как сделанное'); App.refresh(); };
+  App.remindDone = el => { doneMap()[el.dataset.key] = Store.today(); Store.save(); App.syncNotify(); UI.toast('Отмечено как сделанное'); App.refresh(); };
 
   /* ---------- анкета ---------- */
   let step = 0;
@@ -116,7 +122,7 @@
       ${st.date ? `<button class="btn ghost" data-act="wz-skip">Пропустить</button><button class="btn" data-act="wz-next">Дальше${ico('arrow-right')}</button>` : `<button class="btn ghost" data-act="wz-skip">Не знаю</button>`}</div></div>
       <p class="muted small">Ответы хранятся только на вашем устройстве. Их можно изменить в любой момент.</p>`;
   }
-  const advance = () => { if (step >= active().length - 1) { step = 0; UI.toast('Готово! Напоминания составлены'); App.go('remind'); } else { step++; App.refresh(); } };
+  const advance = () => { if (step >= active().length - 1) { step = 0; UI.toast('Готово! Напоминания составлены'); App.syncNotify(); App.go('remind'); } else { step++; App.refresh(); } };
 
   App.views.remind = {
     title: p => p === 'setup' ? 'Моя ситуация' : 'Напоминания',
@@ -135,6 +141,7 @@
         ${tips.length ? `<div class="sec-title"><h2>Полезно сделать</h2></div><div class="stack">${tips.map(r => App.remindCard(r)).join('')}</div>` : ''}
         ${later.length ? `<div class="sec-title"><h2>Сроки на будущее</h2></div><div class="card"><div class="list">${later.map(r => `<div class="item"><span class="badge-ico green">${ico('calendar')}</span><span class="body"><b>${esc(r.title)}</b><span>${when(r)}</span></span></div>`).join('')}</div></div>` : ''}
         <div class="row"><button class="btn soft" data-go="remind/setup">${ico('pencil')}Изменить ответы анкеты</button>${done ? `<button class="btn ghost" data-act="rem-reset">Вернуть сделанные (${done})</button>` : ''}</div>
+        ${UI.isAndroid() ? `<div class="note info">${ico('bell')}<div>Телефон сам покажет уведомление утром, когда подойдёт срок, — даже если приложение закрыто. Разрешите приложению показывать уведомления.</div></div>` : ''}
         <div class="note info">${ico('info')}<div>Напоминания видны, когда вы открываете приложение, — заглядывайте хотя бы раз в неделю. Получили новое решение с новой датой — нажмите «Изменить ответы анкеты» и впишите её.</div></div>`;
       el.classList.add('stack');
     },

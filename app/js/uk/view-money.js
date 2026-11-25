@@ -180,11 +180,32 @@
   });
   const find = (list, el) => Store.s[list].find(x => x.id === el.dataset.id);
 
+  /** Простой вид: «Сколько осталось» и две большие кнопки. */
+  function simpleMoney(el) {
+    month = Store.ym(new Date());
+    const s = App.monthSummary(month), recent = Store.monthTx(month).slice(0, 6), empty = !Store.s.tx.length && !Store.s.recurring.length;
+    el.innerHTML = `
+      <div class="card left-card ${s.free < 0 ? 'neg' : ''}"><div class="muted">Залишилося до кінця місяця</div>
+        <div class="left-sum num" data-count="${s.free}"></div>
+        ${s.daysLeft && s.free > 0 ? `<div class="left-day">Можна витрачати на день: <b class="num">${eur(s.perDay)}</b></div>` : ''}
+        ${s.free < 0 ? `<div class="left-day">Витрати більші за доходи на <b class="num">${eur(-s.free)}</b></div>` : ''}
+        <div class="muted small" style="margin-top:.5rem">Отримано: ${eur(s.inc)} · Витрачено: ${eur(s.exp)}${s.pending.exp ? ` · Ще заплатити: ${eur(s.pending.exp)}` : ''}</div></div>
+      ${empty ? `<div class="note info">${ico('info')}<div>Запишіть пенсію і допомогу кнопкою «Отримано гроші», а покупки — кнопкою «Витрачено». Застосунок покаже, скільки залишилося.</div></div>` : ''}
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
+        <button class="btn" style="min-height:4.6rem;font-size:1.15rem" data-act="add-exp">${ico('trending-down')}Витрачено</button>
+        <button class="btn soft" style="min-height:4.6rem;font-size:1.15rem" data-act="add-inc">${ico('trending-up')}Отримано гроші</button></div>
+      <div class="card"><h2>Останні записи</h2><div class="list">${recent.map(txRow).join('') || `<div class="muted" style="padding:.6rem 0">Записів поки немає</div>`}</div></div>
+      <div class="row" style="justify-content:center"><button class="btn ghost" data-go="money/all">${ico('chart-pie')}Докладно: план, платежі, цілі</button></div>`;
+    el.classList.add('stack');
+  }
+
   App.views.money = {
     title: 'Фінанси',
     render(el, tab) {
+      if (tab === '' && Store.s.settings.simple !== false) return simpleMoney(el);
+      if (tab === 'all') tab = '';
       if (!views[tab]) tab = '';
-      el.innerHTML = `<div class="row" style="margin-bottom:.4rem"><div class="chips" style="flex:1;padding-bottom:.2rem">${TABS.map(t => `<button class="chip ${t[0] === tab ? 'on' : ''}" data-go="money${t[0] ? '/' + t[0] : ''}">${ico(t[2])}${t[1]}</button>`).join('')}</div></div>
+      el.innerHTML = `<div class="row" style="margin-bottom:.4rem"><div class="chips" style="flex:1;padding-bottom:.2rem">${TABS.map(t => `<button class="chip ${t[0] === tab ? 'on' : ''}" data-go="money/${t[0] || 'all'}">${ico(t[2])}${t[1]}</button>`).join('')}</div></div>
         ${['goals', 'shop'].includes(tab) ? '' : `<div class="month-nav" style="margin-bottom:1rem"><button class="btn ghost icon sm" data-act="prev" aria-label="Попередній місяць">${ico('chevron-left')}</button><b>${monthName(month)}</b><button class="btn ghost icon sm" data-act="next" aria-label="Наступний місяць">${ico('chevron-right')}</button></div>`}`;
       el.classList.add('stack');
       views[tab](el);
@@ -193,6 +214,7 @@
     actions: {
       prev: () => shift(-1), next: () => shift(1),
       'add-tx': () => txForm(),
+      'add-exp': () => txForm({ type: 'exp' }), 'add-inc': () => txForm({ type: 'inc', cat: 'pension' }),
       'edit-tx': el => txForm(find('tx', el)),
       csv: () => { UI.saveFile(`opora-finansy-${Store.today()}.csv`, 'text/csv', Store.exportCSV()); toast('Таблицю збережено'); },
       limit(el) {

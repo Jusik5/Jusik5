@@ -11,9 +11,9 @@
     var sub = document.querySelector('.splash-sub'); if (sub) sub.textContent = 'помічник на всі випадки життя · Трір';
     document.title = 'Опора — помічник пенсіонера в Трірі';
   }
-  var shared = ['icons', 'audio-index'];
-  var local = ['data-phrases', 'data-directory', 'data-guides', 'data-termin', 'data-docs', 'data-kur', 'data-docs-more', 'data-city', 'data-p24', 'data-region',
-    'store', 'ui', 'view-home', 'view-money', 'view-directory', 'view-sos', 'view-info', 'view-docs', 'view-remind', 'app'];
+  var shared = ['icons', 'audio-index', 'img-index'];
+  var local = ['data-phrases', 'data-directory', 'data-guides', 'data-termin', 'data-docs', 'data-kur', 'data-docs-more', 'data-city', 'data-p24', 'data-region', 'data-housing', 'data-save',
+    'store', 'ui', 'view-home', 'view-money', 'view-directory', 'view-sos', 'view-info', 'view-docs', 'view-remind', 'view-search', 'view-housing', 'app'];
   var base = window.LANG === 'uk' ? 'js/uk/' : 'js/', html = '';
   for (var i = 0; i < shared.length; i++) html += '<script src="js/' + shared[i] + '.js"><\/script>';
   for (var j = 0; j < local.length; j++) html += '<script src="' + base + local[j] + '.js"><\/script>';

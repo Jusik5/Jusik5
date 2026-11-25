@@ -97,6 +97,7 @@
   App.infoView('p24', '§ 24: статус і права', 'P24');
   App.infoView('kur', 'Санаторії', 'KUR');
   App.infoView('lux', 'Люксембург', 'LUX');
+  App.infoView('save', 'Як заощаджувати', 'SAVE');
   window.CITY.links = [['dir/sights', 'Визначні пам’ятки', 'library', 'amber'], ['dir/church', 'Церкви та громади', 'church', ''], ['dir/cheap', 'Безкоштовно і недорого', 'hand-coins', 'green']];
 
   App.views.settings = {

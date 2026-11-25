@@ -11,6 +11,8 @@
     ['german', 'Німецька мова', 'languages'],
     ['guides', 'Як діяти', 'file-text'],
     ['docs', 'Листи та анкети', 'notebook-pen'],
+    ['housing', 'Житло', 'house'],
+    ['save', 'Як заощаджувати', 'piggy-bank'],
     ['city', 'Місто і дозвілля', 'sparkles'],
     ['lux', 'Люксембург', 'globe'],
     ['telecom', 'Зв’язок та інтернет', 'wifi'],
@@ -25,6 +27,7 @@
   const TABS = [['home', 'Головна', 'house'], ['money', 'Фінанси', 'wallet'], ['dir', 'Довідник', 'map-pin'], ['sos', 'SOS', 'siren'], ['more', 'Ще', 'menu']];
 
   const App = window.App;
+  App.NAV = NAV;
   let current = null;
 
   function applySettings() {
@@ -40,7 +43,7 @@
     const side = simple ? [...NAV.filter(n => MAIN.includes(n[0])), ['more', 'Усі розділи', 'menu'], NAV[NAV.length - 1]] : NAV;
     document.getElementById('side').innerHTML =
       `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помічник у Трірі</span></div></div>` +
-      side.map((n, i) => `${!simple && (i === 5 || i === 14) ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] || (n[0] === 'more' && simple && !MAIN.includes(root) && root !== 'settings') ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
+      side.map((n, i) => `${!simple && (i === 5 || i === 16) ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] || (n[0] === 'more' && simple && !MAIN.includes(root) && root !== 'settings') ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
     document.getElementById('tabs').innerHTML =
       TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
   }
@@ -107,6 +110,7 @@
 
   applySettings();
   render();
+  setTimeout(() => App.syncNotify && App.syncNotify(), 1500);
   if (!window.LANG_CHOSEN) setTimeout(App.chooseLang, Store.s.settings.motion ? 1300 : 100);
   setTimeout(() => document.getElementById('splash').classList.add('hide'), Store.s.settings.motion ? 1100 : 0);
 })();

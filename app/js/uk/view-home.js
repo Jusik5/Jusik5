@@ -31,6 +31,13 @@
     return `<div class="sec-title" style="margin:0"><h2>Що потрібно зробити</h2><a class="btn ghost sm" href="#remind">Усі нагадування</a></div><div class="grid g2">${list.slice(0, max || 4).map(r => App.remindCard(r, !!max)).join('')}</div>`;
   }
 
+  /** Кнопка «Позвонить близкому» — номер берётся из «Моей карточки». */
+  function callBar() {
+    const p = Store.s.profile;
+    if (!p.contactPhone) return `<button class="call-bar off" data-go="card">${ico('phone')}<span style="flex:1"><b>Зателефонувати близькій людині</b><span>Впишіть номер сина, доньки або друга — натисніть сюди</span></span>${ico('chevron-right')}</button>`;
+    return `<a class="call-bar" href="${UI.telHref(p.contactPhone)}">${ico('phone')}<span style="flex:1"><b>Зателефонувати: ${esc(p.contactName || 'близькій людині')}</b><span class="num">${esc(p.contactPhone)}</span></span></a>`;
+  }
+
   /** Простой вид главной: только самое нужное, крупно. */
   function simpleHome(el) {
     const now = new Date(), h = now.getHours(), name = (Store.s.profile.name || '').trim().split(/\s+/)[0];
@@ -43,10 +50,14 @@
       ['guides/termin', 'calendar', 'green', 'Записатися до лікаря', 'Як отримати прийом (Termin) — крок за кроком'],
       ['german', 'languages', 'amber', 'Сказати німецькою', 'Натисніть на фразу — вона прозвучить'],
       ['guides', 'file-text', '', 'Що робити, якщо…', 'Надійшов лист, захворіли, загубили документи'],
+      ['housing', 'house', 'amber', 'Знайти житло', 'Яку квартиру оплатить Sozialamt'],
+      ['save', 'piggy-bank', 'green', 'Як заощаджувати', 'Що можна отримати і де дешевше'],
     ];
     el.innerHTML = `
       <div class="hello"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
       <a class="sos-bar" href="#sos"><span class="pulse">${ico('siren')}</span><span style="flex:1"><b>Екстрена допомога</b><span>Швидка 112 · Поліція 110 · Лікар 116 117</span></span>${ico('chevron-right')}</a>
+      ${callBar()}
+      <button class="search fake" data-go="search">${ico('search')}<span>Знайти: лікар, лист, слово…</span></button>
       ${remindBlock(2)}
       <div class="big-tiles stagger">${big.map(t => `<button class="big-tile" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><span class="tx"><b>${t[3]}</b><span>${t[4]}${t[5] != null ? ` <b class="num ${t[5] < 0 ? 'neg' : 'pos'}" data-count="${t[5]}"></b>` : ''}</span></span>${ico('chevron-right')}</button>`).join('')}</div>
       <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.4rem">${ico('menu')}Усі розділи</button><button class="btn ghost" data-act="add" style="min-height:3.4rem">${ico('plus')}Записати витрату</button></div>`;
@@ -90,6 +101,7 @@
             <div class="hero-stat"><small>Витрачено цього місяця</small><b data-count="${s.exp}"></b></div>
           </div>`}
         </div>
+        <button class="search fake" data-go="search">${ico('search')}<span>Знайти: лікар, лист, слово…</span></button>
         ${remindBlock()}
         <div class="grid g4 stagger">${tiles.map(t => `<button class="tile" ${t[0] === 'add' ? 'data-act="add"' : `data-go="${t[0]}"`}><span class="badge-ico ${t[4]}">${ico(t[1])}</span><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
         <div class="grid g2">

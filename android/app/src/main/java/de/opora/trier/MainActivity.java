@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
@@ -106,6 +108,17 @@ public class MainActivity extends Activity {
                 if (ttsReady) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "opora");
                 else Toast.makeText(MainActivity.this, "Немецкий голос не установлен: Настройки → Синтез речи", Toast.LENGTH_LONG).show();
             });
+        }
+
+        /** Приложение передаёт список дел со сроками; телефон напомнит о них утром. */
+        @JavascriptInterface
+        public void setReminders(String json) {
+            getSharedPreferences(ReminderReceiver.PREFS, MODE_PRIVATE).edit().putString(ReminderReceiver.KEY, json).apply();
+            ReminderReceiver.schedule(MainActivity.this);
+            if (Build.VERSION.SDK_INT >= 33 && json.contains("\"t\"")
+                    && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                runOnUiThread(() -> requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7));
+            }
         }
 
         @JavascriptInterface

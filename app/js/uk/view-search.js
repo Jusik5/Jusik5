@@ -1,0 +1,37 @@
+/* Создано tools/build-uk.js — не править вручную. */
+/* Поиск по всему приложению: разделы, письма, инструкции, адреса, фразы. */
+(function () {
+  const { ico, esc } = UI;
+  let q = '', index = null;
+  const strip = h => String(h || '').replace(/<[^>]+>/g, ' ');
+
+  function build() {
+    const out = [], add = (kind, icon, title, sub, go, text) => out.push({ kind, icon, title, sub, go, hay: (title + ' ' + (sub || '') + ' ' + (text || '')).toLowerCase() });
+    (App.NAV || []).forEach(n => add('Розділи', n[2], n[1], '', n[0], ''));
+    (window.TEMPLATES || []).forEach(t => add('Готові листи', 'notebook-pen', t.n, t.subj, 'docs/' + t.id, t.ru + ' ' + ((window.DOC_MORE || {})[t.id] || {}).what));
+    (window.GUIDES || []).forEach(s => s.items.forEach(g => add('Інструкції', g.ic || 'file-text', g.n, s.n, g.id ? 'guides/' + g.id : 'guides', strip(g.html) + ' ' + (g.steps || []).map(x => strip(x.t) + ' ' + (x.say || '')).join(' '))));
+    (window.PROCEDURES || []).forEach(g => add('Інструкції', g.ic, g.n, '', 'sos', (g.steps || []).map(x => strip(x.t)).join(' ')));
+    [['P24', 'p24'], ['KUR', 'kur'], ['CITY', 'city'], ['LUX', 'lux'], ['BENEFITS', 'benefits'], ['HOUSING', 'housing'], ['SAVE', 'save']].forEach(([k, r]) => window[k] && window[k].sections.forEach(x => add('Інструкції', x.ic || 'file-text', x.n, (App.views[r] || {}).title, r, strip(x.html) + ' ' + (x.steps || []).map(y => strip(y.t)).join(' '))));
+    window.DIRECTORY.cats.forEach(c => c.items.forEach(p => add('Адреси і телефони', c.ic, p.name, [p.addr, p.phone].filter(Boolean).join(' · '), 'dir/' + c.id, [p.note, p.kw, p.tag, c.n].join(' '))));
+    (window.PHRASES || []).forEach(c => c.list.forEach(p => out.push({ kind: 'Фрази німецькою', icon: 'volume-2', title: p[0], sub: p[1], say: p[0], hay: (p[0] + ' ' + p[1]).toLowerCase() })));
+    (window.GLOSSARY || []).forEach(g => out.push({ kind: 'Фрази німецькою', icon: 'volume-2', title: g[0], sub: g[1], say: g[0].split(' / ')[0].replace(/\(.*\)/, '').trim(), hay: (g[0] + ' ' + g[1]).toLowerCase() }));
+    return out;
+  }
+  function results() {
+    if (q.length < 2) return `<div class="empty">${ico('search')}<div>Почніть друкувати: наприклад, «зубний», «Miete», «продовжити», «аптека».</div></div>`;
+    index = index || build();
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean), hit = index.filter(x => words.every(w => x.hay.includes(w)));
+    if (!hit.length) return `<div class="empty">${ico('search')}<div>Нічого не знайдено. Спробуйте інше слово — коротше або німецькою.</div></div>`;
+    const kinds = [...new Set(hit.map(x => x.kind))];
+    return kinds.map(k => { const list = hit.filter(x => x.kind === k); return `<div class="card"><h2>${esc(k)} <span class="muted small">${list.length}</span></h2><div class="list">${list.slice(0, 8).map(x => `<button class="item" ${x.say ? `data-say="${esc(x.say)}"` : `data-go="${x.go}"`}><span class="badge-ico">${ico(x.icon)}</span><span class="body"><b>${esc(x.title)}</b><span>${esc(x.sub || '')}</span></span>${ico(x.say ? 'volume-2' : 'chevron-right')}</button>`).join('')}</div></div>`; }).join('');
+  }
+  App.views.search = {
+    title: 'Пошук', back: 'home',
+    render(el) {
+      el.innerHTML = `<label class="search">${ico('search')}<input id="sq" type="search" placeholder="Що ви шукаєте?" value="${esc(q)}" autocomplete="off"></label><div id="sres" class="stack">${results()}</div>`;
+      el.classList.add('stack');
+      setTimeout(() => { const i = document.getElementById('sq'); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }, 80);
+    },
+    onInput(e) { if (e.target.id !== 'sq') return; q = e.target.value.trim(); document.getElementById('sres').innerHTML = results(); },
+  };
+})();
