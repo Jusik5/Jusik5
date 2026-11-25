@@ -89,7 +89,7 @@
     if (r.lvl === 'over') return 'термін минув';
     if (d < 0) return 'краще не відкладати';
     if (d === 0) return 'подати сьогодні';
-    return 'подати до ' + fmtDate(r.due, { day: 'numeric', month: 'long', year: 'numeric' });
+    return 'подати до ' + fmtDate(r.due);
   }
   /** Карточка одного дела — используется и на главной. */
   App.remindCard = (r, compact) => {

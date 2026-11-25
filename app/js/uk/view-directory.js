@@ -24,13 +24,28 @@
   };
   const results = () => { const r = search(query); return r.map(([p, c]) => placeCard(p, c)).join('') || `<div class="empty">${ico('search')}<div>Нічого не знайдено. Спробуйте інше слово — українською чи німецькою.</div></div>`; };
 
+  /* Группы внутри категорий: врачи по специальности, медицина по виду помощи. */
+  const GROUPS = {
+    rudoc: [['Сімейний лікар (Hausarzt)', ['plattes', 'steffen', 'ruwer-ha', 'schulteis', 'sharifi']], ['Стоматолог (Zahnarzt)', ['koch-za', 'almousa', 'fedosenko']], ['Жіночий лікар (Frauenarzt)', ['razen', 'ismayilova']],
+      ['Невролог (Neurologe)', ['gabelia']], ['Очний лікар (Augenarzt)', ['lanz']], ['Уролог (Urologe)', ['maertins']], ['Лікувальна гімнастика (Physiotherapie)', ['konrad']]],
+    med: [['Лікарні', ['mh-mitte', 'mh-nord', 'bk', 'saarburg-kh']], ['Чергові лікарі — вночі та у вихідні', ['bereitschaft', 'zahn-not', 'augen-not', 'gift']], ['Аптеки', ['apo-not', 'loewen-apo']]],
+  };
+  let groupSel = {};
+  function groupedHtml(c) {
+    const G = GROUPS[c.id], sel = groupSel[c.id], used = new Set(G.flatMap(g => g[1]));
+    const rest = c.items.filter(x => !used.has(x.id)), all = rest.length ? [...G, ['Інше', rest.map(x => x.id)]] : G;
+    return `<button class="tile" data-go="guides/termin" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico green">${ico('calendar')}</span><span style="flex:1"><b>Як записатися до лікаря</b><br><span>Покрокова інструкція з готовими фразами</span></span>${ico('chevron-right')}</button>
+      <div class="chips">${[['', 'Усі']].concat(all.map((g, i) => [String(i), g[0].split(' (')[0]])).map(o => `<button class="chip ${(sel || '') === o[0] ? 'on' : ''}" data-act="group" data-c="${c.id}" data-v="${o[0]}">${esc(o[1])}</button>`).join('')}</div>
+      ${all.filter((g, i) => !sel || sel === String(i)).map(g => `<div class="sec-title" style="margin-top:.6rem"><h2>${esc(g[0])}</h2></div><div class="grid g2">${g[1].map(id => c.items.find(x => x.id === id)).filter(Boolean).map(x => placeCard(x, c)).join('')}</div>`).join('')}`;
+  }
+
   App.views.dir = {
     title: p => { const c = D().cats.find(x => x.id === p); return c ? c.n : p === 'fav' ? 'Обране' : 'Довідник'; },
     back: p => p ? 'dir' : null,
     render(el, p) {
       const c = D().cats.find(x => x.id === p);
       if (c) {
-        el.innerHTML = `${c.intro ? `<div class="note info">${ico('info')}<div>${c.intro}</div></div>` : ''}<div class="grid g2 stagger">${c.items.map(x => placeCard(x, c)).join('')}</div>${c.outro ? `<div class="note">${ico('info')}<div>${c.outro}</div></div>` : ''}`;
+        el.innerHTML = `${c.intro ? `<div class="note info">${ico('info')}<div>${c.intro}</div></div>` : ''}${GROUPS[c.id] ? groupedHtml(c) : `<div class="grid g2 stagger">${c.items.map(x => placeCard(x, c)).join('')}</div>`}${c.outro ? `<div class="note">${ico('info')}<div>${c.outro}</div></div>` : ''}`;
       } else if (p === 'fav') {
         const f = allPlaces().filter(([x]) => Store.s.favs.includes(x.id));
         el.innerHTML = `<div class="grid g2 stagger">${f.map(([x, cc]) => placeCard(x, cc)).join('')}</div>${f.length ? '' : `<div class="empty">${ico('star')}<div>Натисніть на зірочку біля потрібного місця — і воно з’явиться тут.</div></div>`}`;
@@ -50,6 +65,6 @@
       const res = document.getElementById('res'), cats = document.getElementById('cats');
       res.hidden = !query; cats.hidden = !!query; if (query) res.innerHTML = results();
     },
-    actions: { fav(el) { const on = Store.toggleFav(el.dataset.id); el.classList.toggle('on', on); UI.toast(on ? 'Додано до обраного' : 'Прибрано з обраного', 'star'); } },
+    actions: { group(el) { groupSel[el.dataset.c] = el.dataset.v; App.refresh(); }, fav(el) { const on = Store.toggleFav(el.dataset.id); el.classList.toggle('on', on); UI.toast(on ? 'Додано до обраного' : 'Прибрано з обраного', 'star'); } },
   };
 })();

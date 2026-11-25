@@ -369,6 +369,28 @@ details.acc .in { padding: 0 0 1rem; animation: rise .35s var(--ease) both; }
 .idcard dt { color: var(--muted); font-size: .86rem; }
 .idcard dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 
+.hello h2 { font-size: 1.7rem; }
+.hello p { margin: .1rem 0 0; }
+.sos-bar { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 1.2rem; background: linear-gradient(135deg, #d8453a, #a3241c); color: #fff; text-decoration: none; box-shadow: var(--shadow); transition: transform .2s var(--ease); }
+.sos-bar:active { transform: scale(.98); }
+.sos-bar b { display: block; font-size: 1.25rem; }
+.sos-bar span span { font-size: .95rem; opacity: .95; }
+.sos-bar .pulse { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgba(255, 255, 255, .2); display: grid; place-items: center; flex: none; position: relative; }
+.sos-bar .pulse::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); animation: pulse 1.8s ease-out infinite; }
+.sos-bar .pulse .ico { width: 1.7rem; height: 1.7rem; }
+.big-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: .9rem; }
+.big-tile { display: flex; align-items: center; gap: 1rem; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 1.2rem; padding: 1.1rem 1.2rem; min-height: 5.6rem; box-shadow: var(--shadow); transition: transform .25s var(--ease), border-color .25s; }
+.big-tile:hover { transform: translateY(-2px); border-color: var(--primary); }
+.big-tile:active { transform: scale(.98); }
+.big-tile .badge-ico { width: 3.6rem; height: 3.6rem; border-radius: 1rem; }
+.big-tile .badge-ico .ico { width: 1.9rem; height: 1.9rem; }
+.big-tile .tx { flex: 1; min-width: 0; }
+.big-tile .tx > b { display: block; font-size: 1.25rem; line-height: 1.25; }
+.big-tile .tx > span { color: var(--muted); font-size: .95rem; }
+.big-tile .pos { color: var(--ok); } .big-tile .neg { color: var(--danger); }
+.big-tile > .ico { color: var(--muted); }
+@media (max-width: 860px) { .big-tiles { grid-template-columns: 1fr; } .sos-bar { padding: .9rem 1rem; gap: .8rem; } .sos-bar b { font-size: 1.15rem; } #top:has(h1[hidden]) { min-height: 0; padding-bottom: 0; } }
+#top:has(h1[hidden]) { min-height: 1rem; }
 .remind { border-left: .35rem solid var(--line); }
 .remind.over, .remind.now { border-left-color: var(--danger); }
 .remind.soon { border-left-color: var(--accent); }

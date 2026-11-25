@@ -35,14 +35,16 @@
     },
   };
 
-  const acc = (list, open) => list.map((g, i) => `<details class="acc" ${open && i === 0 ? 'open' : ''}><summary><span class="badge-ico ${g.col || ''}">${ico(g.ic || 'file-text')}</span>${esc(g.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${g.steps ? App.stepsHtml(g.steps) : ''}${g.html || ''}</div></details>`).join('');
+  const acc = (list, open) => list.map((g, i) => `<details class="acc" ${(open === true && i === 0) || (g.id && open === g.id) ? 'open' : ''} ${g.id ? `id="g-${g.id}"` : ''}><summary><span class="badge-ico ${g.col || ''}">${ico(g.ic || 'file-text')}</span>${esc(g.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${g.steps ? App.stepsHtml(g.steps) : ''}${g.html || ''}</div></details>`).join('');
 
   App.views.guides = {
     title: 'Как поступить',
-    render(el) {
+    render(el, p) {
       el.innerHTML = `<div class="note info">${ico('info')}<div>Простые пошаговые инструкции для типичных ситуаций. Это общая справка, а не юридическая консультация — в сложном случае обратитесь в консультацию (см. Справочник → «Помощь и консультации»).</div></div>
-        ${window.GUIDES.map(s => `<div class="card"><h2>${esc(s.n)}</h2>${acc(s.items)}</div>`).join('')}`;
+        ${window.GUIDES.map(s => `<div class="card"><h2>${esc(s.n)}</h2>${acc(s.items, p)}</div>`).join('')}`;
       el.classList.add('stack');
+      const target = p && document.getElementById('g-' + p);
+      if (target) setTimeout(() => target.scrollIntoView({ block: 'start' }), 60);
     },
   };
 
@@ -105,7 +107,8 @@
         <div class="card"><h2>Язык · Мова</h2>
           <div class="seg" style="margin:0"><button data-act="lang" data-v="ru" class="${window.LANG === 'ru' ? 'on' : ''}">Русский</button><button data-act="lang" data-v="uk" class="${window.LANG === 'uk' ? 'on' : ''}">Українська</button></div></div>
         <div class="card"><h2>Вид</h2>
-          <label class="field"><span>Размер шрифта</span></label>${seg('font', [[0, 'Обычный'], [1, 'Крупный'], [2, 'Очень крупный']])}
+          <label class="field"><span>Главная страница и меню</span></label>${seg('simple', [[true, 'Простой вид'], [false, 'Полный вид']])}
+          <label class="field" style="margin-top:1rem"><span>Размер шрифта</span></label>${seg('font', [[0, 'Обычный'], [1, 'Крупный'], [2, 'Очень крупный']])}
           <label class="field" style="margin-top:1rem"><span>Оформление</span></label>${seg('theme', [['light', 'Светлое'], ['dark', 'Тёмное']])}
           <label class="field" style="margin-top:1rem"><span>Анимация</span></label>${seg('motion', [[true, 'Включена'], [false, 'Выключена']])}</div>
         <div class="card"><h2>Мои данные</h2><p class="muted">Все записи хранятся только на этом устройстве и никуда не отправляются. Чтобы не потерять их при смене телефона или компьютера, сохраните резервную копию.</p>
@@ -116,7 +119,7 @@
       el.classList.add('stack');
     },
     actions: {
-      set(el) { let v = el.dataset.v; const k = el.dataset.k; if (k === 'font') v = Number(v); if (k === 'motion') v = v === 'true'; Store.s.settings[k] = v; Store.save(); App.applySettings(); App.refresh(); },
+      set(el) { let v = el.dataset.v; const k = el.dataset.k; if (k === 'font') v = Number(v); if (k === 'motion' || k === 'simple') v = v === 'true'; Store.s.settings[k] = v; Store.save(); App.applySettings(); App.refresh(); },
       lang(el) { window.setLang(el.dataset.v); },
       backup() { UI.saveFile(`opora-kopija-${Store.today()}.json`, 'application/json', Store.exportJSON()); UI.toast('Копия сохранена'); },
       csv() { UI.saveFile(`opora-finansy-${Store.today()}.csv`, 'text/csv', Store.exportCSV()); },

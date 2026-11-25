@@ -12,7 +12,7 @@
     document.title = 'Опора — помічник пенсіонера в Трірі';
   }
   var shared = ['icons', 'audio-index'];
-  var local = ['data-phrases', 'data-directory', 'data-guides', 'data-docs', 'data-kur', 'data-docs-more', 'data-city', 'data-p24', 'data-region',
+  var local = ['data-phrases', 'data-directory', 'data-guides', 'data-termin', 'data-docs', 'data-kur', 'data-docs-more', 'data-city', 'data-p24', 'data-region',
     'store', 'ui', 'view-home', 'view-money', 'view-directory', 'view-sos', 'view-info', 'view-docs', 'view-remind', 'app'];
   var base = window.LANG === 'uk' ? 'js/uk/' : 'js/', html = '';
   for (var i = 0; i < shared.length; i++) html += '<script src="js/' + shared[i] + '.js"><\/script>';

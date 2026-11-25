@@ -20,6 +20,8 @@
     ['card', 'Моя картка', 'id-card'],
     ['settings', 'Налаштування', 'settings'],
   ];
+  /* В простом виде слева показываются только главные разделы, остальные — в «Все разделы». */
+  const MAIN = ['home', 'remind', 'money', 'dir', 'sos', 'german', 'docs'];
   const TABS = [['home', 'Головна', 'house'], ['money', 'Фінанси', 'wallet'], ['dir', 'Довідник', 'map-pin'], ['sos', 'SOS', 'siren'], ['more', 'Ще', 'menu']];
 
   const App = window.App;
@@ -34,9 +36,11 @@
   function drawNav(route) {
     const root = route.split('/')[0];
     const inMore = !TABS.some(t => t[0] === root);
+    const simple = Store.s.settings.simple !== false;
+    const side = simple ? [...NAV.filter(n => MAIN.includes(n[0])), ['more', 'Усі розділи', 'menu'], NAV[NAV.length - 1]] : NAV;
     document.getElementById('side').innerHTML =
       `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помічник у Трірі</span></div></div>` +
-      NAV.map((n, i) => `${i === 5 || i === 14 ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
+      side.map((n, i) => `${!simple && (i === 5 || i === 14) ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] || (n[0] === 'more' && simple && !MAIN.includes(root) && root !== 'settings') ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
     document.getElementById('tabs').innerHTML =
       TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
   }
@@ -52,7 +56,7 @@
     const back = typeof view.back === 'function' ? view.back(param) : view.back;
     document.getElementById('top').innerHTML =
       (back ? `<button class="btn ghost icon back" data-go="${back}" aria-label="Назад">${ico('arrow-left')}</button>` : '') +
-      `<h1>${esc(title)}</h1><span id="top-extra" class="row"></span>`;
+      `<h1 ${name === 'home' && Store.s.settings.simple !== false ? 'hidden' : ''}>${esc(title)}</h1><span id="top-extra" class="row"></span>`;
     document.title = title + ' — Опора';
     drawNav(route);
     el.innerHTML = '<div class="wrap enter"></div>';
@@ -85,7 +89,7 @@
 
   /* экран «Ещё» для телефона */
   App.views.more = {
-    title: 'Ще',
+    title: 'Усі розділи',
     render(el) {
       el.innerHTML = `<div class="grid g2 stagger">${NAV.filter(n => !TABS.some(t => t[0] === n[0])).map(n => `<button class="tile" data-go="${n[0]}"><span class="badge-ico">${ico(n[2])}</span><b>${n[1]}</b></button>`).join('')}</div>`;
     },

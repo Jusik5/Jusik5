@@ -23,16 +23,39 @@
   const evActions = { 'add-event': () => eventForm(), 'edit-event': el => eventForm(Store.s.events.find(x => x.id === el.dataset.id)) };
 
   /** Блок «Что нужно сделать» на главной. */
-  function remindBlock() {
+  function remindBlock(max) {
     if (!App.remindReady()) return `<button class="tile" data-go="remind/setup" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico amber">${ico('bell')}</span><span style="flex:1"><b>Настройте напоминания</b><br><span>Ответьте на несколько простых вопросов — приложение подскажет, какое письмо и когда подать.</span></span>${ico('chevron-right')}</button>`;
     const list = App.reminders().filter(r => r.lvl === 'over' || r.lvl === 'now' || r.lvl === 'soon');
     if (!list.length) return `<button class="tile" data-go="remind" style="flex-direction:row;align-items:center;min-height:0"><span class="badge-ico green">${ico('circle-check')}</span><span style="flex:1"><b>Срочных дел нет</b><br><span>Все сроки под контролем. Нажмите, чтобы посмотреть напоминания.</span></span>${ico('chevron-right')}</button>`;
-    return `<div class="sec-title" style="margin:0"><h2>Что нужно сделать</h2><a class="btn ghost sm" href="#remind">Все напоминания</a></div><div class="grid g2">${list.slice(0, 4).map(r => App.remindCard(r)).join('')}</div>`;
+    return `<div class="sec-title" style="margin:0"><h2>Что нужно сделать</h2><a class="btn ghost sm" href="#remind">Все напоминания</a></div><div class="grid g2">${list.slice(0, max || 4).map(r => App.remindCard(r, !!max)).join('')}</div>`;
+  }
+
+  /** Простой вид главной: только самое нужное, крупно. */
+  function simpleHome(el) {
+    const now = new Date(), h = now.getHours(), name = (Store.s.profile.name || '').trim().split(/\s+/)[0];
+    const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+    const s = App.monthSummary(Store.ym(now)), hasMoney = Store.s.tx.length || Store.s.recurring.length;
+    const big = [
+      ['money', 'wallet', '', 'Мои деньги', hasMoney ? 'Свободно до конца месяца:' : 'Доходы, расходы и план на месяц', hasMoney ? s.free : null],
+      ['docs', 'notebook-pen', 'amber', 'Написать письмо', 'Готовые письма в ведомства на немецком'],
+      ['dir', 'map-pin', '', 'Врачи и адреса', 'Больницы, ведомства, магазины, помощь'],
+      ['guides/termin', 'calendar', 'green', 'Записаться к врачу', 'Как получить приём (Termin) — по шагам'],
+      ['german', 'languages', 'amber', 'Сказать по-немецки', 'Нажмите на фразу — она прозвучит'],
+      ['guides', 'file-text', '', 'Что делать, если…', 'Пришло письмо, заболел, потерял документы'],
+    ];
+    el.innerHTML = `
+      <div class="hello"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
+      <a class="sos-bar" href="#sos"><span class="pulse">${ico('siren')}</span><span style="flex:1"><b>Экстренная помощь</b><span>Скорая 112 · Полиция 110 · Врач 116 117</span></span>${ico('chevron-right')}</a>
+      ${remindBlock(2)}
+      <div class="big-tiles stagger">${big.map(t => `<button class="big-tile" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><span class="tx"><b>${t[3]}</b><span>${t[4]}${t[5] != null ? ` <b class="num ${t[5] < 0 ? 'neg' : 'pos'}" data-count="${t[5]}"></b>` : ''}</span></span>${ico('chevron-right')}</button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.4rem">${ico('menu')}Все разделы</button><button class="btn ghost" data-act="add" style="min-height:3.4rem">${ico('plus')}Записать расход</button></div>`;
+    el.classList.add('stack');
   }
 
   App.views.home = {
     title: 'Главная',
     render(el) {
+      if (Store.s.settings.simple !== false) return simpleHome(el);
       const now = new Date(), h = now.getHours(), name = (Store.s.profile.name || '').trim().split(/\s+/)[0];
       const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
       const m = Store.ym(now), s = App.monthSummary(m);
