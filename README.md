@@ -68,6 +68,14 @@ cd windows && npm install && ./build-installer.sh   # результат: window
 Скрипт упаковывает программу, вписывает значок в `Opora.exe` (`set-icon.js`, без Wine) и собирает установщик по `installer.nsi`:
 установка в папку пользователя без прав администратора, ярлыки на рабочем столе и в меню «Пуск», удаление через «Параметры Windows».
 
+### Лёгкий установщик Windows (4 МБ)
+
+`windows/installer-lite.nsi` — установщик без встроенного браузера: программа открывается в отдельном окне Microsoft Edge (или Chrome) со своим профилем, ярлыком и значком.
+
+```bash
+cd windows && mkdir -p dist && makensis -DVERSION=1.6.1 installer-lite.nsi
+```
+
 ### Сборка вручную
 
 ```bash
