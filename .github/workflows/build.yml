@@ -84,15 +84,32 @@ jobs:
 
   release:
     name: Публикация выпуска
-    if: startsWith(github.ref, 'refs/tags/v')
+    # выпуск создаётся при каждой отправке кода; номер берётся из windows/package.json
+    if: github.event_name == 'push'
     needs: [windows, windows-lite, android]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - name: Номер версии
+        id: ver
+        run: echo "v=$(node -p "require('./windows/package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           path: out
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          target_commitish: ${{ github.sha }}
+          name: Опора ${{ steps.ver.outputs.v }}
           files: out/*
-          generate_release_notes: true
+          body: |
+            **Windows**
+            - `Opora-Setup-Lite-${{ steps.ver.outputs.v }}.exe` — лёгкий установщик (4 МБ), открывает приложение в окне Microsoft Edge. Рекомендуется.
+            - `Opora-Setup-${{ steps.ver.outputs.v }}.exe` — полный установщик со встроенным браузером.
+            - `Opora-Portable-${{ steps.ver.outputs.v }}.exe` — запуск без установки.
+
+            **Android**
+            - `Opora-Android.apk` — откройте на телефоне и разрешите установку.
+
+            Windows может показать «Система Windows защитила ваш компьютер» → «Подробнее» → «Выполнить в любом случае».
