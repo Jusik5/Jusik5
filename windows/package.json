@@ -13,14 +13,26 @@
   },
   "devDependencies": {
     "electron": "33.2.1",
-    "electron-builder": "25.1.8"
+    "electron-builder": "25.1.8",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3"
   },
   "build": {
     "appId": "de.opora.trier",
     "productName": "Opora",
-    "directories": { "output": "dist" },
-    "files": ["main.js", { "from": "../app", "to": "app" }],
-    "win": { "icon": "icon.png" },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      {
+        "from": "../app",
+        "to": "app"
+      }
+    ],
+    "win": {
+      "icon": "icon.png"
+    },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
@@ -29,6 +41,8 @@
       "language": "1049",
       "artifactName": "Opora-Setup-${version}.${ext}"
     },
-    "portable": { "artifactName": "Opora-Portable-${version}.${ext}" }
+    "portable": {
+      "artifactName": "Opora-Portable-${version}.${ext}"
+    }
   }
 }

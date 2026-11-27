@@ -58,6 +58,16 @@ node tools/build-uk.js        # после любого изменения эк�
 
 Меняя русский текст в `app/js/data-*.js`, поправьте и одноимённый файл в `app/js/uk/`.
 
+### Установщик Windows на Linux
+
+```bash
+sudo apt install nsis
+cd windows && npm install && ./build-installer.sh   # результат: windows/dist/Opora-Setup-<версия>.exe
+```
+
+Скрипт упаковывает программу, вписывает значок в `Opora.exe` (`set-icon.js`, без Wine) и собирает установщик по `installer.nsi`:
+установка в папку пользователя без прав администратора, ярлыки на рабочем столе и в меню «Пуск», удаление через «Параметры Windows».
+
 ### Сборка вручную
 
 ```bash
