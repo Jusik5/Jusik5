@@ -75,6 +75,7 @@
       ['guides', 'file-text', '', 'Что делать, если…', 'инструкции'],
       ['housing', 'house', 'amber', 'Найти жильё', 'что оплатит Sozialamt'],
       ['save', 'piggy-bank', 'green', 'Как экономить', 'что можно получить'],
+      ['auto', 'car', '', 'Автомобилисту', 'права, штрафы, авария'],
     ];
     el.innerHTML = `
       <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
@@ -84,6 +85,7 @@
         ${p.contactPhone ? `<a class="quick-btn call" href="${UI.telHref(p.contactPhone)}"><span class="pulse">${ico('phone')}</span><b>Позвонить</b><span>${esc(p.contactName || p.contactPhone)}</span></a>`
           : `<button class="quick-btn call off" data-go="card"><span class="pulse">${ico('phone')}</span><b>Позвонить близкому</b><span>впишите номер</span></button>`}
       </div>
+      ${App.updateBanner ? App.updateBanner() : ''}
       <button class="search fake" data-go="search">${ico('search')}<span>Найти врача, письмо, слово</span></button>
       ${firstSteps()}
       ${todoBlock()}

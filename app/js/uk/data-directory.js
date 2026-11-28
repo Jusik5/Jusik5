@@ -1,6 +1,6 @@
 /* Довідник Тріра та околиць. Перевірено за офіційними сайтами 19.11.2026.
    Поля: id, name, addr, phone, web, hours, note, tag, ru (розмовляють російською), kw (слова для пошуку). */
-window.APP_VERSION = '1.6.1';
+window.APP_VERSION = '1.7.0';
 window.DIRECTORY = {
   updated: 'листопад 2026',
   cats: [

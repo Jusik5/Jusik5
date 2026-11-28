@@ -1,5 +1,5 @@
 // Оболочка для Windows: открывает общее веб-приложение из папки app в отдельном окне.
-const { app, BrowserWindow, shell, Menu } = require('electron');
+const { app, BrowserWindow, shell, Menu, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -34,5 +34,24 @@ function createWindow() {
 }
 
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-app.whenReady().then(createWindow);
+// Автообновление: новая версия с GitHub скачивается в фоне и ставится при закрытии программы.
+function setupAutoUpdate() {
+  if (!app.isPackaged) return;
+  let autoUpdater;
+  try { ({ autoUpdater } = require('electron-updater')); } catch (e) { return; }
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('update-downloaded', info => {
+    if (!win) return;
+    dialog.showMessageBox(win, {
+      type: 'info', title: 'Опора', buttons: ['Перезапустить сейчас', 'Позже'], defaultId: 0, cancelId: 1,
+      message: 'Новая версия ' + info.version + ' скачана · Нову версію ' + info.version + ' завантажено',
+      detail: 'Она установится при закрытии программы. Ваши записи сохранятся.\nВона встановиться під час закриття програми. Ваші записи збережуться.',
+    }).then(r => { if (r.response === 0) autoUpdater.quitAndInstall(); });
+  });
+  autoUpdater.on('error', () => { /* нет интернета или выпуск ещё не готов — попробуем при следующем запуске */ });
+  autoUpdater.checkForUpdates().catch(() => { });
+}
+
+app.whenReady().then(() => { createWindow(); setupAutoUpdate(); });
 app.on('window-all-closed', () => app.quit());

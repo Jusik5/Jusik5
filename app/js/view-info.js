@@ -97,6 +97,7 @@
   App.infoView('kur', 'Санатории', 'KUR');
   App.infoView('lux', 'Люксембург', 'LUX');
   App.infoView('save', 'Как экономить', 'SAVE');
+  App.infoView('auto', 'Автомобилисту', 'AUTO');
   window.CITY.links = [['dir/sights', 'Достопримечательности', 'library', 'amber'], ['dir/church', 'Церкви и общины', 'church', ''], ['dir/cheap', 'Бесплатно и недорого', 'hand-coins', 'green']];
 
   App.views.settings = {
@@ -117,12 +118,14 @@
           <div class="row"><button class="btn" data-act="backup">${ico('download')}Сохранить копию</button><button class="btn ghost" data-act="restore">${ico('upload')}Восстановить из копии</button><button class="btn ghost" data-act="csv">${ico('file-text')}Финансы в Excel (CSV)</button></div>
           <div class="row" style="margin-top:1rem"><button class="btn danger-ghost" data-act="wipe">${ico('trash-2')}Удалить все мои данные</button></div></div>
         <div class="card"><h2>О приложении</h2><p><b>Опора</b> — бесплатный помощник для русскоязычных пенсионеров в Трире и окрестностях. Версия ${esc(window.APP_VERSION)}.</p>
+          <div class="row" style="margin-bottom:.7rem"><button class="btn soft" data-act="upd">${ico('download')}Проверить обновление</button></div>${App.updateBanner ? App.updateBanner() : ''}
           <p class="muted small">Работает без интернета (интернет нужен только для карт и сайтов). Без рекламы, без регистрации, без сбора данных. Справочные сведения собраны из открытых официальных источников (${esc(window.DIRECTORY.updated)}) и могут устареть; приложение не заменяет консультацию врача, юриста или ведомства. Иконки: Lucide (ISC).</p></div>`;
       el.classList.add('stack');
     },
     actions: {
       set(el) { let v = el.dataset.v; const k = el.dataset.k; if (k === 'font') v = Number(v); if (k === 'motion' || k === 'simple') v = v === 'true'; Store.s.settings[k] = v; Store.save(); App.applySettings(); App.refresh(); },
       lang(el) { window.setLang(el.dataset.v); },
+      async upd() { await App.checkUpdate(true); App.refresh(); },
       backup() { UI.saveFile(`opora-kopija-${Store.today()}.json`, 'application/json', Store.exportJSON()); UI.toast('Копия сохранена'); },
       csv() { UI.saveFile(`opora-finansy-${Store.today()}.csv`, 'text/csv', Store.exportCSV()); },
       restore() { UI.pickFile('.json,application/json', t => { try { Store.importJSON(t); App.applySettings(); App.refresh(); UI.toast('Данные восстановлены'); } catch (e) { UI.toast(e.message || 'Не удалось прочитать файл', 'circle-alert'); } }); },

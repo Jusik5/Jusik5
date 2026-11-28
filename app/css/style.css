@@ -288,7 +288,7 @@ button.item:hover { padding-left: .4rem; }
 /* ---------- финансы ---------- */
 .month-nav { display: flex; align-items: center; gap: .4rem; }
 .month-nav b { min-width: 9.5rem; text-align: center; font-size: 1.08rem; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .8rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.4rem, 1fr)); gap: .8rem; }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: .9rem 1rem; box-shadow: var(--shadow); }
 .kpi small { color: var(--muted); display: flex; align-items: center; gap: .35rem; font-size: .84rem; }
 .kpi small .ico { width: 1.1em; height: 1.1em; }
@@ -387,6 +387,7 @@ details.acc .in { padding: 0 0 1rem; animation: rise .35s var(--ease) both; }
 .verdict { display: flex; gap: .7rem; align-items: center; padding: .7rem .9rem; border-radius: .8rem; background: var(--ok-soft); margin-top: .5rem; }
 .verdict.bad { background: var(--danger-soft); }
 .verdict.warn { background: var(--accent-soft); }
+.update-bar { border: 1.5px solid var(--ok); background: var(--ok-soft); }
 .hello { display: flex; align-items: center; gap: .6rem; }
 .hello h2 { font-size: 1.6rem; }
 .quick { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }

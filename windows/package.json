@@ -1,14 +1,14 @@
 {
   "name": "opora",
   "productName": "Опора",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "Опора — бесплатный помощник пенсионера в Трире: финансы, справочник, экстренная помощь, немецкий язык",
   "author": "Opora",
   "license": "MIT",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis portable --x64",
+    "dist": "electron-builder --win nsis portable --x64 --publish never",
     "pack": "electron-builder --win dir --x64"
   },
   "devDependencies": {
@@ -43,6 +43,16 @@
     },
     "portable": {
       "artifactName": "Opora-Portable-${version}.${ext}"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Jusik5",
+        "repo": "Jusik5"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "6.3.9"
   }
 }

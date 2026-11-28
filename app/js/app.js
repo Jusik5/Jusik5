@@ -12,6 +12,7 @@
     ['docs', 'Письма и анкеты', 'notebook-pen'],
     ['housing', 'Жильё', 'house'],
     ['save', 'Как экономить', 'piggy-bank'],
+    ['auto', 'Автомобилисту', 'car'],
     ['city', 'Город и досуг', 'sparkles'],
     ['lux', 'Люксембург', 'globe'],
     ['telecom', 'Связь и интернет', 'wifi'],
@@ -42,7 +43,7 @@
     const side = simple ? [...NAV.filter(n => MAIN.includes(n[0])), ['more', 'Все разделы', 'menu'], NAV[NAV.length - 1]] : NAV;
     document.getElementById('side').innerHTML =
       `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помощник в Трире</span></div></div>` +
-      side.map((n, i) => `${!simple && (i === 5 || i === 16) ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] || (n[0] === 'more' && simple && !MAIN.includes(root) && root !== 'settings') ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
+      side.map((n, i) => `${!simple && (i === 5 || i === 17) ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${root === n[0] || (n[0] === 'more' && simple && !MAIN.includes(root) && root !== 'settings') ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
     document.getElementById('tabs').innerHTML =
       TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
   }
@@ -95,7 +96,7 @@
     ['Каждый день', ['remind', 'money', 'events', 'german']],
     ['Документы и ведомства', ['docs', 'guides', 'benefits', 'p24', 'housing']],
     ['Здоровье', ['sos', 'card', 'kur']],
-    ['Город и жизнь', ['dir', 'city', 'save', 'telecom', 'lux']],
+    ['Город и жизнь', ['dir', 'city', 'auto', 'save', 'telecom', 'lux']],
     ['Приложение', ['search', 'settings']],
   ];
   const EXTRA = { events: ['Встречи и приёмы', 'calendar'], search: ['Поиск', 'search'] };
