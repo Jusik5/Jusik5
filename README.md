@@ -36,7 +36,7 @@
 
 Готовые файлы собирает GitHub Actions (вкладка **Actions → Сборка приложений → Artifacts**; для выпусков с меткой `v*` — раздел **Releases**):
 
-- **Windows 10/11:** `Opora-Setup-1.9.0.exe` (установщик с ярлыком на рабочем столе) или `Opora-Portable-1.9.0.exe` (запуск без установки).
+- **Windows 10/11:** `Opora-Setup-1.10.0.exe` (установщик с ярлыком на рабочем столе) или `Opora-Portable-1.10.0.exe` (запуск без установки).
   Файл не подписан платным сертификатом, поэтому Windows может показать «Система Windows защитила ваш компьютер» → «Подробнее» → «Выполнить в любом случае».
 - **Android 6.0 и новее:** `Opora-Android.apk`. Откройте файл на телефоне и разрешите установку из этого источника.
 
@@ -76,7 +76,7 @@ cd windows && npm install && ./build-installer.sh   # результат: window
 `windows/installer-lite.nsi` — установщик без встроенного браузера: программа открывается в отдельном окне Microsoft Edge (или Chrome) со своим профилем, ярлыком и значком.
 
 ```bash
-cd windows && mkdir -p dist && makensis -DVERSION=1.9.0 installer-lite.nsi
+cd windows && mkdir -p dist && makensis -DVERSION=1.10.0 installer-lite.nsi
 ```
 
 ### Сборка вручную
