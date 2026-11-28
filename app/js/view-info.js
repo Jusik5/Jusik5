@@ -100,6 +100,7 @@
   App.infoView('lux', 'Люксембург', 'LUX');
   App.infoView('save', 'Как экономить', 'SAVE');
   App.infoView('auto', 'Автомобилисту', 'AUTO');
+  App.infoView('clubs', 'Клубы и сообщества', 'CLUBS');
   App.infoView('post', 'Посылки в Украину', 'POST');
   App.infoView('jobs', 'Подработка', 'JOBS');
   App.infoView('news', 'Что меняется в 2027 году', 'NEWS');

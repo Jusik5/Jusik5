@@ -387,6 +387,14 @@ details.acc .in { padding: 0 0 1rem; animation: rise .35s var(--ease) both; }
 .verdict { display: flex; gap: .7rem; align-items: center; padding: .7rem .9rem; border-radius: .8rem; background: var(--ok-soft); margin-top: .5rem; }
 .verdict.bad { background: var(--danger-soft); }
 .verdict.warn { background: var(--accent-soft); }
+.rx-badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: .1rem .45rem; border-radius: .5rem; background: #f6e3bd; color: #7a4d06; vertical-align: middle; white-space: nowrap; }
+.rx-badge.free { background: #d6ecdf; color: #1b5a3a; }
+.sym { border-top: 2px solid var(--line); padding-top: .8rem; margin-top: .8rem; }
+.sym:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.sym h3 { margin: 0 0 .3rem; font-size: 1.25rem; }
+.sym-h { display: flex; align-items: center; gap: .45rem; font-weight: 800; margin-top: .8rem; color: #1b5a3a; }
+.sym-h.rx { color: #7a4d06; }
+.sym-h .ico { width: 1.2rem; height: 1.2rem; }
 .med { padding: .9rem 0; border-bottom: 1px solid var(--line); }
 .med:last-child { border-bottom: 0; }
 .med-n { font-size: 1.15rem; color: var(--primary); }

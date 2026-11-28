@@ -96,10 +96,10 @@
     ['Каждый день', ['news', 'remind', 'money', 'events', 'german']],
     ['Документы и ведомства', ['docs', 'guides', 'pics', 'benefits', 'p24', 'housing']],
     ['Здоровье', ['sos', 'pharm', 'card', 'kur']],
-    ['Город и жизнь', ['dir', 'city', 'auto', 'save', 'jobs', 'post', 'telecom', 'lux']],
+    ['Город и жизнь', ['dir', 'city', 'clubs', 'auto', 'save', 'jobs', 'post', 'telecom', 'lux']],
     ['Приложение', ['search', 'settings']],
   ];
-  const EXTRA = { events: ['Встречи и приёмы', 'calendar'], search: ['Поиск', 'search'], pics: ['В картинках', 'image'], news: ['Что меняется в 2027 году', 'sparkles'], post: ['Посылки в Украину', 'package'], jobs: ['Подработка', 'briefcase'], pharm: ['Аптека: без рецепта', 'pill'] };
+  const EXTRA = { events: ['Встречи и приёмы', 'calendar'], search: ['Поиск', 'search'], pics: ['В картинках', 'image'], news: ['Что меняется в 2027 году', 'sparkles'], post: ['Посылки в Украину', 'package'], jobs: ['Подработка', 'briefcase'], pharm: ['Аптека и лекарства', 'pill'], clubs: ['Клубы и сообщества', 'users'] };
   App.views.more = {
     title: 'Все разделы',
     render(el) {
