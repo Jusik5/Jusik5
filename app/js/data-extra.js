@@ -20,12 +20,13 @@ window.POST = { updated: '28 ноября 2026',
       { t: 'Сдайте в отделение или дождитесь курьера. <b>Квитанцию с номером отслеживания сохраните</b> и отправьте номер получателю.' }] },
     { n: 'Что нельзя и что с пошлиной', ic: 'triangle-alert', html: `<ul>
       <li><b>Нельзя отправлять:</b> деньги и банковские карты, лекарства с рецептом и сильнодействующие, аэрозоли, духи и лак в больших количествах, батареи отдельно от приборов, оружие, скоропортящуюся еду.</li>
-      <li><b>В Украину без пошлины:</b> подарок от частного лица частному — до 45 €; покупки — до 150 €. Дороже — получатель платит налог.</li>
+      <li><b>В Украину без пошлины</b> (проверено 28.11.2026): посылка до 150 €; подарок от частного лица частному — до 45 €. С суммы сверх лимита получатель платит 10 % пошлины и 20 % НДС. В Украине готовят закон о налоге 20 % с любой покупки в зарубежных магазинах (ожидается в 2027 году); подарков до 45 € он не коснётся.</li>
       <li><b>Страховка:</b> дорогие вещи отправляйте с объявленной ценностью — стоит несколько евро.</li></ul>` },
     { n: 'Заказ и посылка из Украины в Германию', ic: 'download', html: `<ul>
       <li>Родные отправляют <b>Новой поштой, Meest или Укрпоштой</b> на ваш адрес в Германии; вам привозит курьер или DHL/DPD. Имя на звонке и почтовом ящике должно совпадать.</li>
-      <li><b>Подарок от частного лица до 45 €</b> — без налогов. На посылке должно быть написано «Geschenk / gift» и честная цена.</li>
-      <li><b>Покупка в украинском интернет-магазине:</b> немецкий налог 19 % берут с любой суммы, а от 150 € — ещё и пошлину. Платите курьеру или онлайн по письму от DHL.</li>
+      <li><b>Подарок от частного лица частному до 45 €</b> — без налогов и пошлины (проверено 28.11.2026). На посылке должно быть написано «Geschenk / gift» и честная цена. Покупка в подарочной бумаге подарком не считается.</li>
+      <li><b>Подарок дороже 45 €</b> — платите налог 19 % и пошлину со всей стоимости.</li>
+      <li><b>Покупка в украинском интернет-магазине:</b> налог 19 % берут с любой суммы. <b>С 1 июля 2026 года беспошлинный порог 150 € отменён:</b> за посылку до 150 € дополнительно берут около 3 € пошлины за каждый вид товара, дороже 150 € — обычную пошлину. Платите курьеру или онлайн по письму от DHL.</li>
       <li><b>Лекарства почтой из Украины частным лицам запрещены</b> — таможня их изымает. Табак и алкоголь — только с пошлиной, лучше не отправлять.</li>
       <li>Если пришло письмо от таможни (Zollamt) — посылку нужно забрать лично с паспортом и чеком или описанием вложения.</li>
       <li>Сообщения «Ваша посылка задержана, доплатите 1,99 €» по SMS — <b>мошенники</b>. Не нажимайте ссылку.</li></ul>` },
@@ -92,3 +93,24 @@ window.JOBS = { updated: '28 ноября 2026',
       <li><b>Не давайте копию паспорта и данные счёта</b> незнакомым «работодателям» из интернета.</li>
       <li>Не берите работу тяжелее, чем позволяет здоровье: спросите врача.</li></ul>` },
   ] };
+
+/* Жилищные фирмы Трира: адрес для письма, e-mail и кнопка «Написать письмо». Данные фирм: проверено по открытым справочникам 28.11.2026. */
+(function () {
+  Object.assign(window.RECIPIENTS, {
+    gbt: 'gbt Wohnungsbau und Treuhand AG\nVermietung\nStraßburger Allee 3\n54295 Trier',
+    wogebe: 'WOGEBE Wohnungsgenossenschaft Am Beutelweg eG\nAn der Feldport 14\n54292 Trier',
+    gewoge: 'Gemeinnützige Wohnungsgenossenschaft Trier 1922 eG\nHohenzollernstraße 21\n54290 Trier',
+    bvt: 'BVT Bau- und Vermietungsgenossenschaft Trier eG\nBenediktinerstraße 44\n54292 Trier',
+    pfalzel: 'Gemeinnützige Baugenossenschaft Pfalzel eG\n54293 Trier',
+    aachener: 'Aachener Siedlungs- und Wohnungsgesellschaft mbH\nGratianstraße 15\n54294 Trier' });
+  Object.assign(window.RECIPIENT_MAIL, { wogebe: 'info@wogebe.de', gewoge: 'info@gewoge-trier-1922.de', bvt: 'info@bvt-trier.de', pfalzel: 'info@gb-pfalzel.de' });
+  (window.RECIPIENT_LIST || []).push(["gbt", "Жильё: gbt (городская фирма)"], ["wogebe", "Жильё: WOGEBE (кооператив)"], ["gewoge", "Жильё: GEWOGE Trier 1922 (кооператив)"], ["bvt", "Жильё: BVT (кооператив)"], ["pfalzel", "Жильё: Baugenossenschaft Pfalzel"], ["aachener", "Жильё: Aachener SWG"]);
+  const c = window.DIRECTORY.cats.find(x => x.id === 'wohnen'); if (!c) return;
+  const set = (id, k) => { const p = c.items.find(x => x.id === id); if (p) p.rcp = k; };
+  set('gbt', 'gbt'); set('wogebe', 'wogebe');
+  c.items.splice(2, 0,
+    { id: 'gewoge', rcp: 'gewoge', name: 'GEWOGE — Wohnungsgenossenschaft Trier 1922', addr: 'Hohenzollernstraße 21, 54290 Trier', phone: '0651 93733-0', web: 'https://www.gewoge-trier-1922.de/', note: "Кооператив в центре и на юге Трира. Чтобы получить квартиру, нужно стать членом и купить паи — о ссуде на паи спросите Sozialamt.", kw: 'гевоге кооператив квартира genossenschaft' },
+    { id: 'bvt', rcp: 'bvt', name: 'BVT Bau- und Vermietungsgenossenschaft Trier', addr: 'Benediktinerstraße 44, 54292 Trier', phone: '0651 14765-0', note: "Кооператив, дома в Trier-Nord. Адрес и телефон взяты из справочника — сверьте на сайте.", kw: 'бфт кооператив квартира genossenschaft' },
+    { id: 'pfalzel', rcp: 'pfalzel', name: 'Gemeinnützige Baugenossenschaft Pfalzel', phone: '0651 95815-0', note: "Кооператив в районе Pfalzel. Почтовый адрес уточните по телефону; письмо удобнее отправить по e-mail.", kw: 'пфальцель кооператив квартира' },
+    { id: 'aachener', rcp: 'aachener', name: 'Aachener Siedlungs- und Wohnungsgesellschaft', addr: 'Gratianstraße 15, 54294 Trier', note: "Церковная жилищная компания, есть квартиры в Трире. Электронной почты у нас нет — письмо отнесите или отправьте почтой.", kw: 'аахенер квартира' });
+})();

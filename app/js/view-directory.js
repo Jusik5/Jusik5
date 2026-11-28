@@ -15,6 +15,7 @@
       ${p.addr ? `<div>${ico('map-pin')}<span>${esc(p.addr)}</span></div>` : ''}
       ${p.phone ? `<div>${ico('phone')}<span><b class="num">${esc(p.phone)}</b>${p.phone2 ? `, ${esc(p.phone2)}` : ''} <button class="btn ghost sm" style="min-height:1.8rem;padding:0 .5rem" data-copy="${esc(p.phone)}">${ico('copy')}</button></span></div>` : ''}
       ${p.hours ? `<div>${ico('clock')}<span>${esc(p.hours)}</span></div>` : ''}
+      ${p.rcp ? `<div><button class="btn sm" data-letter="wohn-such:${p.rcp}">${ico('notebook-pen')}Написать письмо этой фирме</button></div>` : ''}
     </div>
     <div class="row">${UI.contactButtons(p)}</div></div>`;
 

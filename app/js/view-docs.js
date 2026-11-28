@@ -7,6 +7,7 @@
 
   function values(t) {
     const d = docs(), v = Object.assign({}, d[t.id] || {});
+    const pre = App.docPreset; if (pre && pre.id === t.id && window.RECIPIENTS[pre.to]) { v.to = window.RECIPIENTS[pre.to]; v.mail = (window.RECIPIENT_MAIL || {})[pre.to] || ''; App.docPreset = null; }
     if (v.to == null) v.to = window.RECIPIENTS[t.to];
     if (v.mail == null) v.mail = (window.RECIPIENT_MAIL || {})[t.to] || '';
     if (v.az == null) v.az = (d._az || {})[t.to] || '';
@@ -124,4 +125,9 @@
       save: () => { const t = current(); UI.saveFile(`${t.id}-${Store.today()}.txt`, 'text/plain', document.getElementById('letter').textContent); },
     },
   };
+  /* кнопка «Написать письмо»: открывает шаблон с уже подставленным адресом получателя */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-letter]'); if (!b) return;
+    const [id, to] = b.dataset.letter.split(':'); App.docPreset = { id, to }; e.preventDefault(); App.go('docs/' + id);
+  });
 })();
