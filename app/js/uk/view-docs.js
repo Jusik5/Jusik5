@@ -58,7 +58,8 @@
             <label class="field" style="margin:0"><span>Номер справи (Aktenzeichen) — з їхніх листів</span><input data-f="az" value="${esc(v.az)}" placeholder="якщо є"></label></div>
           <div class="card"><h2>2. Що написати</h2>
             ${t.fields.map(f => fieldHtml(f, v)).join('') || '<p class="muted">У цьому листі нічого доповнювати не потрібно.</p>'}
-            <label class="field"><span>Кому (поштова адреса отримувача)</span><textarea data-f="to" rows="4">${esc(v.to)}</textarea></label>
+            <label class="field"><span>Кому: оберіть відомство або впишіть адресу нижче</span><select data-to>${[['', '— обрати готову адресу —']].concat(window.RECIPIENT_LIST || []).map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join('')}</select>
+              <textarea data-f="to" rows="4" style="margin-top:.4rem">${esc(v.to)}</textarea></label>
             <label class="field" style="margin:0"><span>Електронна пошта отримувача (для надсилання e-mail)</span><input data-f="mail" type="email" value="${esc(v.mail)}" placeholder="name@beispiel.de"></label></div>
           ${t.attach ? `<div class="card"><h2>Що додати</h2><ul class="in" style="margin:0;padding-left:1.2rem">${t.attach.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
           ${t.tip ? `<div class="note">${ico('info')}<div>${esc(t.tip)}</div></div>` : ''}
@@ -110,6 +111,8 @@
       el.classList.add('stack');
     },
     onInput(e) {
+      const to = e.target.closest('[data-to]');
+      if (to && to.value) { document.querySelector('#view [data-f="to"]').value = window.RECIPIENTS[to.value]; const m = document.querySelector('#view [data-f="mail"]'); if (m) m.value = (window.RECIPIENT_MAIL || {})[to.value] || ''; sync(); return; }
       const pre = e.target.closest('[data-preset]');
       if (pre) { const inp = document.querySelector(`#view [data-f="${pre.dataset.preset}"]`); if (pre.value) inp.value = pre.value; }
       if (e.target.closest('[data-f],[data-p],[data-preset]')) sync();

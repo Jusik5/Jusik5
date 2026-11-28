@@ -102,6 +102,23 @@
       }
       return '﻿' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\r\n');
     },
+    /** Объединить с данными другого устройства: ничего не удаляет. Возвращает число добавленных записей. */
+    merge(other) {
+      let added = 0;
+      for (const list of ['tx', 'recurring', 'goals', 'shopping', 'events']) {
+        const have = new Set(state[list].map(x => x.id));
+        for (const x of other[list] || []) if (x && x.id && !have.has(x.id)) { state[list].push(x); added++; }
+      }
+      state.favs = [...new Set([...(state.favs || []), ...(other.favs || [])])];
+      // незаполненные поля берём с другого устройства, заполненные здесь — не трогаем
+      for (const key of ['profile', 'situation', 'budgets', 'remDone']) {
+        const mine = state[key] = state[key] || {}, theirs = other[key] || {};
+        for (const k of Object.keys(theirs)) if (mine[k] == null || mine[k] === '') mine[k] = theirs[k];
+      }
+      const docs = state.docs = state.docs || {};
+      for (const k of Object.keys(other.docs || {})) if (!docs[k]) docs[k] = other.docs[k];
+      save(); return added;
+    },
     reset() { state = blank(); save(); },
   };
   window.Store = Store;

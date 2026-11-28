@@ -121,6 +121,15 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** Отправить текст (код переноса) через любое приложение: WhatsApp, Telegram, почту. */
+        @JavascriptInterface
+        public void shareText(String text) {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_TEXT, text);
+            runOnUiThread(() -> startActivity(Intent.createChooser(i, null)));
+        }
+
         @JavascriptInterface
         public void print() {
             runOnUiThread(() -> {

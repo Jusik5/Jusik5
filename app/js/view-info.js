@@ -112,6 +112,7 @@
           <label class="field" style="margin-top:1rem"><span>Размер шрифта</span></label>${seg('font', [[0, 'Обычный'], [1, 'Крупный'], [2, 'Очень крупный']])}
           <label class="field" style="margin-top:1rem"><span>Оформление</span></label>${seg('theme', [['light', 'Светлое'], ['dark', 'Тёмное']])}
           <label class="field" style="margin-top:1rem"><span>Анимация</span></label>${seg('motion', [[true, 'Включена'], [false, 'Выключена']])}</div>
+        <button class="tile" data-go="sync" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico amber">${ico('repeat')}</span><span style="flex:1"><b>Телефон и компьютер вместе</b><br><span>Перенести записи на другое устройство — без регистрации</span></span>${ico('chevron-right')}</button>
         <div class="card"><h2>Мои данные</h2><p class="muted">Все записи хранятся только на этом устройстве и никуда не отправляются. Чтобы не потерять их при смене телефона или компьютера, сохраните резервную копию.</p>
           <div class="row"><button class="btn" data-act="backup">${ico('download')}Сохранить копию</button><button class="btn ghost" data-act="restore">${ico('upload')}Восстановить из копии</button><button class="btn ghost" data-act="csv">${ico('file-text')}Финансы в Excel (CSV)</button></div>
           <div class="row" style="margin-top:1rem"><button class="btn danger-ghost" data-act="wipe">${ico('trash-2')}Удалить все мои данные</button></div></div>
