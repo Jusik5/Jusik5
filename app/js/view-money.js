@@ -193,6 +193,7 @@
       <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
         <button class="btn" style="min-height:4.6rem;font-size:1.15rem" data-act="add-exp">${ico('trending-down')}Потратил</button>
         <button class="btn soft" style="min-height:4.6rem;font-size:1.15rem" data-act="add-inc">${ico('trending-up')}Получил деньги</button></div>
+      <button class="btn soft block" style="min-height:4rem;font-size:1.1rem" data-go="scan">${ico('camera')}Сфотографировать чек — сумма впишется сама</button>
       <div class="card"><h2>Последние записи</h2><div class="list">${recent.map(txRow).join('') || `<div class="muted" style="padding:.6rem 0">Записей пока нет</div>`}</div></div>
       <div class="row" style="justify-content:center"><button class="btn ghost" data-go="money/all">${ico('chart-pie')}Подробно: план, платежи, цели</button></div>`;
     el.classList.add('stack');

@@ -22,6 +22,8 @@ function createWindow() {
   // сайты, карты и телефонные ссылки открываем в программах Windows, а не внутри приложения
   win.webContents.setWindowOpenHandler(({ url }) => { if (external(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); if (external(url)) shell.openExternal(url); } });
+  // кнопки «назад/вперёд» на мыши и мультимедийной клавиатуре
+  win.on('app-command', (e, cmd) => { if (cmd === 'browser-backward') win.webContents.executeJavaScript('window.App && App.back && App.back()').catch(() => { }); });
   // Ctrl + / Ctrl − / Ctrl 0 — масштаб, F11 — на весь экран
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type !== 'keyDown') return;

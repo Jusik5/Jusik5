@@ -66,22 +66,11 @@
     const now = new Date(), h = now.getHours(), p = Store.s.profile, name = (p.name || '').trim().split(/\s+/)[0];
     const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
     const s = App.monthSummary(Store.ym(now)), hasMoney = Store.s.tx.length || Store.s.recurring.length;
-    const tiles = [
-      ['money', 'wallet', '', 'Мои деньги', hasMoney ? null : 'расходы и доходы', hasMoney ? s.free : null],
-      ['docs', 'notebook-pen', 'amber', 'Написать письмо', 'готовые на немецком'],
-      ['dir', 'map-pin', '', 'Врачи и адреса', 'больницы, ведомства'],
-      ['guides/termin', 'calendar', 'green', 'Запись к врачу', 'по шагам'],
-      ['german', 'languages', 'amber', 'По-немецки', 'фразы с голосом'],
-      ['guides', 'file-text', '', 'Что делать, если…', 'инструкции'],
-      ['pics', 'image', 'amber', 'В картинках', 'по шагам, наглядно'],
-      ['pharm', 'pill', 'red', 'Аптека и лекарства', 'что беспокоит — что принять'],
-      ['clubs', 'users', '', 'Клубы и сообщества', 'общества, хобби, группы'],
-      ['jobs', 'briefcase', 'green', 'Подработка', 'варианты и правила'],
-      ['post', 'package', '', 'Посылки в Украину', 'службы и контакты'],
-      ['news', 'sparkles', 'amber', 'Что меняется в 2027 году', 'цены, пособие, сроки'],
-      ['housing', 'house', 'amber', 'Найти жильё', 'что оплатит Sozialamt'],
-      ['save', 'piggy-bank', 'green', 'Как экономить', 'что можно получить'],
-      ['auto', 'car', '', 'Автомобилисту', 'права, штрафы, авария'],
+    const often = [
+      ['docs', 'notebook-pen', 'amber', 'Написать письмо'],
+      ['scan', 'camera', '', 'Чек: записать покупку'],
+      ['guides/termin', 'calendar', 'green', 'Запись к врачу'],
+      ['pharm', 'pill', 'red', 'Что беспокоит?'],
     ];
     el.innerHTML = `
       <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
@@ -95,8 +84,11 @@
       <button class="search fake" data-go="search">${ico('search')}<span>Найти врача, письмо, слово</span></button>
       ${firstSteps()}
       ${todoBlock()}
-      <div class="launcher stagger">${tiles.map(t => `<button class="launch" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><b>${t[3]}</b>${t[5] != null ? `<span class="num ${t[5] < 0 ? 'neg' : 'pos'}" data-count="${t[5]}"></span>` : `<span>${t[4]}</span>`}</button>`).join('')}</div>
-      <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.2rem">${ico('menu')}Все разделы</button><button class="btn ghost" data-act="add" style="min-height:3.2rem">${ico('plus')}Записать расход</button></div>`;
+      <div class="sec-title"><h2>Разделы</h2></div>
+      <div class="sections stagger">${App.SECTIONS.map(x => `<button class="section-tile" data-go="cat/${x[0]}"><span class="badge-ico ${x[3]}">${ico(x[2])}</span><span class="body"><b>${x[1]}</b><span>${x[4]}</span></span>${x[0] === 'money' && hasMoney ? `<span class="num ${s.free < 0 ? 'neg' : 'pos'}" style="font-weight:800">${UI.eur0(s.free)}</span>` : ico('chevron-right')}</button>`).join('')}</div>
+      <div class="sec-title"><h2>Часто нужно</h2></div>
+      <div class="launcher">${often.map(t => `<button class="launch" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><b>${t[3]}</b></button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.2rem">${ico('menu')}Все разделы списком</button></div>`;
     el.classList.add('stack');
   }
 

@@ -36,7 +36,7 @@
 
 Готовые файлы собирает GitHub Actions (вкладка **Actions → Сборка приложений → Artifacts**; для выпусков с меткой `v*` — раздел **Releases**):
 
-- **Windows 10/11:** `Opora-Setup-1.11.0.exe` (установщик с ярлыком на рабочем столе) или `Opora-Portable-1.11.0.exe` (запуск без установки).
+- **Windows 10/11:** `Opora-Setup-1.12.0.exe` (установщик с ярлыком на рабочем столе) или `Opora-Portable-1.12.0.exe` (запуск без установки).
   Файл не подписан платным сертификатом, поэтому Windows может показать «Система Windows защитила ваш компьютер» → «Подробнее» → «Выполнить в любом случае».
 - **Android 6.0 и новее:** `Opora-Android.apk`. Откройте файл на телефоне и разрешите установку из этого источника.
 
@@ -76,7 +76,7 @@ cd windows && npm install && ./build-installer.sh   # результат: window
 `windows/installer-lite.nsi` — установщик без встроенного браузера: программа открывается в отдельном окне Microsoft Edge (или Chrome) со своим профилем, ярлыком и значком.
 
 ```bash
-cd windows && mkdir -p dist && makensis -DVERSION=1.11.0 installer-lite.nsi
+cd windows && mkdir -p dist && makensis -DVERSION=1.12.0 installer-lite.nsi
 ```
 
 ### Сборка вручную
@@ -103,3 +103,7 @@ cd android && ./gradlew assembleRelease        # результат: android/app
 Фотографии мест — с Wikimedia Commons (авторы и лицензии в `app/js/img-index.js`, скачиваются скриптом `tools/build-photos.py`).
 
 Иконки: [Lucide](https://lucide.dev) (лицензия ISC). Озвучка: нейросетевой голос «Thorsten» для Piper (лицензия CC0), файлы создаются скриптом `tools/build-audio.py` — после изменения фраз запустите его снова.
+
+## Распознавание чеков
+
+Чеки читаются на устройстве, без интернета: движок Tesseract (WebAssembly) и немецкая языковая модель лежат в `app/ocr/` (лицензия Apache 2.0). Обновить файлы: `npm i tesseract.js-core@5 @tesseract.js-data/deu && node tools/build-ocr.js node_modules`.

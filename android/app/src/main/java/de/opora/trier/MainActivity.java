@@ -2,7 +2,9 @@ package de.opora.trier;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ContentValues;
 import android.content.Intent;
+import android.provider.MediaStore;
 import android.net.Uri;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -37,6 +39,9 @@ public class MainActivity extends Activity {
     private boolean ttsReady;
     private String pendingContent;
     private ValueCallback<Uri[]> filePathCallback;
+    /** Снимок чека, сделанный камерой: удаляется, как только приложение его прочитало. */
+    private Uri cameraUri;
+    private Uri oldCameraUri;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -66,9 +71,28 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (filePathCallback != null) filePathCallback.onReceiveValue(null);
                 filePathCallback = callback;
+                dropPhoto(oldCameraUri); oldCameraUri = cameraUri; cameraUri = null;
+                String[] types = params.getAcceptTypes();
+                boolean image = types != null && types.length > 0 && types[0] != null && types[0].startsWith("image/");
+                // «Сфотографировать»: открываем камеру телефона; снимок временно кладётся в галерею
+                if (image && params.isCaptureEnabled() && Build.VERSION.SDK_INT >= 29) {
+                    try {
+                        ContentValues v = new ContentValues();
+                        v.put(MediaStore.Images.Media.DISPLAY_NAME, "opora-chek-" + System.currentTimeMillis() + ".jpg");
+                        v.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                        cameraUri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                        Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                        cam.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
+                        cam.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                        startActivityForResult(cam, REQ_PICK);
+                        return true;
+                    } catch (Exception e) {
+                        dropPhoto(cameraUri); cameraUri = null;   // камеры нет — предложим выбрать снимок
+                    }
+                }
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("*/*");
+                i.setType(image ? "image/*" : "*/*");
                 try {
                     startActivityForResult(i, REQ_PICK);
                 } catch (ActivityNotFoundException e) {
@@ -161,6 +185,9 @@ public class MainActivity extends Activity {
         if (request == REQ_PICK) {
             if (filePathCallback != null) {
                 Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
+                if (cameraUri != null) {
+                    if (result == RESULT_OK) uri = cameraUri; else { dropPhoto(cameraUri); cameraUri = null; }
+                }
                 filePathCallback.onReceiveValue(uri != null ? new Uri[]{uri} : null);
                 filePathCallback = null;
             }
@@ -191,8 +218,14 @@ public class MainActivity extends Activity {
         web.saveState(out);
     }
 
+    private void dropPhoto(Uri u) {
+        if (u == null) return;
+        try { getContentResolver().delete(u, null, null); } catch (Exception ignored) { }
+    }
+
     @Override
     protected void onDestroy() {
+        dropPhoto(cameraUri); dropPhoto(oldCameraUri);
         if (tts != null) tts.shutdown();
         super.onDestroy();
     }

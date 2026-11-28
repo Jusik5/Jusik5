@@ -67,22 +67,11 @@
     const now = new Date(), h = now.getHours(), p = Store.s.profile, name = (p.name || '').trim().split(/\s+/)[0];
     const hello = h < 5 ? 'Доброї ночі' : h < 12 ? 'Доброго ранку' : h < 18 ? 'Добрий день' : 'Добрий вечір';
     const s = App.monthSummary(Store.ym(now)), hasMoney = Store.s.tx.length || Store.s.recurring.length;
-    const tiles = [
-      ['money', 'wallet', '', 'Мої гроші', hasMoney ? null : 'витрати й доходи', hasMoney ? s.free : null],
-      ['docs', 'notebook-pen', 'amber', 'Написати лист', 'готові німецькою'],
-      ['dir', 'map-pin', '', 'Лікарі та адреси', 'лікарні, відомства'],
-      ['guides/termin', 'calendar', 'green', 'Запис до лікаря', 'крок за кроком'],
-      ['german', 'languages', 'amber', 'Німецькою', 'фрази з голосом'],
-      ['guides', 'file-text', '', 'Що робити, якщо…', 'інструкції'],
-      ['pics', 'image', 'amber', 'У картинках', 'крок за кроком, наочно'],
-      ['pharm', 'pill', 'red', 'Аптека і ліки', 'що турбує — що прийняти'],
-      ['clubs', 'users', '', 'Клуби та спільноти', 'товариства, хобі, групи'],
-      ['jobs', 'briefcase', 'green', 'Підробіток', 'варіанти та правила'],
-      ['post', 'package', '', 'Посилки в Україну', 'служби й контакти'],
-      ['news', 'sparkles', 'amber', 'Що змінюється у 2027 році', 'ціни, допомога, строки'],
-      ['housing', 'house', 'amber', 'Знайти житло', 'що оплатить Sozialamt'],
-      ['save', 'piggy-bank', 'green', 'Як заощаджувати', 'що можна отримати'],
-      ['auto', 'car', '', 'Автомобілісту', 'права, штрафи, аварія'],
+    const often = [
+      ['docs', 'notebook-pen', 'amber', 'Написати лист'],
+      ['scan', 'camera', '', 'Чек: записати покупку'],
+      ['guides/termin', 'calendar', 'green', 'Запис до лікаря'],
+      ['pharm', 'pill', 'red', 'Що турбує?'],
     ];
     el.innerHTML = `
       <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
@@ -96,8 +85,11 @@
       <button class="search fake" data-go="search">${ico('search')}<span>Знайти лікаря, лист, слово</span></button>
       ${firstSteps()}
       ${todoBlock()}
-      <div class="launcher stagger">${tiles.map(t => `<button class="launch" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><b>${t[3]}</b>${t[5] != null ? `<span class="num ${t[5] < 0 ? 'neg' : 'pos'}" data-count="${t[5]}"></span>` : `<span>${t[4]}</span>`}</button>`).join('')}</div>
-      <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.2rem">${ico('menu')}Усі розділи</button><button class="btn ghost" data-act="add" style="min-height:3.2rem">${ico('plus')}Записати витрату</button></div>`;
+      <div class="sec-title"><h2>Розділи</h2></div>
+      <div class="sections stagger">${App.SECTIONS.map(x => `<button class="section-tile" data-go="cat/${x[0]}"><span class="badge-ico ${x[3]}">${ico(x[2])}</span><span class="body"><b>${x[1]}</b><span>${x[4]}</span></span>${x[0] === 'money' && hasMoney ? `<span class="num ${s.free < 0 ? 'neg' : 'pos'}" style="font-weight:800">${UI.eur0(s.free)}</span>` : ico('chevron-right')}</button>`).join('')}</div>
+      <div class="sec-title"><h2>Часто потрібно</h2></div>
+      <div class="launcher">${often.map(t => `<button class="launch" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><b>${t[3]}</b></button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.2rem">${ico('menu')}Усі розділи списком</button></div>`;
     el.classList.add('stack');
   }
 
