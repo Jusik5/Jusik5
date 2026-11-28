@@ -109,13 +109,13 @@
   }
 
   App.views.scan = {
-    title: 'Чек: сфотографировать',
+    title: 'Чек',
     render(el) {
       el.innerHTML = `<div class="card"><h2>Запишите покупку по чеку</h2>
           <p>Сфотографируйте чек — приложение само найдёт сумму, дату и магазин. Вам останется проверить и нажать «Сохранить».</p>
           <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
-            <button class="btn" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="cam">${ico('camera')}Сфотографировать</button>
-            <button class="btn soft" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="file">${ico('image')}Выбрать снимок</button></div>
+            <button class="btn" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="cam">${ico('camera')}Снять чек</button>
+            <button class="btn soft" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="file">${ico('image')}Выбрать фото</button></div>
           <p class="muted small" style="margin-top:.8rem">Работает без интернета. Снимок никуда не отправляется.</p></div>
         <div id="scan-out" class="stack"></div>
         <div class="card flat"><h3>Чтобы чек прочитался</h3><ol class="rules"><li>Расправьте чек и положите на тёмный ровный стол.</li><li>Снимайте сверху, чтобы чек занимал почти весь кадр.</li><li>Хороший свет, без тени от руки и телефона.</li><li>Длинный чек можно согнуть: главное — низ со строкой «Summe».</li></ol></div>`;

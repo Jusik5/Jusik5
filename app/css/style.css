@@ -98,10 +98,14 @@ button { cursor: pointer; }
   display: flex; align-items: center; gap: .7rem; padding: 1rem 1.6rem .4rem;
   min-height: 4rem;
 }
-#top h1 { flex: 1; min-width: 0; }
+#top h1 { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; line-height: 1.15; }
 #top .back { margin-left: -.3rem; min-height: 2.9rem; padding: 0 1rem 0 .7rem; font-weight: 700; gap: .35rem; flex: none; }
 #top .home-btn { min-height: 2.9rem; padding: 0 .8rem; gap: .35rem; flex: none; }
-@media (max-width: 860px) { #top .home-btn span { display: none; } #top .home-btn { padding: 0 .7rem; } #top h1 { font-size: 1.35rem; } }
+@media (max-width: 860px) { #top .home-btn span { display: none; } #top .home-btn { padding: 0 .7rem; } #top h1 { font-size: 1.3rem; } #top { gap: .5rem; padding-left: .8rem; padding-right: .8rem; } #top .back { margin-left: 0; padding: 0 .8rem 0 .55rem; } }
+/* длинные слова в кнопках и плитках переносятся, а не вылезают за край */
+.btn, .tile, .launch, .item, .section-tile, .chip { min-width: 0; }
+.btn, .tile b, .launch b, .item .body, .section-tile .body { overflow-wrap: anywhere; }
+.btn { text-align: center; line-height: 1.25; }
 .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 @media (max-width: 860px) { .sections { grid-template-columns: 1fr; } }
 .section-tile { display: flex; align-items: center; gap: .9rem; text-align: left; padding: 1rem 1.1rem; min-height: 5rem; border-radius: 1.3rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0, 0, 0, .04); cursor: pointer; font: inherit; color: inherit; transition: transform .15s, box-shadow .15s; }
@@ -170,9 +174,9 @@ button { cursor: pointer; }
 .card.flat { box-shadow: none; }
 .card h2 { margin-bottom: .6rem; }
 .grid { display: grid; gap: 1rem; }
-.g2 { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
-.g3 { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
-.g4 { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); }
 .stack > * + * { margin-top: 1rem; }
 .sec-title { display: flex; align-items: center; gap: .6rem; margin: 1.6rem 0 .7rem; }
 .sec-title h2 { flex: 1; }
@@ -247,14 +251,14 @@ button.item:hover { padding-left: .4rem; }
 @keyframes float { 50% { transform: translate(-1.5rem, 1.5rem) scale(1.15); } }
 .hero h2 { font-size: 1.5rem; position: relative; z-index: 1; }
 .hero p { opacity: .88; margin: .2rem 0 0; position: relative; z-index: 1; }
-.hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .8rem; margin-top: 1.1rem; position: relative; z-index: 1; }
+.hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .8rem; margin-top: 1.1rem; position: relative; z-index: 1; }
 .hero-stat { background: rgba(255, 255, 255, .13); border-radius: .9rem; padding: .7rem .9rem; backdrop-filter: blur(4px); }
 .hero-stat small { display: block; opacity: .85; font-size: .8rem; }
 .hero-stat b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .phrase-card .de { font-family: var(--display); font-size: 1.3rem; font-style: normal; font-weight: 700; color: var(--primary); }
 
 /* ---------- SOS ---------- */
-.sos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.sos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; }
 .sos-btn {
   display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border-radius: 1.2rem; border: 0;
   color: #fff; text-decoration: none; text-align: left; position: relative; overflow: hidden;
@@ -298,7 +302,7 @@ button.item:hover { padding-left: .4rem; }
 /* ---------- финансы ---------- */
 .month-nav { display: flex; align-items: center; gap: .4rem; }
 .month-nav b { min-width: 9.5rem; text-align: center; font-size: 1.08rem; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.4rem, 1fr)); gap: .8rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.4rem, 100%), 1fr)); gap: .8rem; }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: .9rem 1rem; box-shadow: var(--shadow); }
 .kpi small { color: var(--muted); display: flex; align-items: center; gap: .35rem; font-size: .84rem; }
 .kpi small .ico { width: 1.1em; height: 1.1em; }
@@ -417,7 +421,7 @@ details.acc .in { padding: 0 0 1rem; animation: rise .35s var(--ease) both; }
 .med-how .ico, .med-warn .ico { width: 1.15rem; height: 1.15rem; flex: none; margin-top: .15rem; }
 .med-warn .ico { color: #b3392b; }
 ol.rules { margin: 0; padding-left: 1.3rem; display: grid; gap: .5rem; }
-.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 1rem .7rem; }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.6rem, 100%), 1fr)); gap: 1rem .7rem; }
 .flow-step { position: relative; display: flex; }
 .flow-in { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5rem; width: 100%; padding: .7rem .3rem .5rem; border-radius: 1.1rem; border: 2px solid transparent; background: none; font: inherit; color: inherit; text-decoration: none; }
 .flow-in.go { cursor: pointer; border-color: var(--line); background: var(--surface); box-shadow: 0 2px 6px rgba(0, 0, 0, .05); transition: transform .15s, border-color .15s; }
@@ -451,7 +455,7 @@ ol.rules { margin: 0; padding-left: 1.3rem; display: grid; gap: .5rem; }
 .quick-btn .pulse .ico { width: 1.6rem; height: 1.6rem; }
 .quick-btn b { font-size: 1.12rem; line-height: 1.2; }
 .quick-btn span:last-child { font-size: .9rem; opacity: .95; overflow-wrap: anywhere; }
-.launcher { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .8rem; }
+.launcher { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .8rem; }
 .launch { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 1.2rem; padding: .95rem; min-height: 6.6rem; min-width: 0; box-shadow: var(--shadow); transition: transform .25s var(--ease), border-color .25s; }
 .launch:hover { border-color: var(--primary); transform: translateY(-2px); }
 .launch:active { transform: scale(.97); }
@@ -483,7 +487,7 @@ ol.rules { margin: 0; padding-left: 1.3rem; display: grid; gap: .5rem; }
 .sos-bar .pulse { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgba(255, 255, 255, .2); display: grid; place-items: center; flex: none; position: relative; }
 .sos-bar .pulse::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .7); animation: pulse 1.8s ease-out infinite; }
 .sos-bar .pulse .ico { width: 1.7rem; height: 1.7rem; }
-.big-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: .9rem; }
+.big-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: .9rem; }
 .big-tile { display: flex; align-items: center; gap: 1rem; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 1.2rem; padding: 1.1rem 1.2rem; min-height: 5.6rem; box-shadow: var(--shadow); transition: transform .25s var(--ease), border-color .25s; }
 .big-tile:hover { transform: translateY(-2px); border-color: var(--primary); }
 .big-tile:active { transform: scale(.98); }
@@ -521,7 +525,7 @@ ol.rules { margin: 0; padding-left: 1.3rem; display: grid; gap: .5rem; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--bg-2); border-radius: .85rem; padding: .25rem; gap: .25rem; margin-bottom: .9rem; }
 .seg button { border: 0; background: transparent; min-height: 2.6rem; border-radius: .65rem; font-weight: 700; color: var(--muted); transition: all .25s var(--ease); padding: .2rem .5rem; }
 .seg button.on { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
-.catpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); gap: .5rem; margin-bottom: .9rem; }
+.catpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(6.2rem, 100%), 1fr)); gap: .5rem; margin-bottom: .9rem; }
 .catpick button { border: 1.5px solid var(--line); background: var(--surface); border-radius: .8rem; padding: .55rem .3rem; display: flex; flex-direction: column; align-items: center; gap: .25rem; font-size: .78rem; font-weight: 600; line-height: 1.15; transition: all .2s var(--ease); min-height: 4.4rem; }
 .catpick button.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); transform: scale(1.04); }
 
@@ -581,3 +585,21 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   body { overflow: visible; background: #fff; }
   #app, #main, #view { display: block; height: auto; overflow: visible; }
 }
+
+/* ---------- Узкие экраны и крупный шрифт: ничего не вылезает за край ---------- */
+#view, #top { overflow-wrap: anywhere; }
+#view .wrap, .stack > *, .grid > *, .card, .card > *, .sections > *, .launcher > *, .quick > *, .sos-grid > *, .row > * { min-width: 0; }
+.card, .note, .place { max-width: 100%; }
+#view img, #view figure { max-width: 100%; height: auto; }
+#view figure { margin-left: 0; margin-right: 0; }
+.quick-btn b, .quick-btn span, .sos-btn b, .sos-btn span { overflow-wrap: anywhere; min-width: 0; }
+.seg { flex-wrap: wrap; }
+.row { flex-wrap: wrap; }
+input, select, textarea { max-width: 100%; min-width: 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .grid[style*="1fr 1fr"] { gap: .5rem !important; }
+  .sos-grid { grid-template-columns: 1fr; }
+}
+div.item { flex-wrap: wrap; }
+div.item > .btn { flex: none; white-space: nowrap; max-width: 100%; }
