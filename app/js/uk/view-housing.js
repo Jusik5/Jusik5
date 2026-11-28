@@ -36,6 +36,7 @@
         <div class="grid g3"><button class="tile" data-go="docs" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico amber">${ico('notebook-pen')}</span><b style="flex:1">Листи для пошуку житла</b></button>
           <button class="tile" data-go="dir/wohnen" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico">${ico('building-2')}</span><b style="flex:1">Де шукати: адреси</b></button>
           <button class="tile" data-go="docs/umzug" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico green">${ico('circle-check')}</span><b style="flex:1">Згода на переїзд</b></button></div>
+        ${App.flowHtml ? App.flowHtml('wohnung') : ''}
         <div class="card">${H.sections.map(g => `<details class="acc"><summary><span class="badge-ico ${g.col || ''}">${ico(g.ic)}</span>${esc(g.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${g.steps ? App.stepsHtml(g.steps) : ''}${g.html || ''}</div></details>`).join('')}</div>
         <p class="muted small">Перевірено: ${esc(H.updated)}. Це довідка, а не рішення відомства: точні суми для вашого випадку дає лише Sozialamt.</p>`;
       el.classList.add('stack');

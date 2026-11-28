@@ -41,6 +41,7 @@
     title: 'Как поступить',
     render(el, p) {
       el.innerHTML = `<div class="note info">${ico('info')}<div>Простые пошаговые инструкции для типичных ситуаций. Это общая справка, а не юридическая консультация — в сложном случае обратитесь в консультацию (см. Справочник → «Помощь и консультации»).</div></div>
+        <button class="tile" data-go="pics" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico amber">${ico('image')}</span><span style="flex:1"><b>В картинках</b><br><span>Главные действия по шагам: письмо, врач, 112, квартира</span></span>${ico('chevron-right')}</button>
         ${window.GUIDES.map(s => `<div class="card"><h2>${esc(s.n)}</h2>${acc(s.items, p)}</div>`).join('')}`;
       el.classList.add('stack');
       const target = p && document.getElementById('g-' + p);
@@ -86,6 +87,7 @@
         el.innerHTML = `${B.intro ? `<div class="note info">${ico('info')}<div>${B.intro}</div></div>` : ''}
           ${B.facts ? `<div class="kpis stagger">${B.facts.map(f => `<div class="kpi"><small>${esc(f.n)}</small><b>${esc(f.v)}</b><span class="small muted">${esc(f.note || '')}</span></div>`).join('')}</div>` : ''}
           ${(B.links || []).length ? `<div class="grid g3">${B.links.map(l => `<button class="tile" data-go="${l[0]}" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico ${l[3] || ''}">${ico(l[2])}</span><b style="flex:1">${esc(l[1])}</b></button>`).join('')}</div>` : ''}
+          ${B.flow && App.flowHtml ? App.flowHtml(B.flow) : ''}
           <div class="card">${acc(B.sections)}</div>
           <p class="muted small">${footer || 'Проверено'}: ${esc(B.updated)}. Правила и цены меняются — уточняйте перед визитом.</p>`;
         el.classList.add('stack');
@@ -98,6 +100,7 @@
   App.infoView('lux', 'Люксембург', 'LUX');
   App.infoView('save', 'Как экономить', 'SAVE');
   App.infoView('auto', 'Автомобилисту', 'AUTO');
+  if (window.AUTO) window.AUTO.flow = 'unfall';
   window.CITY.links = [['dir/sights', 'Достопримечательности', 'library', 'amber'], ['dir/church', 'Церкви и общины', 'church', ''], ['dir/cheap', 'Бесплатно и недорого', 'hand-coins', 'green']];
 
   App.views.settings = {

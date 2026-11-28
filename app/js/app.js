@@ -94,12 +94,12 @@
   /* «Все разделы»: по смыслу, чтобы легко найти нужное. */
   const GROUPS = [
     ['Каждый день', ['remind', 'money', 'events', 'german']],
-    ['Документы и ведомства', ['docs', 'guides', 'benefits', 'p24', 'housing']],
+    ['Документы и ведомства', ['docs', 'guides', 'pics', 'benefits', 'p24', 'housing']],
     ['Здоровье', ['sos', 'card', 'kur']],
     ['Город и жизнь', ['dir', 'city', 'auto', 'save', 'telecom', 'lux']],
     ['Приложение', ['search', 'settings']],
   ];
-  const EXTRA = { events: ['Встречи и приёмы', 'calendar'], search: ['Поиск', 'search'] };
+  const EXTRA = { events: ['Встречи и приёмы', 'calendar'], search: ['Поиск', 'search'], pics: ['В картинках', 'image'] };
   App.views.more = {
     title: 'Все разделы',
     render(el) {

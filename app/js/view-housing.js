@@ -35,6 +35,7 @@
         <div class="grid g3"><button class="tile" data-go="docs" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico amber">${ico('notebook-pen')}</span><b style="flex:1">Письма для поиска жилья</b></button>
           <button class="tile" data-go="dir/wohnen" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico">${ico('building-2')}</span><b style="flex:1">Где искать: адреса</b></button>
           <button class="tile" data-go="docs/umzug" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico green">${ico('circle-check')}</span><b style="flex:1">Согласие на переезд</b></button></div>
+        ${App.flowHtml ? App.flowHtml('wohnung') : ''}
         <div class="card">${H.sections.map(g => `<details class="acc"><summary><span class="badge-ico ${g.col || ''}">${ico(g.ic)}</span>${esc(g.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${g.steps ? App.stepsHtml(g.steps) : ''}${g.html || ''}</div></details>`).join('')}</div>
         <p class="muted small">Проверено: ${esc(H.updated)}. Это справка, а не решение ведомства: точные суммы для вашего случая даёт только Sozialamt.</p>`;
       el.classList.add('stack');

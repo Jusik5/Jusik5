@@ -20,6 +20,7 @@
       el.innerHTML = `
         <div class="sos-grid stagger">${window.EMERGENCY.map(e => `<a class="sos-btn ${e.cls}" href="${telHref(e.num)}"><span class="pulse">${ico(e.ic)}</span><span class="t"><span class="n">${esc(e.num)}</span><b>${esc(e.name)}</b><span>${esc(e.note)}</span></span></a>`).join('')}</div>
         <div class="note red">${ico('triangle-alert')}<div><b>112 — при угрозе жизни:</b> боль в груди, удушье, потеря сознания, признаки инсульта (перекосило лицо, не слушается рука, невнятная речь), сильное кровотечение, пожар. Звонок бесплатный, работает даже без денег на счёте.<br><b>116 117</b> — если врач нужен срочно, но жизни ничто не угрожает (ночь, выходные).</div></div>
+        ${App.flowHtml ? App.flowHtml('sos') : ''}
         <div class="grid g2">
           <div class="card"><h2>Что говорить по номеру 112</h2>${stepsHtml(script)}
             ${p.address ? '' : `<a class="btn soft sm" href="#card">${ico('id-card')}Внести адрес в карточку — он подставится сюда</a>`}</div>

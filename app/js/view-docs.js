@@ -105,6 +105,7 @@
       } else {
         el.innerHTML = `<div class="note info">${ico('info')}<div>Выберите письмо, впишите свои данные — приложение составит текст <b>на немецком</b>. Останется распечатать и подписать. Ваши данные подставляются из «Моей карточки».</div></div>
           <button class="tile" data-go="docs/forms" style="flex-direction:row;align-items:center;min-height:0"><span class="badge-ico amber">${ico('notebook-pen')}</span><span style="flex:1"><b>Как заполнять анкеты</b><br><span>правила и словарь: что означает каждая графа</span></span>${ico('chevron-right')}</button>
+          ${App.flowHtml ? App.flowHtml('letter') : ''}
           ${window.DOC_GROUPS.map(g => `<div class="card"><h2>${esc(g[1])}</h2><div class="list">${T().filter(t => t.g === g[0]).map(t => `<button class="item" data-go="docs/${t.id}"><span class="badge-ico">${ico(g[2])}</span><span class="body"><b>${esc(t.n)}</b><span class="de">${esc(t.subj)}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>`).join('')}`;
       }
       el.classList.add('stack');

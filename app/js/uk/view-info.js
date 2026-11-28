@@ -42,6 +42,7 @@
     title: 'Як діяти',
     render(el, p) {
       el.innerHTML = `<div class="note info">${ico('info')}<div>Прості покрокові інструкції для типових ситуацій. Це загальна довідка, а не юридична консультація — у складному випадку зверніться по консультацію (див. Довідник → «Допомога і консультації»).</div></div>
+        <button class="tile" data-go="pics" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico amber">${ico('image')}</span><span style="flex:1"><b>У картинках</b><br><span>Головні дії крок за кроком: лист, лікар, 112, квартира</span></span>${ico('chevron-right')}</button>
         ${window.GUIDES.map(s => `<div class="card"><h2>${esc(s.n)}</h2>${acc(s.items, p)}</div>`).join('')}`;
       el.classList.add('stack');
       const target = p && document.getElementById('g-' + p);
@@ -87,6 +88,7 @@
         el.innerHTML = `${B.intro ? `<div class="note info">${ico('info')}<div>${B.intro}</div></div>` : ''}
           ${B.facts ? `<div class="kpis stagger">${B.facts.map(f => `<div class="kpi"><small>${esc(f.n)}</small><b>${esc(f.v)}</b><span class="small muted">${esc(f.note || '')}</span></div>`).join('')}</div>` : ''}
           ${(B.links || []).length ? `<div class="grid g3">${B.links.map(l => `<button class="tile" data-go="${l[0]}" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico ${l[3] || ''}">${ico(l[2])}</span><b style="flex:1">${esc(l[1])}</b></button>`).join('')}</div>` : ''}
+          ${B.flow && App.flowHtml ? App.flowHtml(B.flow) : ''}
           <div class="card">${acc(B.sections)}</div>
           <p class="muted small">${footer || 'Перевірено'}: ${esc(B.updated)}. Правила і ціни змінюються — уточнюйте перед візитом.</p>`;
         el.classList.add('stack');
@@ -98,6 +100,8 @@
   App.infoView('kur', 'Санаторії', 'KUR');
   App.infoView('lux', 'Люксембург', 'LUX');
   App.infoView('save', 'Як заощаджувати', 'SAVE');
+  App.infoView('auto', 'Автомобілісту', 'AUTO');
+  if (window.AUTO) window.AUTO.flow = 'unfall';
   window.CITY.links = [['dir/sights', 'Визначні пам’ятки', 'library', 'amber'], ['dir/church', 'Церкви та громади', 'church', ''], ['dir/cheap', 'Безкоштовно і недорого', 'hand-coins', 'green']];
 
   App.views.settings = {
@@ -118,12 +122,14 @@
           <div class="row"><button class="btn" data-act="backup">${ico('download')}Зберегти копію</button><button class="btn ghost" data-act="restore">${ico('upload')}Відновити з копії</button><button class="btn ghost" data-act="csv">${ico('file-text')}Фінанси в Excel (CSV)</button></div>
           <div class="row" style="margin-top:1rem"><button class="btn danger-ghost" data-act="wipe">${ico('trash-2')}Видалити всі мої дані</button></div></div>
         <div class="card"><h2>Про застосунок</h2><p><b>Опора</b> — безкоштовний помічник для україномовних і російськомовних пенсіонерів у Трірі та околицях. Версія ${esc(window.APP_VERSION)}.</p>
+          <div class="row" style="margin-bottom:.7rem"><button class="btn soft" data-act="upd">${ico('download')}Перевірити оновлення</button></div>${App.updateBanner ? App.updateBanner() : ''}
           <p class="muted small">Працює без інтернету (інтернет потрібен лише для карт і сайтів). Без реклами, без реєстрації, без збирання даних. Довідкові відомості зібрано з відкритих офіційних джерел (${esc(window.DIRECTORY.updated)}) і можуть застаріти; застосунок не замінює консультацію лікаря, юриста чи відомства. Іконки: Lucide (ISC).</p></div>`;
       el.classList.add('stack');
     },
     actions: {
       set(el) { let v = el.dataset.v; const k = el.dataset.k; if (k === 'font') v = Number(v); if (k === 'motion' || k === 'simple') v = v === 'true'; Store.s.settings[k] = v; Store.save(); App.applySettings(); App.refresh(); },
       lang(el) { window.setLang(el.dataset.v); },
+      async upd() { await App.checkUpdate(true); App.refresh(); },
       backup() { UI.saveFile(`opora-kopija-${Store.today()}.json`, 'application/json', Store.exportJSON()); UI.toast('Копію збережено'); },
       csv() { UI.saveFile(`opora-finansy-${Store.today()}.csv`, 'text/csv', Store.exportCSV()); },
       restore() { UI.pickFile('.json,application/json', t => { try { Store.importJSON(t); App.applySettings(); App.refresh(); UI.toast('Дані відновлено'); } catch (e) { UI.toast(e.message || 'Не вдалося прочитати файл', 'circle-alert'); } }); },

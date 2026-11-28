@@ -74,8 +74,10 @@
       ['guides/termin', 'calendar', 'green', 'Запис до лікаря', 'крок за кроком'],
       ['german', 'languages', 'amber', 'Німецькою', 'фрази з голосом'],
       ['guides', 'file-text', '', 'Що робити, якщо…', 'інструкції'],
+      ['pics', 'image', 'amber', 'У картинках', 'крок за кроком, наочно'],
       ['housing', 'house', 'amber', 'Знайти житло', 'що оплатить Sozialamt'],
       ['save', 'piggy-bank', 'green', 'Як заощаджувати', 'що можна отримати'],
+      ['auto', 'car', '', 'Автомобілісту', 'права, штрафи, аварія'],
     ];
     el.innerHTML = `
       <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
@@ -85,6 +87,7 @@
         ${p.contactPhone ? `<a class="quick-btn call" href="${UI.telHref(p.contactPhone)}"><span class="pulse">${ico('phone')}</span><b>Зателефонувати</b><span>${esc(p.contactName || p.contactPhone)}</span></a>`
           : `<button class="quick-btn call off" data-go="card"><span class="pulse">${ico('phone')}</span><b>Зателефонувати близькій людині</b><span>впишіть номер</span></button>`}
       </div>
+      ${App.updateBanner ? App.updateBanner() : ''}
       <button class="search fake" data-go="search">${ico('search')}<span>Знайти лікаря, лист, слово</span></button>
       ${firstSteps()}
       ${todoBlock()}

@@ -59,6 +59,7 @@
           <p class="muted" style="margin-top:.6rem">Вставьте сюда код, полученный с другого устройства.</p>
           <label class="field"><textarea id="sync-code" rows="4" placeholder="OPORA1:…" style="font-family:monospace;font-size:.85rem">${esc(pasted)}</textarea></label>
           <div class="row"><button class="btn" style="min-height:3.4rem" data-act="paste">${ico('check')}Принять код</button><button class="btn ghost" style="min-height:3.4rem" data-act="pick">${ico('upload')}Выбрать файл</button></div></div>
+        ${App.flowHtml ? App.flowHtml('sync') : ''}
         <div class="card flat"><h3>Как пользоваться двумя устройствами</h3><ol class="in" style="margin:.5rem 0 0;padding-left:1.3rem"><li>Вносите записи там, где удобно.</li><li>Раз в неделю или после важных изменений сделайте перенос на второе устройство и выберите «Объединить».</li><li>Код — это ваши личные данные. Отправляйте его только себе и удалите сообщение после переноса.</li></ol></div>`;
       el.classList.add('stack');
     },
