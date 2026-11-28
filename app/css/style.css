@@ -103,7 +103,7 @@ button { cursor: pointer; }
 #top .home-btn { min-height: 2.9rem; padding: 0 .8rem; gap: .35rem; flex: none; }
 @media (max-width: 860px) { #top .home-btn span { display: none; } #top .home-btn { padding: 0 .7rem; } #top h1 { font-size: 1.3rem; } #top { gap: .5rem; padding-left: .8rem; padding-right: .8rem; } #top .back { margin-left: 0; padding: 0 .8rem 0 .55rem; } }
 /* длинные слова в кнопках и плитках переносятся, а не вылезают за край */
-.btn, .tile, .launch, .item, .section-tile, .chip { min-width: 0; }
+.btn, .tile, .launch, .item, .section-tile { min-width: 0; }
 .btn, .tile b, .launch b, .item .body, .section-tile .body { overflow-wrap: anywhere; }
 .btn { text-align: center; line-height: 1.25; }
 .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
@@ -603,3 +603,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 div.item { flex-wrap: wrap; }
 div.item > .btn { flex: none; white-space: nowrap; max-width: 100%; }
+/* вкладки и подсказки-кнопки: не сжимаются и не прячутся за край, а переходят на следующую строку */
+.chips { flex-wrap: wrap; overflow: visible; }
+.chips > .chip { flex: none; min-width: auto; }
+.month-nav { justify-content: center; }
+.chips > .chip { white-space: normal; max-width: 100%; text-align: left; line-height: 1.2; }
+div.item > .btn { white-space: normal; }
