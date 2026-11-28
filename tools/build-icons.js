@@ -8,7 +8,7 @@ file-text volume-2 download upload sun moon type calendar piggy-bank target list
 trending-down hand-heart church utensils banknote receipt zap shirt gift circle-help user id-card flame droplets lock credit-card mail
 accessibility ambulance cross life-buoy message-circle external-link sparkles coins chart-pie bell menu shopping-basket train-front
 package building-2 scissors tv car graduation-cap bone eye ear brain smile thermometer key wrench bug cloud-rain door-open hand-coins
-image printer camera send stamp signature mailbox clipboard-check car-front pen-line files arrow-right arrow-left navigation briefcase-medical badge-euro calculator notebook-pen play circle-check circle-alert flag library`.split(/\s+/);
+syringe heart-handshake image printer camera send stamp signature mailbox clipboard-check car-front pen-line files arrow-right arrow-left navigation briefcase-medical badge-euro calculator notebook-pen play circle-check circle-alert flag library`.split(/\s+/);
 const out = {};
 for (const n of names) {
   const f = path.join(dir, n + '.svg');

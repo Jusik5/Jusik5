@@ -100,6 +100,7 @@
   App.infoView('lux', 'Люксембург', 'LUX');
   App.infoView('save', 'Как экономить', 'SAVE');
   App.infoView('auto', 'Автомобилисту', 'AUTO');
+  App.infoView('news', 'Что меняется в 2027 году', 'NEWS');
   if (window.AUTO) window.AUTO.flow = 'unfall';
   window.CITY.links = [['dir/sights', 'Достопримечательности', 'library', 'amber'], ['dir/church', 'Церкви и общины', 'church', ''], ['dir/cheap', 'Бесплатно и недорого', 'hand-coins', 'green']];
 

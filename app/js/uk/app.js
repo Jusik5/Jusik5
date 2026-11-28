@@ -94,13 +94,13 @@
   /* экран «Ещё» для телефона */
   /* «Все разделы»: по смыслу, чтобы легко найти нужное. */
   const GROUPS = [
-    ['Щодня', ['remind', 'money', 'events', 'german']],
+    ['Щодня', ['news', 'remind', 'money', 'events', 'german']],
     ['Документи й відомства', ['docs', 'guides', 'pics', 'benefits', 'p24', 'housing']],
     ['Здоров’я', ['sos', 'card', 'kur']],
     ['Місто і життя', ['dir', 'city', 'auto', 'save', 'telecom', 'lux']],
     ['Застосунок', ['search', 'settings']],
   ];
-  const EXTRA = { events: ['Зустрічі та прийоми', 'calendar'], search: ['Пошук', 'search'], pics: ['У картинках', 'image'] };
+  const EXTRA = { events: ['Зустрічі та прийоми', 'calendar'], search: ['Пошук', 'search'], pics: ['У картинках', 'image'], news: ['Що змінюється у 2027 році', 'sparkles'] };
   App.views.more = {
     title: 'Усі розділи',
     render(el) {
