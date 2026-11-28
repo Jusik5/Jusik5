@@ -14,7 +14,7 @@
     render(el, p) {
       const c = window.PHRASES.find(x => x.id === p);
       if (c) el.innerHTML = `<div class="card">${c.list.map(phraseRow).join('')}</div>`;
-      else if (p === 'words') el.innerHTML = `<div class="card"><div class="tbl-wrap"><table class="tbl">${window.GLOSSARY.map(g => `<tr><td><b>${esc(g[0])}</b> <button class="btn ghost sm icon" style="min-height:1.9rem;width:1.9rem" data-say="${esc(g[0].split(' / ')[0].replace(/\(.*\)/, ''))}">${ico('volume-2')}</button></td><td>${esc(g[1])}</td></tr>`).join('')}</table></div></div>`;
+      else if (p === 'words') el.innerHTML = `<div class="card"><div class="tbl-wrap"><table class="tbl">${window.GLOSSARY.map(g => `<tr><td><b>${esc(g[0])}</b> <button class="btn ghost sm icon" style="min-height:1.9rem;width:1.9rem" data-say="${esc(g[0].split(' / ')[0].replace(/\(.*\)/, '').trim())}">${ico('volume-2')}</button></td><td>${esc(g[1])}</td></tr>`).join('')}</table></div></div>`;
       else if (p === 'numbers') el.innerHTML = `<div class="grid g4">${window.NUMBERS.map(n => `<button class="tile" data-say="${n[1]}" style="min-height:0"><b style="font-size:1.6rem" class="num">${n[0]}</b><b style="color:var(--primary)">${n[1]}</b><span>[${n[2]}]</span></button>`).join('')}</div>
         <div class="note info">${ico('info')}<div>Двузначные числа немцы говорят «наоборот»: 25 — <b>fünfundzwanzig</b> («пять и двадцать»). Если диктуют цену или телефон, попросите написать: «Können Sie das bitte aufschreiben?»</div></div>`;
       else el.innerHTML = `<label class="search">${ico('search')}<input id="gq" type="search" placeholder="Найти фразу по-русски или по-немецки" value="${esc(gq)}" autocomplete="off"></label>

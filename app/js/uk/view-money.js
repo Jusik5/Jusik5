@@ -209,6 +209,7 @@
       el.innerHTML = `<div class="row" style="margin-bottom:.4rem"><div class="chips" style="flex:1;padding-bottom:.2rem">${TABS.map(t => `<button class="chip ${t[0] === tab ? 'on' : ''}" data-go="money/${t[0] || 'all'}">${ico(t[2])}${t[1]}</button>`).join('')}</div></div>
         ${['goals', 'shop'].includes(tab) ? '' : `<div class="month-nav" style="margin-bottom:1rem"><button class="btn ghost icon sm" data-act="prev" aria-label="Попередній місяць">${ico('chevron-left')}</button><b>${monthName(month)}</b><button class="btn ghost icon sm" data-act="next" aria-label="Наступний місяць">${ico('chevron-right')}</button></div>`}`;
       el.classList.add('stack');
+      if (tab === '' || tab === 'tx') el.insertAdjacentHTML('beforeend', `<button class="btn soft block" style="min-height:3.6rem;font-size:1.05rem" data-go="scan">${ico('camera')}Сфотографувати чек — сума впишеться сама</button>`);
       views[tab](el);
       if (tab === '' || tab === 'tx') el.insertAdjacentHTML('beforeend', `<button class="btn fab" data-act="add-tx">${ico('plus')}Додати</button>`);
     },
