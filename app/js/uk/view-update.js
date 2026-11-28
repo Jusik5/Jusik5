@@ -29,7 +29,7 @@
       if (!r.ok) throw new Error(r.status);
       const rel = await r.json(), v = String(rel.tag_name || '').replace(/^v/, '');
       write({ at: Date.now(), v, url: pick(rel) || rel.html_url, page: rel.html_url });
-    } catch (e) { if (manual) UI.toast('Не вдалося перевірити оновлення', 'circle-alert'); write(Object.assign(st, { at: Date.now() })); }
+    } catch (e) { write(Object.assign(st, { at: Date.now() })); if (manual) { UI.toast('Не вдалося перевірити оновлення. Перевірте інтернет і спробуйте пізніше.', 'circle-alert'); return App.update(); } }
     const u = App.update();
     if (manual) UI.toast(u ? 'Є нова версія: ' + u.v : 'У вас остання версія', u ? 'download' : 'circle-check');
     return u;

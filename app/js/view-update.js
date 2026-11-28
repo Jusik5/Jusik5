@@ -28,7 +28,7 @@
       if (!r.ok) throw new Error(r.status);
       const rel = await r.json(), v = String(rel.tag_name || '').replace(/^v/, '');
       write({ at: Date.now(), v, url: pick(rel) || rel.html_url, page: rel.html_url });
-    } catch (e) { if (manual) UI.toast('Не удалось проверить обновление', 'circle-alert'); write(Object.assign(st, { at: Date.now() })); }
+    } catch (e) { write(Object.assign(st, { at: Date.now() })); if (manual) { UI.toast('Не удалось проверить обновление. Проверьте интернет и попробуйте позже.', 'circle-alert'); return App.update(); } }
     const u = App.update();
     if (manual) UI.toast(u ? 'Есть новая версия: ' + u.v : 'У вас последняя версия', u ? 'download' : 'circle-check');
     return u;
