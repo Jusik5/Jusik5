@@ -105,9 +105,9 @@
           <div class="card"><h2>Словарь анкеты: что означает графа</h2>${window.FORM_FIELDS.map((g, i) => `<details class="acc" ${i ? '' : 'open'}><summary>${esc(g.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in"><div class="tbl-wrap"><table class="tbl"><tr><th>В анкете</th><th>Перевод</th><th>Что писать</th></tr>${g.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="muted">${esc(r[2])}</td></tr>`).join('')}</table></div></div></details>`).join('')}</div>`;
       } else {
         el.innerHTML = `<div class="note info">${ico('info')}<div>Выберите письмо, впишите свои данные — приложение составит текст <b>на немецком</b>. Останется распечатать и подписать. Ваши данные подставляются из «Моей карточки».</div></div>
+          ${window.DOC_GROUPS.map(g => `<div class="card"><h2>${esc(g[1])}</h2><div class="list">${T().filter(t => t.g === g[0]).map(t => `<button class="item" data-go="docs/${t.id}"><span class="badge-ico">${ico(g[2])}</span><span class="body"><b>${esc(t.n)}</b><span class="de">${esc(t.subj)}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>`).join('')}
           <button class="tile" data-go="docs/forms" style="flex-direction:row;align-items:center;min-height:0"><span class="badge-ico amber">${ico('notebook-pen')}</span><span style="flex:1"><b>Как заполнять анкеты</b><br><span>правила и словарь: что означает каждая графа</span></span>${ico('chevron-right')}</button>
-          ${App.flowHtml ? App.flowHtml('letter') : ''}
-          ${window.DOC_GROUPS.map(g => `<div class="card"><h2>${esc(g[1])}</h2><div class="list">${T().filter(t => t.g === g[0]).map(t => `<button class="item" data-go="docs/${t.id}"><span class="badge-ico">${ico(g[2])}</span><span class="body"><b>${esc(t.n)}</b><span class="de">${esc(t.subj)}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>`).join('')}`;
+          ${App.flowHtml ? App.flowHtml('letter') : ''}`;
       }
       el.classList.add('stack');
     },

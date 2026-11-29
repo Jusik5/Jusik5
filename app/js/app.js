@@ -150,7 +150,11 @@
   document.addEventListener('click', e => {
     if (e.target.closest('[data-back]')) { e.preventDefault(); App.back(); return; }
     const go = e.target.closest('[data-go]');
-    if (go) { e.preventDefault(); App.go(go.dataset.go); return; }
+    if (go) { e.preventDefault();
+      const same = go.classList.contains('flow-in') && go.dataset.go === (decodeURIComponent(location.hash.slice(1)) || 'home');
+      App.go(go.dataset.go);
+      if (same) { const v = document.getElementById('view'), c = v.querySelector('.card:not(.flow)'); v.scrollTo({ top: 0, behavior: 'instant' }); if (c) { c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1600); } }
+      return; }
     const act = e.target.closest('[data-act]');
     if (act && current && current.actions && current.actions[act.dataset.act]) { e.preventDefault(); current.actions[act.dataset.act](act, e); return; }
     const say = e.target.closest('[data-say]');

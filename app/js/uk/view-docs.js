@@ -106,9 +106,9 @@
           <div class="card"><h2>Словник анкети: що означає графа</h2>${window.FORM_FIELDS.map((g, i) => `<details class="acc" ${i ? '' : 'open'}><summary>${esc(g.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in"><div class="tbl-wrap"><table class="tbl"><tr><th>В анкеті</th><th>Переклад</th><th>Що писати</th></tr>${g.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="muted">${esc(r[2])}</td></tr>`).join('')}</table></div></div></details>`).join('')}</div>`;
       } else {
         el.innerHTML = `<div class="note info">${ico('info')}<div>Виберіть лист, впишіть свої дані — застосунок складе текст <b>німецькою</b>. Залишиться роздрукувати і підписати. Ваші дані підставляються з «Моєї картки».</div></div>
+          ${window.DOC_GROUPS.map(g => `<div class="card"><h2>${esc(g[1])}</h2><div class="list">${T().filter(t => t.g === g[0]).map(t => `<button class="item" data-go="docs/${t.id}"><span class="badge-ico">${ico(g[2])}</span><span class="body"><b>${esc(t.n)}</b><span class="de">${esc(t.subj)}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>`).join('')}
           <button class="tile" data-go="docs/forms" style="flex-direction:row;align-items:center;min-height:0"><span class="badge-ico amber">${ico('notebook-pen')}</span><span style="flex:1"><b>Як заповнювати анкети</b><br><span>правила і словник: що означає кожна графа</span></span>${ico('chevron-right')}</button>
-          ${App.flowHtml ? App.flowHtml('letter') : ''}
-          ${window.DOC_GROUPS.map(g => `<div class="card"><h2>${esc(g[1])}</h2><div class="list">${T().filter(t => t.g === g[0]).map(t => `<button class="item" data-go="docs/${t.id}"><span class="badge-ico">${ico(g[2])}</span><span class="body"><b>${esc(t.n)}</b><span class="de">${esc(t.subj)}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>`).join('')}`;
+          ${App.flowHtml ? App.flowHtml('letter') : ''}`;
       }
       el.classList.add('stack');
     },
