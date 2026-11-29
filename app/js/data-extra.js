@@ -159,3 +159,14 @@ window.JOBS = { updated: '28 ноября 2026',
       <p class="muted small">К штрафу от 60 € добавляют сбор 28,50 €. Камера снимает и красный свет: от 90 € и 1 балл.</p>
       <div class="note warn"><div><b>Приложения и приборы, которые предупреждают о камерах, за рулём запрещены</b> (в том числе «Blitzer.de» и функция в навигаторе): штраф 75 € и 1 балл. Этот список читайте дома, а не в дороге. Пришло письмо со штрафом — смотрите ниже «Штрафы: пришло письмо».</div></div>` });
 })();
+/* Камеры скорости: у каждой улицы — кнопка «Карта» (открывает Google Maps). */
+(function () {
+  const b = window.AUTO && window.AUTO.sections.find(x => x.id === 'blitzer'); if (!b) return;
+  const map = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  ['Zurmaiener Straße', 'Martinsufer', 'Pacelliufer', 'Katharinenufer', 'St.-Barbara-Ufer', 'Luxemburger Straße', 'Ostallee', 'Südallee', 'Wasserweg'].forEach(n => {
+    b.html = b.html.replace('<b>' + n + '</b>', '<b>' + n + '</b> <a class="maplink" href="' + map(n + ', Trier') + '" target="_blank" rel="noopener">Карта</a>'); });
+  b.html = b.html.replace('<b>B51</b>', '<b>B51</b> <a class="maplink" href="' + map('B51 Bitburger Straße, Trier') + '" target="_blank" rel="noopener">Карта</a>');
+  ['Paulinstraße', 'Bergstraße', 'Speestraße', 'Berliner Allee'].forEach(n => {
+    b.html = b.html.replace(n, n + ' <a class="maplink" href="' + map(n + ', Trier') + '" target="_blank" rel="noopener">Карта</a>'); });
+})();
+

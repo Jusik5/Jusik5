@@ -159,3 +159,14 @@ window.JOBS = { updated: '28 листопада 2026',
       <p class="muted small">До штрафу від 60 € додають збір 28,50 €. Камера знімає і червоне світло: від 90 € і 1 бал.</p>
       <div class="note warn"><div><b>Застосунки та прилади, які попереджають про камери, за кермом заборонені</b> (зокрема «Blitzer.de» і функція в навігаторі): штраф 75 € і 1 бал. Цей список читайте вдома, а не в дорозі. Надійшов лист зі штрафом — дивіться нижче «Штрафи: надійшов лист».</div></div>` });
 })();
+/* Камеры скорости: у каждой улицы — кнопка «Карта» (открывает Google Maps). */
+(function () {
+  const b = window.AUTO && window.AUTO.sections.find(x => x.id === 'blitzer'); if (!b) return;
+  const map = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  ['Zurmaiener Straße', 'Martinsufer', 'Pacelliufer', 'Katharinenufer', 'St.-Barbara-Ufer', 'Luxemburger Straße', 'Ostallee', 'Südallee', 'Wasserweg'].forEach(n => {
+    b.html = b.html.replace('<b>' + n + '</b>', '<b>' + n + '</b> <a class="maplink" href="' + map(n + ', Trier') + '" target="_blank" rel="noopener">Карта</a>'); });
+  b.html = b.html.replace('<b>B51</b>', '<b>B51</b> <a class="maplink" href="' + map('B51 Bitburger Straße, Trier') + '" target="_blank" rel="noopener">Карта</a>');
+  ['Paulinstraße', 'Bergstraße', 'Speestraße', 'Berliner Allee'].forEach(n => {
+    b.html = b.html.replace(n, n + ' <a class="maplink" href="' + map(n + ', Trier') + '" target="_blank" rel="noopener">Карта</a>'); });
+})();
+
