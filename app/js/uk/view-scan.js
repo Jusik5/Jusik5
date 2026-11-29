@@ -47,15 +47,40 @@
   }
 
   /* ---------- разбор немецкого чека ---------- */
+  /* Раздел расхода определяется сам: сначала по названию магазина, затем по словам в строках чека. */
   const SHOPS = [
-    [/apotheke|pharma|sanit[aä]tshaus|optik|fielmann|apollo/i, 'health'],
-    [/aldi|lidl|rewe|edeka|penny|netto|kaufland|norma|globus|wasgau|nahkauf|tegut|b[aä]ckerei|metzgerei|supermarkt/i, 'food'],
-    [/\bdm\b|dm-drogerie|rossmann|m[uü]ller|drogerie|\bobi\b|bauhaus|hornbach|ikea|tedi|\baction\b|woolworth|poco|roller/i, 'home'],
-    [/c&a|c & a|h&m|\bkik\b|takko|deichmann|primark|ernsting|tk ?maxx|\bnkd\b|zeeman/i, 'clothes'],
-    [/\baral\b|\bshell\b|\besso\b|\bjet\b|tankstelle|\bswt\b|\bvrt\b|deutsche bahn|db fernverkehr|flixbus|parkhaus/i, 'transport'],
-    [/telekom|vodafone|\bo2\b|congstar|aldi ?talk/i, 'phone'],
-    [/kino|theater|museum|caf[eé]|restaurant|imbiss|pizzeria|mc ?donald|burger/i, 'leisure'],
+    [/apotheke|pharma|sanit[aä]tshaus|optik|optiker|fielmann|apollo|h[oö]rger[aä]te|amplifon|kind h[oö]r|zahnarzt|arztpraxis|physio|orthop[aä]die|krankenhaus|klinikum|docmorris|shop[- ]?apotheke/i, 'health'],
+    [/aldi|lidl|rewe|edeka|penny|netto|kaufland|norma|globus|wasgau|nahkauf|tegut|real,-|hit markt|mix markt|mixmarkt|b[aä]ckerei|b[aä]cker\b|metzgerei|fleischerei|konditorei|supermarkt|getr[aä]nke|wochenmarkt|bio ?markt|denn'?s|alnatura|tafel/i, 'food'],
+    [/\bdm\b|dm-drogerie|rossmann|m[uü]ller\b|drogerie|\bobi\b|bauhaus|hornbach|toom|globus baumarkt|hagebau|ikea|tedi|\baction\b|woolworth|poco|roller|m[oö]max|jysk|d[aä]nisches bettenlager|media ?markt|saturn|expert\b|euronics|thomas philipps|kodi\b|nanu-?nana|depot\b/i, 'home'],
+    [/c&a|c & a|h&m|h & m|\bkik\b|takko|deichmann|primark|ernsting|tk ?maxx|\bnkd\b|zeeman|galeria|karstadt|kaufhof|peek|new yorker|s\.?oliver|esprit|adler mode|schuh|reno\b|pimkie|tchibo/i, 'clothes'],
+    [/\baral\b|\bshell\b|\besso\b|\bjet\b|total ?energies|\bavia\b|\bagip\b|star tankstelle|tankstelle|\bswt\b.*(bus|verkehr|ticket)|stadtwerke trier verkehr|\bvrt\b|deutsche bahn|db fernverkehr|db vertrieb|flixbus|parkhaus|parkschein|taxi|fahrschein|cfl\b/i, 'transport'],
+    [/telekom|vodafone|\bo2\b|telef[oó]nica|congstar|aldi ?talk|lidl connect|1&1|freenet|klarmobil|lebara|lycamobile|ortel/i, 'phone'],
+    [/stadtwerke|\bswt\b|e\.?on\b|rwe\b|westenergie|vattenfall|enbw|eprimo|yello|strom|erdgas|heiz[oö]l|energie/i, 'energy'],
+    [/miete|vermieter|hausverwaltung|wohnungsbau|nebenkosten|\bgbt\b|wogebe|gewoge/i, 'rent'],
+    [/kino|theater|museum|caf[eé]|restaurant|gasthaus|gastst[aä]tte|imbiss|pizzeria|d[oö]ner|eiscafe|eisdiele|mc ?donald|burger king|subway|kfc\b|nordsee|schwimmbad|hallenbad|freibad|buchhandlung|thalia|hugendubel|bibliothek|blumen|friseur|fris[oö]r/i, 'leisure'],
+    [/geschenk|spielwaren|smyths|toys|juwelier|parf[uü]merie|douglas/i, 'gifts'],
   ];
+  const WORDS = {
+    food: /\b(brot|br[oö]tchen|milch|butter|k[aä]se|quark|joghurt|jogurt|eier|wurst|fleisch|h[aä]hnchen|schinken|salami|fisch|lachs|obst|gem[uü]se|[aä]pfel|banane\w*|tomate\w*|gurke\w*|kartoffel\w*|zwiebel\w*|m[oö]hren|karotten|salat|paprika|nudeln|reis|mehl|zucker|salz|[oö]l|kaffee|tee|saft|wasser|mineralw\w*|cola|bier|wein|schokolade|kekse|kuchen|m[uü]sli|honig|marmelade|sahne|tk[- ]|bio\b|pfand|leergut|tiefk\w*)\b/gi,
+    health: /\b(tabletten|tabl\b|kapseln|tropfen|salbe|creme\b|gel\b|rezept|zuzahlung|rezeptgeb\w*|arznei\w*|medikament\w*|ibuprofen|paracetamol|aspirin|nasenspray|pflaster|verband|vitamin\w*|brille|kontaktlinsen|h[oö]rger[aä]t|praxisgeb\w*|eigenanteil|blutdruck\w*|thermometer)\b/gi,
+    home: /\b(waschmittel|sp[uü]lmittel|reiniger|toilettenpapier|k[uü]chenrolle|m[uü]llbeutel|schwamm|batterien?|gl[uü]hbirne|lampe|shampoo|duschgel|seife|zahnpasta|zahnb[uü]rste|deo\w*|rasier\w*|taschent[uü]cher|windeln|kerze\w*|topf|pfanne|geschirr|handtuch|bettw[aä]sche|schrauben?|d[uü]bel|farbe|pinsel|kabel|stecker|werkzeug)\b/gi,
+    clothes: /\b(hose|jeans|hemd|bluse|pullover|pulli|jacke|mantel|kleid|rock|t-?shirt|shirt|socken|str[uü]mpfe|unterw[aä]sche|schuhe?|stiefel|sandalen|m[uü]tze|schal|handschuhe|g[uü]rtel|gr[oö](ss|ß)e [smlx0-9]+)\b/gi,
+    transport: /\b(fahrkarte|fahrschein|ticket|einzelfahr\w*|tageskarte|monatskarte|deutschlandticket|4er[- ]?karte|sparkarte|super e?\d*|diesel|benzin|kraftstoff|liter|zapfs[aä]ule|parken|parkgeb\w*|maut|vignette)\b/gi,
+    phone: /\b(guthaben|aufladung|prepaid|sim[- ]?karte|tarif|datenvolumen|mobilfunk|internet|dsl)\b/gi,
+    energy: /\b(strom|kwh|abschlag|z[aä]hlerstand|gasverbrauch|heizkosten|fernw[aä]rme)\b/gi,
+    rent: /\b(kaltmiete|warmmiete|miete|nebenkosten|kaution|betriebskosten)\b/gi,
+    leisure: /\b(eintritt|kinokarte|speisen|getr[aä]nke|bedienung|trinkgeld|tisch \d+|men[uü]|pizza|schnitzel|pommes|cappuccino|espresso|eis\b|buch|zeitung|zeitschrift|haarschnitt|blumenstrau\w*)\b/gi,
+    gifts: /\b(geschenk\w*|gutschein|spielzeug|puppe|parf[uü]m)\b/gi,
+  };
+  /** Раздел по тексту чека: магазин весит как пять слов, слова в строках — по одному. */
+  function guessCat(head, text) {
+    const score = {}, why = {};
+    for (const [re, cat] of SHOPS) { const m = head.match(re); if (m) { score[cat] = (score[cat] || 0) + 5; why[cat] = why[cat] || m[0]; } }
+    for (const [re, cat] of SHOPS) { if (score[cat]) continue; const m = text.match(re); if (m) { score[cat] = (score[cat] || 0) + 2; why[cat] = why[cat] || m[0]; } }
+    for (const cat in WORDS) { const m = text.match(WORDS[cat]); if (m) score[cat] = (score[cat] || 0) + Math.min(m.length, 8); }
+    const best = Object.keys(score).sort((a, b) => score[b] - score[a])[0];
+    return best ? { cat: best, shop: why[best] || '', sure: score[best] >= 3 } : { cat: 'other', shop: '', sure: false };
+  }
   const num = s => { const m = String(s).match(/(\d{1,4})\s?[.,]\s?(\d{2})(?!\d)/); return m ? parseFloat(m[1] + '.' + m[2]) : null; };
   App.parseReceipt = text => {
     const lines = text.split('\n').map(l => l.trim()).filter(Boolean), out = { amount: null, date: null, shop: '', cat: 'other' };
@@ -72,9 +97,8 @@
     if (dm) { const y = dm[3].length === 2 ? '20' + dm[3] : dm[3], d = new Date(+y, +dm[2] - 1, +dm[1]);
       if (d.getMonth() === +dm[2] - 1 && d <= new Date(Date.now() + 864e5) && +y >= 2020) out.date = `${y}-${String(dm[2]).padStart(2, '0')}-${String(dm[1]).padStart(2, '0')}`; }
     const head = lines.slice(0, 8).join(' ');
-    let hit = null; for (const [re, cat] of SHOPS) { const m = head.match(re); if (m) { hit = [m, cat]; break; } }
-    if (!hit) for (const [re, cat] of SHOPS) { const m = text.match(re); if (m) { hit = [m, cat]; break; } }
-    if (hit) { out.cat = hit[1]; out.shop = lines.find(l => l.includes(hit[0][0])) || hit[0][0]; out.shop = out.shop.replace(/[^\wäöüÄÖÜß&.\- ]/g, '').trim().slice(0, 28); }
+    const g = guessCat(head, text); out.cat = g.cat; out.sure = g.sure;
+    if (g.shop) { out.shop = lines.find(l => l.toLowerCase().includes(g.shop.toLowerCase())) || g.shop; out.shop = out.shop.replace(/[^\wäöüÄÖÜß&.\- ]/g, '').trim().slice(0, 28); }
     if (!out.shop && lines[0]) out.shop = lines[0].replace(/[^\wäöüÄÖÜß&.\- ]/g, '').trim().slice(0, 28);
     out.items = lines.filter(l => /[A-Za-zÄÖÜäöü]{3,}/.test(l) && amounts(l).length === 1 && !KEY.some(k => k.test(l)) && !SKIP.test(l)).slice(0, 40);
     return out;
@@ -91,7 +115,7 @@
     box.scrollIntoView({ block: 'nearest' });
     // даём экрану успеть показать сообщение: распознавание занимает процессор целиком
     setTimeout(async () => {
-      try { const r = await recognize(file); show(r); }
+      try { const r = await recognize(file); show(r); box.scrollIntoView({ block: 'start', behavior: 'instant' }); }
       catch (e) { box.innerHTML = `<div class="note warn">${ico('triangle-alert')}<div><b>Не вдалося прочитати чек.</b> Сфотографуйте ще раз: чек розправити, покласти на темний стіл, знімати згори при доброму світлі. Або впишіть суму вручну.<div style="margin-top:.6rem"><button class="btn sm" data-act="manual">${ico('pencil')}Вписати вручну</button></div></div></div>`; }
     }, 120);
   }
@@ -101,7 +125,9 @@
     box.innerHTML = `<div class="card"><h2>Перевірте і збережіть</h2>
         ${p.amount == null ? `<div class="note warn">${ico('triangle-alert')}<div>Суму знайти не вдалося — впишіть її самі з чека (рядок «Summe» або «Zu zahlen»).</div></div>` : `<p class="muted">Звірте суму з рядком «Summe» або «Zu zahlen» на чеку.</p>`}
         <label class="field"><span>Сума, €</span><input id="sc-amount" inputmode="decimal" value="${p.amount != null ? String(p.amount.toFixed(2)).replace('.', ',') : ''}" style="font-size:1.8rem;font-weight:800"></label>
-        <label class="field"><span>Категорія</span><select id="sc-cat">${cats.map(k => `<option value="${k}" ${k === p.cat ? 'selected' : ''}>${esc(C[k].n)} — ${esc(C[k].de)}</option>`).join('')}</select></label>
+        <div class="field"><span>Розділ: ${p.cat !== 'other' ? 'визначено за чеком' : 'оберіть самі'}</span></div>
+        <input type="hidden" id="sc-cat" value="${p.cat}">
+        <div class="catpick" id="sc-cats">${cats.map(k => `<button type="button" data-act="cat" data-v="${k}" class="${k === p.cat ? 'on' : ''}">${ico(C[k].ic)}${esc(C[k].n)}</button>`).join('')}</div>
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="field"><span>Дата</span><input id="sc-date" type="date" value="${p.date || Store.today()}"></label>
         <label class="field"><span>Магазин</span><input id="sc-note" value="${esc(p.shop)}"></label></div>
         <div class="row"><button class="btn" style="flex:1;min-height:3.6rem;font-size:1.1rem" data-act="save">${ico('check')}Зберегти витрату</button><button class="btn ghost" data-act="again">${ico('camera')}Інший чек</button></div></div>
@@ -123,6 +149,7 @@
       el.classList.add('stack');
     },
     actions: {
+      cat(b) { document.getElementById('sc-cat').value = b.dataset.v; document.querySelectorAll('#sc-cats button').forEach(x => x.classList.toggle('on', x === b)); },
       cam: () => pick(true), file: () => pick(false), again: () => { document.getElementById('scan-out').innerHTML = ''; pick(true); },
       manual: () => { App.go('money'); setTimeout(() => App.addTx && App.addTx({ type: 'exp' }), 300); },
       save() {
