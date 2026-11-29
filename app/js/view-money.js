@@ -14,6 +14,7 @@
       title: isNew ? 'Новая запись' : 'Изменить запись',
       values: Object.assign({ type: 'exp', cat: 'food', date: month === Store.ym(new Date()) ? Store.today() : month + '-01', amount: '', note: '' }, t),
       fields: [
+        ...(isNew ? [{ type: 'html', html: `<button type="button" class="btn soft block" style="min-height:3.4rem;margin-bottom:.9rem" data-scan>${ico('camera')}<span>Снять чек — сумма впишется сама</span></button>` }] : []),
         { k: 'type', type: 'seg', options: [['exp', 'Расход'], ['inc', 'Доход']] },
         { k: 'amount', label: 'Сумма', type: 'money', big: true, required: true, autofocus: true },
         { k: 'cat', label: 'Категория', type: 'cat', catType: v => v.type },
@@ -208,9 +209,9 @@
       el.innerHTML = `<div class="row" style="margin-bottom:.4rem"><div class="chips" style="flex:1;padding-bottom:.2rem">${TABS.map(t => `<button class="chip ${t[0] === tab ? 'on' : ''}" data-go="money/${t[0] || 'all'}">${ico(t[2])}${t[1]}</button>`).join('')}</div></div>
         ${['goals', 'shop'].includes(tab) ? '' : `<div class="month-nav" style="margin-bottom:1rem"><button class="btn ghost icon sm" data-act="prev" aria-label="Предыдущий месяц">${ico('chevron-left')}</button><b>${monthName(month)}</b><button class="btn ghost icon sm" data-act="next" aria-label="Следующий месяц">${ico('chevron-right')}</button></div>`}`;
       el.classList.add('stack');
-      if (tab === '' || tab === 'tx') el.insertAdjacentHTML('beforeend', `<button class="btn soft block" style="min-height:3.6rem;font-size:1.05rem" data-go="scan">${ico('camera')}Сфотографировать чек — сумма впишется сама</button>`);
+      // одинаковые две кнопки на каждой вкладке: записать вручную или по чеку
+      el.insertAdjacentHTML('beforeend', `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.7rem"><button class="btn" style="min-height:3.6rem" data-act="add-tx">${ico('plus')}Записать расход или доход</button><button class="btn soft" style="min-height:3.6rem" data-go="scan">${ico('camera')}Сфотографировать чек</button></div>`);
       views[tab](el);
-      if (tab === '' || tab === 'tx') el.insertAdjacentHTML('beforeend', `<button class="btn fab" data-act="add-tx">${ico('plus')}Добавить</button>`);
     },
     actions: {
       prev: () => shift(-1), next: () => shift(1),
@@ -254,4 +255,5 @@
       },
     },
   };
+  document.addEventListener('click', e => { if (!e.target.closest('[data-scan]')) return; e.preventDefault(); const ov = document.querySelector('.overlay:not(.out) [data-close]'); if (ov) ov.click(); App.go('scan'); });
 })();

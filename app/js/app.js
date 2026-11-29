@@ -85,10 +85,10 @@
     const inMore = !TABS.some(t => t[0] === root);
     const simple = Store.s.settings.simple !== false;
     const sec = sectionOf(route);
-    const side = simple ? [['home', 'Главная', 'house'], ...SECTIONS.map(s => ['cat/' + s[0], s[1], s[2]]), ['sos', 'Экстренная помощь', 'siren'], ['search', 'Поиск', 'search'], ['settings', 'Настройки', 'settings']] : NAV;
+    const side = [['home', 'Главная', 'house'], ...SECTIONS.map(s => ['cat/' + s[0], s[1], s[2]]), ['sos', 'Экстренная помощь', 'siren'], ['search', 'Поиск', 'search'], ['settings', 'Настройки', 'settings']];
     document.getElementById('side').innerHTML =
       `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помощник в Трире</span></div></div>` +
-      side.map((n, i) => `${!simple && (i === 5 || i === 17) ? '<div class="nav-sep"></div>' : ''}<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${(simple ? (n[0] === 'cat/' + sec && root !== 'sos') || n[0] === root : root === n[0]) ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
+      side.map(n => `<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${(n[0] === 'cat/' + sec && root !== 'sos') || n[0] === root ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
     document.getElementById('tabs').innerHTML =
       TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
   }
@@ -128,7 +128,7 @@
     const inner = name !== 'home';
     document.getElementById('top').innerHTML =
       (inner ? `<button class="btn soft back" data-back aria-label="Назад">${ico('arrow-left')}<span>Назад</span></button>` : '') +
-      `<h1 ${name === 'home' && Store.s.settings.simple !== false ? 'hidden' : ''}>${esc(title)}</h1><span id="top-extra" class="row"></span>` +
+      `<h1 ${name === 'home' ? 'hidden' : ''}>${esc(title)}</h1><span id="top-extra" class="row"></span>` +
       (inner ? `<button class="btn ghost home-btn" data-go="home" aria-label="На главную">${ico('house')}<span>Домой</span></button>` : '');
     document.title = title + ' — Опора';
     drawNav(route);

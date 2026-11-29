@@ -95,57 +95,36 @@
   App.views.home = {
     title: 'Главная',
     render(el) {
-      if (Store.s.settings.simple !== false) return simpleHome(el);
-      const now = new Date(), h = now.getHours(), name = (Store.s.profile.name || '').trim().split(/\s+/)[0];
-      const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
-      const m = Store.ym(now), s = App.monthSummary(m);
+      // Главная одна для обоих видов; в полном виде ниже добавляются деньги, встречи, платежи, фраза и совет дня.
+      simpleHome(el);
+      if (Store.s.settings.simple !== false) return;
+      const now = new Date(), m = Store.ym(now), s = App.monthSummary(m);
       const all = window.PHRASES.flatMap(c => c.list), ph = all[Math.floor(now / 864e5) % all.length];
       const tip = window.TIPS[Math.floor(now / 864e5) % window.TIPS.length];
       const pays = Store.recurringFor(m).filter(r => !r.paid && r.type !== 'inc').slice(0, 3), evs = upcoming().slice(0, 3);
-      const empty = !Store.s.tx.length && !Store.s.recurring.length;
-      const tiles = [
-        ['add', 'plus', 'Записать расход', 'или доход', ''],
-        ['sos', 'siren', 'Экстренная помощь', '112 · 110 · 116 117', 'red'],
-        ['dir', 'map-pin', 'Справочник', 'Трир, район, Люксембург', ''],
-        ['german', 'languages', 'Немецкий', 'фразы с озвучкой', 'amber'],
-        ['guides', 'file-text', 'Как поступить', 'пошаговые инструкции', ''],
-        ['docs', 'notebook-pen', 'Документы и письма', 'готовые шаблоны', 'amber'],
-        ['benefits', 'badge-euro', 'Пособия и льготы', 'суммы и права', 'green'],
-        ['p24', 'flag', '§ 24: статус и права', 'для беженцев из Украины', 'amber'],
-        ['kur', 'heart-pulse', 'Санатории', 'как получить путёвку', 'red'],
-        ['city', 'sparkles', 'Город и досуг', 'события, скидки, проезд', ''],
-        ['lux', 'globe', 'Люксембург', 'поездки, цены, адреса', 'green'],
-        ['telecom', 'wifi', 'Связь и интернет', 'операторы и тарифы', ''],
-        ['card', 'id-card', 'Моя карточка', 'данные для врачей', 'red'],
-      ];
-      el.innerHTML = `
-        <div class="hero"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2>
-          <p>${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))} · <span class="de">${now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</span></p>
-          ${empty ? `<p style="margin-top:.9rem">Начните с раздела «Финансы → Платежи»: внесите пенсию, пособие и аренду — и приложение покажет, сколько можно тратить в день.</p>
-          <div class="row" style="margin-top:.8rem;position:relative;z-index:1"><a class="btn accent" href="#money/pay">${ico('repeat')}Внести платежи</a><a class="btn" style="background:rgba(255,255,255,.18)" href="#card">${ico('id-card')}Заполнить карточку</a></div>` : `
-          <div class="hero-stats">
-            <div class="hero-stat"><small>Свободно до конца месяца</small><b data-count="${s.free}"></b></div>
-            ${s.daysLeft ? `<div class="hero-stat"><small>Можно тратить в день</small><b data-count="${s.perDay}"></b></div>` : ''}
-            <div class="hero-stat"><small>Потрачено в этом месяце</small><b data-count="${s.exp}"></b></div>
-          </div>`}
+      el.insertAdjacentHTML('beforeend', `
+        <div class="sec-title"><h2>Сегодня</h2></div>
+        <div class="kpis">
+          <div class="kpi"><small>Свободно до конца месяца</small><b class="num ${s.free < 0 ? 'neg' : 'pos'}">${eur(s.free)}</b></div>
+          ${s.daysLeft && s.free > 0 ? `<div class="kpi"><small>Можно тратить в день</small><b class="num">${eur(s.perDay)}</b></div>` : ''}
+          <div class="kpi"><small>Потрачено в этом месяце</small><b class="num">${eur(s.exp)}</b></div>
         </div>
-        <button class="search fake" data-go="search">${ico('search')}<span>Найти врача, письмо, слово</span></button>
-        ${remindBlock()}
-        <div class="grid g4 stagger">${tiles.map(t => `<button class="tile" ${t[0] === 'add' ? 'data-act="add"' : `data-go="${t[0]}"`}><span class="badge-ico ${t[4]}">${ico(t[1])}</span><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.8rem">
+          <button class="btn" style="min-height:3.8rem" data-act="add">${ico('plus')}Записать расход или доход</button>
+          <button class="btn soft" style="min-height:3.8rem" data-go="scan">${ico('camera')}Сфотографировать чек</button></div>
         <div class="grid g2">
           <div class="card"><div class="row"><h2 style="flex:1;margin:0">Ближайшие встречи</h2><a class="btn ghost sm" href="#events">Все</a></div>
             <div class="list">${evs.map(eventRow).join('') || `<div class="muted" style="padding:.8rem 0">Нет записей. Внесите приём у врача или в ведомстве, чтобы не забыть.</div>`}</div>
             <button class="btn soft sm" data-act="add-event" style="margin-top:.4rem">${ico('plus')}Добавить</button></div>
           <div class="card"><div class="row"><h2 style="flex:1;margin:0">Скоро платить</h2><a class="btn ghost sm" href="#money/pay">Все</a></div>
-            <div class="list">${pays.map(r => `<div class="item"><span class="badge-ico">${ico(Store.CATS[r.cat].ic)}</span><span class="body"><b>${esc(r.name)}</b><span>${r.day}-го числа</span></span><span class="amt num">${eur(r.amount)}</span></div>`).join('') || `<div class="muted" style="padding:.8rem 0">Все платежи месяца отмечены или ещё не внесены.</div>`}</div></div>
+            <div class="list">${pays.map(r => `<div class="item"><span class="badge-ico">${ico(Store.CATS[r.cat].ic)}</span><span class="body"><b>${esc(r.name)}</b><span>${r.day}-го числа</span></span><span class="amt num">${eur(r.amount)}</span></div>`).join('') || `<div class="muted" style="padding:.8rem 0">Регулярных платежей пока нет.</div>`}</div></div>
         </div>
         <div class="grid g2">
           <div class="card phrase-card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">ФРАЗА ДНЯ</div>
             <div class="row" style="flex-wrap:nowrap"><div style="flex:1" class="tap" data-say="${esc(ph[0])}"><div class="de">${esc(ph[0])}</div><div class="muted small">[${esc(ph[2])}]</div><div>${esc(ph[1])}</div></div>
             <button class="btn soft icon" data-say="${esc(ph[0])}" aria-label="Прослушать">${ico('volume-2')}</button></div></div>
           <div class="card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">СОВЕТ ДНЯ</div><div>${tip}</div></div>
-        </div>`;
-      el.classList.add('stack');
+        </div>`);
     },
     actions: Object.assign({ add: () => App.addTx(), 'rem-done': el => App.remindDone(el), 'hide-steps': () => { Store.s.settings.stepsHidden = true; Store.save(); App.refresh(); } }, evActions),
   };

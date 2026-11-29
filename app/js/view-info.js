@@ -116,7 +116,7 @@
         <div class="card"><h2>Язык · Мова</h2>
           <div class="seg" style="margin:0"><button data-act="lang" data-v="ru" class="${window.LANG === 'ru' ? 'on' : ''}">Русский</button><button data-act="lang" data-v="uk" class="${window.LANG === 'uk' ? 'on' : ''}">Українська</button></div></div>
         <div class="card"><h2>Вид</h2>
-          <label class="field"><span>Главная страница и меню</span></label>${seg('simple', [[true, 'Простой вид'], [false, 'Полный вид']])}
+          <label class="field"><span>Главная страница и меню</span></label>${seg('simple', [[true, 'Простой вид'], [false, 'Полный вид']])}<p class="muted small" style="margin-top:-.4rem">Разделы и кнопки одинаковые. В полном виде на главной дополнительно видны деньги, встречи и платежи, а в «Финансах» — план, регулярные платежи, цели и список покупок.</p>
           <label class="field" style="margin-top:1rem"><span>Размер шрифта</span></label>${seg('font', [[0, 'Обычный'], [1, 'Крупный'], [2, 'Очень крупный']])}
           <label class="field" style="margin-top:1rem"><span>Оформление</span></label>${seg('theme', [['light', 'Светлое'], ['dark', 'Тёмное']])}
           <label class="field" style="margin-top:1rem"><span>Анимация</span></label>${seg('motion', [[true, 'Включена'], [false, 'Выключена']])}</div>

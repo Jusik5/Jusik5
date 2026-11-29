@@ -53,6 +53,7 @@
     const v = Object.assign({}, values);
     const draw = f => {
       const val = v[f.k] == null ? '' : v[f.k];
+      if (f.type === 'html') return f.html;
       if (f.type === 'seg') return `<div class="seg" data-seg="${f.k}">${f.options.map(o => `<button type="button" data-v="${esc(o[0])}" class="${String(val) === String(o[0]) ? 'on' : ''}">${esc(o[1])}</button>`).join('')}</div>`;
       if (f.type === 'cat') return `<div class="field"><span>${esc(f.label)}</span></div><div class="catpick" data-cat="${f.k}"></div>`;
       let inp;
@@ -83,7 +84,7 @@
         });
         const submit = () => {
           for (const f of fields) {
-            if (f.type === 'seg' || f.type === 'cat') continue;
+            if (f.type === 'seg' || f.type === 'cat' || f.type === 'html') continue;
             const inp = el.querySelector(`[name="${f.k}"]`); let val = inp.value.trim();
             if (f.type === 'money') val = parseAmount(val);
             if (f.type === 'number') val = Number(val) || 0;
