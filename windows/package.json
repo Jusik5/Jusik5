@@ -1,9 +1,9 @@
 {
   "name": "opora",
   "productName": "Опора",
-  "version": "1.12.10",
+  "version": "1.12.11",
   "description": "Опора — бесплатный помощник пенсионера в Трире: финансы, справочник, экстренная помощь, немецкий язык",
-  "author": "Opora",
+  "author": "Nephrite Group LTD",
   "license": "MIT",
   "main": "main.js",
   "scripts": {
@@ -50,7 +50,8 @@
         "owner": "Jusik5",
         "repo": "Jusik5"
       }
-    ]
+    ],
+    "copyright": "© Nephrite Group LTD"
   },
   "dependencies": {
     "electron-updater": "6.3.9"

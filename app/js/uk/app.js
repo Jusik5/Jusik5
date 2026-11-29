@@ -90,7 +90,7 @@
     const side = [['home', 'Головна', 'house'], ...SECTIONS.map(s => ['cat/' + s[0], s[1], s[2]]), ['sos', 'Екстрена допомога', 'siren'], ['search', 'Пошук', 'search'], ['settings', 'Налаштування', 'settings']];
     document.getElementById('side').innerHTML =
       `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помічник у Трірі</span></div></div>` +
-      side.map(n => `<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${(n[0] === 'cat/' + sec && root !== 'sos') || n[0] === root ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('');
+      side.map(n => `<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${(n[0] === 'cat/' + sec && root !== 'sos') || n[0] === root ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('') + `<div class="nav-dev">Розробник: Nephrite Group LTD</div>`;
     document.getElementById('tabs').innerHTML =
       TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
   }
@@ -193,7 +193,7 @@
     render(el) {
       el.innerHTML = `<button class="search fake" data-go="search">${ico('search')}<span>Знайти лікаря, лист, слово</span></button>` +
         SECTIONS.map(s => `<div class="card"><div class="row" style="flex-wrap:nowrap;margin-bottom:.4rem"><span class="badge-ico ${s[3]}">${ico(s[2])}</span><h2 style="margin:0;flex:1">${s[1]}</h2></div><div class="list">${s[5].map(secRow).join('')}</div></div>`).join('') +
-        `<div class="card"><div class="list">${secRow(['settings', 'Налаштування', 'settings', 'мова, розмір літер, перенесення на інший пристрій'])}</div></div>`;
+        `<div class="card"><div class="list">${secRow(['settings', 'Налаштування', 'settings', 'мова, розмір літер, перенесення на інший пристрій'])}</div></div><p class="dev-line">Розробник застосунку: Nephrite Group LTD</p>`;
       el.classList.add('stack');
     },
   };

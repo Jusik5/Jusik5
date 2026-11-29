@@ -125,6 +125,7 @@
           <div class="row"><button class="btn" data-act="backup">${ico('download')}Сохранить копию</button><button class="btn ghost" data-act="restore">${ico('upload')}Восстановить из копии</button><button class="btn ghost" data-act="csv">${ico('file-text')}Финансы в Excel (CSV)</button></div>
           <div class="row" style="margin-top:1rem"><button class="btn danger-ghost" data-act="wipe">${ico('trash-2')}Удалить все мои данные</button></div></div>
         <div class="card"><h2>О приложении</h2><p><b>Опора</b> — бесплатный помощник для русскоязычных пенсионеров в Трире и окрестностях. Версия ${esc(window.APP_VERSION)}.</p>
+          <p><b>Разработчик приложения:</b> Nephrite Group LTD.</p>
           <div class="row" style="margin-bottom:.7rem"><button class="btn soft" data-act="upd">${ico('download')}Проверить обновление</button></div>${App.updateBanner ? App.updateBanner() : ''}
           <p class="muted small">Работает без интернета (интернет нужен только для карт и сайтов). Без рекламы, без регистрации, без сбора данных. Справочные сведения собраны из открытых официальных источников (${esc(window.DIRECTORY.updated)}) и могут устареть; приложение не заменяет консультацию врача, юриста или ведомства. Иконки: Lucide (ISC).</p></div>`;
       el.classList.add('stack');

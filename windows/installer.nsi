@@ -13,7 +13,7 @@ InstallDirRegKey HKCU "Software\Opora" "InstallDir"
 RequestExecutionLevel user          ; установка без прав администратора
 SetCompressor /SOLID lzma
 ManifestDPIAware true
-BrandingText "Опора — бесплатный помощник пенсионера"
+BrandingText "Опора — Nephrite Group LTD"
 
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
@@ -39,7 +39,8 @@ VIProductVersion "${VERSION}.0"
 VIAddVersionKey /LANG=${LANG_RUSSIAN} "ProductName" "Опора"
 VIAddVersionKey /LANG=${LANG_RUSSIAN} "FileDescription" "Установка программы «Опора»"
 VIAddVersionKey /LANG=${LANG_RUSSIAN} "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=${LANG_RUSSIAN} "LegalCopyright" "Бесплатно"
+VIAddVersionKey /LANG=${LANG_RUSSIAN} "CompanyName" "Nephrite Group LTD"
+VIAddVersionKey /LANG=${LANG_RUSSIAN} "LegalCopyright" "© Nephrite Group LTD. Бесплатно"
 
 Section "Опора"
   SetOutPath "$INSTDIR"
@@ -58,7 +59,7 @@ Section "Опора"
   WriteRegStr HKCU "Software\Opora" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "${APPNAME}"
   WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "${UNKEY}" "Publisher" "Opora"
+  WriteRegStr HKCU "${UNKEY}" "Publisher" "Nephrite Group LTD"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\icon.ico"
   WriteRegStr HKCU "${UNKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

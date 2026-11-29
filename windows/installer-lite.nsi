@@ -14,7 +14,7 @@ InstallDir "$LOCALAPPDATA\Programs\OporaLite"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 ManifestDPIAware true
-BrandingText "Опора — бесплатный помощник пенсионера"
+BrandingText "Опора — Nephrite Group LTD"
 
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
@@ -89,7 +89,7 @@ Section "Опора"
 
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "${APPNAME}"
   WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "${UNKEY}" "Publisher" "Opora"
+  WriteRegStr HKCU "${UNKEY}" "Publisher" "Nephrite Group LTD"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\icon.ico"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
