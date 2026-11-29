@@ -403,6 +403,7 @@ details.acc .in { padding: 0 0 1rem; animation: rise .35s var(--ease) both; }
 .verdict.warn { background: var(--accent-soft); }
 .spin { width: 3rem; height: 3rem; border-radius: 50%; border: .35rem solid var(--line); border-top-color: var(--primary); margin: .4rem auto 1rem; animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.brand-logo { width: 3rem; height: 3rem; flex: none; padding: .3rem; border-radius: 50%; background: #fff; border: 1px solid var(--line); object-fit: contain; }
 .rx-badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: .1rem .45rem; border-radius: .5rem; background: #f6e3bd; color: #7a4d06; vertical-align: middle; white-space: nowrap; }
 .rx-badge.free { background: #d6ecdf; color: #1b5a3a; }
 .sym { border-top: 2px solid var(--line); padding-top: .8rem; margin-top: .8rem; }

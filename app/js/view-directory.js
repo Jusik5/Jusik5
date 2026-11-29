@@ -7,7 +7,7 @@
   const photo = p => { const P = window.PLACE_IMG || {}, k = P[p.id] && P[p.id].use ? P[p.id].use : p.id, m = P[k];
     return m ? `<figure class="place-img"><img src="img/places/${k}.jpg" alt="" loading="lazy"><figcaption>Фото: ${esc(m.by)}, ${esc(m.lic)}</figcaption></figure>` : ''; };
   const placeCard = (p, c) => `<div class="card place">${photo(p)}
-    <div class="hd"><span class="badge-ico ${c.col || ''}">${ico(c.ic)}</span>
+    <div class="hd">${p.logo ? `<img class="brand-logo" src="img/brands/${p.logo}.svg" alt="">` : `<span class="badge-ico ${c.col || ''}">${ico(c.ic)}</span>`}
       <div style="flex:1;min-width:0"><h3>${esc(p.name)}</h3>${p.ru ? '<span class="pill green">говорят по-русски</span> ' : ''}${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ''}</div>
       <button class="fav ${Store.s.favs.includes(p.id) ? 'on' : ''}" data-act="fav" data-id="${p.id}" aria-label="В избранное">${ico('star')}</button></div>
     ${p.note ? `<div>${esc(p.note)}</div>` : ''}
@@ -17,7 +17,7 @@
       ${p.hours ? `<div>${ico('clock')}<span>${esc(p.hours)}</span></div>` : ''}
       ${p.rcp ? `<div><button class="btn sm" data-letter="wohn-such:${p.rcp}">${ico('notebook-pen')}Написать письмо этой фирме</button></div>` : ''}
     </div>
-    <div class="row">${UI.contactButtons(p)}</div></div>`;
+    <div class="row">${UI.contactButtons(p)}${p.pics && p.addr ? `<a class="btn ghost sm" href="${UI.mapHref(p.name + ', ' + p.addr)}" target="_blank" rel="noopener">${ico('image')}Фото и отзывы на карте</a>` : ''}</div></div>`;
 
   const allPlaces = () => D().cats.flatMap(c => c.items.map(p => [p, c]));
   const search = q => {

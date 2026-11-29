@@ -118,10 +118,10 @@ window.JOBS = { updated: '28 листопада 2026',
 /* Автосервисы Трира. Данные из открытых справочников, 29.11.2026. */
 (function () {
   const D = window.DIRECTORY.cats, i = D.findIndex(c => c.id === 'auto');
-  D.splice(i < 0 ? D.length : i + 1, 0, { id: 'sto', n: "Автосервіси (СТО)", sub: "ремонт, шини, офіційний сервіс VW", ic: 'wrench', col: 'amber',
+  D.splice(i < 0 ? D.length : i + 1, 0, { id: 'sto', n: "СТО: ремонт авто", sub: "ремонт, шини, офіційний сервіс VW", ic: 'wrench', col: 'amber',
     intro: "Перед ремонтом попросіть письмовий кошторис — «Kostenvoranschlag». Як не переплатити — у розділі <a href=\"#auto\">«Автомобілісту»</a>. Адреси й телефони взято з довідників 29.11.2026 — зателефонуйте перед поїздкою.",
     items: [
-      { id: 'vw-zentrum', name: 'Volkswagen Zentrum Trier', addr: 'Loebstraße 5, 54292 Trier', phone: '0651 2099-0', web: 'https://www.loehrgruppe.de/standorte/volkswagen-zentrum-trier', note: "Офіційний центр Volkswagen (група Löhr): ремонт, гарантія, оригінальні запчастини, техогляд. Дорожче за незалежні майстерні, але для гарантійних автомобілів і складної електроніки — надійніше.", kw: 'vw фольксваген volkswagen сто ремонт официальный дилер audi skoda seat' },
+      { id: 'vw-zentrum', logo: 'vw', name: 'Volkswagen Zentrum Trier', addr: 'Loebstraße 5, 54292 Trier', phone: '0651 2099-0', web: 'https://www.loehrgruppe.de/standorte/volkswagen-zentrum-trier', note: "Офіційний центр Volkswagen (група Löhr): ремонт, гарантія, оригінальні запчастини, техогляд. Дорожче за незалежні майстерні, але для гарантійних автомобілів і складної електроніки — надійніше.", kw: 'vw фольксваген volkswagen сто ремонт официальный дилер audi skoda seat' },
       { id: 'auto-hoefer', name: 'Auto Höfer — freie Meisterwerkstatt', addr: 'Karthäuserstraße 13, 54290 Trier', phone: '0651 48286', web: 'https://auto-hoefer.de/', hours: "Пн–Пт 8:00–12:00 і 13:00–17:30", note: "Незалежна майстерня для всіх марок: огляд, техогляд HU/AU, кондиціонер, шини.", kw: 'сто ремонт мастерская все марки техосмотр' },
       { id: 'buschmann', name: 'Autohilfe Buschmann', addr: 'Ottostraße 3, 54292 Trier', phone: '0651 17098-0', web: 'https://www.auto-buschmann.de/', hours: "Майстерня: Пн–Пт 8:00–17:00", note: "Сімейна фірма з 1947 року: ремонт усіх марок, гальма, шини, техогляд; евакуатор і допомога при поломці цілодобово.", kw: 'сто ремонт эвакуатор abschleppdienst поломка panne' },
       { id: 'lingnau', name: 'Autohaus Lingnau — Bosch AutoCrew', addr: 'Wisportstraße 2-4, 54295 Trier', phone: '0651 938050', web: 'https://www.autohaus-lingnau.de/', note: "Незалежна майстерня й автосалон, партнер Bosch AutoCrew: обслуговування різних марок.", kw: 'сто ремонт bosch мастерская' },
@@ -129,6 +129,7 @@ window.JOBS = { updated: '28 листопада 2026',
       { id: 'driver', name: 'Driver Reifen & Kfz-Technik', addr: 'Aachener Straße 24, 54294 Trier', note: "Шини й ремонт: сезонна заміна та зберігання коліс, гальма, олива.", kw: 'шины колёса reifen шиномонтаж' },
       { id: 'euromaster', name: 'Euromaster', addr: 'Loebstraße 8, 54292 Trier', note: "Шини й обслуговування; поруч із центром Volkswagen.", kw: 'шины колёса reifen шиномонтаж' },
     ] });
+  D.find(c => c.id === 'sto').items.forEach(p => { p.pics = true; });
   if (window.AUTO) {
     (window.AUTO.links = window.AUTO.links || []).push(['dir/sto', "Автосервіси: адреси", 'wrench', 'amber']);
     window.AUTO.sections.splice(Math.min(3, window.AUTO.sections.length), 0, { n: "Ремонт: де і як не переплатити", ic: 'wrench', html: `<ul>
