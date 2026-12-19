@@ -37,8 +37,10 @@
     const blob = await new Promise(r => c.toBlob(r, 'image/png'));
     return { bytes: new Uint8Array(await blob.arrayBuffer()), url: c.toDataURL('image/jpeg', .6) };
   }
-  async function recognize(file) {
+  /** psm — как читать страницу: 6 — одна колонка строк (чек), 4 — текст переменного размера в одну колонку (письмо). */
+  async function recognize(file, psm) {
     const img = await prepare(file), { M, api } = await load();
+    api.SetVariable('tessedit_pageseg_mode', String(psm || window.__PSM || 6));
     M.FS.writeFile('/input', img.bytes);
     if (api.SetImageFile(1, 0) === 1) throw new Error('image');
     api.Recognize(null);
@@ -160,4 +162,5 @@
     },
   };
   App.scanFile = run;   // для проверки
+  App.ocr = recognize;  // общий распознаватель: им же читаются письма
 })();

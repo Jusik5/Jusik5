@@ -5,7 +5,7 @@
   let gq = '';
 
   const phraseRow = p => `<div class="phrase"><div class="body tap" data-say="${esc(p[0])}" role="button" tabindex="0" title="Натисніть, щоб прослухати"><span class="de">${esc(p[0])}</span><span class="pr">[${esc(p[2])}]</span><span class="ru">${esc(p[1])}</span></div>
-    <button class="btn ghost icon sm" data-act="show" data-t="${esc(p[0])}" data-r="${esc(p[1])}" aria-label="Показати великими літерами">${ico('eye')}</button>
+    <button class="btn ghost icon" data-show="${esc(p[0])}" data-hint="${esc(p[1])}" aria-label="Показати співрозмовнику на весь екран">${ico('expand')}</button>
     <button class="btn soft icon" data-say="${esc(p[0])}" aria-label="Прослухати">${ico('volume-2')}</button></div>`;
   const findPhrases = q => { const w = q.toLowerCase(); return window.PHRASES.flatMap(c => c.list).filter(p => (p[0] + ' ' + p[1]).toLowerCase().includes(w)); };
 

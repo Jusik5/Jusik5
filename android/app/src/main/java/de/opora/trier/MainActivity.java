@@ -38,6 +38,8 @@ public class MainActivity extends Activity {
     private TextToSpeech tts;
     private boolean ttsReady;
     private String pendingContent;
+    /** Файл в виде байтов (PDF), ожидающий выбора папки. */
+    private byte[] pendingBytes;
     private ValueCallback<Uri[]> filePathCallback;
     /** Снимок чека, сделанный камерой: удаляется, как только приложение его прочитало. */
     private Uri cameraUri;
@@ -163,8 +165,22 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void saveFileBase64(String name, String mime, String base64) {
+            byte[] bytes;
+            try { bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT); } catch (Exception e) { return; }
+            startSave(name, mime, "", bytes);
+        }
+
+        @JavascriptInterface
         public void saveFile(String name, String mime, String content) {
+            startSave(name, mime, content, null);
+        }
+
+        /** Одно сохранение за раз: второе нажатие, пока открыт выбор папки, не должно подменить содержимое первого. */
+        private void startSave(String name, String mime, String content, byte[] bytes) {
+            if (pendingContent != null) return;
             pendingContent = content;
+            pendingBytes = bytes;
             Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
             i.addCategory(Intent.CATEGORY_OPENABLE);
             i.setType(mime);
@@ -173,6 +189,8 @@ public class MainActivity extends Activity {
                 try {
                     startActivityForResult(i, REQ_SAVE);
                 } catch (ActivityNotFoundException e) {
+                    pendingContent = null;
+                    pendingBytes = null;
                     Toast.makeText(MainActivity.this, "Не удалось открыть выбор папки", Toast.LENGTH_SHORT).show();
                 }
             });
@@ -192,15 +210,20 @@ public class MainActivity extends Activity {
                 filePathCallback = null;
             }
         } else if (request == REQ_SAVE) {
-            if (result == RESULT_OK && data != null && data.getData() != null && pendingContent != null) {
+            if (result == RESULT_OK && data != null && data.getData() != null && pendingContent == null) {
+                // приложение перезапускалось, пока был открыт выбор папки: содержимое потеряно — убираем пустой файл и говорим об этом
+                try { android.provider.DocumentsContract.deleteDocument(getContentResolver(), data.getData()); } catch (Exception ignored) { }
+                Toast.makeText(this, "Не удалось сохранить файл. Нажмите кнопку ещё раз.", Toast.LENGTH_LONG).show();
+            } else if (result == RESULT_OK && data != null && data.getData() != null && pendingContent != null) {
                 try (OutputStream out = getContentResolver().openOutputStream(data.getData())) {
-                    out.write(pendingContent.getBytes(StandardCharsets.UTF_8));
+                    out.write(pendingBytes != null ? pendingBytes : pendingContent.getBytes(StandardCharsets.UTF_8));
                     Toast.makeText(this, "Файл сохранён", Toast.LENGTH_SHORT).show();
                 } catch (Exception e) {
                     Toast.makeText(this, "Не удалось сохранить файл", Toast.LENGTH_SHORT).show();
                 }
             }
             pendingContent = null;
+            pendingBytes = null;
         }
     }
 

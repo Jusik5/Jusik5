@@ -8,10 +8,11 @@
 
   function values(t) {
     const d = docs(), v = Object.assign({}, d[t.id] || {});
-    const pre = App.docPreset; if (pre && pre.id === t.id && window.RECIPIENTS[pre.to]) { v.to = window.RECIPIENTS[pre.to]; v.mail = (window.RECIPIENT_MAIL || {})[pre.to] || ''; App.docPreset = null; }
+    const pre = App.docPreset; if (pre && pre.id === t.id && window.RECIPIENTS[pre.to]) { v.to = window.RECIPIENTS[pre.to]; v.mail = (window.RECIPIENT_MAIL || {})[pre.to] || ''; App.docPreset = null;
+      const st = d[t.id] = d[t.id] || {}; st.to = v.to; st.mail = v.mail; Store.save(); }
     if (v.to == null) v.to = window.RECIPIENTS[t.to];
     if (v.mail == null) v.mail = (window.RECIPIENT_MAIL || {})[t.to] || '';
-    if (v.az == null) v.az = (d._az || {})[t.to] || '';
+    if (!v.az) v.az = (d._az || {})[t.to] || '';
     for (const f of t.fields) if (v[f[0]] == null) v[f[0]] = '';
     return v;
   }
@@ -19,21 +20,79 @@
     return text.replace(/\{\{\?(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (m, k, inner) => (v[k] || '').trim() ? inner : '')
       .replace(/\{\{(\w+)\}\}/g, (m, k) => (v[k] || '').trim() || '…');
   }
-  function letter(t, v) {
+  /** Части письма по порядку: [немецкий текст, перевод-пояснение]. Перевод абзацев берётся из window.DOC_TR. */
+  function parts(t, v) {
     const p = Store.s.profile, all = Object.assign({ name: p.name, address: p.address, birth: p.birth, phone: p.phone, date: deDate() }, v);
     const sender = [p.name || '[Vorname Name]', ...(p.address || '[Straße Hausnummer, PLZ Ort]').split(/,\s*/), p.phone ? 'Tel.: ' + p.phone : ''].filter(Boolean).join('\n');
     const head = [p.birth ? 'Geburtsdatum: ' + p.birth : '', v.az ? 'Aktenzeichen: ' + v.az : ''].filter(Boolean).join('\n');
     const greet = t.greeting != null ? t.greeting : 'Sehr geehrte Damen und Herren,', close = t.closing != null ? t.closing : 'Mit freundlichen Grüßen';
-    return [sender, '', v.to.trim(), '', `Trier, ${deDate()}`, '', t.subj.toUpperCase() === t.subj ? t.subj : t.subj, head, '', greet, greet ? '' : null, fill(t.body, all), '', close, '', '', '_________________________', p.name || '(Unterschrift)']
-      .filter(x => x !== null && !(x === '' && false)).join('\n').replace(/\n{4,}/g, '\n\n\n');
+    const out = [[sender, 'Ваше ім’я, адреса і телефон'], [v.to.trim(), 'Кому лист'], [`Trier, ${deDate()}`, 'Місце і дата'], [t.subj, 'Тема листа: ' + t.n, 'subj']];
+    if (head) out.push([head, [p.birth ? 'Дата народження' : '', v.az ? 'Номер справи — за ним відомство знаходить ваші папери' : ''].filter(Boolean).join('\n')]);
+    if (greet) out.push([greet, /Damen und Herren/.test(greet) ? 'Шановні пані та панове,' : 'Звертання']);
+    // абзацы текста: помечаем номером, чтобы после вычёркивания необязательных кусков перевод остался при своём абзаце
+    const MARK = /\u0001(\d+)\u0002/, de = t.body.split(/\n\n+/), tr = (window.DOC_TR || {})[t.id] || [];
+    const join = arr => arr.map((x, i) => '\u0001' + i + '\u0002' + (x || '')).join('\n\n');
+    const cut = text => { const r = {}; fill(text, all).split(/(?=\u0001\d+\u0002)/).forEach(ch => { const m = ch.match(MARK); if (m) r[m[1]] = ch.replace(MARK, '').trim(); }); return r; };
+    const deP = cut(join(de)), trP = tr.length === de.length ? cut(join(tr)) : {};
+    de.forEach((x, i) => { if (deP[i]) out.push([deP[i], trP[i] || '']); });
+    if (close) out.push([close, /freundlichen Gr/.test(close) ? 'З повагою' : 'Заключні слова']);
+    out.push(['_________________________\n' + (p.name || '(Unterschrift)'), 'Тут підпишіть від руки']);
+    return out;
   }
+  function letter(t, v) {
+    const P = parts(t, v), n = P.length;
+    // расстановка пустых строк — как принято в немецком деловом письме
+    const headNext = i => P[i][2] === 'subj' && P[i + 1] && /^(Geburtsdatum|Aktenzeichen)/.test(P[i + 1][0]);
+    return P.map((x, i) => x[0] + (i === n - 1 ? '' : i === n - 2 ? '\n\n\n' : headNext(i) ? '\n' : P[i][2] === 'subj' ? '\n\n\n' : '\n\n')).join('').replace(/\n{4,}/g, '\n\n\n');
+  }
+  /** Письмо с переводом под каждой частью (перевод на печать не попадает). */
+  const letterTr = (t, v) => parts(t, v).map(x => `<div class="tr-block"><div class="tr-de">${esc(x[0])}</div>${x[1] ? `<div class="tr-ru no-print">${esc(x[1])}</div>` : ''}</div>`).join('');
 
-  const fieldHtml = (f, v) => {
-    const [k, label, ph, opts] = f, val = v[k] || '';
+  /* Готовые варианты для поля: человек выбирает на своём языке, в письмо подставляется немецкий текст. Данные: window.DOC_OPTS. */
+  const optsOf = (t, k) => { const o = ((window.DOC_OPTS || {})[t.id] || {})[k]; return o && o.o && o.o.length ? o : null; };
+  const joinList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1];
+  const SHOWN = 5;
+  /* В некоторых вариантах есть место для своих данных: [Datum], [Betrag]. Для каждого такого места — отдельное поле с подсказкой. */
+  const BR = { 'Datum': ['Дата', '05.01.2027'], 'Betrag': ['Сума в євро', '120,50'], 'Vorname Name': ['Ім’я та прізвище латиницею', 'Olena Petrenko'], 'Name': ['Ім’я або назва латиницею', 'Olena Petrenko'], 'Jahr': ['Рік', '2026'],
+    'Nummer': ['Номер', ''], 'Zahl': ['Число', '2'], 'Anschrift': ['Адреса німецькою', 'Saarstraße 10, 54290 Trier'], 'IBAN': ['Номер рахунку IBAN', 'DE00 0000 0000 0000 0000 00'], 'Ort': ['Місто або місце', 'Trier'], 'Stadtteil': ['Район міста', 'Trier-Nord'],
+    'Name, Anschrift': ['Ім’я та адреса', 'Olena Petrenko, Saarstraße 10, 54290 Trier'], 'Fachrichtung': ['Який лікар, німецькою', 'Kardiologe'], 'Land': ['Країна німецькою', 'Ukraine'], 'Titel der Anzeige': ['Заголовок оголошення', ''],
+    'Straße und Hausnummer': ['Вулиця і номер будинку', 'Saarstraße 10'], 'Internetseite': ['Сайт', 'www.…'], 'Uhrzeit': ['Час', '10:30'], 'was': ['Що саме, німецькою', ''], 'Monat': ['Місяць німецькою', 'Januar'],
+    'Aktenzeichen der Polizei': ['Номер справи в поліції', ''], 'Klassen': ['Категорії посвідчення водія', 'B'], 'Merkzeichen': ['Позначка в посвідченні особи з інвалідністю', 'G'] };
+  const brNames = de => (String(de).match(/\[[^\]]+\]/g) || []).map(x => x.slice(1, -1));
+  /** Немецкий текст поля из выбранных вариантов (по порядку списка) и дописанных данных. fills: { «немецкий текст варианта»: [значение1, значение2] }. */
+  const composeText = (O, idx, fills) => { const parts = idx.slice().sort((a, b) => a - b).map(i => { let n = 0; const f = fills[O.o[i][0]] || []; return O.o[i][0].replace(/\[[^\]]+\]/g, m => (f[n++] || '').trim() || m); });
+    return O.multi === 'list' ? joinList(parts) : parts.join(' '); };
+  /** Сохранённый выбор действителен, только если из него получается ровно тот текст, что записан в поле (иначе текст правили вручную или список вариантов изменился). */
+  const picksOf = (O, v, k) => { const saved = (v._pk || {})[k]; if (!Array.isArray(saved) || !saved.length) return null; const idx = saved.map(d => O.o.findIndex(o => o[0] === d)); if (idx.some(i => i < 0)) return null;
+    return composeText(O, idx, (v._br || {})[k] || {}) === (v[k] || '').trim() ? idx : null; };
+  const brHtml = (O, idx, fills, k) => { const rows = []; idx.slice().sort((a, b) => a - b).forEach(i => { const names = brNames(O.o[i][0]); if (!names.length) return; const f = fills[O.o[i][0]] || [];
+      if (idx.length > 1) rows.push(`<div class="br-for">${esc(O.o[i][1])}</div>`);
+      names.forEach((x, n) => { const m = BR[x] || ['Впишіть', ''], many = names.filter(y => y === x).length > 1, ord = names.slice(0, n + 1).filter(y => y === x).length;
+        rows.push(`<label class="field br"><span>${esc(m[0])}${many ? ' (' + ord + ')' : ''} <small>${esc(x)}</small></span><input data-br="${n}" data-bri="${i}" data-brk="${k}" value="${esc(f[n] || '')}" placeholder="${esc(m[1])}"></label>`); }); });
+    return rows.length ? `<div class="br-title">${ico('pencil')}Допишіть свої дані:</div>` + rows.join('') : ''; };
+  const fieldHtml = (f, v, t) => {
+    const [k, label, ph, opts] = f, val = v[k] || '', O = t && optsOf(t, k), hint = (((window.DOC_OPTS || {})[t ? t.id : ''] || {})[k] || {}).hint || '';
+    if (O) {
+      const saved = picksOf(O, v, k), fills = (v._br || {})[k] || {};
+      // без сохранённого выбора (старые записи): отмечаем вариант, только если поле в точности равно ему
+      const isOn = (d, i) => saved ? saved.includes(i) : val.trim() === d;
+      const card = (o, i) => `<button type="button" class="opt ${isOn(o[0], i) ? 'on' : ''}" data-act="opt" data-k="${k}" data-i="${i}"><span class="opt-mark">${ico('check')}</span><span class="opt-body"><b>${esc(o[1])}</b><small>${esc(o[0])}</small></span></button>`;
+      const first = O.o.slice(0, SHOWN), rest = O.o.slice(SHOWN), restOn = rest.some((o, i) => isOn(o[0], i + SHOWN));
+      const own = val.trim() && !saved && !O.o.some(o => o[0] === val.trim());
+      return `<div class="field choice" data-choice="${k}" data-multi="${O.multi || ''}"><span>${esc(label)}</span>
+        <div class="choice-hint">${ico(O.multi ? 'list-checks' : 'circle-dot')}<span>${esc(hint || (O.multi ? 'Можна обрати кілька.' : 'Оберіть один варіант.'))}</span></div>
+        <div class="opts">${first.map(card).join('')}</div>
+        ${rest.length ? `<details class="more-opts" ${restOn ? 'open' : ''}><summary>${ico('chevron-down')}Показати ще варіантів: ${rest.length}</summary><div class="opts">${rest.map((o, i) => card(o, i + SHOWN)).join('')}</div></details>` : ''}
+        <div class="br-box" data-brbox="${k}">${saved ? brHtml(O, saved, fills, k) : ''}</div>
+        <div class="choice-out ${val ? '' : 'empty'}"><span>У листі буде написано німецькою:</span><i data-out="${k}">${esc(val || '— поки нічого не обрано —')}</i></div>
+        <details class="own-text" ${own ? 'open' : ''}><summary>${ico('pencil')}Немає підхожого — написати самому німецькою</summary><textarea data-f="${k}" data-own placeholder="${esc(ph)}">${esc(val)}</textarea>
+          <p class="muted small">Пишіть латинськими літерами, німецькою. Якщо почати писати тут, обрані вище варіанти знімаються. Не знаєте, як написати, — оберіть варіант, найближчий до вашого випадку, і покажіть лист консультанту.</p></details></div>`;
+    }
     const long = (opts && opts.some(o => o.length > 40)) || ph.length > 40;
     return `<label class="field"><span>${esc(label)}</span>
       ${opts ? `<select data-preset="${k}"><option value="">— виберіть готовий варіант —</option>${opts.filter(Boolean).map(o => `<option>${esc(o)}</option>`).join('')}</select>` : ''}
-      ${long ? `<textarea data-f="${k}" placeholder="${esc(ph)}" style="${opts ? 'margin-top:.4rem' : ''}">${esc(val)}</textarea>` : `<input data-f="${k}" value="${esc(val)}" placeholder="${esc(ph)}" style="${opts ? 'margin-top:.4rem' : ''}">`}</label>`;
+      ${long ? `<textarea data-f="${k}" placeholder="${esc(ph)}" style="${opts ? 'margin-top:.4rem' : ''}">${esc(val)}</textarea>` : `<input data-f="${k}" value="${esc(val)}" placeholder="${esc(ph)}" style="${opts ? 'margin-top:.4rem' : ''}">`}
+      ${hint ? `<small class="field-hint">${esc(hint)}</small>` : ''}</label>`;
   };
 
   /** Подробное пояснение к письму простыми словами. */
@@ -56,9 +115,10 @@
             <label class="field"><span>Адреса</span><input data-p="address" value="${esc(p.address || '')}" placeholder="Saarstraße 10, 54290 Trier"></label>
             <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="field"><span>Дата народження</span><input data-p="birth" value="${esc(p.birth || '')}" placeholder="05.03.1950"></label>
             <label class="field"><span>Телефон</span><input data-p="phone" value="${esc(p.phone || '')}" placeholder="0151 …"></label></div>
-            <label class="field" style="margin:0"><span>Номер справи (Aktenzeichen) — з їхніх листів</span><input data-f="az" value="${esc(v.az)}" placeholder="якщо є"></label></div>
+            <label class="field" style="margin:0"><span>Номер справи (Aktenzeichen) — з їхніх листів</span><input data-f="az" value="${esc(v.az)}" placeholder="якщо є"></label>
+            <details class="acc" style="margin-top:.5rem"><summary>${ico('circle-help')}Де в листі шукати номер справи<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${window.PICS.az}<p class="muted small">Номер справи стоїть праворуч угорі в листі відомства. Поруч написано «Aktenzeichen», «Unser Zeichen», «Geschäftszeichen» або «BG-Nummer». Перепишіть його точно. Це малюнок-схема, не справжній лист.</p></div></details></div>
           <div class="card"><h2>2. Що написати</h2>
-            ${t.fields.map(f => fieldHtml(f, v)).join('') || '<p class="muted">У цьому листі нічого доповнювати не потрібно.</p>'}
+            ${t.fields.map(f => fieldHtml(f, v, t)).join('') || '<p class="muted">У цьому листі нічого доповнювати не потрібно.</p>'}
             <label class="field"><span>Кому: оберіть відомство або впишіть адресу нижче</span><select data-to>${[['', '— обрати готову адресу —']].concat(window.RECIPIENT_LIST || []).map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join('')}</select>
               <textarea data-f="to" rows="4" style="margin-top:.4rem">${esc(v.to)}</textarea></label>
             <label class="field" style="margin:0"><span>Електронна пошта отримувача (для надсилання e-mail)</span><input data-f="mail" type="email" value="${esc(v.mail)}" placeholder="name@beispiel.de"></label></div>
@@ -67,8 +127,14 @@
         </div>
         <div class="stack">
           <div class="row no-print"><h2 style="flex:1">3. Готовий лист</h2></div>
+          <button class="btn soft block no-print" data-act="tr" id="tr-btn" style="min-height:3.4rem">${ico('languages')}<span>Показати переклад під кожним абзацом</span></button>
           <pre class="letter" id="letter">${esc(letter(t, v))}</pre>
-          <div class="row no-print"><button class="btn" data-act="print">${ico('file-text')}Друк</button><button class="btn soft" data-act="copy">${ico('copy')}Копіювати</button><button class="btn ghost" data-act="save">${ico('download')}Зберегти</button></div>
+          <div class="letter tr-on no-print" id="letter-tr" hidden></div>
+          <div class="grid no-print" style="grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.6rem">
+            <button class="btn" style="min-height:3.6rem" data-act="pdf">${ico('file-down')}Завантажити PDF</button>
+            <button class="btn" style="min-height:3.6rem" data-act="print">${ico('file-text')}Друк</button>
+            <button class="btn soft" style="min-height:3.6rem" data-act="share">${ico('share-2')}Переслати близьким на перевірку</button>
+            <button class="btn ghost" style="min-height:3.6rem" data-act="copy">${ico('copy')}Копіювати текст</button></div>
           <div class="card no-print"><h3 style="margin-bottom:.6rem">Надіслати електронною поштою</h3>
             <div class="row"><button class="btn accent" data-act="mail">${ico('mail')}Поштова програма</button><button class="btn soft" data-act="gmail">${ico('mail')}Gmail</button></div>
             <p class="small muted" style="margin:.7rem 0 0">Відкриється новий лист із готовим текстом і темою — перевірте і натисніть «Надіслати». E-mail підходить для запитань, повідомлень і запису на прийом. <b>Заяви з терміном і Widerspruch</b> надсилайте на папері з підписом (або додайте до e-mail фото підписаного листа і все одно віднесіть оригінал).</p></div>
@@ -83,13 +149,42 @@
     const d = docs(), v = d[t.id] = d[t.id] || {};
     document.querySelectorAll('#view [data-f]').forEach(i => { v[i.dataset.f] = i.value; });
     document.querySelectorAll('#view [data-p]').forEach(i => { Store.s.profile[i.dataset.p] = i.value.trim(); });
-    (d._az = d._az || {})[t.to] = v.az; Store.save();
-    document.getElementById('letter').textContent = letter(t, values(t));
+    if ((v.az || '').trim()) (d._az = d._az || {})[t.to] = v.az.trim(); d._last = { id: t.id, at: Date.now() }; Store.save();
+    document.querySelectorAll('#view [data-out]').forEach(o => { const val = (v[o.dataset.out] || '').trim(); o.textContent = val || '— поки нічого не обрано —'; o.parentElement.classList.toggle('empty', !val); });
+    paint(t);
+  }
+
+  /** Собрать немецкий текст поля из отмеченных карточек и дописанных данных. redraw — перерисовать поля для дописывания. */
+  function compose(box, redraw) {
+    const t = current(), k = box.dataset.choice, O = optsOf(t, k), ta = box.querySelector(`[data-f="${k}"]`), brBox = box.querySelector('[data-brbox]');
+    const idx = [...box.querySelectorAll('.opt.on')].map(x => +x.dataset.i);
+    const d = docs(), v = d[t.id] = d[t.id] || {}, all = (v._br = v._br || {}), fills = (all[k] = all[k] || {});
+    brBox.querySelectorAll('[data-br]').forEach(i => { const de = O.o[+i.dataset.bri][0]; (fills[de] = fills[de] || [])[+i.dataset.br] = i.value.trim(); });
+    (v._pk = v._pk || {})[k] = idx.map(i => O.o[i][0]);
+    if (redraw) brBox.innerHTML = brHtml(O, idx, fills, k);
+    ta.value = composeText(O, idx, fills);
+    sync();
+  }
+
+  function paint(t) {
+    const v = values(t), box = document.getElementById('letter-tr');
+    document.getElementById('letter').textContent = letter(t, v);
+    if (box && !box.hidden) box.innerHTML = letterTr(t, v);
+  }
+  /** Письмо отправлено, распечатано или сохранено — больше не предлагать «продолжить». */
+  function done() { const d = docs(), t = current(); if (d._last && t && d._last.id === t.id) { delete d._last; Store.save(); } }
+  /** Русские буквы в немецком письме — частая ошибка: предупреждаем до печати и отправки. */
+  function cyr() {
+    const text = document.getElementById('letter').textContent, m = text.match(/[\u0400-\u04FF]+/g), br = text.match(/\[[^\]\n]{1,40}\]/);
+    if (m) UI.toast('У листі залишилися кириличні літери: «' + m[0].slice(0, 20) + '». Відомство їх не прочитає — замініть латинськими.', 'triangle-alert');
+    else if (br) UI.toast('У листі залишилося незаповнене місце: ' + br[0] + '. Впишіть туди свої дані.', 'triangle-alert');
+    else if (/…/.test(text)) UI.toast('У листі залишилися пропуски «…» — перевірте, чи все ви заповнили.', 'info');
+    return !!(m || br);
   }
 
   function sendMail(gmail) {
     const t = current(), v = values(t), e = encodeURIComponent;
-    const subject = t.subj + (v.az ? ' – Aktenzeichen ' + v.az : ''), body = document.getElementById('letter').textContent, to = (v.mail || '').trim();
+    const subject = t.subj + (v.az ? ' – Aktenzeichen ' + v.az : ''), body = document.getElementById('letter').textContent, mi = document.querySelector('#view [data-f="mail"]'), to = ((mi ? mi.value : v.mail) || '').trim();
     if (!to) UI.toast('Адресу отримувача не вказано — впишіть її в листі', 'info');
     UI.openUrl(gmail ? `https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${e(subject)}&body=${e(body)}` : `mailto:${e(to)}?subject=${e(subject)}&body=${e(body.replace(/\n/g, '\r\n'))}`);
   }
@@ -115,15 +210,45 @@
     onInput(e) {
       const to = e.target.closest('[data-to]');
       if (to && to.value) { document.querySelector('#view [data-f="to"]').value = window.RECIPIENTS[to.value]; const m = document.querySelector('#view [data-f="mail"]'); if (m) m.value = (window.RECIPIENT_MAIL || {})[to.value] || ''; sync(); return; }
+      const br = e.target.closest('[data-br]'); if (br) { compose(br.closest('[data-choice]'), false); return; }
+      const own = e.target.closest('textarea[data-own]');
+      if (own) { const box = own.closest('[data-choice]'), t = current(), v = docs()[t.id] = docs()[t.id] || {};
+        box.querySelectorAll('.opt.on').forEach(x => x.classList.remove('on')); box.querySelector('[data-brbox]').innerHTML = ''; (v._pk = v._pk || {})[box.dataset.choice] = []; }
+      if (e.target.matches && e.target.matches('[data-f="az"]') && !e.target.value.trim()) { const t = current(), d = docs(); if (d._az) delete d._az[t.to]; }
       const pre = e.target.closest('[data-preset]');
       if (pre) { const inp = document.querySelector(`#view [data-f="${pre.dataset.preset}"]`); if (pre.value) inp.value = pre.value; }
       if (e.target.closest('[data-f],[data-p],[data-preset]')) sync();
     },
     actions: {
-      mail: () => sendMail(false), gmail: () => sendMail(true),
-      print: () => UI.print(),
+      mail: () => { cyr(); sendMail(false); done(); }, gmail: () => { cyr(); sendMail(true); done(); },
+      print: () => { cyr(); done(); UI.print(); },
       copy: () => { UI.copy(document.getElementById('letter').textContent); },
-      save: () => { const t = current(); UI.saveFile(`${t.id}-${Store.today()}.txt`, 'text/plain', document.getElementById('letter').textContent); },
+      /** Нажали на готовый вариант. solo — вариант, который не сочетается ни с чем; x — группы, из которых можно выбрать только один. */
+      opt(b) {
+        const box = b.closest('[data-choice]'), O = optsOf(current(), b.dataset.k), i = +b.dataset.i, was = b.classList.contains('on'), all = [...box.querySelectorAll('.opt')], off = n => { const e = all.find(x => +x.dataset.i === n); if (e) e.classList.remove('on'); };
+        if (!O.multi) { all.forEach(x => x.classList.remove('on')); if (!was) b.classList.add('on'); }
+        else if (was) b.classList.remove('on');
+        else { const solo = O.solo || []; let dropped = 0; const drop = n => { const e = all.find(x => +x.dataset.i === n); if (e && e.classList.contains('on')) { e.classList.remove('on'); dropped++; } };
+          if (solo.includes(i)) all.forEach(x => drop(+x.dataset.i)); else solo.forEach(drop);
+          (O.x || []).forEach(g => { if (g.includes(i)) g.forEach(n => { if (n !== i) drop(n); }); });
+          b.classList.add('on'); if (dropped) UI.toast('Цей варіант не поєднується з позначеним раніше — попередній знято.', 'info'); }
+        compose(box, true);
+      },
+      tr() {
+        const t = current(), box = document.getElementById('letter-tr'), pre = document.getElementById('letter'), on = box.hidden;
+        box.hidden = !on; pre.classList.toggle('screen-hide', on); if (on) box.innerHTML = letterTr(t, values(t));
+        document.querySelector('#tr-btn span').textContent = on ? 'Сховати переклад' : 'Показати переклад під кожним абзацом';
+        if (on && !(window.DOC_TR || {})[t.id]) UI.toast('Для цього листа перекладу абзаців поки немає — показано лише пояснення до частин.', 'info');
+      },
+      pdf() {
+        cyr(); const t = current(), text = document.getElementById('letter').textContent, r = window.makePdf(text);
+        if (r.bad) UI.toast('У листі є літери, яких немає в німецькому шрифті (наприклад, кириличні): у PDF замість них стоїть «?». Замініть їх латинськими і завантажте ще раз.', 'triangle-alert');
+        UI.saveBytes(`${t.id}-${Store.today()}.pdf`, 'application/pdf', r.bytes); done();
+      },
+      share() {
+        cyr(); const t = current();
+        UI.shareText('Подивіться, будь ласка, чи правильно я заповнив(ла) лист «' + t.n + '»:\n\n' + document.getElementById('letter').textContent);
+      },
     },
   };
   /* кнопка «Написать письмо»: открывает шаблон с уже подставленным адресом получателя */

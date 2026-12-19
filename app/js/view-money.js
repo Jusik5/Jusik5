@@ -11,7 +11,7 @@
   function txForm(t) {
     const isNew = !t || !t.id;
     UI.form({
-      title: isNew ? 'Новая запись' : 'Изменить запись',
+      title: isNew ? 'Новая запись' : 'Изменить запись', draftKey: isNew && !(t && (t.amount || t.note)) ? 'tx' + (t && t.type ? '-' + t.type : '') : null,
       values: Object.assign({ type: 'exp', cat: 'food', date: month === Store.ym(new Date()) ? Store.today() : month + '-01', amount: '', note: '' }, t),
       fields: [
         ...(isNew ? [{ type: 'html', html: `<button type="button" class="btn soft block" style="min-height:3.4rem;margin-bottom:.9rem" data-scan>${ico('camera')}<span>Снять чек — сумма впишется сама</span></button>` }] : []),

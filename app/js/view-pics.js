@@ -7,7 +7,7 @@
       ['notebook-pen', '', 'teal', 'Выберите письмо и впишите свои данные', 'docs'], ['printer', '', 'blue', 'Распечатайте письмо', 'docs'], ['signature', '', 'amber', 'Подпишите от руки и поставьте дату'],
       ['files', '', 'violet', 'Сделайте копию для себя'], ['mailbox', 'send', 'green', 'Отнесите лично или отправьте заказным (Einschreiben)', 'dir/amt'], ['stamp', 'circle-check', 'red', 'Сохраните штамп на копии или квитанцию почты']] },
     brief: { n: 'Пришло письмо из ведомства', ic: 'file-text', go: 'guides', goLabel: 'Подробная инструкция', steps: [
-      ['mail', '', 'teal', 'Откройте письмо в тот же день'], ['calendar', 'triangle-alert', 'red', 'Найдите срок: «Frist», «bis zum …»', 'german/words'], ['bell', '', 'amber', 'Запишите срок во «Встречи и приёмы»', 'events'],
+      ['mail', '', 'teal', 'Откройте письмо в тот же день', 'brief'], ['calendar', 'triangle-alert', 'red', 'Найдите срок: «Frist», «bis zum …»', 'german/words'], ['bell', '', 'amber', 'Запишите срок во «Встречи и приёмы»', 'events'],
       ['languages', 'circle-help', 'blue', 'Не поняли — переведите или спросите в Caritas', 'dir/help'], ['pen-line', '', 'violet', 'Ответьте письменно до срока', 'docs'], ['files', '', 'green', 'Копию ответа и конверт сохраните']] },
     termin: { n: 'Как записаться к врачу', ic: 'calendar', go: 'guides/termin', goLabel: 'Фразы для звонка', steps: [
       ['phone', 'clock', 'teal', 'Позвоните утром, с 8 до 11 часов', 'dir/med'], ['message-circle', '', 'blue', 'Назовите фамилию и что беспокоит', 'guides/termin'], ['calendar', 'pencil', 'amber', 'Запишите день и время приёма', 'events'],

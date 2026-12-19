@@ -46,12 +46,30 @@
     });
   }
 
+  /** Показать немецкую фразу собеседнику: белый экран, очень крупный чёрный текст, кнопка звука. */
+  function showBig(de, hint) {
+    const root = document.getElementById('modal-root'), ov = document.createElement('div');
+    const n = de.length, size = n < 30 ? 3.2 : n < 60 ? 2.6 : n < 110 ? 2.1 : n < 180 ? 1.7 : 1.4;
+    ov.className = 'overlay bigshow';
+    ov.innerHTML = `<div class="bigshow-in"><div class="bigshow-text" style="font-size:${size}rem">${esc(de)}</div>
+      ${hint ? `<div class="bigshow-hint">${esc(hint)}</div>` : ''}
+      <div class="bigshow-bar"><button class="btn" data-say="${esc(de)}" style="min-height:3.6rem;font-size:1.15rem">${ico('volume-2')}Вимовити вголос</button><button class="btn ghost" data-close style="min-height:3.6rem;font-size:1.15rem">${ico('x')}Закрити</button></div></div>`;
+    const close = () => { document.removeEventListener('keydown', onKey); ov.remove(); };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    ov.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+    document.addEventListener('keydown', onKey); root.appendChild(ov);
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-show]'); if (b) { e.preventDefault(); e.stopPropagation(); showBig(b.dataset.show, b.dataset.hint || ''); } }, true);
+
   /**
    * Универсальная форма.
    * fields: [{k, label, type: text|number|money|date|time|select|textarea|seg|cat, options, required, placeholder, hint}]
    */
-  function form({ title, fields, values = {}, onSave, onDelete, saveLabel = 'Зберегти' }) {
-    const v = Object.assign({}, values);
+  function form({ title, fields, values = {}, onSave, onDelete, saveLabel = 'Зберегти', draftKey }) {
+    const drafts = () => (window.Store ? (Store.s.drafts = Store.s.drafts || {}) : {});
+    const saved = draftKey && drafts()[draftKey], fresh = saved && Date.now() - saved.at < 3 * 864e5;
+    const v = Object.assign({}, values, fresh ? saved.v : {});
+    const dropDraft = () => { if (draftKey && drafts()[draftKey]) { delete drafts()[draftKey]; Store.save(); } };
     const draw = f => {
       const val = v[f.k] == null ? '' : v[f.k];
       if (f.type === 'html') return f.html;
@@ -92,8 +110,18 @@
             if (f.required && !val) { inp.focus(); toast('Заповніть: ' + f.label, 'circle-alert'); return; }
             v[f.k] = val;
           }
-          close(); onSave(v);
+          dropDraft(); close(); onSave(v);
         };
+        if (fresh) toast('Відновлено те, що ви почали вводити', 'pencil');
+        // черновик хранит только то, что человек изменил сам: иначе в новую запись вернулась бы вчерашняя дата
+        const saveDraft = () => { const d = {}; fields.forEach(f => { if (!f.k) return; const i = el.querySelector(`[name="${f.k}"]`), cur = i ? i.value : v[f.k], init = values[f.k] == null ? '' : String(values[f.k]); if (String(cur == null ? '' : cur) !== init) d[f.k] = cur; });
+          if (Object.keys(d).length) drafts()[draftKey] = { at: Date.now(), v: d }; else delete drafts()[draftKey]; Store.save(); };
+        if (draftKey) {
+          el.querySelector('form').addEventListener('input', saveDraft);
+          el.querySelectorAll('[data-seg] button, [data-cat]').forEach(x => x.addEventListener('click', () => setTimeout(() => { if (drafts()[draftKey]) saveDraft(); }, 0)));
+          el.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', dropDraft));
+        }
+        fields.forEach(f => { if (!f.onPick) return; const i = el.querySelector(`[name="${f.k}"]`); if (i) i.addEventListener('change', () => { const set = f.onPick(i.value, k => { const t = el.querySelector(`[name="${k}"]`); return t ? t.value : v[k]; }) || {}; Object.keys(set).forEach(k => { const t = el.querySelector(`[name="${k}"]`); if (t) { t.value = set[k]; t.dispatchEvent(new Event('input', { bubbles: true })); } }); }); });
         el.querySelector('[data-save]').onclick = submit;
         el.querySelector('form').onsubmit = e => { e.preventDefault(); submit(); };
         const del = el.querySelector('[data-del]');
@@ -148,6 +176,18 @@
     a.download = name; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
+  /** Сохранить файл из байтов (PDF). На Android — через выбор папки, на компьютере — обычная загрузка. */
+  function saveBytes(name, mime, bytes) {
+    if (isAndroid() && window.AndroidBridge.saveFileBase64) { let b = ''; for (let i = 0; i < bytes.length; i += 0x8000) b += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); window.AndroidBridge.saveFileBase64(name, mime, btoa(b)); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  /** Переслать текст близкому: на телефоне — список программ (WhatsApp, Telegram, Viber), на компьютере — в буфер обмена. */
+  function shareText(text) {
+    if (isAndroid() && window.AndroidBridge.shareText) { window.AndroidBridge.shareText(text); return; }
+    if (navigator.share) { navigator.share({ text }).catch(() => { }); return; }
+    copy(text); setTimeout(() => toast('Текст скопійовано. Відкрийте WhatsApp або Telegram і вставте його в повідомлення.', 'copy'), 50);
+  }
   function pickFile(accept, cb) {
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept;
     inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => cb(String(r.result)); r.readAsText(f); };
@@ -199,7 +239,7 @@
     return h;
   }
 
-  window.UI = { cap, esc, ico, eur, eur0, parseAmount, fmtDate, monthName, telHref, mapHref, isAndroid, toast, modal, confirmBox, form, speak, openUrl, print, saveFile, pickFile, copy, animateCounts, contactButtons };
+  window.UI = { cap, esc, ico, eur, eur0, parseAmount, fmtDate, monthName, telHref, mapHref, isAndroid, toast, modal, confirmBox, form, speak, openUrl, print, saveFile, saveBytes, shareText, showBig, pickFile, copy, animateCounts, contactButtons };
 })();
 
 window.App = { views: {} };

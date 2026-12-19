@@ -10,12 +10,25 @@
       <span class="body"><b>${esc(e.title)}</b><span>${fmtDate(e.date, { weekday: 'short', day: 'numeric', month: 'long' })}${e.time ? ', ' + esc(e.time) : ''}${e.place ? ' · ' + esc(e.place) : ''}</span></span>
       ${d === 0 ? '<span class="pill red">сьогодні</span>' : d === 1 ? '<span class="pill amber">завтра</span>' : d > 1 && d < 8 ? `<span class="pill">через ${d} дн.</span>` : ''}</button>`;
   };
+  /* Готовые списки «что взять с собой»: по-русски и как это называется по-немецки. */
+  const BRING = [
+    ['', '— оберіть, куди йдете —', ''],
+    ['arzt', 'До лікаря', 'Картка каси або талон Sozialamt — Gesundheitskarte / Behandlungsschein\nНаправлення, якщо є — Überweisung\nСписок ліків із дозами — Medikamentenplan\nСтарі виписки та знімки — Arztbriefe, Befunde\nОкуляри, слуховий апарат\nЗаписка із запитаннями до лікаря'],
+    ['klinik', 'До лікарні', 'Направлення до лікарні — Einweisung\nКартка каси або талон — Gesundheitskarte / Behandlungsschein\nПаспорт або картка § 24 — Ausweis\nСписок ліків і самі ліки на 2 дні — Medikamentenplan\nВиписки, результати аналізів — Befunde\nКапці, халат, зарядка для телефону\nТелефон близької людини'],
+    ['soz', 'До Sozialamt', 'Паспорт або картка § 24 — Ausweis, Aufenthaltstitel\nЛист-запрошення — Einladung\nОстаннє рішення про допомогу — Bescheid\nВиписки з рахунку за 3 місяці — Kontoauszüge\nДоговір оренди та рахунок за комунальні — Mietvertrag, Nebenkostenabrechnung\nДовідка про пенсію — Rentenbescheid'],
+    ['abh', 'До Ausländerbehörde', 'Паспорт — Reisepass\nКартка § 24 або довідка — Aufenthaltstitel, Fiktionsbescheinigung\nБіометричне фото — biometrisches Passfoto\nДовідка про реєстрацію — Meldebescheinigung\nРішення про допомогу — Bescheid\nЛист-запрошення — Einladung\nГроші або картка для збору'],
+    ['kasse', 'До Krankenkasse', 'Картка каси — Gesundheitskarte\nПаспорт або картка § 24 — Ausweis\nРішення про допомогу — Bescheid (для звільнення від доплат)\nЧеки з аптеки та від лікарів — Quittungen\nФото для нової картки — Lichtbild'],
+    ['bank', 'До банку або на пошту', 'Паспорт або картка § 24 — Ausweis\nБанківська картка — Bankkarte\nДовідка про реєстрацію — Meldebescheinigung\nЛист, через який ідете — Schreiben'],
+    ['wohn', 'Оглядати квартиру', 'Паспорт або картка § 24 — Ausweis\nРішення про допомогу — Bescheid\nДовідка, що немає боргів за оренду — Mietschuldenfreiheitsbescheinigung\nБланк для власника: ціни для Sozialamt — Mietangebot\nТелефон, щоб сфотографувати квартиру'],
+  ];
   const eventForm = e => UI.form({
-    title: e ? 'Змінити запис' : 'Нова зустріч (Termin)', values: e || { date: Store.today() },
+    title: e ? 'Змінити запис' : 'Нова зустріч (Termin)', values: e || { date: Store.today() }, draftKey: e ? null : 'event',
     fields: [
       { k: 'title', label: 'Що', required: true, autofocus: true, placeholder: 'наприклад: Hausarzt, Sozialamt' },
       { k: 'date', label: 'Дата', type: 'date', required: true }, { k: 'time', label: 'Час', type: 'time' },
       { k: 'place', label: 'Де', placeholder: 'адреса або кабінет' },
+      { k: 'kind', label: 'Готовий список «що взяти з собою»', type: 'select', options: BRING.map(b => [b[0], b[1]]), onPick: (k, cur) => { const b = BRING.find(x => x[0] === k); if (!b || !b[2]) return {}; const old = (cur('note') || '').trim();
+        return { note: !old || BRING.some(x => x[2] === old) ? b[2] : old.includes(b[2]) ? old : old + '\n' + b[2] }; } },
       { k: 'note', label: 'Що взяти з собою', type: 'textarea', placeholder: 'паспорт, Versichertenkarte, лист…' },
     ],
     onSave(v) { Store.upsert('events', v); App.refresh(); },
@@ -62,20 +75,31 @@
       <button class="btn soft sm block" data-go="remind" style="margin-top:.5rem">Усі нагадування</button></div>`;
   }
 
+  /** Письмо начато, но не распечатано и не отправлено — предложить продолжить (две недели). */
+  function draftBlock() {
+    const d = Store.s.docs || {}, l = d._last, t = l && (window.TEMPLATES || []).find(x => x.id === l.id);
+    if (!t || Date.now() - l.at > 14 * 864e5) return '';
+    return `<div class="card" style="border-color:var(--accent)"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="badge-ico amber">${ico('notebook-pen')}</span>
+      <div style="flex:1;min-width:0"><b>Ви почали лист і не закінчили</b><div class="muted">${esc(t.n)}</div></div></div>
+      <div class="row" style="margin-top:.7rem"><button class="btn" data-go="docs/${t.id}">${ico('pencil')}Продовжити лист</button><button class="btn ghost" data-act="drop-draft">Прибрати</button></div></div>`;
+  }
+
   /** Простой вид главной: только самое нужное, крупно. */
   function simpleHome(el) {
     const now = new Date(), h = now.getHours(), p = Store.s.profile, name = (p.name || '').trim().split(/\s+/)[0];
     const hello = h < 5 ? 'Доброї ночі' : h < 12 ? 'Доброго ранку' : h < 18 ? 'Добрий день' : 'Добрий вечір';
     const s = App.monthSummary(Store.ym(now)), hasMoney = Store.s.tx.length || Store.s.recurring.length;
     const often = [
+      ['brief', 'scan-text', 'red', 'Надійшов лист'],
       ['docs', 'notebook-pen', 'amber', 'Написати лист'],
       ['scan', 'camera', '', 'Чек: записати покупку'],
       ['guides/termin', 'calendar', 'green', 'Запис до лікаря'],
       ['pharm', 'pill', 'red', 'Що турбує?'],
+      ['events', 'calendar', '', 'Мої зустрічі'],
     ];
     el.innerHTML = `
       <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
-        <button class="btn ghost icon" data-go="settings" aria-label="Налаштування">${ico('settings')}</button></div>
+        <button class="btn ghost font-btn" data-fontbtn aria-label="Розмір літер">A+</button><button class="btn ghost icon" data-go="settings" aria-label="Налаштування">${ico('settings')}</button></div>
       <div class="quick">
         <a class="quick-btn sos" href="#sos"><span class="pulse">${ico('siren')}</span><b>Екстрена допомога</b><span>112 · 110 · лікар</span></a>
         ${p.contactPhone ? `<a class="quick-btn call" href="${UI.telHref(p.contactPhone)}"><span class="pulse">${ico('phone')}</span><b>Зателефонувати</b><span>${esc(p.contactName || p.contactPhone)}</span></a>`
@@ -83,6 +107,7 @@
       </div>
       ${App.updateBanner ? App.updateBanner() : ''}
       <button class="search fake" data-go="search">${ico('search')}<span>Знайти лікаря, лист, слово</span></button>
+      ${draftBlock()}
       ${firstSteps()}
       ${todoBlock()}
       <div class="sec-title"><h2>Розділи</h2></div>
@@ -128,7 +153,7 @@
           <div class="card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">ПОРАДА ДНЯ</div><div>${tip}</div></div>
         </div>`);
     },
-    actions: Object.assign({ add: () => App.addTx(), 'rem-done': el => App.remindDone(el), 'hide-steps': () => { Store.s.settings.stepsHidden = true; Store.save(); App.refresh(); } }, evActions),
+    actions: Object.assign({ 'drop-draft': () => { if (Store.s.docs) { delete Store.s.docs._last; Store.save(); } App.refresh(); }, add: () => App.addTx(), 'rem-done': el => App.remindDone(el), 'hide-steps': () => { Store.s.settings.stepsHidden = true; Store.save(); App.refresh(); } }, evActions),
   };
 
   App.views.events = {

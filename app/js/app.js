@@ -37,6 +37,7 @@
       ['kur', 'Санатории', 'heart-pulse', 'какие бывают и как попасть'],
       ['sos', 'Экстренная помощь', 'siren', '112, дежурный врач, что говорить']]],
     ['papers', 'Письма и ведомства', 'notebook-pen', 'amber', 'готовые письма, сроки, права', [
+      ['brief', 'Пришло письмо — понять', 'scan-text', 'сфотографировать: от кого, срочно ли, до какого числа'],
       ['docs', 'Написать письмо', 'notebook-pen', 'готовые письма на немецком — вписать данные и отправить'],
       ['remind', 'Напоминания о сроках', 'bell', 'какое письмо и когда подать'],
       ['guides', 'Что делать, если…', 'file-text', 'простые инструкции'],
@@ -80,6 +81,8 @@
     h.dataset.font = s.font; h.dataset.theme = s.theme; h.dataset.motion = s.motion ? 'on' : 'off';
   }
   App.applySettings = applySettings;
+  /** Кнопка «A+»: обычные → крупные → очень крупные буквы и снова по кругу. */
+  App.nextFont = () => { const s = Store.s.settings; s.font = ((Number(s.font) || 0) + 1) % 3; Store.save(); applySettings(); UI.toast(['Буквы: обычные', 'Буквы: крупные', 'Буквы: очень крупные'][s.font], 'check'); if (current === App.views.settings) App.refresh(); };
 
   function drawNav(route) {
     const root = route.split('/')[0];
@@ -130,7 +133,7 @@
     document.getElementById('top').innerHTML =
       (inner ? `<button class="btn soft back" data-back aria-label="Назад">${ico('arrow-left')}<span>Назад</span></button>` : '') +
       `<h1 ${name === 'home' ? 'hidden' : ''}>${esc(title)}</h1><span id="top-extra" class="row"></span>` +
-      (inner ? `<button class="btn ghost home-btn" data-go="home" aria-label="На главную">${ico('house')}<span>Домой</span></button>` : '');
+      (inner ? `<button class="btn ghost font-btn" data-fontbtn aria-label="Размер букв">A+</button><button class="btn ghost home-btn" data-go="home" aria-label="На главную">${ico('house')}<span>Домой</span></button>` : '');
     document.title = title + ' — Опора';
     drawNav(route);
     el.innerHTML = '<div class="wrap enter"></div>';
@@ -150,6 +153,7 @@
 
   document.addEventListener('click', e => {
     if (e.target.closest('[data-back]')) { e.preventDefault(); App.back(); return; }
+    if (e.target.closest('[data-fontbtn]')) { e.preventDefault(); App.nextFont(); return; }
     const go = e.target.closest('[data-go]');
     if (go) { e.preventDefault();
       const same = go.classList.contains('flow-in') && go.dataset.go === (decodeURIComponent(location.hash.slice(1)) || 'home');
@@ -172,7 +176,7 @@
     if ((e.key === 'Escape' && !typing) || (e.altKey && e.key === 'ArrowLeft') || e.key === 'BrowserBack') { if (App.back()) e.preventDefault(); }
     else if (e.altKey && e.key === 'Home') { e.preventDefault(); App.go('home'); }
   });
-  document.addEventListener('mouseup', e => { if (e.button === 3) { e.preventDefault(); App.back(); } });
+  document.addEventListener('mouseup', e => { if (e.button === 3) { e.preventDefault(); window.__back(); } });
 
   /* Экран одного большого раздела: крупные строки с пояснением. */
   const secRow = i => `<button class="item big ${i[0] === 'sos' ? 'sos' : ''}" data-go="${i[0]}"><span class="badge-ico ${i[0] === 'sos' ? 'red' : ''}">${ico(i[2])}</span><span class="body"><b>${i[1]}</b><span>${i[3]}</span></span>${ico('chevron-right')}</button>`;
@@ -208,9 +212,10 @@
   });
 
   /** Вызывается из Android при нажатии «Назад». Возвращает 'exit', если пора закрыть приложение. */
+  /** Системная кнопка «Назад» (Android, мышь): сначала закрыть верхнее окно — так же, как нажатие мимо окна, чтобы начатая запись не пропала. */
   window.__back = () => {
-    const ov = document.querySelector('.overlay:not(.out) [data-close]');
-    if (ov) { ov.click(); return 'done'; }
+    const all = document.querySelectorAll('.overlay:not(.out)'), ov = all[all.length - 1];
+    if (ov) { if (ov.classList.contains('bigshow')) ov.querySelector('[data-close]').click(); else ov.click(); return 'done'; }
     return App.back() ? 'done' : 'exit';
   };
 

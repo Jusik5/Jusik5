@@ -9,12 +9,25 @@
       <span class="body"><b>${esc(e.title)}</b><span>${fmtDate(e.date, { weekday: 'short', day: 'numeric', month: 'long' })}${e.time ? ', ' + esc(e.time) : ''}${e.place ? ' · ' + esc(e.place) : ''}</span></span>
       ${d === 0 ? '<span class="pill red">сегодня</span>' : d === 1 ? '<span class="pill amber">завтра</span>' : d > 1 && d < 8 ? `<span class="pill">через ${d} дн.</span>` : ''}</button>`;
   };
+  /* Готовые списки «что взять с собой»: по-русски и как это называется по-немецки. */
+  const BRING = [
+    ['', '— выберите, куда идёте —', ''],
+    ['arzt', 'К врачу', 'Карта кассы или талон Sozialamt — Gesundheitskarte / Behandlungsschein\nНаправление, если есть — Überweisung\nСписок лекарств с дозами — Medikamentenplan\nСтарые выписки и снимки — Arztbriefe, Befunde\nОчки, слуховой аппарат\nЗаписка с вопросами к врачу'],
+    ['klinik', 'В больницу', 'Направление в больницу — Einweisung\nКарта кассы или талон — Gesundheitskarte / Behandlungsschein\nПаспорт или карточка § 24 — Ausweis\nСписок лекарств и сами лекарства на 2 дня — Medikamentenplan\nВыписки, результаты анализов — Befunde\nТапочки, халат, зарядка для телефона\nТелефон близкого человека'],
+    ['soz', 'В Sozialamt', 'Паспорт или карточка § 24 — Ausweis, Aufenthaltstitel\nПисьмо-приглашение — Einladung\nПоследнее решение о пособии — Bescheid\nВыписки со счёта за 3 месяца — Kontoauszüge\nДоговор аренды и счёт за коммунальные — Mietvertrag, Nebenkostenabrechnung\nСправка о пенсии — Rentenbescheid'],
+    ['abh', 'В Ausländerbehörde', 'Паспорт — Reisepass\nКарточка § 24 или справка — Aufenthaltstitel, Fiktionsbescheinigung\nБиометрическое фото — biometrisches Passfoto\nСправка о регистрации — Meldebescheinigung\nРешение о пособии — Bescheid\nПисьмо-приглашение — Einladung\nДеньги или карта для сбора'],
+    ['kasse', 'В Krankenkasse', 'Карта кассы — Gesundheitskarte\nПаспорт или карточка § 24 — Ausweis\nРешение о пособии — Bescheid (для освобождения от доплат)\nЧеки из аптеки и от врачей — Quittungen\nФото для новой карты — Lichtbild'],
+    ['bank', 'В банк или на почту', 'Паспорт или карточка § 24 — Ausweis\nБанковская карта — Bankkarte\nСправка о регистрации — Meldebescheinigung\nПисьмо, из-за которого идёте — Schreiben'],
+    ['wohn', 'Смотреть квартиру', 'Паспорт или карточка § 24 — Ausweis\nРешение о пособии — Bescheid\nСправка, что нет долгов по аренде — Mietschuldenfreiheitsbescheinigung\nБланк для хозяина: цены для Sozialamt — Mietangebot\nТелефон, чтобы сфотографировать квартиру'],
+  ];
   const eventForm = e => UI.form({
-    title: e ? 'Изменить запись' : 'Новая встреча (Termin)', values: e || { date: Store.today() },
+    title: e ? 'Изменить запись' : 'Новая встреча (Termin)', values: e || { date: Store.today() }, draftKey: e ? null : 'event',
     fields: [
       { k: 'title', label: 'Что', required: true, autofocus: true, placeholder: 'например: Hausarzt, Sozialamt' },
       { k: 'date', label: 'Дата', type: 'date', required: true }, { k: 'time', label: 'Время', type: 'time' },
       { k: 'place', label: 'Где', placeholder: 'адрес или кабинет' },
+      { k: 'kind', label: 'Готовый список «что взять с собой»', type: 'select', options: BRING.map(b => [b[0], b[1]]), onPick: (k, cur) => { const b = BRING.find(x => x[0] === k); if (!b || !b[2]) return {}; const old = (cur('note') || '').trim();
+        return { note: !old || BRING.some(x => x[2] === old) ? b[2] : old.includes(b[2]) ? old : old + '\n' + b[2] }; } },
       { k: 'note', label: 'Что взять с собой', type: 'textarea', placeholder: 'паспорт, Versichertenkarte, письмо…' },
     ],
     onSave(v) { Store.upsert('events', v); App.refresh(); },
@@ -61,20 +74,31 @@
       <button class="btn soft sm block" data-go="remind" style="margin-top:.5rem">Все напоминания</button></div>`;
   }
 
+  /** Письмо начато, но не распечатано и не отправлено — предложить продолжить (две недели). */
+  function draftBlock() {
+    const d = Store.s.docs || {}, l = d._last, t = l && (window.TEMPLATES || []).find(x => x.id === l.id);
+    if (!t || Date.now() - l.at > 14 * 864e5) return '';
+    return `<div class="card" style="border-color:var(--accent)"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="badge-ico amber">${ico('notebook-pen')}</span>
+      <div style="flex:1;min-width:0"><b>Вы начали письмо и не закончили</b><div class="muted">${esc(t.n)}</div></div></div>
+      <div class="row" style="margin-top:.7rem"><button class="btn" data-go="docs/${t.id}">${ico('pencil')}Продолжить письмо</button><button class="btn ghost" data-act="drop-draft">Убрать</button></div></div>`;
+  }
+
   /** Простой вид главной: только самое нужное, крупно. */
   function simpleHome(el) {
     const now = new Date(), h = now.getHours(), p = Store.s.profile, name = (p.name || '').trim().split(/\s+/)[0];
     const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
     const s = App.monthSummary(Store.ym(now)), hasMoney = Store.s.tx.length || Store.s.recurring.length;
     const often = [
+      ['brief', 'scan-text', 'red', 'Пришло письмо'],
       ['docs', 'notebook-pen', 'amber', 'Написать письмо'],
       ['scan', 'camera', '', 'Чек: записать покупку'],
       ['guides/termin', 'calendar', 'green', 'Запись к врачу'],
       ['pharm', 'pill', 'red', 'Что беспокоит?'],
+      ['events', 'calendar', '', 'Мои встречи'],
     ];
     el.innerHTML = `
       <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
-        <button class="btn ghost icon" data-go="settings" aria-label="Настройки">${ico('settings')}</button></div>
+        <button class="btn ghost font-btn" data-fontbtn aria-label="Размер букв">A+</button><button class="btn ghost icon" data-go="settings" aria-label="Настройки">${ico('settings')}</button></div>
       <div class="quick">
         <a class="quick-btn sos" href="#sos"><span class="pulse">${ico('siren')}</span><b>Экстренная помощь</b><span>112 · 110 · врач</span></a>
         ${p.contactPhone ? `<a class="quick-btn call" href="${UI.telHref(p.contactPhone)}"><span class="pulse">${ico('phone')}</span><b>Позвонить</b><span>${esc(p.contactName || p.contactPhone)}</span></a>`
@@ -82,6 +106,7 @@
       </div>
       ${App.updateBanner ? App.updateBanner() : ''}
       <button class="search fake" data-go="search">${ico('search')}<span>Найти врача, письмо, слово</span></button>
+      ${draftBlock()}
       ${firstSteps()}
       ${todoBlock()}
       <div class="sec-title"><h2>Разделы</h2></div>
@@ -127,7 +152,7 @@
           <div class="card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">СОВЕТ ДНЯ</div><div>${tip}</div></div>
         </div>`);
     },
-    actions: Object.assign({ add: () => App.addTx(), 'rem-done': el => App.remindDone(el), 'hide-steps': () => { Store.s.settings.stepsHidden = true; Store.save(); App.refresh(); } }, evActions),
+    actions: Object.assign({ 'drop-draft': () => { if (Store.s.docs) { delete Store.s.docs._last; Store.save(); } App.refresh(); }, add: () => App.addTx(), 'rem-done': el => App.remindDone(el), 'hide-steps': () => { Store.s.settings.stepsHidden = true; Store.save(); App.refresh(); } }, evActions),
   };
 
   App.views.events = {
