@@ -1,0 +1,199 @@
+{
+ "city": {
+  "ru": "Ройтлинген",
+  "uk": "Ройтлінген",
+  "ruIn": "в Ройтлингене",
+  "ukIn": "у Ройтлінгені",
+  "ruOf": "Ройтлингена",
+  "ukOf": "Ройтлінгена",
+  "plz": "72764",
+  "kreisfrei": false,
+  "kreis_de": "Landkreis Reutlingen",
+  "soz_by": "kreis",
+  "intro_ru": "Ройтлинген — большой город (Große Kreisstadt), но не самостоятельный округ: он входит в Landkreis Reutlingen. Поэтому Grundsicherung (социальную помощь в старости) назначает не город, а районное управление — Landratsamt, его социальный отдел (Kreissozialamt). Паспорт, прописку и вид на жительство оформляет сам город: у Ройтлингена своя Ausländerbehörde.",
+  "intro_uk": "Ройтлінген — велике місто (Große Kreisstadt), але не окремий округ: воно входить до Landkreis Reutlingen. Тому Grundsicherung (соціальну допомогу в старості) призначає не місто, а районне управління — Landratsamt, його соціальний відділ (Kreissozialamt). Паспорт, реєстрацію та посвідку на проживання оформлює саме місто: у Ройтлінгена своя Ausländerbehörde."
+ },
+ "items": [
+  {
+   "cat": "med",
+   "role": "",
+   "name": "Klinikum am Steinenberg (Kreiskliniken Reutlingen)",
+   "label_ru": "главная больница с приёмным покоем",
+   "label_uk": "головна лікарня з приймальним відділенням",
+   "addr": "Steinenbergstraße 31, 72764 Reutlingen",
+   "phone": "07121 200-0",
+   "note_ru": "Крупнейшая больница города, есть Notaufnahme (приёмный покой) круглосуточно. При угрозе жизни звоните 112.",
+   "note_uk": "Найбільша лікарня міста, є Notaufnahme (приймальне відділення) цілодобово. Якщо є загроза життю, телефонуйте 112.",
+   "src": "https://dkgev.deutsches-krankenhaus-verzeichnis.de/app/portrait/5585d32fbb6a9ead/pdf",
+   "web": "https://www.kreiskliniken-reutlingen.de"
+  },
+  {
+   "cat": "med",
+   "role": "",
+   "name": "Notfallpraxis Reutlingen",
+   "label_ru": "дежурный врач вечером и в выходные",
+   "label_uk": "черговий лікар увечері та у вихідні",
+   "addr": "Steinenbergstraße 31, 72764 Reutlingen",
+   "phone": "116 117",
+   "hours_ru": "Пн–Пт 18–22, Сб, Вс и праздники 8–22 (уточните по 116 117)",
+   "hours_uk": "Пн–Пт 18–22, Сб, Нд і свята 8–22 (уточніть за номером 116 117)",
+   "note_ru": "Находится в здании Klinikum am Steinenberg. Если врач закрыт, а дело не смертельное, — идите сюда без записи. Время работы взято с сайта местной практики — лучше уточните по 116 117.",
+   "note_uk": "Розташована в будівлі Klinikum am Steinenberg. Коли ваш лікар не працює, а стан не загрожує життю, — приходьте сюди без запису. Години роботи взято з сайту місцевої практики, тож краще уточніть за номером 116 117.",
+   "src": "https://sibilski.de/en/?p=14"
+  },
+  {
+   "cat": "police",
+   "role": "",
+   "name": "Polizeipräsidium Reutlingen",
+   "label_ru": "главное управление полиции",
+   "label_uk": "головне управління поліції",
+   "addr": "Bismarckstraße 60, 72764 Reutlingen",
+   "phone": "07121 942-0",
+   "note_ru": "Для неэкстренных вопросов. В опасной ситуации — 110. Полиция предупреждает о мошенниках, которые звонят под видом полицейских: настоящая полиция никогда не просит деньги или драгоценности.",
+   "note_uk": "Для нетермінових питань. У небезпеці — 110. Поліція попереджає про шахраїв, які телефонують від імені поліції: справжня поліція ніколи не просить грошей чи коштовностей.",
+   "src": "https://ppreutlingen.polizei-bw.de/wp-content/uploads/sites/10/2026/01/oeffentliche-Zustellung-Roller-o.-KZ.pdf",
+   "web": "https://ppreutlingen.polizei-bw.de"
+  },
+  {
+   "cat": "amt",
+   "role": "soz",
+   "name": "Landratsamt Reutlingen – Kreissozialamt",
+   "label_ru": "соцпомощь: Grundsicherung в старости",
+   "label_uk": "соцдопомога: Grundsicherung у старості",
+   "addr": "Bismarckstraße 47, 72764 Reutlingen",
+   "block": "Landratsamt Reutlingen\nKreissozialamt\nBismarckstraße 47\n72764 Reutlingen",
+   "phone": "07121 480-4152",
+   "note_ru": "Здесь подают заявление на Grundsicherung im Alter (доплата к маленькой пенсии) для жителей Ройтлингена. Адрес и телефон взяты из листовки районного управления — номер отдела уточните по телефону.",
+   "note_uk": "Тут подають заяву на Grundsicherung im Alter (доплата до малої пенсії) для мешканців Ройтлінгена. Адресу й телефон узято з листівки районного управління — номер потрібного відділу уточніть телефоном.",
+   "src": "https://kreis-reutlingen.de/resources/02 Datenobjekte/E-Bürgerservice/Merkblätter/Amt 41/Flyer_A4_Leistung_fuer_Bildung_und_Teilhabe_RZ.pdf",
+   "web": "https://www.kreis-reutlingen.de"
+  },
+  {
+   "cat": "amt",
+   "role": "gesund",
+   "name": "Landratsamt Reutlingen – Kreissozialamt (Krankenhilfe)",
+   "label_ru": "лечение для тех, кто без своей больничной кассы",
+   "label_uk": "лікування для тих, хто без власної лікарняної каси",
+   "addr": "Bismarckstraße 47, 72764 Reutlingen",
+   "block": "Landratsamt Reutlingen\nKreissozialamt\nBismarckstraße 47\n72764 Reutlingen",
+   "phone": "07121 480-4152",
+   "note_ru": "Если вы получаете Grundsicherung и не застрахованы в больничной кассе, лечение оплачивает социальное ведомство района. Как именно здесь выдают документ (карточка через больничную кассу или Behandlungsschein — бумага для врача), уточните по телефону.",
+   "note_uk": "Якщо ви отримуєте Grundsicherung і не застраховані в лікарняній касі, лікування оплачує соціальне відомство району. Як саме тут видають документ (картка через лікарняну касу чи Behandlungsschein — папірець для лікаря), уточніть телефоном.",
+   "src": "https://kreis-reutlingen.de/resources/02 Datenobjekte/E-Bürgerservice/Merkblätter/Amt 41/Flyer_A4_Leistung_fuer_Bildung_und_Teilhabe_RZ.pdf"
+  },
+  {
+   "cat": "amt",
+   "role": "abh",
+   "name": "Stadt Reutlingen – Ausländerbehörde",
+   "label_ru": "вид на жительство (для жителей города)",
+   "label_uk": "посвідка на проживання (для мешканців міста)",
+   "addr": "Oskar-Kalbfell-Platz 21, 72764 Reutlingen",
+   "phone": "07121 303-0",
+   "note_ru": "У Ройтлингена своя Ausländerbehörde; районная (Landratsamt, Haydnstraße) — только для жителей сёл района. Приём обычно по записи. Телефон — общий номер мэрии, попросите соединить; есть ли отдельная группа для украинцев, уточните по телефону.",
+   "note_uk": "Ройтлінген має власну Ausländerbehörde; районна (Landratsamt, Haydnstraße) — лише для мешканців сіл району. Прийом зазвичай за записом. Телефон — загальний номер мерії, попросіть з'єднати; чи є окрема група для українців, уточніть телефоном.",
+   "src": "https://visaright.eu/auslaenderbehoerden/reutlingen-stadt-reutlingen"
+  },
+  {
+   "cat": "amt",
+   "role": "",
+   "name": "Deutsche Rentenversicherung Baden-Württemberg – Regionalzentrum Reutlingen",
+   "label_ru": "пенсионная консультация",
+   "label_uk": "пенсійна консультація",
+   "addr": "Ringelbachstraße 15, 72762 Reutlingen",
+   "phone": "0721 825-0",
+   "mail": "regio.rt@drv-bw.de",
+   "hours_ru": "Пн–Ср 8–16, Чт 8–18, Пт 8–12; по телефону в четверг только до 16",
+   "hours_uk": "Пн–Ср 8–16, Чт 8–18, Пт 8–12; телефоном у четвер лише до 16",
+   "note_ru": "Вопросы о немецкой пенсии, стаже за границей, Grundrente. На приём лучше записаться по телефону; бывает и видеоконсультация. Автобус 6 от вокзала или 22.",
+   "note_uk": "Питання про німецьку пенсію, стаж за кордоном, Grundrente. На прийом краще записатися телефоном; є й відеоконсультація. Автобус 6 від вокзалу або 22.",
+   "src": "https://www.deutsche-rentenversicherung.de/SharedDocs/Standorte/AB-Stellen/Traeger/BadenWuerttemberg/Regionalzentren/Regionalzentrum-Reutlingen.html",
+   "web": "https://www.deutsche-rentenversicherung.de"
+  }
+ ],
+ "kdu": {
+  "found": true,
+  "since": "2024-10-01",
+  "kind": "",
+  "rows": [
+   {
+    "n": 1,
+    "qm": 45,
+    "miete": 500,
+    "nk": 0,
+    "heiz": 0
+   },
+   {
+    "n": 2,
+    "qm": 60,
+    "miete": 600,
+    "nk": 0,
+    "heiz": 0
+   },
+   {
+    "n": 3,
+    "qm": 75,
+    "miete": 750,
+    "nk": 0,
+    "heiz": 0
+   },
+   {
+    "n": 4,
+    "qm": 90,
+    "miete": 890,
+    "nk": 0,
+    "heiz": 0
+   },
+   {
+    "n": 5,
+    "qm": 105,
+    "miete": 1050,
+    "nk": 0,
+    "heiz": 0
+   }
+  ],
+  "note_ru": "Предельные суммы аренды для Grundsicherung и Bürgergeld в северной части района (сюда входит Ройтлинген), действуют с 01.10.2024; за каждого следующего человека +150 €. Не удалось проверить, входит ли в сумму отопление и есть ли более новая таблица — уточните в Kreissozialamt.",
+  "note_uk": "Граничні суми оренди для Grundsicherung і Bürgergeld у північній частині району (сюди входить Ройтлінген), чинні з 01.10.2024; за кожну наступну особу +150 €. Не вдалося перевірити, чи входить у суму опалення і чи є новіша таблиця — уточніть у Kreissozialamt.",
+  "src": "https://kreis-reutlingen.de/broschuere/Angemessene-Miete-Landkreis-Reutlingen-ab-01-10-2024-brochure1772"
+ },
+ "pass": {
+  "found": false,
+  "name": "",
+  "ru": "",
+  "uk": "",
+  "web": "",
+  "src": ""
+ },
+ "crisis": {
+  "found": false,
+  "name": "",
+  "phone": "",
+  "hours_ru": "",
+  "hours_uk": "",
+  "src": ""
+ },
+ "ticket": {
+  "company": "",
+  "web": "",
+  "ru": "",
+  "uk": "",
+  "src": ""
+ },
+ "umwelt": {
+  "zone": true,
+  "ru": "В этой сессии не удалось проверить по официальному источнику. По имеющимся данным в Ройтлингене есть Umweltzone (нужна зелёная наклейка) — уточните на сайте города перед поездкой.",
+  "uk": "У цій сесії не вдалося перевірити за офіційним джерелом. За наявними даними в Ройтлінгені є Umweltzone (потрібна зелена наліпка) — уточніть на сайті міста перед поїздкою.",
+  "src": ""
+ },
+ "gaps": [
+  "Pack is incomplete (7 entries): WebFetch could not reach reutlingen.de, kreis-reutlingen.de, deutsche-rentenversicherung.de or tafel.de, because these hosts are not in this session's allowed network domains. They need to be allowed in the session's network settings.",
+  "Firecrawl had no credits left (they refresh in about 8 hours), and the shared WebSearch budget ran out after about 15 searches. All data comes from search-result summaries of the cited pages, not from fetching the pages.",
+  "Notfallpraxis hours come from a local practice's website (sibilski.de), not from the KV or the Kreiskliniken.",
+  "No Notaufnahme direct line was found. The Kreissozialamt address and phone come from an undated Landkreis flyer.",
+  "Stadt Ausländerbehörde: the address comes from visaright.eu, and the phone is the general city number from firma.de. Not confirmed on reutlingen.de, and no Ukraine team was confirmed.",
+  "KdU: the table found is dated 01.10.2024. Not checked: whether it is Kaltmiete, Bruttokalt or a total, and whether there is a newer version. Reutlingen's place in the 'Nord' zone comes from the 2023 version.",
+  "Umweltzone not confirmed this session (set from prior knowledge, src empty). Treat as unverified.",
+  "Not found or not searched: Giftnotruf BW, zahnärztlicher Notdienst, all rudoc doctors, ru/ua associations and churches, Bürgerbüro, Wohngeldstelle, Versorgungsamt, MBE, Pflegestützpunkt, Seniorenbüro, Schuldnerberatung, Mieterverein, Verbraucherzentrale, VdK, Tafel, Sozialkaufhaus, VHS, Stadtbibliothek, RSV/naldo ticket, housing companies (GWG), WBS, Sparkasse, FairEnergie, waste, Kfz-Zulassung, Führerscheinstelle, TÜV/DEKRA, ADAC, workshops, Sozialpass, Krisendienst."
+ ],
+ "unverified": true,
+ "updated": "2026-12-19"
+}

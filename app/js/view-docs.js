@@ -1,5 +1,6 @@
 /* Документы: готовые письма на немецком с подстановкой данных и словарь полей анкет. */
 (function () {
+  const SAMPLE_ADDR = window.PLACE.trier ? 'Saarstraße 10, 54290 Trier' : `Musterstraße 10, ${window.PLACE.plz} ${window.PLACE.de}`;
   const { ico, esc } = UI;
   const T = () => window.TEMPLATES;
   const docs = () => (Store.s.docs = Store.s.docs || {});
@@ -25,7 +26,7 @@
     const sender = [p.name || '[Vorname Name]', ...(p.address || '[Straße Hausnummer, PLZ Ort]').split(/,\s*/), p.phone ? 'Tel.: ' + p.phone : ''].filter(Boolean).join('\n');
     const head = [p.birth ? 'Geburtsdatum: ' + p.birth : '', v.az ? 'Aktenzeichen: ' + v.az : ''].filter(Boolean).join('\n');
     const greet = t.greeting != null ? t.greeting : 'Sehr geehrte Damen und Herren,', close = t.closing != null ? t.closing : 'Mit freundlichen Grüßen';
-    const out = [[sender, 'Ваше имя, адрес и телефон'], [v.to.trim(), 'Кому письмо'], [`Trier, ${deDate()}`, 'Место и дата'], [t.subj, 'Тема письма: ' + t.n, 'subj']];
+    const out = [[sender, 'Ваше имя, адрес и телефон'], [v.to.trim(), 'Кому письмо'], [`${window.PLACE.ort}, ${deDate()}`, 'Место и дата'], [t.subj, 'Тема письма: ' + t.n, 'subj']];
     if (head) out.push([head, [p.birth ? 'Дата рождения' : '', v.az ? 'Номер дела — по нему ведомство находит ваши бумаги' : ''].filter(Boolean).join('\n')]);
     if (greet) out.push([greet, /Damen und Herren/.test(greet) ? 'Уважаемые дамы и господа,' : 'Обращение']);
     // абзацы текста: помечаем номером, чтобы после вычёркивания необязательных кусков перевод остался при своём абзаце
@@ -53,8 +54,8 @@
   const SHOWN = 5;
   /* В некоторых вариантах есть место для своих данных: [Datum], [Betrag]. Для каждого такого места — отдельное поле с подсказкой. */
   const BR = { 'Datum': ['Дата', '05.01.2027'], 'Betrag': ['Сумма в евро', '120,50'], 'Vorname Name': ['Имя и фамилия латиницей', 'Olena Petrenko'], 'Name': ['Имя или название латиницей', 'Olena Petrenko'], 'Jahr': ['Год', '2026'],
-    'Nummer': ['Номер', ''], 'Zahl': ['Число', '2'], 'Anschrift': ['Адрес по-немецки', 'Saarstraße 10, 54290 Trier'], 'IBAN': ['Номер счёта IBAN', 'DE00 0000 0000 0000 0000 00'], 'Ort': ['Город или место', 'Trier'], 'Stadtteil': ['Район города', 'Trier-Nord'],
-    'Name, Anschrift': ['Имя и адрес', 'Olena Petrenko, Saarstraße 10, 54290 Trier'], 'Fachrichtung': ['Какой врач, по-немецки', 'Kardiologe'], 'Land': ['Страна по-немецки', 'Ukraine'], 'Titel der Anzeige': ['Заголовок объявления', ''],
+    'Nummer': ['Номер', ''], 'Zahl': ['Число', '2'], 'Anschrift': ['Адрес по-немецки', SAMPLE_ADDR], 'IBAN': ['Номер счёта IBAN', 'DE00 0000 0000 0000 0000 00'], 'Ort': ['Город или место', window.PLACE.ort], 'Stadtteil': ['Район города', window.PLACE.trier ? 'Trier-Nord' : 'Innenstadt'],
+    'Name, Anschrift': ['Имя и адрес', 'Olena Petrenko, ' + SAMPLE_ADDR], 'Fachrichtung': ['Какой врач, по-немецки', 'Kardiologe'], 'Land': ['Страна по-немецки', 'Ukraine'], 'Titel der Anzeige': ['Заголовок объявления', ''],
     'Straße und Hausnummer': ['Улица и номер дома', 'Saarstraße 10'], 'Internetseite': ['Сайт', 'www.…'], 'Uhrzeit': ['Время', '10:30'], 'was': ['Что именно, по-немецки', ''], 'Monat': ['Месяц по-немецки', 'Januar'],
     'Aktenzeichen der Polizei': ['Номер дела в полиции', ''], 'Klassen': ['Категории прав', 'B'], 'Merkzeichen': ['Знак в удостоверении инвалида', 'G'] };
   const brNames = de => (String(de).match(/\[[^\]]+\]/g) || []).map(x => x.slice(1, -1));
@@ -111,7 +112,7 @@
         <div class="stack no-print">
           <div class="card"><h2>1. Мои данные</h2>
             <label class="field"><span>Имя и фамилия (латиницей)</span><input data-p="name" value="${esc(p.name || '')}" placeholder="Anna Petrenko"></label>
-            <label class="field"><span>Адрес</span><input data-p="address" value="${esc(p.address || '')}" placeholder="Saarstraße 10, 54290 Trier"></label>
+            <label class="field"><span>Адрес</span><input data-p="address" value="${esc(p.address || '')}" placeholder="${esc(SAMPLE_ADDR)}"></label>
             <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="field"><span>Дата рождения</span><input data-p="birth" value="${esc(p.birth || '')}" placeholder="05.03.1950"></label>
             <label class="field"><span>Телефон</span><input data-p="phone" value="${esc(p.phone || '')}" placeholder="0151 …"></label></div>
             <label class="field" style="margin:0"><span>Номер дела (Aktenzeichen) — из их писем</span><input data-f="az" value="${esc(v.az)}" placeholder="если есть"></label>

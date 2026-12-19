@@ -55,11 +55,13 @@
       ['housing', 'Знайти житло', 'house', 'що оплатить Sozialamt, листи фірмам'],
       ['telecom', 'Зв’язок та інтернет', 'wifi', 'тарифи і як не переплатити'],
       ['post', 'Посилки в Україну', 'package', 'служби, ціни, митниця'],
+      ['car', 'Моя машина', 'car', 'марка, техосмотр, сервис рядом'],
       ['auto', 'Автомобілісту', 'car', 'права, штрафи, аварія'],
-      ['dir/sto', 'Автосервіси (СТО)', 'wrench', 'ремонт, шини, сервіс VW']]],
+      ['dir/sto', 'Автосервіси (СТО)', 'wrench', 'ремонт, шины, мастерские Трира']]],
     ['town', 'Місто і люди', 'map-pin', 'green', 'адреси, дозвілля, клуби', [
       ['dir', 'Довідник адрес', 'map-pin', 'відомства, магазини, допомога'],
       ['city', 'Місто і дозвілля', 'sparkles', 'церкви, події, транспорт'],
+      ['chat', 'Чат', 'message-circle', 'общение: город, земля, здоровье, барахолка'],
       ['clubs', 'Клуби та спільноти', 'users', 'товариства, хобі, групи'],
       ['events', 'Зустрічі та прийоми', 'calendar', 'мій календар'],
       ['lux', 'Люксембург', 'globe', 'що поруч за кордоном']]],
@@ -69,6 +71,9 @@
       ['german/words', 'Слова з листів', 'file-text', 'що означає слово в листі відомства'],
       ['german/numbers', 'Числа', 'calculator', 'як вимовляються']]],
   ];
+  /* Разделы, которых нет в выбранном городе (Люксембург, путеводитель по Триру), убираем. */
+  const HIDE = window.PLACE.hide || [];
+  SECTIONS.forEach(s => { s[5] = s[5].filter(i => !HIDE.includes(i[0])); });
   /* к какому разделу относится экран — для подсветки и кнопки «Назад» */
   const HOME_OF = {};
   SECTIONS.forEach(s => s[5].forEach(i => { if (!HOME_OF[i[0]]) HOME_OF[i[0]] = s[0]; const r = i[0].split('/')[0]; if (!HOME_OF[r]) HOME_OF[r] = s[0]; }));
@@ -93,7 +98,7 @@
     const sec = sectionOf(route);
     const side = [['home', 'Головна', 'house'], ...SECTIONS.map(s => ['cat/' + s[0], s[1], s[2]]), ['sos', 'Екстрена допомога', 'siren'], ['search', 'Пошук', 'search'], ['settings', 'Налаштування', 'settings']];
     document.getElementById('side').innerHTML =
-      `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помічник у Трірі</span></div></div>` +
+      `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помощник ${esc(window.PLACE.town ? '· ' + window.PLACE.town : window.PLACE.in)}</span></div></div>` +
       side.map(n => `<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${(n[0] === 'cat/' + sec && root !== 'sos') || n[0] === root ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('') + `<div class="nav-dev">Розробник: Nephrite Group LTD</div>`;
     document.getElementById('tabs').innerHTML =
       TABS.map(t => `<button class="tab ${t[0] === 'talk' ? 'main' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
@@ -211,8 +216,51 @@
       <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem"><button class="btn ${window.LANG === 'ru' ? '' : 'soft'}" data-lang="ru" style="min-height:4.5rem;font-size:1.2rem">Русский</button>
       <button class="btn ${window.LANG === 'uk' ? '' : 'soft'}" data-lang="uk" style="min-height:4.5rem;font-size:1.2rem">Українська</button></div>
       <p class="muted small" style="margin-top:.9rem">Язык можно поменять в настройках. · Мову можна змінити в налаштуваннях.</p>`,
-    onMount(el, close) { el.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => { close(); window.setLang(b.dataset.lang); window.LANG_CHOSEN = true; }; }); },
+    onMount(el, close) { el.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => { close(); window.setLang(b.dataset.lang); window.LANG_CHOSEN = true; if (!window.PLACE_CHOSEN) setTimeout(App.choosePlace, 300); }; }); },
   });
+
+  /** Выбор земли и города: при первом запуске (после языка) и из настроек. */
+  App.choosePlace = () => {
+    const P = window.PLACES || { lands: {}, cities: [] }, uk = window.LANG === 'uk';
+    const nm = o => uk ? o.uk : o.ru, cmp = (a, b) => nm(a).localeCompare(nm(b), uk ? 'uk' : 'ru');
+    const big = 'min-height:3.6rem;font-size:1.05rem;justify-content:flex-start;text-align:left';
+    let land = '';
+    UI.modal({
+      title: 'Где вы живёте?', wide: true,
+      body: '<div id="pl"></div>',
+      onMount(ov, close) {
+        const box = ov.querySelector('#pl');
+        const lands = () => {
+          box.innerHTML = `<p>Выберите федеральную землю — приложение покажет адреса, телефоны и правила для вашего места.</p>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${Object.entries(P.lands).map(([id, l]) => [id, l]).sort((a, b) => cmp(a[1], b[1])).map(([id, l]) => `<button class="btn soft" data-land="${id}" style="${big}">${esc(nm(l))}<span class="muted small" style="margin-left:auto">${esc(l.de)}</span></button>`).join('')}</div>`;
+          box.querySelectorAll('[data-land]').forEach(b => { b.onclick = () => { land = b.dataset.land; cities(); }; });
+        };
+        const cities = () => {
+          const list = P.cities.filter(c => c.land === land).sort(cmp);
+          box.innerHTML = `<p><b>${esc(nm(P.lands[land]))}.</b> Выберите свой город:</p>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-city="${c.id}" style="${big}">${esc(nm(c))}<span class="muted small" style="margin-left:auto">${esc(c.de)}</span></button>`).join('')}</div>
+            <button class="btn ghost" data-other style="margin-top:.8rem;width:100%">${ico('map-pin')}Моего города нет в списке</button>
+            <button class="btn ghost" data-backland style="margin-top:.4rem">${ico('arrow-left')}Другая земля</button>`;
+          box.querySelectorAll('[data-city]').forEach(b => { b.onclick = () => { close(); window.setPlace(b.dataset.city, ''); }; });
+          box.querySelector('[data-other]').onclick = other;
+          box.querySelector('[data-backland]').onclick = lands;
+        };
+        const other = () => {
+          const list = P.cities.filter(c => c.land === land).sort(cmp);
+          box.innerHTML = `<p>Подробные адреса есть для крупных городов. Напишите свой город или посёлок и выберите ближайший крупный город — мы покажем его больницы и службы, а также всё, что действует во всей земле.</p>
+            <label class="field"><span>Мой город или посёлок</span><input id="pl-town" placeholder="например, Bitburg" autocomplete="off"></label>
+            <p class="small muted">Свои ведомства (Sozialamt, Ausländerbehörde, Bürgeramt) узнаете по единому номеру <b>115</b> — назовите свой адрес.</p>
+            <p><b>Ближайший крупный город:</b></p>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-near="${c.id}" style="${big}">${esc(nm(c))}</button>`).join('')}</div>
+            <button class="btn ghost" data-backcity style="margin-top:.8rem">${ico('arrow-left')}Назад</button>`;
+          box.querySelectorAll('[data-near]').forEach(b => { b.onclick = () => { const t = box.querySelector('#pl-town').value.trim().slice(0, 60); close(); window.setPlace(b.dataset.near, t); }; });
+          box.querySelector('[data-backcity]').onclick = cities;
+        };
+        const cur = P.cities.find(c => c.id === window.PLACE.id);
+        if (window.PLACE_CHOSEN && cur) { land = cur.land; cities(); } else lands();
+      },
+    });
+  };
 
   /** Вызывается из Android при нажатии «Назад». Возвращает 'exit', если пора закрыть приложение. */
   /** Системная кнопка «Назад» (Android, мышь): сначала закрыть верхнее окно — так же, как нажатие мимо окна, чтобы начатая запись не пропала. */
@@ -226,5 +274,6 @@
   render();
   setTimeout(() => App.syncNotify && App.syncNotify(), 1500);
   if (!window.LANG_CHOSEN) setTimeout(App.chooseLang, Store.s.settings.motion ? 1300 : 100);
+  else if (!window.PLACE_CHOSEN) setTimeout(App.choosePlace, Store.s.settings.motion ? 1300 : 100);
   setTimeout(() => document.getElementById('splash').classList.add('hide'), Store.s.settings.motion ? 600 : 0);
 })();

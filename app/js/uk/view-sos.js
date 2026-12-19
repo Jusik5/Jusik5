@@ -11,7 +11,7 @@
     render(el) {
       const p = Store.s.profile;
       const script = [
-        { t: '<b>Де?</b> Назвіть адресу — це найважливіше.', say: `Meine Adresse ist ${p.address || '… (Straße, Hausnummer), Trier'}.`, ru: 'Моя адреса …' },
+        { t: '<b>Де?</b> Назвіть адресу — це найважливіше.', say: `Meine Adresse ist ${p.address || '… (Straße, Hausnummer), ' + window.PLACE.ort}.`, ru: 'Моя адреса …' },
         { t: '<b>Що сталося?</b> Скажіть коротко.', say: 'Ich brauche einen Krankenwagen. Verdacht auf Herzinfarkt.', ru: 'Мені потрібна швидка. Підозра на інфаркт.' },
         { t: '<b>Скільки постраждалих?</b>', say: 'Eine Person.', ru: 'Одна людина.' },
         { t: '<b>Хто телефонує?</b> Назвіть прізвище.', say: `Mein Name ist ${p.name || '…'}.`, ru: 'Моє прізвище …' },

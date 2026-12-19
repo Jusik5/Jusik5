@@ -1,0 +1,174 @@
+{
+ "land": {
+  "de": "Baden-Württemberg",
+  "ru": "Баден-Вюртемберг",
+  "uk": "Баден-Вюртемберг",
+  "ruIn": "в Баден-Вюртемберге",
+  "ukIn": "у Баден-Вюртемберзі",
+  "ruOf": "Баден-Вюртемберга",
+  "ukOf": "Баден-Вюртемберга",
+  "capital_de": "Stuttgart"
+ },
+ "zbs": {
+  "central": false,
+  "block": "Regierungspräsidium Karlsruhe\nZentrale Bußgeldstelle\n76073 Karlsruhe",
+  "ru": "Одной службы штрафов на всю землю нет. Нарушения на автобанах (Autobahn) по всей земле разбирает Центральная служба штрафов в Карлсруэ (адрес выше, телефон 0721 926 0, звонить пн–пт 8:30–11:30). Все остальные штрафы (парковка, скорость в городе и на обычных дорогах) выписывает ваш город или Landratsamt — смотрите отправителя на письме.",
+  "uk": "Єдиної служби штрафів для всієї землі немає. Порушення на автобанах (Autobahn) по всій землі розглядає Центральна служба штрафів у Карлсруе (адреса вище, телефон 0721 926 0, дзвонити пн–пт 8:30–11:30). Усі інші штрафи (паркування, швидкість у місті та на звичайних дорогах) виписує ваше місто або Landratsamt — дивіться відправника на листі.",
+  "src": "https://rpk.baden-wuerttemberg.de/abt8/referat-85-zentrale-bussgeldstelle/"
+ },
+ "gift": {
+  "name": "Vergiftungs-Informations-Zentrale Freiburg (Universitätsklinikum Freiburg)",
+  "phone": "0761 19240",
+  "src": "https://www.uniklinik-freiburg.de/giftberatung.html"
+ },
+ "zahn": {
+  "phone": "",
+  "web": "https://www.kzvbw.de/patienten/zahnarzt-notdienst/",
+  "ru": "Дежурный зубной врач работает в субботу, воскресенье, в праздники и в рабочие дни между Рождеством и Новым годом. Обычно дежурство начинается в 8:00 и длится сутки. В каждом из четырёх округов земли порядок свой. Какая клиника дежурит рядом с вами — смотрите на сайте KZV BW (поиск по месту жительства). Номер 116117 — для обычных врачей, не для зубных.",
+  "uk": "Черговий стоматолог працює в суботу, неділю, у святкові дні та в робочі дні між Різдвом і Новим роком. Зазвичай чергування починається о 8:00 і триває добу. У кожному з чотирьох округів землі порядок свій. Яка клініка чергує поруч із вами — дивіться на сайті KZV BW (пошук за місцем проживання). Номер 116117 — для звичайних лікарів, не для стоматологів.",
+  "src": "https://lzk-bw.de/patienten/notfalldienst"
+ },
+ "blind": {
+  "amount": "410 € в месяц (с 01.07.2026)",
+  "ru": "Земельная помощь слепым (Landesblindenhilfe): взрослым 410 € в месяц, независимо от дохода и сбережений. Сумма каждый год не повышается. Если доход и сбережения маленькие, можно дополнительно получить Blindenhilfe по SGB XII — до 541,92 € в месяц. Подавать заявление в Sozialamt: в большом городе (Stadtkreis) — в мэрию, в районе — в Landratsamt. Срока нет, это бесплатно. Если вы получаете помощь по уходу на дому или живёте в доме престарелых, сумма меньше.",
+  "uk": "Земельна допомога незрячим (Landesblindenhilfe): дорослим 410 € на місяць, незалежно від доходу та заощаджень. Щороку сума не підвищується. Якщо дохід і заощадження невеликі, можна додатково отримати Blindenhilfe за SGB XII — до 541,92 € на місяць. Заяву подають до Sozialamt: у місті-окрузі (Stadtkreis) — до міської адміністрації, у районі — до Landratsamt. Строку немає, це безкоштовно. Якщо ви отримуєте допомогу з догляду вдома або живете в будинку для літніх людей, сума менша.",
+  "src": "https://www.service-bw.de/zufi/leistungen/839"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) и степень инвалидности (GdB) в Баден-Вюртемберге оформляет служба Versorgungsamt при Landratsamt вашего района. Заявление можно подать письменно, лично или, где есть, через интернет. Бланк, памятку и образец заполнения можно взять в Landratsamt или на сайте Regierungspräsidium Stuttgart. Приложите выписки врачей, из больницы, снимки — простой справки с жалобами мало. При GdB от 50 дают удостоверение. Это бесплатно. Помочь с заявлением могут Landratsamt, мэрия или Gemeinde.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) і ступінь інвалідності (GdB) у Баден-Вюртемберзі оформлює служба Versorgungsamt при Landratsamt вашого району. Заяву можна подати письмово, особисто або, де є така можливість, онлайн. Бланк, пам'ятку та зразок заповнення можна отримати в Landratsamt або на сайті Regierungspräsidium Stuttgart. Додайте висновки лікарів, виписки з лікарні, знімки — простої довідки зі скаргами недостатньо. При GdB від 50 видають посвідчення. Це безкоштовно. Допомогти із заявою можуть Landratsamt, міська адміністрація або Gemeinde.",
+  "web": "https://www.service-bw.de/",
+  "src": "https://www.biberach.de/de/Service-Verwaltung/Buergerservice/Dienstleistungen-A-Z/Dienstleistung?view=publish&item=service&id=1747"
+ },
+ "benefits": [
+  {
+   "name": "Landesblindenhilfe Baden-Württemberg",
+   "ru": "Деньги от земли для слепых и почти слепых (зрение не больше 1/50): 410 € в месяц взрослым, без проверки дохода. Заявление — в Sozialamt (мэрия или Landratsamt).",
+   "uk": "Гроші від землі для незрячих і майже незрячих (зір не більше 1/50): 410 € на місяць дорослим, без перевірки доходу. Заява — до Sozialamt (міська адміністрація або Landratsamt).",
+   "web": "https://www.service-bw.de/zufi/leistungen/839",
+   "src": "https://www.service-bw.de/zufi/leistungen/839"
+  },
+  {
+   "name": "Blindenhilfe nach § 72 SGB XII (zusätzlich)",
+   "ru": "Если у слепого человека маленький доход и мало сбережений, к земельной помощи добавляется ещё до 541,92 € в месяц. Сумму повышают каждый год вместе с пенсиями. Заявление — в тот же Sozialamt.",
+   "uk": "Якщо в незрячої людини невеликий дохід і мало заощаджень, до земельної допомоги додається ще до 541,92 € на місяць. Суму щороку підвищують разом із пенсіями. Заява — до того самого Sozialamt.",
+   "web": "https://www.service-bw.de/zufi/leistungen/839",
+   "src": "https://www.service-bw.de/zufi/leistungen/839"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-01-06",
+   "de": "Heilige Drei Könige (Erscheinungsfest)",
+   "ru": "Крещение (День трёх волхвов)",
+   "uk": "Богоявлення (День трьох царів)",
+   "note_ru": "Выходной по всей земле, магазины и учреждения закрыты.",
+   "note_uk": "Вихідний по всій землі, магазини та установи зачинені."
+  },
+  {
+   "date": "2027-05-27",
+   "de": "Fronleichnam",
+   "ru": "Праздник Тела Христова",
+   "uk": "Свято Тіла і Крові Христових",
+   "note_ru": "Выходной по всей земле.",
+   "note_uk": "Вихідний по всій землі."
+  },
+  {
+   "date": "2027-11-01",
+   "de": "Allerheiligen",
+   "ru": "День всех святых",
+   "uk": "День усіх святих",
+   "note_ru": "Выходной по всей земле.",
+   "note_uk": "Вихідний по всій землі."
+  }
+ ],
+ "ukraine": {
+  "found": false,
+  "ru": "",
+  "uk": "",
+  "web": "",
+  "src": ""
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Если вы получаете Grundsicherung im Alter или другую социальную помощь и у вас нет своей больничной кассы, лечение оплачивает Sozialamt через больничную кассу. Вы сами выбираете кассу из списка, который даёт Sozialamt (если не выберете — вас запишут в кассу сами). Касса выдаёт вам обычную электронную карточку (eGK), и вы лечитесь как все застрахованные. Это не настоящее членство: Sozialamt потом возвращает кассе расходы. Когда помощь заканчивается, карточку нужно сдать. Это действует и для беженцев из Украины, которые получают Grundsicherung im Alter.",
+  "uk": "Якщо ви отримуєте Grundsicherung im Alter або іншу соціальну допомогу і не маєте власної лікарняної каси, лікування оплачує Sozialamt через лікарняну касу. Ви самі обираєте касу зі списку, який дає Sozialamt (якщо не оберете — вас запишуть до каси автоматично). Каса видає вам звичайну електронну картку (eGK), і ви лікуєтеся як усі застраховані. Це не справжнє членство: Sozialamt потім повертає касі витрати. Коли допомога закінчується, картку треба повернути. Це стосується і біженців з України, які отримують Grundsicherung im Alter.",
+  "web": "https://www.service-bw.de/zufi/leistungen/6013701",
+  "src": "https://www.service-bw.de/zufi/leistungen/6013701"
+ },
+ "items": [
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Baden-Württemberg – Termin- und Infotelefon",
+   "label_ru": "Центр защиты потребителей: запись и справка",
+   "label_uk": "Центр захисту споживачів: запис і довідка",
+   "note_ru": "Помогают с договорами, счетами, мошенничеством. По этому телефону записывают на консультацию и говорят, куда обратиться (юридических советов по нему не дают). Есть платные экспресс-линии 0900 (1,99 €/мин).",
+   "note_uk": "Допомагають із договорами, рахунками, шахрайством. За цим телефоном записують на консультацію і підказують, куди звернутися (юридичних порад за ним не дають). Є платні експрес-лінії 0900 (1,99 €/хв).",
+   "phone": "0711 6691 10",
+   "hours_ru": "пн–чт 10:00–18:00, пт 10:00–14:00",
+   "hours_uk": "пн–чт 10:00–18:00, пт 10:00–14:00",
+   "web": "https://www.verbraucherzentrale-bawue.de/telefonberatung",
+   "lang": [],
+   "src": "https://www.verbraucherzentrale-bawue.de/telefonberatung"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale – kostenlose Energie-Hotline",
+   "label_ru": "Бесплатная линия по энергии (свет, отопление)",
+   "label_uk": "Безкоштовна лінія з енергії (світло, опалення)",
+   "note_ru": "Бесплатно: почему большие счета за свет и отопление, как экономить, какие есть субсидии.",
+   "note_uk": "Безкоштовно: чому великі рахунки за світло й опалення, як заощадити, які є субсидії.",
+   "phone": "0800 809 802 400",
+   "hours_ru": "пн–чт 8:00–18:00, пт 8:00–16:00",
+   "hours_uk": "пн–чт 8:00–18:00, пт 8:00–16:00",
+   "web": "https://verbraucherzentrale-energieberatung.de/beratung/telefon/",
+   "lang": [],
+   "src": "https://www.verbraucherzentrale-bawue.de/telefonberatung"
+  },
+  {
+   "cat": "auto",
+   "name": "Regierungspräsidium Karlsruhe – Zentrale Bußgeldstelle",
+   "label_ru": "Центральная служба штрафов (только автобаны)",
+   "label_uk": "Центральна служба штрафів (лише автобани)",
+   "note_ru": "Штрафы за нарушения на автобанах по всей земле. Лично — только по записи. Права при запрете на вождение можно прислать по почте.",
+   "note_uk": "Штрафи за порушення на автобанах по всій землі. Особисто — лише за записом. Посвідчення водія при забороні керування можна надіслати поштою.",
+   "addr": "Kapellenstraße 17, 76131 Karlsruhe (Post: Zentrale Bußgeldstelle, 76073 Karlsruhe)",
+   "phone": "0721 926 0",
+   "mail": "poststelle-zbs@rpk.bwl.de",
+   "hours_ru": "по телефону пн–пт 8:30–11:30",
+   "hours_uk": "телефоном пн–пт 8:30–11:30",
+   "web": "https://rpk.baden-wuerttemberg.de/abt8/referat-85-zentrale-bussgeldstelle/",
+   "lang": [],
+   "src": "https://rpk.baden-wuerttemberg.de/abt8/referat-85-zentrale-bussgeldstelle/"
+  },
+  {
+   "cat": "help",
+   "name": "Vergiftungs-Informations-Zentrale Freiburg",
+   "label_ru": "Токсикологическая справка (отравления), круглосуточно",
+   "label_uk": "Довідка щодо отруєнь, цілодобово",
+   "note_ru": "Круглосуточно отвечает врач, если кто-то отравился (лекарства, грибы, химия). При угрозе жизни сразу звоните 112.",
+   "note_uk": "Цілодобово відповідає лікар, якщо хтось отруївся (ліки, гриби, хімія). Якщо є загроза життю — одразу дзвоніть 112.",
+   "addr": "Breisacher Straße 86 b, 79110 Freiburg",
+   "phone": "0761 19240",
+   "mail": "giftinfo@uniklinik-freiburg.de",
+   "hours_ru": "круглосуточно",
+   "hours_uk": "цілодобово",
+   "web": "https://www.uniklinik-freiburg.de/giftberatung.html",
+   "lang": [],
+   "src": "https://www.uniklinik-freiburg.de/giftberatung.html"
+  }
+ ],
+ "gaps": [
+  "Firecrawl credits ran out mid-research and WebFetch cannot reach baden-wuerttemberg.de, kzvbw.de or lzk-bw.de from this session, so several items could not be confirmed.",
+  "zahn.phone: no single statewide dental emergency phone confirmed (a third-party snippet mentioned 01801 116 116 and 0761 120 120 00 — unverified, not used). The KZV BW page could not be opened; web link taken from LZK BW and 116117.de.",
+  "ukraine: no official BW Land portal for § 24 refugees opened. Found only in search snippets: Sozialministerium page https://sozialministerium.baden-wuerttemberg.de/de/service/informationen-zur-ukraine-krise and an RP Stuttgart Ukraine hotline 0800 70 22 500 from 2022 (likely outdated) — both unverified.",
+  "gesund: whether people who arrived after 1 April 2025 and fall under AsylbLG get an eGK in BW, or a Behandlungsschein, was not checked.",
+  "Verbraucherzentrale BW head office address (Paulinenstraße 47, 70178 Stuttgart, seen only in a snippet) not confirmed; left out of addr.",
+  "Items not researched: Landesversorgungsamt at RP Stuttgart, KVJS, VdK Landesverband BW, SoVD (may have no BW Landesverband), Landesseniorenrat BW, LmDR Landesgruppe BW, Ukrainian umbrella associations in BW, IRGW / IRG Baden (Jewish communities), Polizei BW Onlinewache.",
+  "benefits: Landesfamilienpass BW, Gehörlosengeld (BW probably has none) and Landespflegegeld (BW probably has none) were not checked.",
+  "versorgung: no Land-wide website opened apart from the Landkreis Biberach service description. Whether Stadtkreise (e.g. Stuttgart) run their own Versorgungsamt was not confirmed; the source names only the Landratsämter.",
+  "holidays: the 2027 dates were worked out from the IM BW holiday list (Easter 2027 = 28 March, so Fronleichnam = 27 May). They match the DGB 2027 list, which was seen only as a search snippet."
+ ],
+ "unverified": true,
+ "updated": "2026-12-19"
+}

@@ -1,0 +1,298 @@
+{
+ "land": {
+  "de": "Bayern",
+  "ru": "Бавария",
+  "uk": "Баварія",
+  "ruIn": "в Баварии",
+  "ukIn": "у Баварії",
+  "ruOf": "Баварии",
+  "ukOf": "Баварії",
+  "capital_de": "München"
+ },
+ "zbs": {
+  "central": true,
+  "block": "Zentrale Bußgeldstelle\n94233 Viechtach",
+  "ru": "В Баварии есть центральное управление штрафов полиции — в городе Фихтах (Viechtach). Если вы уже получили «жёлтое письмо» (Bußgeldbescheid) от полиции, то возражение (Einspruch), лишение прав (Fahrverbot) или оплату частями решают здесь. Телефон 09942 952 580, e-mail zbs.viechtach@polizei.bayern.de. Возражение можно подать и через интернет: www.online-einspruch.polizei.bayern.de. До «жёлтого письма» (опрос, свидетель) пишут в Полицейское административное управление (Polizeiverwaltungsamt), Postfach 02 02, 94302 Straubing, тел. 09421 549 350. Деньги переводите только по реквизитам из вашего письма и всегда указывайте номер дела (Aktenzeichen). Внимание: если письмо пришло не от полиции, а от города или района, отвечайте по адресу из письма.",
+  "uk": "У Баварії є центральна служба штрафів поліції — у місті Фіхтах (Viechtach). Якщо ви вже отримали «жовтий лист» (Bußgeldbescheid) від поліції, то заперечення (Einspruch), позбавлення права керування (Fahrverbot) чи сплату частинами вирішують тут. Телефон 09942 952 580, e-mail zbs.viechtach@polizei.bayern.de. Заперечення можна подати й онлайн: www.online-einspruch.polizei.bayern.de. До «жовтого листа» (опитування, свідок) пишіть до Поліцейського адміністративного управління (Polizeiverwaltungsamt), Postfach 02 02, 94302 Straubing, тел. 09421 549 350. Гроші переказуйте лише за реквізитами з вашого листа й завжди вказуйте номер справи (Aktenzeichen). Увага: якщо лист надіслало не поліція, а місто чи район, відповідайте за адресою з листа.",
+  "src": "https://www.polizei.bayern.de/verkehr/verkehrsordnungswidrigkeiten/003928/index.html"
+ },
+ "gift": {
+  "name": "Giftnotruf München (Klinikum rechts der Isar der TU München)",
+  "phone": "089 19240",
+  "src": "https://toxikologie.mri.tum.de/de/giftnotruf-muenchen"
+ },
+ "zahn": {
+  "phone": "0180 5 90 80 08",
+  "web": "https://www.kzvb.de/patient/notdienst-dental-emergency",
+  "ru": "Зубной врач в выходные и праздники: на сайте Зубоврачебного объединения Баварии (KZVB) введите свой почтовый индекс и дату — вы увидите ближайшую дежурную практику. Без интернета звоните на горячую линию 0180 5 90 80 08 (платно: 14 центов в минуту со стационарного, с мобильного может быть дороже). Дежурные практики обычно открыты с 10 до 12 и с 18 до 19 часов. Сначала обязательно позвоните в практику. Только для срочного лечения.",
+  "uk": "Стоматолог у вихідні та свята: на сайті Об'єднання стоматологів Баварії (KZVB) введіть свій поштовий індекс і дату — побачите найближчу чергову практику. Без інтернету телефонуйте на гарячу лінію 0180 5 90 80 08 (платно: 14 центів за хвилину зі стаціонарного, з мобільного може бути дорожче). Чергові практики зазвичай працюють з 10 до 12 та з 18 до 19 години. Спершу обов'язково зателефонуйте до практики. Лише для невідкладного лікування.",
+  "src": "https://www.kzvb.de/patient/notdienst-dental-emergency"
+ },
+ "blind": {
+  "amount": "809 € в месяц для слепых (с 1 июля 2026); 1 618 € для слепоглухих; 242,70 € для людей с очень плохим зрением (hochgradig sehbehindert); 485,40 € для глухих с очень плохим зрением",
+  "ru": "Баварские деньги для слепых (Bayerisches Blindengeld) платят каждый месяц, независимо от дохода и пенсии. С 1 июля 2026 года: слепым 809 €, слепоглухим 1 618 €, людям с очень плохим зрением 242,70 €. Сумма меняется каждый июль. Если у вас есть степень ухода (Pflegegrad) 2 и вы получаете деньги от кассы по уходу, Blindengeld уменьшают примерно на 160 € (при Pflegegrad 3–5 — примерно на 198 €). В доме престарелых могут сократить до половины. Баварские деньги по уходу (Landespflegegeld) Blindengeld не уменьшают. Заявление подают в Центр «Семья и социальные дела» Баварии (ZBFS): www.zbfs.bayern.de → Bayerisches Blindengeld → Antrag.",
+  "uk": "Баварські гроші для незрячих (Bayerisches Blindengeld) виплачують щомісяця, незалежно від доходу та пенсії. З 1 липня 2026 року: незрячим 809 €, сліпоглухим 1 618 €, людям з дуже слабким зором 242,70 €. Сума змінюється щороку в липні. Якщо у вас ступінь догляду (Pflegegrad) 2 і ви отримуєте виплати від каси догляду, Blindengeld зменшують приблизно на 160 € (при Pflegegrad 3–5 — приблизно на 198 €). У будинку для літніх людей можуть скоротити до половини. Баварські гроші на догляд (Landespflegegeld) Blindengeld не зменшують. Заяву подають до Центру «Сім'я та соціальні справи» Баварії (ZBFS): www.zbfs.bayern.de → Bayerisches Blindengeld → Antrag.",
+  "src": "https://www.zbfs.bayern.de/menschen_mit_behinderung/bayerisches_blindengeld/"
+ },
+ "versorgung": {
+  "ru": "В Баварии удостоверение тяжёлой инвалидности (Schwerbehindertenausweis) выдаёт одно земельное ведомство: Центр «Семья и социальные дела» Баварии (Zentrum Bayern Familie und Soziales, ZBFS). Заявление можно подать через интернет без регистрации: www.schwerbehindertenantrag.bayern.de/onlineantrag/. Или скачать бланк PDF, заполнить, подписать и послать по почте: Zentrum Bayern Familie und Soziales, Scanstelle Regensburg, 93044 Regensburg. Сразу приложите выписки из больницы и реабилитации, заключение по уходу и свежие (не старше 2 лет) бумаги от врачей — так быстрее. Просто справка с диагнозом не подходит. Решение обычно приходит через несколько месяцев. При степени инвалидности (GdB) от 50 вы получите удостоверение. Если степень уже установлена и нужен только сам документ (впервые или взамен потерянного), фото можно загрузить через форму на сайте ZBFS.",
+  "uk": "У Баварії посвідчення тяжкої інвалідності (Schwerbehindertenausweis) видає одне земельне відомство: Центр «Сім'я та соціальні справи» Баварії (Zentrum Bayern Familie und Soziales, ZBFS). Заяву можна подати онлайн без реєстрації: www.schwerbehindertenantrag.bayern.de/onlineantrag/. Або завантажте бланк PDF, заповніть, підпишіть і надішліть поштою: Zentrum Bayern Familie und Soziales, Scanstelle Regensburg, 93044 Regensburg. Одразу додайте виписки з лікарні та реабілітації, висновок щодо догляду й свіжі (не старші 2 років) документи від лікарів — так швидше. Звичайна довідка з діагнозом не підходить. Рішення зазвичай надходить за кілька місяців. Якщо ступінь інвалідності (GdB) становить 50 або більше, ви отримаєте посвідчення. Якщо ступінь уже встановлено й потрібен лише сам документ (уперше чи замість втраченого), фото можна завантажити через форму на сайті ZBFS.",
+  "web": "https://www.zbfs.bayern.de/menschen_mit_behinderung/antrag_und_feststellungsverfahren/",
+  "src": "https://www.zbfs.bayern.de/menschen_mit_behinderung/antrag_und_feststellungsverfahren/"
+ },
+ "benefits": [
+  {
+   "name": "Bayerisches Landespflegegeld",
+   "ru": "Баварские деньги по уходу: 500 € в год (с 2026 года, раньше было 1 000 €) для всех со степенью ухода (Pflegegrad) от 2 и главным местом жительства в Баварии. Не зависит от дохода, налогом не облагается. Заявление подают один раз — дальше платят каждый год сами. Деньги за 2026 год приходят до 31.01.2027. Заявление онлайн или по почте: Bayerisches Landesamt für Pflege, Landespflegegeld, Postfach 13 65, 92203 Amberg, тел. 09621 9669 2444 (пн и вт 10–12, чт 14–16). Приложите копию решения кассы ухода о степени ухода. Имя владельца счёта должно точно совпадать с банком.",
+   "uk": "Баварські гроші на догляд: 500 € на рік (з 2026 року, раніше було 1 000 €) для всіх зі ступенем догляду (Pflegegrad) від 2 та головним місцем проживання в Баварії. Не залежать від доходу, не оподатковуються. Заяву подають один раз — далі виплачують щороку автоматично. Гроші за 2026 рік надходять до 31.01.2027. Заява онлайн або поштою: Bayerisches Landesamt für Pflege, Landespflegegeld, Postfach 13 65, 92203 Amberg, тел. 09621 9669 2444 (пн і вт 10–12, чт 14–16). Додайте копію рішення каси догляду про ступінь догляду. Ім'я власника рахунку має точно збігатися з банківським.",
+   "web": "https://www.lfp.bayern.de/landespflegegeld/",
+   "src": "https://www.lfp.bayern.de/landespflegegeld/"
+  },
+  {
+   "name": "Bayerisches Blindengeld",
+   "ru": "Ежемесячные деньги для слепых и людей с очень плохим зрением, без проверки дохода: с 1 июля 2026 года 809 € слепым, 242,70 € при очень плохом зрении. Заявление — в ZBFS.",
+   "uk": "Щомісячні гроші для незрячих і людей з дуже слабким зором, без перевірки доходу: з 1 липня 2026 року 809 € незрячим, 242,70 € при дуже слабкому зорі. Заява — до ZBFS.",
+   "web": "https://www.zbfs.bayern.de/menschen_mit_behinderung/bayerisches_blindengeld/",
+   "src": "https://www.zbfs.bayern.de/menschen_mit_behinderung/bayerisches_blindengeld/"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-01-06",
+   "de": "Heilige Drei Könige",
+   "ru": "Крещение (Три короля)",
+   "uk": "Богоявлення (Три королі)",
+   "note_ru": "Выходной во всей Баварии",
+   "note_uk": "Вихідний у всій Баварії"
+  },
+  {
+   "date": "2027-05-27",
+   "de": "Fronleichnam",
+   "ru": "Праздник Тела Христова",
+   "uk": "Свято Тіла і Крові Христових",
+   "note_ru": "Выходной во всей Баварии",
+   "note_uk": "Вихідний у всій Баварії"
+  },
+  {
+   "date": "2027-08-08",
+   "de": "Augsburger Hohes Friedensfest",
+   "ru": "Аугсбургский праздник мира",
+   "uk": "Аугсбурзьке свято миру",
+   "note_ru": "Только в городе Аугсбург (в 2027 году выпадает на воскресенье)",
+   "note_uk": "Лише в місті Аугсбург (у 2027 році припадає на неділю)"
+  },
+  {
+   "date": "2027-08-15",
+   "de": "Mariä Himmelfahrt",
+   "ru": "Успение Богородицы",
+   "uk": "Успіння Богородиці",
+   "note_ru": "Только в общинах, где больше католиков (в 2027 году выпадает на воскресенье)",
+   "note_uk": "Лише в громадах, де більшість католики (у 2027 році припадає на неділю)"
+  },
+  {
+   "date": "2027-11-01",
+   "de": "Allerheiligen",
+   "ru": "День всех святых",
+   "uk": "День усіх святих",
+   "note_ru": "Выходной во всей Баварии",
+   "note_uk": "Вихідний у всій Баварії"
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "Отдельного земельного портала для беженцев из Украины в Баварии мы не нашли. Министерство окружающей среды и защиты потребителей Баварии ведёт страницу «Помощь в украинском кризисе» (частично на украинском): вода, домашние животные, банк, мобильные договоры. Там указан телефон помощи социальных союзов Баварии (Freie Wohlfahrtspflege): 089 544 971 99 (пн–пт 8–20, сб–вс 10–14), e-mail Ukraine-hotline@freie-wohlfahrtspflege-bayern.de. Вид на жительство по § 24 в Баварии можно заказать онлайн через BayernPortal — у вашего района или города. Внимание: тем, кто приехал после 1 апреля 2025 года, по решению федерального правительства должны платить по закону о пособиях для просителей убежища (AsylbLG), а не Bürgergeld/Grundsicherung. Уточните это в своём ведомстве.",
+  "uk": "Окремого земельного порталу для біженців з України в Баварії ми не знайшли. Міністерство довкілля та захисту споживачів Баварії веде сторінку «Допомога в українській кризі» (частково українською): вода, домашні тварини, банк, мобільні договори. Там вказано телефон допомоги соціальних спілок Баварії (Freie Wohlfahrtspflege): 089 544 971 99 (пн–пт 8–20, сб–нд 10–14), e-mail Ukraine-hotline@freie-wohlfahrtspflege-bayern.de. Дозвіл на проживання за § 24 у Баварії можна замовити онлайн через BayernPortal — у вашому районі чи місті. Увага: тим, хто прибув після 1 квітня 2025 року, за рішенням федерального уряду мають виплачувати допомогу за законом для шукачів притулку (AsylbLG), а не Bürgergeld/Grundsicherung. Уточніть це у своєму відомстві.",
+  "web": "https://www.stmuv.bayern.de/ministerium/ukrainehilfe/index.htm",
+  "src": "https://www.stmuv.bayern.de/ministerium/ukrainehilfe/index.htm; https://www.bayernportal.de/dokumente/onlineservice/66775327528; https://www.bundesregierung.de/breg-de/aktuelles/kabinett-rechtskreiswechsel-2382474"
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Кто получает пособие по закону для просителей убежища (AsylbLG), в Баварии получает в социальном ведомстве своего района или города бумагу на лечение (Behandlungsschein) — на каждый квартал. С ней можно идти к любому врачу. Карточки здоровья (eGK) для них Бавария не ввела. Лечат острые болезни и боль, дают прививки и обязательные осмотры. Через 36 месяцев в Германии лечение — как у застрахованных в больничной кассе. Кто получает Grundsicherung или Sozialhilfe и не застрахован сам, обычно выбирает больничную кассу и получает от неё обычную карточку, а платит за лечение социальное ведомство — спросите в своём Sozialamt.",
+  "uk": "Хто отримує допомогу за законом для шукачів притулку (AsylbLG), у Баварії отримує в соціальному відомстві свого району чи міста документ на лікування (Behandlungsschein) — на кожен квартал. З ним можна йти до будь-якого лікаря. Картки здоров'я (eGK) для них Баварія не запровадила. Лікують гострі хвороби та біль, роблять щеплення та обов'язкові огляди. Після 36 місяців у Німеччині лікування — як у застрахованих у лікарняній касі. Хто отримує Grundsicherung чи Sozialhilfe і сам не застрахований, зазвичай обирає лікарняну касу й отримує від неї звичайну картку, а за лікування платить соціальне відомство — запитайте у своєму Sozialamt.",
+  "web": "https://www.lra-fo.de/Aufgabenbereiche/Jugend-Familie-Senioren-und-Soziales/Sozialamt/A-Z-Sozialamt/Asylbewerber-Beantragung-von-Leistungen-im-Krankheitsfall.php?object=tx,3925.2.1&ModID=10&FID=3688.2468.1&NavID=3925.116&kuo=2&call=suche",
+  "src": "https://www.lra-fo.de/Aufgabenbereiche/Jugend-Familie-Senioren-und-Soziales/Sozialamt/A-Z-Sozialamt/Asylbewerber-Beantragung-von-Leistungen-im-Krankheitsfall.php?object=tx,3925.2.1&ModID=10&FID=3688.2468.1&NavID=3925.116&kuo=2&call=suche"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Zentrum Bayern Familie und Soziales (ZBFS)",
+   "label_ru": "Центр «Семья и социальные дела» Баварии — инвалидность, Blindengeld",
+   "label_uk": "Центр «Сім'я та соціальні справи» Баварії — інвалідність, Blindengeld",
+   "note_ru": "Удостоверение инвалидности (Schwerbehindertenausweis) и деньги для слепых. Бумаги по инвалидности посылайте сюда: Scanstelle Regensburg, 93044 Regensburg.",
+   "note_uk": "Посвідчення інвалідності (Schwerbehindertenausweis) і гроші для незрячих. Документи щодо інвалідності надсилайте сюди: Scanstelle Regensburg, 93044 Regensburg.",
+   "addr": "Zentrum Bayern Familie und Soziales, Scanstelle Regensburg, 93044 Regensburg",
+   "web": "https://www.zbfs.bayern.de/",
+   "lang": [],
+   "src": "https://www.zbfs.bayern.de/menschen_mit_behinderung/antrag_und_feststellungsverfahren/"
+  },
+  {
+   "cat": "amt",
+   "name": "Bayerisches Landesamt für Pflege – Landespflegegeld",
+   "label_ru": "Земельное ведомство по уходу — деньги по уходу 500 €",
+   "label_uk": "Земельне відомство з догляду — гроші на догляд 500 €",
+   "note_ru": "Заявление на Landespflegegeld (от Pflegegrad 2). Можно по e-mail: landespflegegeld@lfp.bayern.de.",
+   "note_uk": "Заява на Landespflegegeld (від Pflegegrad 2). Можна e-mail: landespflegegeld@lfp.bayern.de.",
+   "addr": "Postfach 13 65, 92203 Amberg",
+   "phone": "09621 9669 2444",
+   "mail": "landespflegegeld@lfp.bayern.de",
+   "hours_ru": "Телефон: пн и вт 10–12, чт 14–16",
+   "hours_uk": "Телефон: пн і вт 10–12, чт 14–16",
+   "web": "https://www.lfp.bayern.de/landespflegegeld/",
+   "lang": [],
+   "src": "https://www.lfp.bayern.de/landespflegegeld/"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Bayerischen Polizei",
+   "label_ru": "Полиция Баварии — заявление через интернет",
+   "label_uk": "Поліція Баварії — заява онлайн",
+   "note_ru": "Подать заявление в полицию без регистрации (кража, мошенничество). Не для насилия и аварий. В опасности звоните 110.",
+   "note_uk": "Подати заяву до поліції без реєстрації (крадіжка, шахрайство). Не для насильства й аварій. У небезпеці телефонуйте 110.",
+   "web": "https://portal.onlinewache.polizei.de/de/",
+   "lang": [],
+   "src": "https://www.bayernportal.de/dokumente/onlineverfahren/305652977295"
+  },
+  {
+   "cat": "auto",
+   "name": "Zentrale Bußgeldstelle im Bayerischen Polizeiverwaltungsamt",
+   "label_ru": "Центральное управление штрафов полиции Баварии",
+   "label_uk": "Центральна служба штрафів поліції Баварії",
+   "note_ru": "После «жёлтого письма»: возражение, лишение прав, оплата частями. Возражение онлайн: www.online-einspruch.polizei.bayern.de.",
+   "note_uk": "Після «жовтого листа»: заперечення, позбавлення права керування, сплата частинами. Заперечення онлайн: www.online-einspruch.polizei.bayern.de.",
+   "addr": "Zentrale Bußgeldstelle, 94233 Viechtach",
+   "phone": "09942 952 580",
+   "mail": "zbs.viechtach@polizei.bayern.de",
+   "web": "https://www.polizei.bayern.de/verkehr/verkehrsordnungswidrigkeiten/003928/index.html",
+   "lang": [],
+   "src": "https://www.polizei.bayern.de/verkehr/verkehrsordnungswidrigkeiten/003928/index.html"
+  },
+  {
+   "cat": "auto",
+   "name": "Bayerisches Polizeiverwaltungsamt (Verwarnungsverfahren)",
+   "label_ru": "Полицейское адм. управление — до «жёлтого письма»",
+   "label_uk": "Поліцейське адмін. управління — до «жовтого листа»",
+   "note_ru": "Опрос (Anhörung), вопросы свидетелю, предупреждение. Указывайте номер дела и номер машины.",
+   "note_uk": "Опитування (Anhörung), питання до свідка, попередження. Вказуйте номер справи й номер авто.",
+   "addr": "Postfach 02 02, 94302 Straubing",
+   "phone": "09421 549 350",
+   "mail": "pva.poststelle.sg21@polizei.bayern.de",
+   "web": "https://www.polizei.bayern.de/verkehr/verkehrsordnungswidrigkeiten/003928/index.html",
+   "lang": [],
+   "src": "https://www.polizei.bayern.de/verkehr/verkehrsordnungswidrigkeiten/003928/index.html"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Bayern e. V.",
+   "label_ru": "Центр защиты потребителей Баварии",
+   "label_uk": "Центр захисту споживачів Баварії",
+   "note_ru": "Советы по договорам, счетам за свет и газ, мошенничеству. Консультации по энергии — также по бесплатной федеральной линии 0800 809 802 400.",
+   "note_uk": "Поради щодо договорів, рахунків за світло й газ, шахрайства. Консультації з енергії — також за безкоштовною федеральною лінією 0800 809 802 400.",
+   "addr": "Mozartstr. 9, 80336 München",
+   "phone": "089 55 27 94 0",
+   "mail": "info@verbraucherzentrale.bayern",
+   "web": "https://www.verbraucherzentrale.bayern/",
+   "lang": [],
+   "src": "https://www.verbraucherzentrale.bayern/impressum; https://verbraucherzentrale-energieberatung.de/kontakt/"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Bayern e. V.",
+   "label_ru": "Социальный союз VdK Бавария",
+   "label_uk": "Соціальна спілка VdK Баварія",
+   "note_ru": "Помощь членам в спорах о пенсии, инвалидности, уходе, Grundsicherung. Ближайший отдел — на сайте.",
+   "note_uk": "Допомога членам у спорах щодо пенсії, інвалідності, догляду, Grundsicherung. Найближчий осередок — на сайті.",
+   "addr": "Schellingstraße 31, 80799 München",
+   "phone": "089 2117 0",
+   "mail": "info@by.vdk.de",
+   "web": "https://bayern.vdk.de/",
+   "lang": [],
+   "src": "https://bayern.vdk.de/impressum/"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband Deutschland (SoVD) Landesverband Bayern",
+   "label_ru": "Социальный союз SoVD Бавария",
+   "label_uk": "Соціальна спілка SoVD Баварія",
+   "note_ru": "Консультации членам по социальному праву: пенсия, инвалидность, уход.",
+   "note_uk": "Консультації для членів із соціального права: пенсія, інвалідність, догляд.",
+   "addr": "Implerstraße 55, 81371 München",
+   "phone": "089 530 527",
+   "web": "https://www.sovd-bayern.de/",
+   "lang": [],
+   "src": "https://www.sovd-bayern.de/impressum"
+  },
+  {
+   "cat": "help",
+   "name": "LandesSeniorenVertretung Bayern e. V. (LSVB)",
+   "label_ru": "Земельное представительство пожилых Баварии",
+   "label_uk": "Земельне представництво літніх людей Баварії",
+   "note_ru": "Объединяет советы пожилых городов и общин. Подскажет, есть ли совет пожилых у вас.",
+   "note_uk": "Об'єднує ради літніх людей міст і громад. Підкаже, чи є рада літніх у вас.",
+   "addr": "Papiermühlenweg 14, 87448 Waltenhofen",
+   "phone": "0170 9942414",
+   "web": "https://www.lsvb.info/",
+   "lang": [],
+   "src": "https://www.lsvb.info/news/1461/935196/kategorie/gesellschaftlichen-zusammenhalt-st%C3%A4rken.html"
+  },
+  {
+   "cat": "help",
+   "name": "Ukraine-Hilfetelefon der Freien Wohlfahrtspflege Bayern",
+   "label_ru": "Телефон помощи для людей из Украины",
+   "label_uk": "Телефон допомоги для людей з України",
+   "note_ru": "Для тех, кому нужна помощь или кто хочет помочь.",
+   "note_uk": "Для тих, кому потрібна допомога, або хто хоче допомогти.",
+   "phone": "089 544 971 99",
+   "mail": "Ukraine-hotline@freie-wohlfahrtspflege-bayern.de",
+   "hours_ru": "пн–пт 8–20, сб–вс 10–14",
+   "hours_uk": "пн–пт 8–20, сб–нд 10–14",
+   "web": "https://www.stmuv.bayern.de/ministerium/ukrainehilfe/index.htm",
+   "lang": [
+    "uk"
+   ],
+   "src": "https://www.stmuv.bayern.de/ministerium/ukrainehilfe/index.htm"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland – Landesgruppe Bayern",
+   "label_ru": "Землячество немцев из России — Бавария",
+   "label_uk": "Земляцтво німців з Росії — Баварія",
+   "note_ru": "Консультации, интеграция, встречи. Местные группы: Ансбах, Аугсбург, Ингольштадт, Мюнхен, Нюрнберг, Пассау, Регенсбург, Розенхайм, Фюрт, Вюрцбург и другие.",
+   "note_uk": "Консультації, інтеграція, зустрічі. Місцеві групи: Ансбах, Аугсбург, Інгольштадт, Мюнхен, Нюрнберг, Пассау, Регенсбург, Розенгайм, Фюрт, Вюрцбург та інші.",
+   "web": "https://lmdr.de/standort/bayern/",
+   "lang": [
+    "ru"
+   ],
+   "src": "https://lmdr.de/standort/bayern/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landesverband Israelitischer Kultusgemeinden in Bayern",
+   "label_ru": "Союз еврейских общин Баварии",
+   "label_uk": "Союз єврейських громад Баварії",
+   "note_ru": "Список еврейских общин Баварии. В Мюнхене — отдельная община (IKG München und Oberbayern).",
+   "note_uk": "Список єврейських громад Баварії. У Мюнхені — окрема громада (IKG München und Oberbayern).",
+   "addr": "Effnerstraße 68, 81925 München",
+   "phone": "089 45 22 424 0",
+   "mail": "info@ikg-bayern.de",
+   "web": "https://www.ikg-bayern.de/",
+   "lang": [],
+   "src": "https://www.ikg-bayern.de/"
+  }
+ ],
+ "gaps": [
+  "Grundsicherung/Sozialhilfe recipients without own Krankenkasse: the § 264 SGB V route (eGK from a chosen Krankenkasse) is stated from general knowledge; no Bayern-specific official page was read in this session.",
+  "Bayern's refusal of eGK for AsylbLG recipients is backed only by a 2015 Süddeutsche report plus the Landratsamt Forchheim page (Behandlungsschein per quarter); no current Land-level statement was read.",
+  "Rechtskreiswechsel for Ukrainians arriving after 1 April 2025: only the federal cabinet decision was seen; whether and from when the law is in force was not confirmed.",
+  "No official Bayern Land portal for refugees from Ukraine was found; the StMI 'Ukraine-Hilfe' page (stmi.bayern.de/mui/ukraine_hilfe) could not be located after the site relaunch. Freie Wohlfahrtspflege hotline 089 54497199 comes from a StMUV page with no visible date, so it may be out of date.",
+  "No Ukrainian umbrella association for Bayern was found on an official or primary source.",
+  "LmDR Landesgruppe Bayern: the official page shows no contact address or phone (a third-party listing gives Roggenweg 4, 93055 Regensburg, 0941 37875540 — not confirmed).",
+  "LSVB contact taken from a search excerpt of lsvb.info pages; the page itself was not opened.",
+  "Municipal traffic fines (kommunale Verkehrsüberwachung in cities such as München, Nürnberg) are handled by the cities, not by ZBS Viechtach. This is not confirmed in this session; the app should tell users to follow the sender address on the letter.",
+  "ZBFS central phone and opening hours not found (only regional pages exist).",
+  "No Land-level Sozialticket or Landesfamilienpass for pensioners in Bayern was checked or found.",
+  "The Blindengeld amount from 1 July 2027 is not yet known; it changes each July along with SGB XII Blindenhilfe.",
+  "WebFetch could not reach *.bayern.de hosts in this session; all pages were read through Firecrawl."
+ ],
+ "unverified": true,
+ "updated": "2026-12-19"
+}

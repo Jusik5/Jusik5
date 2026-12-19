@@ -1,0 +1,283 @@
+{
+ "land": {
+  "de": "Berlin",
+  "ru": "Берлин",
+  "uk": "Берлін",
+  "ruIn": "в Берлине",
+  "ukIn": "у Берліні",
+  "ruOf": "Берлина",
+  "ukOf": "Берліна",
+  "capital_de": "Berlin"
+ },
+ "zbs": {
+  "central": true,
+  "block": "Polizei Berlin\nBußgeldstelle\nMagazinstraße 5\n10179 Berlin",
+  "ru": "Берлин – город-земля, штрафы за нарушения ПДД для всего Берлина оформляет одна служба: Bußgeldstelle полиции Берлина, Magazinstraße 5, 10179 Berlin. Телефон 030 4664 796796. Возражение (Einspruch) на штраф по электронной почте подать нельзя – только письмом по почте. Лучше всего писать на адрес и с номером дела (Aktenzeichen), которые указаны в самом письме о штрафе.",
+  "uk": "Берлін – місто-земля, тож штрафи за порушення ПДР для всього Берліна виписує одна служба: Bußgeldstelle поліції Берліна, Magazinstraße 5, 10179 Berlin. Телефон 030 4664 796796. Заперечення (Einspruch) електронною поштою подати не можна – лише листом поштою. Найкраще писати на адресу й зазначати номер справи (Aktenzeichen), які вказані в самому листі про штраф.",
+  "src": "https://service.berlin.de/standort/324186/ ; https://www.berlin.de/polizei/aufgaben/bussgeldstelle/fragen-und-antworten/"
+ },
+ "gift": {
+  "name": "Giftnotruf der Charité – Universitätsmedizin Berlin (Berlin und Brandenburg)",
+  "phone": "030 19240",
+  "src": "https://giftnotruf.charite.de/en/"
+ },
+ "zahn": {
+  "phone": "030 8900 4333",
+  "web": "https://www.kzv-berlin.de",
+  "ru": "Если сильно болит зуб в выходные, праздники или ночью: позвоните 030 8900 4333. Это автоответчик Kassenzahnärztliche Vereinigung Berlin (KZV): он называет стоматологические кабинеты, которые сейчас дежурят. Дежурный стоматолог помогает при боли и в срочных случаях. График дежурств есть также на сайте kzv-berlin.de.",
+  "uk": "Якщо сильно болить зуб у вихідні, свята чи вночі: зателефонуйте 030 8900 4333. Це автовідповідач Kassenzahnärztliche Vereinigung Berlin (KZV): він називає стоматологічні кабінети, які зараз чергують. Черговий стоматолог допомагає при болю та в невідкладних випадках. Графік чергувань є також на сайті kzv-berlin.de.",
+  "src": "https://www.kzv-berlin.de/fileadmin/user_upload_kzv/Praxis-Service/8_Notdienst/Zahnaerztlicher_Notdienst_IV_Quartal_2026.pdf"
+ },
+ "blind": {
+  "amount": "730,55 € в месяц (с 01.07.2025; сумма на 2026/2027 не подтверждена)",
+  "ru": "В Берлине деньги для слепых называются Landespflegegeld (по закону Landespflegegeldgesetz). Сумма – 80 % от Blindenhilfe по SGB XII; с 1 июля 2025 года – 730,55 € в месяц. Сумма обычно меняется каждый год – уточните текущую. Условие: вы живёте в Берлине. Если у вас Pflegegrad 2 или выше, часть денег из больничной кассы по уходу засчитывается. Заявление подают в Amt für Soziales своего района (Bezirksamt); бланк и список документов – на service.berlin.de (поиск: «Landespflegegeldgesetz»). Приложите медицинские заключения о зрении.",
+  "uk": "У Берліні гроші для незрячих називаються Landespflegegeld (за законом Landespflegegeldgesetz). Сума – 80 % від Blindenhilfe за SGB XII; з 1 липня 2025 року – 730,55 € на місяць. Сума зазвичай змінюється щороку – уточніть поточну. Умова: ви проживаєте в Берліні. Якщо у вас Pflegegrad 2 або вищий, частину виплат від каси догляду зараховують. Заяву подають до Amt für Soziales свого району (Bezirksamt); бланк і перелік документів – на service.berlin.de (пошук: «Landespflegegeldgesetz»). Додайте медичні висновки щодо зору.",
+  "src": "https://service.berlin.de/dienstleistung/324555/ ; https://www.pflegestuetzpunkteberlin.de/wp-content/uploads/2025/06/PO-IB-28-Landespflegegeldgesetz.pdf ; https://www.berlin.de/ba-friedrichshain-kreuzberg/politik-und-verwaltung/aemter/amt-fuer-soziales/leistungen-nach-dem-landespflegegeldgesetz/"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) в Берлине выдаёт Versorgungsamt при Landesamt für Gesundheit und Soziales (LAGeSo). Приём – Kundencenter, Sächsische Straße 28, 10707 Berlin, только по записи. Почтовый адрес: Postfach 310929, 10639 Berlin. Телефон 115, e-mail infoservice@lageso.berlin.de. Заявление можно подать онлайн, письмом или по e-mail. Для самого удостоверения нужна свежая фотография (не обязательно биометрическая). Есть и видеоконсультация. Вы должны быть прописаны в Берлине.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) у Берліні видає Versorgungsamt при Landesamt für Gesundheit und Soziales (LAGeSo). Прийом – Kundencenter, Sächsische Straße 28, 10707 Berlin, лише за записом. Поштова адреса: Postfach 310929, 10639 Berlin. Телефон 115, e-mail infoservice@lageso.berlin.de. Заяву можна подати онлайн, листом або e-mail. Для самого посвідчення потрібне свіже фото (не обов'язково біометричне). Є також відеоконсультація. Ви маєте бути зареєстровані в Берліні.",
+  "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/",
+  "src": "https://service.berlin.de/dienstleistung/121737/standort/325721/ ; https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/schwerbehindertenausweis/"
+ },
+ "benefits": [
+  {
+   "name": "Berlin-Ticket S",
+   "ru": "Льготный проездной на месяц для зоны AB (Берлин) – 27,50 € с 1 января 2026 года. Для тех, кто получает Grundsicherung, Sozialhilfe или Bürgergeld (а также Wohngeld). Возить с собой надо действующее решение о выплате (Leistungsbescheid) и удостоверение личности. Старые berlinpass больше не действуют. Город объявил новый цифровой документ «Fairgnügen-Pass» с марта 2027 года – подробности уточните.",
+   "uk": "Пільговий місячний проїзний для зони AB (Берлін) – 27,50 € з 1 січня 2026 року. Для тих, хто отримує Grundsicherung, Sozialhilfe чи Bürgergeld (а також Wohngeld). Із собою треба мати чинне рішення про виплату (Leistungsbescheid) і посвідчення особи. Старі berlinpass більше не діють. Місто оголосило новий цифровий документ «Fairgnügen-Pass» з березня 2027 року – подробиці уточніть.",
+   "web": "https://www.berlin.de/sen/soziales/soziale-sicherung/berlinpass/",
+   "src": "https://www.berlin.de/sen/soziales/soziale-sicherung/berlinpass/ ; https://www.berlin.de/en/news/9933463-5559700-price-increase-for-berlin-ticket-s-from-.en.html ; https://www.berlin.de/sen/soziales-sicherung/bn-berlin-ticket-s/bn-berlin-ticket-s-faq-1268079.php"
+  },
+  {
+   "name": "Landespflegegeld (Pflegegeld für Blinde, Taubblinde, hochgradig Sehbehinderte, Gehörlose)",
+   "ru": "Ежемесячные деньги от земли Берлин для слепых, слепоглухих, почти незрячих и глухих людей. Для слепых – 730,55 € (с 01.07.2025). Заявление – в Amt für Soziales вашего района.",
+   "uk": "Щомісячні гроші від землі Берлін для незрячих, сліпоглухих, людей з дуже слабким зором і глухих. Для незрячих – 730,55 € (з 01.07.2025). Заява – до Amt für Soziales вашого району.",
+   "web": "https://service.berlin.de/dienstleistung/324555/",
+   "src": "https://service.berlin.de/dienstleistung/324555/ ; https://www.pflegestuetzpunkteberlin.de/wp-content/uploads/2025/06/PO-IB-28-Landespflegegeldgesetz.pdf"
+  },
+  {
+   "name": "Allgemeine Unabhängige Sozialberatung (AUS)",
+   "ru": "Бесплатная независимая социальная консультация в Берлине: помогут разобраться с письмами, заявлениями и выплатами.",
+   "uk": "Безкоштовна незалежна соціальна консультація в Берліні: допоможуть розібратися з листами, заявами та виплатами.",
+   "web": "https://www.berlin.de/sen/soziales/besondere-lebenssituationen/uebergreifende-angebote/allgemeine-unabhaengige-sozialberatung/",
+   "src": "https://www.berlin.de/sen/soziales/besondere-lebenssituationen/uebergreifende-angebote/allgemeine-unabhaengige-sozialberatung/"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-03-08",
+   "de": "Internationaler Frauentag",
+   "ru": "Международный женский день",
+   "uk": "Міжнародний жіночий день",
+   "note_ru": "Выходной день только в Берлине и Мекленбурге – Передней Померании. В 2027 году – понедельник.",
+   "note_uk": "Вихідний лише в Берліні та Мекленбурзі – Передній Померанії. У 2027 році – понеділок."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "web": "https://www.berlin.de/ukraine/",
+  "ru": "Официальный портал Берлина для беженцев из Украины: berlin.de/ukraine (есть на украинском). Если вас распределили в Берлин, вид на жительство по § 24 подают онлайн в Landesamt für Einwanderung (LEA); письма в LEA – только на адрес Friedrich-Krause-Ufer 24, 13353 Berlin. Первый пункт приёма LAF (Ankunftszentrum): Oranienburger Straße 285, 13437 Berlin, тел. 030 9012 7127, AKuZ@LAF.Berlin.de. Вопросы к LAF по Украине: TF-Ukraine@LAF.berlin.de. Важно: по федеральному закону тот, кто приехал после 1 апреля 2025 года, получает деньги не из Jobcenter, а по закону AsylbLG (через Sozialamt) – уточните свой случай.",
+  "uk": "Офіційний портал Берліна для біженців з України: berlin.de/ukraine (є українською). Якщо вас розподілили до Берліна, дозвіл на проживання за § 24 подають онлайн до Landesamt für Einwanderung (LEA); листи до LEA – лише на адресу Friedrich-Krause-Ufer 24, 13353 Berlin. Перший пункт прийому LAF (Ankunftszentrum): Oranienburger Straße 285, 13437 Berlin, тел. 030 9012 7127, AKuZ@LAF.Berlin.de. Питання до LAF щодо України: TF-Ukraine@LAF.berlin.de. Важливо: за федеральним законом ті, хто прибув після 1 квітня 2025 року, отримують гроші не від Jobcenter, а за законом AsylbLG (через Sozialamt) – уточніть свій випадок.",
+  "src": "https://www.berlin.de/ukraine/faq ; https://www.berlin.de/ukraine/ankommen/ ; https://www.berlin.de/laf/ ; https://www.bundesregierung.de/breg-de/aktuelles/kabinett-rechtskreiswechsel-2382474"
+ },
+ "gesund": {
+  "found": true,
+  "web": "https://www.berlin.de/sen/soziales/soziale-sicherung/sozialhilfe/hilfen-zur-gesundheit/",
+  "ru": "Если вы получаете Grundsicherung или Sozialhilfe и у вас нет своей больничной кассы, в Берлине вы сами выбираете больничную кассу (Krankenkasse). Sozialamt регистрирует вас там по § 264 SGB V, и вы получаете обычную электронную карту (eGK). Лечение – такое же, как у застрахованных. Беженцы по закону AsylbLG в Берлине после регистрации тоже получают eGK (статус 9) – кассу назначают автоматически. Доплаты (Zuzahlung) при карте со статусом 9 не нужны.",
+  "uk": "Якщо ви отримуєте Grundsicherung або Sozialhilfe і не маєте власної лікарняної каси, у Берліні ви самі обираєте лікарняну касу (Krankenkasse). Sozialamt реєструє вас там за § 264 SGB V, і ви отримуєте звичайну електронну картку (eGK). Лікування – таке саме, як у застрахованих. Біженці за законом AsylbLG у Берліні після реєстрації теж отримують eGK (статус 9) – касу призначають автоматично. Доплати (Zuzahlung) з карткою статусу 9 не потрібні.",
+  "src": "https://www.berlin.de/sen/soziales/soziale-sicherung/leistungen-fuer-auslaendische-staatsbuergerinnen/medizinische-versorgung/ ; https://www.berlin.de/sen/soziales/soziale-sicherung/sozialhilfe/hilfen-zur-gesundheit/ ; https://www.gesetze-im-internet.de/sgb_5/__264.html"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Landesamt für Gesundheit und Soziales (LAGeSo) – Versorgungsamt, Kundencenter",
+   "label_ru": "Versorgungsamt – инвалидность и удостоверение",
+   "label_uk": "Versorgungsamt – інвалідність і посвідчення",
+   "addr": "Sächsische Straße 28, 10707 Berlin (Post: Postfach 310929, 10639 Berlin)",
+   "phone": "115",
+   "mail": "infoservice@lageso.berlin.de",
+   "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/",
+   "hours_ru": "только по записи",
+   "hours_uk": "лише за записом",
+   "note_ru": "Степень инвалидности (GdB) и удостоверение инвалида. Есть видеоконсультация.",
+   "note_uk": "Ступінь інвалідності (GdB) і посвідчення. Є відеоконсультація.",
+   "lang": [],
+   "src": "https://service.berlin.de/dienstleistung/121737/standort/325721/"
+  },
+  {
+   "cat": "auto",
+   "name": "Polizei Berlin – Bußgeldstelle",
+   "label_ru": "Штрафы за нарушения ПДД (весь Берлин)",
+   "label_uk": "Штрафи за порушення ПДР (увесь Берлін)",
+   "addr": "Magazinstraße 5, 10179 Berlin",
+   "phone": "030 4664 796796",
+   "note_ru": "Возражение на штраф – только письмом по почте, не по e-mail.",
+   "note_uk": "Заперечення на штраф – лише листом поштою, не e-mail.",
+   "lang": [],
+   "src": "https://service.berlin.de/standort/324186/"
+  },
+  {
+   "cat": "amt",
+   "name": "Internetwache der Polizei Berlin",
+   "label_ru": "Полиция онлайн – заявление в полицию",
+   "label_uk": "Поліція онлайн – заява до поліції",
+   "web": "https://www.internetwache-polizei-berlin.de",
+   "note_ru": "Заявить о краже, мошенничестве и т. п. через интернет, если не срочно. В опасности – звоните 110.",
+   "note_uk": "Заявити про крадіжку, шахрайство тощо через інтернет, якщо не терміново. У небезпеці – телефонуйте 110.",
+   "lang": [],
+   "src": "https://www.berlin.de/polizei/service/"
+  },
+  {
+   "cat": "amt",
+   "name": "Landesamt für Flüchtlingsangelegenheiten (LAF) – Ankunftszentrum",
+   "label_ru": "Пункт приёма беженцев (LAF)",
+   "label_uk": "Пункт прийому біженців (LAF)",
+   "addr": "Oranienburger Straße 285, 13437 Berlin",
+   "phone": "030 9012 7127",
+   "mail": "AKuZ@LAF.Berlin.de",
+   "web": "https://www.berlin.de/laf/",
+   "note_ru": "Для вопросов по Украине: TF-Ukraine@LAF.berlin.de",
+   "note_uk": "Для питань щодо України: TF-Ukraine@LAF.berlin.de",
+   "lang": [],
+   "src": "https://www.berlin.de/ukraine/ankommen/"
+  },
+  {
+   "cat": "amt",
+   "name": "Landesamt für Einwanderung (LEA)",
+   "label_ru": "Ведомство по делам иностранцев Берлина",
+   "label_uk": "Відомство у справах іноземців Берліна",
+   "addr": "Friedrich-Krause-Ufer 24, 13353 Berlin (почтовый адрес)",
+   "note_ru": "Вид на жительство, в т. ч. по § 24. Письма – только на этот адрес.",
+   "note_uk": "Дозвіл на проживання, зокрема за § 24. Листи – лише на цю адресу.",
+   "lang": [],
+   "src": "https://www.berlin.de/ukraine/faq"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Berlin",
+   "label_ru": "Центр защиты потребителей Берлина",
+   "label_uk": "Центр захисту споживачів Берліна",
+   "addr": "Lützowplatz 11–13, 10785 Berlin (с 01.12.2026)",
+   "phone": "030 214850",
+   "web": "https://www.verbraucherzentrale-berlin.de",
+   "note_ru": "Договоры, счета, обман по телефону. Телефон указан для старого адреса – уточните.",
+   "note_uk": "Договори, рахунки, телефонне шахрайство. Телефон наведено для старої адреси – уточніть.",
+   "lang": [],
+   "src": "https://www.berlin.de/sen/verbraucherschutz/service/verbraucherzentrale-berlin/"
+  },
+  {
+   "cat": "help",
+   "name": "Energieberatung der Verbraucherzentrale Berlin",
+   "label_ru": "Консультация по электричеству и отоплению",
+   "label_uk": "Консультація щодо електрики та опалення",
+   "phone": "0800 809 802 400",
+   "hours_ru": "пн–чт 8–18, пт 8–16 (запись по телефону)",
+   "hours_uk": "пн–чт 8–18, пт 8–16 (запис телефоном)",
+   "note_ru": "Бесплатный номер для записи на консультацию по энергии.",
+   "note_uk": "Безкоштовний номер для запису на консультацію щодо енергії.",
+   "lang": [],
+   "src": "https://www.berlin.de/sen/verbraucherschutz/energieberatung/"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Berlin-Brandenburg e. V.",
+   "label_ru": "Социальный союз VdK – помощь с пенсией, уходом, инвалидностью",
+   "label_uk": "Соціальна спілка VdK – допомога з пенсією, доглядом, інвалідністю",
+   "addr": "Linienstraße 131, 10115 Berlin",
+   "phone": "030 864910 0",
+   "mail": "berlin-brandenburg@vdk.de",
+   "web": "https://berlin-brandenburg.vdk.de",
+   "note_ru": "Консультации и помощь в спорах с ведомствами для членов союза.",
+   "note_uk": "Консультації та допомога у спорах з відомствами для членів спілки.",
+   "lang": [],
+   "src": "https://berlin-brandenburg.vdk.de/assets/lv-berlin-brandenburg/dokumente/Infomaterial/Broschueren/VdK_BB_Serviceheft_01_2026_Screen.pdf"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD Landesverband Berlin-Brandenburg e. V.",
+   "label_ru": "Социальный союз SoVD",
+   "label_uk": "Соціальна спілка SoVD",
+   "addr": "Kurfürstenstraße 131, 10785 Berlin",
+   "phone": "030 2639380",
+   "web": "https://www.sovd-bbg.de",
+   "note_ru": "Помощь с пенсией, Pflegegrad, инвалидностью. Данные от 2023 года – уточните.",
+   "note_uk": "Допомога з пенсією, Pflegegrad, інвалідністю. Дані 2023 року – уточніть.",
+   "lang": [],
+   "src": "https://www.lobbyregister.bundestag.de/media/1b/f4/208654/Lobbyregister-Detailansicht-R004489-2023-05-22_13-18-27.pdf"
+  },
+  {
+   "cat": "help",
+   "name": "Landesseniorenbeirat und Landesseniorenvertretung Berlin – Geschäftsstelle",
+   "label_ru": "Совет и представительство пожилых людей Берлина",
+   "label_uk": "Рада та представництво людей похилого віку Берліна",
+   "addr": "Oranienstraße 106, 10969 Berlin",
+   "phone": "030 9028 1015",
+   "mail": "info@lsbb-lsv.berlin.de",
+   "note_ru": "Голос пенсионеров перед Сенатом Берлина. В каждом районе есть своя Seniorenvertretung.",
+   "note_uk": "Голос пенсіонерів перед Сенатом Берліна. У кожному районі є своя Seniorenvertretung.",
+   "lang": [],
+   "src": "https://www.berlin.de/sen/soziales/besondere-lebenssituationen/seniorinnen-und-senioren/seniorenmitwirkung/wahlverfahren/deu-seniorenmitwirkungsgremien-2026.pdf"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland – Beratungsstelle Berlin-Lichtenberg",
+   "label_ru": "Землячество немцев из России – консультация в Берлине",
+   "label_uk": "Земляцтво німців з Росії – консультація в Берліні",
+   "addr": "Grevesmühlener Straße 24, 13059 Berlin",
+   "phone": "030 5200 6463",
+   "mail": "kai.polzin@lmdr.de",
+   "web": "https://lmdr.de",
+   "note_ru": "Консультации на русском для поздних переселенцев. Отдельного офиса Landesgruppe Berlin не нашли.",
+   "note_uk": "Консультації російською для пізніх переселенців. Окремого офісу Landesgruppe Berlin не знайдено.",
+   "lang": [
+    "ru"
+   ],
+   "src": "https://www.berlin.de/lb/intmig/ansprechperson-fuer-aussiedler/"
+  },
+  {
+   "cat": "ru",
+   "name": "Ansprechperson des Senats für Deutsche aus Russland, Spätaussiedler und Vertriebene",
+   "label_ru": "Уполномоченный Сената по делам немцев из России",
+   "label_uk": "Уповноважений Сенату у справах німців з Росії",
+   "web": "https://www.berlin.de/lb/intmig/ansprechperson-fuer-aussiedler/",
+   "note_ru": "Контактное лицо земли Берлин для поздних переселенцев.",
+   "note_uk": "Контактна особа землі Берлін для пізніх переселенців.",
+   "lang": [],
+   "src": "https://www.berlin.de/lb/intmig/ansprechperson-fuer-aussiedler/"
+  },
+  {
+   "cat": "ru",
+   "name": "Jüdische Gemeinde zu Berlin – Sozialabteilung",
+   "label_ru": "Еврейская община Берлина – социальный отдел",
+   "label_uk": "Єврейська громада Берліна – соціальний відділ",
+   "addr": "Oranienburger Straße 29, 10117 Berlin",
+   "phone": "030 88028 143",
+   "web": "https://www.jg-berlin.org/en/institutions/social-welfare/welfare-department.html",
+   "hours_ru": "пн, вт, чт; в среду закрыто",
+   "hours_uk": "пн, вт, чт; у середу зачинено",
+   "note_ru": "Консультации для членов общины и нуждающихся. Многие сотрудники и члены говорят по-русски.",
+   "note_uk": "Консультації для членів громади та тих, хто потребує допомоги. Багато працівників і членів говорять російською.",
+   "lang": [
+    "ru"
+   ],
+   "src": "https://www.jg-berlin.org/en/institutions/social-welfare/welfare-department.html"
+  }
+ ],
+ "gaps": [
+  "Network: www.berlin.de, service.berlin.de, zaek-berlin.de, giftnotruf.de could not be opened directly in this session (host blocked), and Firecrawl had no credits. All facts come from WebSearch summaries of the official pages cited in src. Re-check them once these hosts are allowed.",
+  "Landespflegegeld for blind people: 730,55 € is the rate from 01.07.2025 (Pflegestützpunkt sheet, 08/2025). The rates from 01.07.2026 and for 2027 were not confirmed.",
+  "Bußgeldstelle: the street address Magazinstraße 5 is confirmed. The official postal address for letters (one third-party source gives '12660 Berlin') was not confirmed.",
+  "Polizei Internetwache: a berlin.de note said online reports were temporarily unavailable (date unknown). The current status and the exact URL were not checked on the page.",
+  "Verbraucherzentrale Berlin: the move to Lützowplatz 11–13 from 01.12.2026 comes from berlin.de. The phone 030 214850 belongs to the old address. Neither was confirmed on verbraucherzentrale-berlin.de.",
+  "Berlin-Ticket S: the 'Fairgnügen-Pass' from March 2027 is known only from a press release title (15.12.2026). Its details were not read.",
+  "§ 24 refugees: how the federal Rechtskreiswechsel (arrivals after 01.04.2025 → AsylbLG) is carried out in Berlin, including its final legal status and transition dates, was not confirmed.",
+  "No Land-wide Ukrainian umbrella association in Berlin with confirmed current contacts was found.",
+  "No separate Landesgruppe Berlin office of the LmDR was found. Only the Lichtenberg counselling office is listed.",
+  "Landesseniorenbeirat: the phone numbers differ between 2026 documents (030 9028 1015 / 1147 / 1050).",
+  "SoVD Berlin-Brandenburg: the contact data comes from the 2023 lobby register entry and may be outdated.",
+  "No Land-level Härtefallfonds (energy hardship fund) for 2026/2027 was found or checked.",
+  "The Giftnotruf street address is inconsistent across sources (Charitéplatz 1 vs Hindenburgdamm 30), so it was omitted. The phone 030 19240 is consistent."
+ ],
+ "unverified": true,
+ "updated": "2026-12-19"
+}

@@ -1,0 +1,111 @@
+{
+ "city": {
+  "ru": "Висбаден",
+  "uk": "Вісбаден",
+  "ruIn": "в Висбадене",
+  "ukIn": "у Вісбадені",
+  "ruOf": "Висбадена",
+  "ukOf": "Вісбадена",
+  "plz": "65183",
+  "kreisfrei": true,
+  "kreis_de": "",
+  "soz_by": "city",
+  "intro_ru": "Висбаден — столица земли Гессен и самостоятельный город (kreisfrei): все ведомства — городские, районного уровня (Landkreis) над ним нет. Grundsicherung im Alter оформляет городское Sozialleistungs- und Jobcenter (бывший Sozialamt) на Konradinerallee 11; приём только по записи.",
+  "intro_uk": "Вісбаден — столиця землі Гессен і самостійне місто (kreisfrei): усі установи міські, районної влади (Landkreis) над ним немає. Grundsicherung im Alter оформлює міський Sozialleistungs- und Jobcenter (колишній Sozialamt) на Konradinerallee 11; прийом лише за записом."
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "role": "soz",
+   "name": "Landeshauptstadt Wiesbaden – Sozialleistungs- und Jobcenter, Grundsicherung im Alter und bei Erwerbsminderung (SGB XII)",
+   "label_ru": "соцведомство: Grundsicherung для пенсионеров",
+   "label_uk": "соцвідомство: Grundsicherung для пенсіонерів",
+   "addr": "Konradinerallee 11, 65189 Wiesbaden",
+   "block": "Landeshauptstadt Wiesbaden\nSozialleistungs- und Jobcenter\nGrundsicherung im Alter und bei Erwerbsminderung\nPostfach 3920\n65029 Wiesbaden",
+   "phone": "",
+   "note_ru": "Здесь подают заявление на Grundsicherung — доплату к маленькой пенсии на жильё и жизнь. Для заявления и консультации нужна запись (Termin). Номер телефона отдела уточните на сайте города или через общую справочную.",
+   "note_uk": "Тут подають заяву на Grundsicherung — доплату до малої пенсії на житло й життя. Для заяви та консультації потрібен запис (Termin). Номер телефону відділу уточніть на сайті міста або через загальну довідкову.",
+   "src": "https://www.wiesbaden.de/vv/produkte/50/sozialhilfe/Grundsicherung-im-Alter-und-bei-Erwerbsminderung",
+   "web": "https://www.wiesbaden.de/vv/produkte/50/sozialhilfe/Grundsicherung-im-Alter-und-bei-Erwerbsminderung"
+  },
+  {
+   "cat": "help",
+   "role": "",
+   "name": "Beratungsstelle für selbständiges Leben im Alter (Amt für Soziale Arbeit), Team Ost",
+   "label_ru": "городская консультация для пожилых",
+   "label_uk": "міська консультація для літніх людей",
+   "addr": "Konradinerallee 11, 65189 Wiesbaden",
+   "phone": "0611 31-3487",
+   "mail": "beratung-im-alter@wiesbaden.de",
+   "hours_ru": "Пн, Вт, Чт, Пт 8:30–12, Ср 8:30–14",
+   "hours_uk": "Пн, Вт, Чт, Пт 8:30–12, Ср 8:30–14",
+   "note_ru": "Бесплатно помогают пожилым жить дома самостоятельно: уход, помощь по хозяйству, переезд в квартиру для пожилых, заявления. Приём на первом этаже (Erdgeschoss). Часы взяты из брошюры города 2025 года — уточните по телефону.",
+   "note_uk": "Безкоштовно допомагають літнім людям жити вдома самостійно: догляд, допомога по господарству, переїзд у житло для літніх, заяви. Прийом на першому поверсі (Erdgeschoss). Години взято з міської брошури 2025 року — уточніть телефоном.",
+   "src": "https://www.wiesbaden.de/medien/downloads/leben-in-wiesbaden/amt-51/250409_Ratgeber-aelter-werden-in-Wiesbaden_WEB.pdf"
+  },
+  {
+   "cat": "amt",
+   "role": "abh",
+   "name": "Landeshauptstadt Wiesbaden – Ausländerbehörde",
+   "label_ru": "ведомство по делам иностранцев",
+   "label_uk": "відомство у справах іноземців",
+   "addr": "Alcide-de-Gasperi-Straße 3, 65197 Wiesbaden",
+   "block": "Landeshauptstadt Wiesbaden\nAusländerbehörde\nAlcide-de-Gasperi-Straße 3\n65197 Wiesbaden",
+   "mail": "auslaenderbehoerde@wiesbaden.de",
+   "hours_ru": "Телефон только Пн, Вт, Ср, Пт 11–12; приём только по записи",
+   "hours_uk": "Телефон лише Пн, Вт, Ср, Пт 11–12; прийом лише за записом",
+   "note_ru": "Без записи не приходите — запись через онлайн-форму на сайте города. Документы можно отправить почтой или по e-mail. Для украинцев (§ 24): разрешения, действовавшие 1.02.2026, автоматически продлены до 4.03.2027 — приходить и подавать заявление не нужно.",
+   "note_uk": "Без запису не приходьте — запис через онлайн-форму на сайті міста. Документи можна надіслати поштою або e-mail. Для українців (§ 24): дозволи, чинні на 1.02.2026, автоматично продовжено до 4.03.2027 — приходити й подавати заяву не потрібно.",
+   "src": "https://www.wiesbaden.de/leben-wohnen/gesellschaft-soziales/migration-integration/auslaenderbehoerde",
+   "web": "https://www.wiesbaden.de/vv/terminanfrage-auslaenderbehoerde.php"
+  }
+ ],
+ "kdu": {
+  "found": false,
+  "since": "",
+  "kind": "",
+  "rows": [],
+  "note_ru": "Таблицу с суммами для Висбадена подтвердить не удалось. По памятке города для SGB XII ориентир по площади: 1 человек — до 50 м², 2 — до 60 м², 3 — до 75 м². Перед переездом обязательно получите согласие ведомства, иначе аренду могут оплатить не полностью.",
+  "note_uk": "Таблицю з сумами для Вісбадена підтвердити не вдалося. За міською пам'яткою для SGB XII орієнтир за площею: 1 особа — до 50 м², 2 — до 60 м², 3 — до 75 м². Перед переїздом обов'язково отримайте згоду відомства, інакше оренду можуть оплатити не повністю.",
+  "src": "https://www.wiesbaden.de/medien/downloads/leben-in-wiesbaden/amt-50-sl-jc/Merkblatt-zur-Uebernahme-von-Unterkunftskosten.pdf"
+ },
+ "pass": {
+  "found": false,
+  "name": "",
+  "ru": "",
+  "uk": "",
+  "web": "",
+  "src": ""
+ },
+ "crisis": {
+  "found": false,
+  "name": "",
+  "phone": "",
+  "hours_ru": "",
+  "hours_uk": "",
+  "src": ""
+ },
+ "ticket": {
+  "company": "",
+  "web": "",
+  "ru": "",
+  "uk": "",
+  "src": ""
+ },
+ "umwelt": {
+  "zone": false,
+  "ru": "",
+  "uk": "",
+  "src": ""
+ },
+ "gaps": [
+  "RESEARCH INCOMPLETE: WebFetch could not resolve www.wiesbaden.de or www.helios-gesundheit.de (hosts not in this session's allowed network domains), the Firecrawl account had no credits left, and the shared WebSearch budget (200 calls per turn) ran out after 3 searches. Only 3 items could be confirmed. The pack should be re-run once www.wiesbaden.de and other sources are allowed or the search budget has refilled.",
+  "Grundsicherung office: direct phone number not confirmed from an official page (a third-party directory gave 0611 31-2222; not used).",
+  "Not researched (no tool capacity): hospitals (Helios HSK, St. Josefs-Hospital, Asklepios Paulinen Klinik), Ärztlicher Bereitschaftsdienst, zahnärztlicher Notdienst, Giftnotruf (Hessen uses GIZ Mainz), Russian/Ukrainian-speaking doctors, Russian/Ukrainian community, police, Bürgeramt, Wohngeldstelle, Versorgungsamt, DRV, health care for people without Krankenkasse, MBE, Pflegestützpunkt, Schuldnerberatung, Mieterverein, Verbraucherzentrale, VdK/SoVD, Tafel, Sozialkaufhaus, VHS, Stadtbibliothek, senior meeting places, ESWE Verkehr, housing companies (GWW, GeWeGe etc.), WBS office, Sparkasse, ESWE Versorgung, ELW, Kfz-Zulassung, Führerscheinstelle, TÜV/DEKRA, ADAC, workshops.",
+  "KdU: no euro table found for Wiesbaden; only size benchmarks (50/60/75 m²) from the city's SGB XII Merkblatt.",
+  "Sozialpass (Wiesbaden has a Wiesbaden-Pass), crisis service, social ticket and Umweltzone status (Wiesbaden has an Umweltzone) could not be verified in this session, so they were left empty.",
+  "Ukraine help e-mail ukraine-hilfe@wiesbaden.de appeared only in a 2023 city sheet; not included as current."
+ ],
+ "unverified": true,
+ "updated": "2026-12-19"
+}

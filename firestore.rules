@@ -1,0 +1,47 @@
+rules_version = '2';
+// Правила доступа для чата «Опоры» (Firebase Cloud Firestore).
+// Вставить в консоли Firebase: Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function admin() { return signed() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function banned() { return exists(/databases/$(db)/documents/bans/$(request.auth.uid)); }
+    function roomOk(room) { return room.size() < 40 && room.matches('^(city|land|topic|flea|free)_[a-z0-9]+$'); }
+
+    // Время последнего сообщения: не чаще одного сообщения в 10 секунд.
+    match /users/{uid} {
+      allow read: if signed() && request.auth.uid == uid;
+      allow create: if signed() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['last']) && request.resource.data.last == request.time;
+      allow update: if signed() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['last']) && request.resource.data.last == request.time
+        && resource.data.last < request.time - duration.value(10, 's');
+    }
+
+    match /rooms/{room}/msgs/{id} {
+      allow read: if signed() && roomOk(room);
+      allow create: if signed() && !banned() && roomOk(room)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'place', 'photo', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 30
+        && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+        && request.resource.data.place is string && request.resource.data.place.size() <= 40
+        && (!('photo' in request.resource.data) || (room.matches('^(flea|free)_.*') && request.resource.data.photo is string
+            && request.resource.data.photo.size() < 400000 && request.resource.data.photo.matches('^data:image/jpeg;base64,.*')))
+        && (request.resource.data.text.size() > 0 || 'photo' in request.resource.data)
+        && request.resource.data.at == request.time
+        && getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.last == request.time;
+      allow delete: if signed() && (resource.data.uid == request.auth.uid || admin());
+      allow update: if false;
+    }
+
+    // Жалобы видит только модератор.
+    match /reports/{id} {
+      allow create: if signed() && request.resource.data.keys().hasOnly(['room', 'msg', 'text', 'by', 'at'])
+        && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+        && request.resource.data.at == request.time;
+      allow read, delete: if admin();
+    }
+    // Блокировки и модераторы: заполняются вручную в консоли Firebase (или модератором — блокировки).
+    match /bans/{uid} { allow read: if signed() && request.auth.uid == uid; allow write: if admin(); }
+    match /admins/{uid} { allow read: if signed() && request.auth.uid == uid; }
+  }
+}

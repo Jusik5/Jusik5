@@ -85,6 +85,7 @@
       title,
       render(el) {
         const B = window[key];
+        if (!B) { el.innerHTML = `<div class="empty">${ico('map-pin')}<div>Этого раздела нет для вашего города. Город можно поменять в настройках.</div></div>`; return; }
         el.innerHTML = `${B.intro ? `<div class="note info">${ico('info')}<div>${B.intro}</div></div>` : ''}
           ${B.facts ? `<div class="kpis stagger">${B.facts.map(f => `<div class="kpi"><small>${esc(f.n)}</small><b>${esc(f.v)}</b><span class="small muted">${esc(f.note || '')}</span></div>`).join('')}</div>` : ''}
           ${(B.links || []).length ? `<div class="grid g3">${B.links.map(l => `<button class="tile" data-go="${l[0]}" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico ${l[3] || ''}">${ico(l[2])}</span><b style="flex:1">${esc(l[1])}</b></button>`).join('')}</div>` : ''}
@@ -106,7 +107,7 @@
   App.infoView('jobs', 'Підробіток', 'JOBS');
   App.infoView('news', 'Що змінюється у 2027 році', 'NEWS');
   if (window.AUTO) window.AUTO.flow = 'unfall';
-  window.CITY.links = [['dir/sights', 'Визначні пам’ятки', 'library', 'amber'], ['dir/church', 'Церкви та громади', 'church', ''], ['dir/cheap', 'Безкоштовно і недорого', 'hand-coins', 'green']];
+  if (window.CITY) window.CITY.links = [['dir/sights', 'Визначні пам’ятки', 'library', 'amber'], ['dir/church', 'Церкви та громади', 'church', ''], ['dir/cheap', 'Безкоштовно і недорого', 'hand-coins', 'green']];
 
   App.views.settings = {
     title: 'Налаштування',
@@ -116,6 +117,8 @@
       el.innerHTML = `
         <div class="card"><h2>Язык · Мова</h2>
           <div class="seg" style="margin:0"><button data-act="lang" data-v="ru" class="${window.LANG === 'ru' ? 'on' : ''}">Русский</button><button data-act="lang" data-v="uk" class="${window.LANG === 'uk' ? 'on' : ''}">Українська</button></div></div>
+        <div class="card"><h2>Мой город</h2><p style="margin:.2rem 0 .7rem"><b>${esc(window.PLACE.town || window.PLACE.name)}</b>${window.PLACE.town ? ` <span class="muted">(${esc(window.PLACE.name)})</span>` : ''}, ${esc(window.PLACE.landName)}</p>
+          <button class="btn soft" data-act="place">${ico('map-pin')}Изменить город</button></div>
         <div class="card"><h2>Вигляд</h2>
           <label class="field"><span>Головна сторінка і меню</span></label>${seg('simple', [[true, 'Простий вигляд'], [false, 'Повний вигляд']])}<p class="muted small" style="margin-top:-.4rem">Розділи та кнопки однакові. У повному вигляді на головній додатково видно гроші, зустрічі й платежі, а у «Фінансах» — план, регулярні платежі, цілі та список покупок.</p>
           <label class="field" style="margin-top:1rem"><span>Розмір шрифту</span></label>${seg('font', [[0, 'Звичайний'], [1, 'Великий'], [2, 'Дуже великий']])}
@@ -125,7 +128,7 @@
         <div class="card"><h2>Мої дані</h2><p class="muted">Усі записи зберігаються лише на цьому пристрої і нікуди не надсилаються. Щоб не втратити їх при зміні телефона чи комп’ютера, збережіть резервну копію.</p>
           <div class="row"><button class="btn" data-act="backup">${ico('download')}Зберегти копію</button><button class="btn ghost" data-act="restore">${ico('upload')}Відновити з копії</button><button class="btn ghost" data-act="csv">${ico('file-text')}Фінанси в Excel (CSV)</button></div>
           <div class="row" style="margin-top:1rem"><button class="btn danger-ghost" data-act="wipe">${ico('trash-2')}Видалити всі мої дані</button></div></div>
-        <div class="card"><h2>Про застосунок</h2><p><b>Опора</b> — безкоштовний помічник для україномовних і російськомовних пенсіонерів у Трірі та околицях. Версія ${esc(window.APP_VERSION)}.</p>
+        <div class="card"><h2>Про застосунок</h2><p><b>Опора</b> — бесплатный помощник для русскоязычных и украиноязычных пенсионеров в Германии. Версия ${esc(window.APP_VERSION)}.</p>
           <p><b>Розробник застосунку:</b> Nephrite Group LTD.</p>
           <div class="row" style="margin-bottom:.7rem"><button class="btn soft" data-act="upd">${ico('download')}Перевірити оновлення</button></div>${App.updateBanner ? App.updateBanner() : ''}
           <p class="muted small">Працює без інтернету (інтернет потрібен лише для карт, сайтів і живого перекладача). Без реклами й реєстрації. Ваші записи застосунок нікуди не надсилає. У живому перекладачі запис голосу обробляє голосова служба телефона (зазвичай Google). Довідкові відомості зібрано з відкритих офіційних джерел (${esc(window.DIRECTORY.updated)}) і можуть застаріти; застосунок не замінює консультацію лікаря, юриста чи відомства. Іконки: Lucide (ISC).</p></div>`;
@@ -134,6 +137,7 @@
     actions: {
       set(el) { let v = el.dataset.v; const k = el.dataset.k; if (k === 'font') v = Number(v); if (k === 'motion' || k === 'simple') v = v === 'true'; Store.s.settings[k] = v; Store.save(); App.applySettings(); App.refresh(); },
       lang(el) { window.setLang(el.dataset.v); },
+      place() { App.choosePlace(); },
       async upd() { await App.checkUpdate(true); App.refresh(); },
       backup() { UI.saveFile(`opora-kopija-${Store.today()}.json`, 'application/json', Store.exportJSON()); UI.toast('Копію збережено'); },
       csv() { UI.saveFile(`opora-finansy-${Store.today()}.csv`, 'text/csv', Store.exportCSV()); },

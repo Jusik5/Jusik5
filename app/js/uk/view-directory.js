@@ -1,5 +1,5 @@
 /* Создано tools/build-uk.js — не править вручную. */
-/* Справочник Трира: категории, поиск, избранное. */
+/* Справочник своего города: категории, поиск, избранное. */
 (function () {
   const { ico, esc } = UI;
   const D = () => window.DIRECTORY;
@@ -9,7 +9,7 @@
     return m ? `<figure class="place-img"><img src="img/places/${k}.jpg" alt="" loading="lazy"><figcaption>Фото: ${esc(m.by)}, ${esc(m.lic)}</figcaption></figure>` : ''; };
   const placeCard = (p, c) => `<div class="card place">${photo(p)}
     <div class="hd">${p.logo ? `<img class="brand-logo" src="img/brands/${p.logo}.svg" alt="">` : `<span class="badge-ico ${c.col || ''}">${ico(c.ic)}</span>`}
-      <div style="flex:1;min-width:0"><h3>${esc(p.name)}</h3>${p.ru ? '<span class="pill green">розмовляють російською</span> ' : ''}${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ''}</div>
+      <div style="flex:1;min-width:0"><h3>${esc(p.name)}</h3>${p.ru ? '<span class="pill green">розмовляють російською</span> ' : ''}${p.ua ? '<span class="pill green">говорят по-украински</span> ' : ''}${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ''}</div>
       <button class="fav ${Store.s.favs.includes(p.id) ? 'on' : ''}" data-act="fav" data-id="${p.id}" aria-label="В обране">${ico('star')}</button></div>
     ${p.note ? `<div>${esc(p.note)}</div>` : ''}
     <div class="meta">
@@ -33,9 +33,10 @@
       ['Невролог (Neurologe)', ['gabelia']], ['Очний лікар (Augenarzt)', ['lanz']], ['Уролог (Urologe)', ['maertins']], ['Лікувальна гімнастика (Physiotherapie)', ['konrad']]],
     med: [['Лікарні', ['mh-mitte', 'mh-nord', 'bk', 'saarburg-kh']], ['Чергові лікарі — вночі та у вихідні', ['bereitschaft', 'zahn-not', 'augen-not', 'gift']], ['Аптеки', ['apo-not', 'loewen-apo']]],
   };
+  const GR = () => window.DIR_GROUPS || GROUPS;
   let groupSel = {};
   function groupedHtml(c) {
-    const G = GROUPS[c.id], sel = groupSel[c.id], used = new Set(G.flatMap(g => g[1]));
+    const G = GR()[c.id], sel = groupSel[c.id], used = new Set(G.flatMap(g => g[1]));
     const rest = c.items.filter(x => !used.has(x.id)), all = rest.length ? [...G, ['Інше', rest.map(x => x.id)]] : G;
     return `<button class="tile" data-go="guides/termin" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico green">${ico('calendar')}</span><span style="flex:1"><b>Як записатися до лікаря</b><br><span>Покрокова інструкція з готовими фразами</span></span>${ico('chevron-right')}</button>
       <div class="chips">${[['', 'Усі']].concat(all.map((g, i) => [String(i), g[0].split(' (')[0]])).map(o => `<button class="chip ${(sel || '') === o[0] ? 'on' : ''}" data-act="group" data-c="${c.id}" data-v="${o[0]}">${esc(o[1])}</button>`).join('')}</div>
@@ -48,7 +49,7 @@
     render(el, p) {
       const c = D().cats.find(x => x.id === p);
       if (c) {
-        el.innerHTML = `${c.intro ? `<div class="note info">${ico('info')}<div>${c.intro}</div></div>` : ''}${GROUPS[c.id] ? groupedHtml(c) : `<div class="grid g2 stagger">${c.items.map(x => placeCard(x, c)).join('')}</div>`}${c.outro ? `<div class="note">${ico('info')}<div>${c.outro}</div></div>` : ''}`;
+        el.innerHTML = `${c.intro ? `<div class="note info">${ico('info')}<div>${c.intro}</div></div>` : ''}${GR()[c.id] ? groupedHtml(c) : `<div class="grid g2 stagger">${c.items.map(x => placeCard(x, c)).join('')}</div>`}${c.outro ? `<div class="note">${ico('info')}<div>${c.outro}</div></div>` : ''}`;
       } else if (p === 'fav') {
         const f = allPlaces().filter(([x]) => Store.s.favs.includes(x.id));
         el.innerHTML = `<div class="grid g2 stagger">${f.map(([x, cc]) => placeCard(x, cc)).join('')}</div>${f.length ? '' : `<div class="empty">${ico('star')}<div>Натисніть на зірочку біля потрібного місця — і воно з’явиться тут.</div></div>`}`;
