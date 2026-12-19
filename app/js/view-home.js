@@ -89,6 +89,7 @@
     const hello = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
     const s = App.monthSummary(Store.ym(now)), hasMoney = Store.s.tx.length || Store.s.recurring.length;
     const often = [
+      ['talk', 'mic', 'green', 'Переводчик: говорить'],
       ['brief', 'scan-text', 'red', 'Пришло письмо'],
       ['docs', 'notebook-pen', 'amber', 'Написать письмо'],
       ['scan', 'camera', '', 'Чек: записать покупку'],

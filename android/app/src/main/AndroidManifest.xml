@@ -3,10 +3,13 @@
     <!-- Интернет нужен только для открытия карт и сайтов по желанию пользователя. Данные никуда не отправляются. -->
     <!-- Интернет: только проверка новой версии на GitHub. Записи пользователя никуда не отправляются. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Микрофон: только для живого переводчика, пока нажата кнопка «Говорить». -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <queries>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
         <intent><action android:name="android.intent.action.DIAL" /></intent>
         <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
         <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="mailto" /></intent>

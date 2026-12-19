@@ -44,6 +44,7 @@ public class MainActivity extends Activity {
     /** Снимок чека, сделанный камерой: удаляется, как только приложение его прочитало. */
     private Uri cameraUri;
     private Uri oldCameraUri;
+    private Talk talk;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -58,6 +59,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setMediaPlaybackRequiresUserGesture(false);
 
+        talk = new Talk(this, web);
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -156,6 +158,44 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> startActivity(Intent.createChooser(i, null)));
         }
 
+        /* Живой переводчик: речь → текст → перевод → голос. Ответы приходят странице в window.__talk. */
+        @JavascriptInterface
+        public boolean talkAvailable() { return true; }
+
+        @JavascriptInterface
+        public void talkListen(String lang) { runOnUiThread(() -> talk.listen(lang)); }
+
+        @JavascriptInterface
+        public void talkStop() { runOnUiThread(() -> talk.stop()); }
+
+        @JavascriptInterface
+        public void talkCancel() { runOnUiThread(() -> talk.cancel()); }
+
+        @JavascriptInterface
+        public void talkStatus(String from, String to) { runOnUiThread(() -> talk.status(from, to)); }
+
+        @JavascriptInterface
+        public void talkPrepare(String from, String to) { runOnUiThread(() -> talk.prepare(from, to)); }
+
+        @JavascriptInterface
+        public void talkTranslate(String id, String text, String from, String to) { runOnUiThread(() -> talk.translate(id, text, from, to)); }
+
+        @JavascriptInterface
+        public void talkSay(String text, String lang) { runOnUiThread(() -> talk.say(text, lang)); }
+
+        @JavascriptInterface
+        public void talkHush() { runOnUiThread(() -> talk.hush()); }
+
+        /** Открыть настройки приложения: включить микрофон, если доступ был запрещён. */
+        @JavascriptInterface
+        public void appSettings() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+                } catch (Exception ignored) { }
+            });
+        }
+
         @JavascriptInterface
         public void print() {
             runOnUiThread(() -> {
@@ -227,6 +267,18 @@ public class MainActivity extends Activity {
         }
     }
 
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request == Talk.REQ_MIC && talk != null) talk.onMicPermission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
+    }
+
+    @Override
+    protected void onPause() {
+        if (talk != null) { talk.pause(); talk.hush(); }
+        super.onPause();
+    }
+
     /** «Назад»: страница сама решает — закрыть окно, вернуться на шаг или выйти из приложения. */
     @Override
     public void onBackPressed() {
@@ -249,6 +301,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         dropPhoto(cameraUri); dropPhoto(oldCameraUri);
+        if (talk != null) talk.release();
         if (tts != null) tts.shutdown();
         super.onDestroy();
     }

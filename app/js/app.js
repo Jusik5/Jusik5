@@ -24,7 +24,7 @@
   ];
   /* В простом виде слева показываются только главные разделы, остальные — в «Все разделы». */
   const MAIN = ['home', 'remind', 'money', 'dir', 'sos', 'german', 'docs'];
-  const TABS = [['home', 'Главная', 'house'], ['docs', 'Письма', 'notebook-pen'], ['sos', 'SOS', 'siren'], ['dir', 'Справочник', 'map-pin'], ['more', 'Ещё', 'menu']];
+  const TABS = [['home', 'Главная', 'house'], ['docs', 'Письма', 'notebook-pen'], ['talk', 'Перевод', 'mic'], ['dir', 'Справочник', 'map-pin'], ['more', 'Ещё', 'menu']];
 
   /* Шесть больших разделов: [id, название, значок, цвет, подпись, пункты [маршрут, название, значок, подпись]]. */
   const SECTIONS = [
@@ -62,7 +62,8 @@
       ['clubs', 'Клубы и сообщества', 'users', 'общества, хобби, группы'],
       ['events', 'Встречи и приёмы', 'calendar', 'мой календарь'],
       ['lux', 'Люксембург', 'globe', 'что рядом за границей']]],
-    ['lang', 'Немецкий язык', 'languages', 'amber', 'фразы с голосом', [
+    ['lang', 'Немецкий язык', 'languages', 'amber', 'переводчик, фразы с голосом', [
+      ['talk', 'Живой переводчик', 'mic', 'вы говорите на своём языке — телефон говорит по-немецки, и наоборот'],
       ['german', 'Разговорник', 'languages', 'нажмите на фразу — она прозвучит'],
       ['german/words', 'Слова из писем', 'file-text', 'что значит слово в письме ведомства'],
       ['german/numbers', 'Числа', 'calculator', 'как произносятся']]],
@@ -94,7 +95,7 @@
       `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помощник в Трире</span></div></div>` +
       side.map(n => `<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${(n[0] === 'cat/' + sec && root !== 'sos') || n[0] === root ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('') + `<div class="nav-dev">Разработчик: Nephrite Group LTD</div>`;
     document.getElementById('tabs').innerHTML =
-      TABS.map(t => `<button class="tab ${t[0] === 'sos' ? 'sos' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
+      TABS.map(t => `<button class="tab ${t[0] === 'talk' ? 'main' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
   }
 
   /* Путь пользователя по экранам: «Назад» всегда возвращает на предыдущий экран. */
@@ -125,6 +126,7 @@
     track(route);
     const [name, ...rest] = route.split('/');
     const view = App.views[name] || App.views.home;
+    if (current && current !== view && current.leave) current.leave();
     current = view;
     const param = rest.join('/');
     const el = document.getElementById('view');
