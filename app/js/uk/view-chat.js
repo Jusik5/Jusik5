@@ -1,7 +1,7 @@
 /* Создано tools/build-uk.js — не править вручную. */
-/* Чат пользователей «Опоры»: комнаты своего города, своей земли и тем.
-   Сервер — Firebase (вход без регистрации, сообщения в Firestore). Работает через обычные запросы,
-   без библиотек Firebase: новые сообщения подгружаются каждые 15 секунд, пока комната открыта. */
+// Чат пользователей «Опоры»: комнаты своего города, своей земли и тем.
+// Черновик для проверки на эмуляторе Firebase; будет переведён на собственный сервер (docs/PLAN-3-NEDELI.md).
+// Новые сообщения подгружаются каждые 15 секунд, пока комната открыта.
 (function () {
   const { ico, esc } = UI;
   const C = () => window.CHAT_CONFIG || {};
@@ -57,14 +57,14 @@
 
   /* --- комнаты --- */
   const P = () => window.PLACE;
-  const TOPICS = [['health', 'Здоров’я', 'heart-pulse', 'врачи, лекарства, советы'], ['leisure', 'Дозвілля', 'sparkles', 'встречи, прогулки, хобби'], ['auto', 'Авто и мото', 'car', 'машины, ремонт, права'],
-    ['docs', 'Документи й відомства', 'file-text', 'письма, пособия, вопросы'], ['housing', 'Житло', 'house', 'квартиры, переезд'], ['work', 'Підробіток', 'briefcase', 'вакансии, мини-джоб'], ['talk', 'Просто поговорить', 'message-circle', 'обо всём']];
+  const TOPICS = [['health', 'Здоров’я', 'heart-pulse', 'лікарі, ліки, поради'], ['leisure', 'Дозвілля', 'sparkles', 'зустрічі, прогулянки, хобі'], ['auto', 'Авто і мото', 'car', 'авто, ремонт, права'],
+    ['docs', 'Документи й відомства', 'file-text', 'листи, допомоги, запитання'], ['housing', 'Житло', 'house', 'квартири, переїзд'], ['work', 'Підробіток', 'briefcase', 'вакансії, міні-джоб'], ['talk', 'Просто поговорити', 'message-circle', 'про все']];
   function rooms() {
     const p = P();
     return [
-      ['Где вы живёте', [[`city_${p.id}`, 'Мой город: ' + (p.town || p.name), 'map-pin', 'все, кто выбрал этот город'], [`land_${p.land}`, 'Моя земля: ' + p.landName, 'landmark', 'все из вашей земли']]],
-      ['Отдам и продам', [[`flea_${p.land}`, 'Барахолка: ' + p.landName, 'shopping-cart', 'продам, куплю, обменяю — можно с фото'], [`free_${p.id}`, 'Вещи даром: ' + (p.town || p.name), 'gift', 'отдам бесплатно, приму в дар']]],
-      ['Темы для всей Германии', TOPICS.map(t => [`topic_${t[0]}`, t[1], t[2], t[3]])],
+      ['Де ви живете', [[`city_${p.id}`, 'Моє місто: ' + (p.town || p.name), 'map-pin', 'усі, хто обрав це місто'], [`land_${p.land}`, 'Моя земля: ' + p.landName, 'landmark', 'усі з вашої землі']]],
+      ['Віддам і продам', [[`flea_${p.land}`, 'Барахолка: ' + p.landName, 'shopping-cart', 'продам, куплю, обміняю — можна з фото'], [`free_${p.id}`, 'Речі задарма: ' + (p.town || p.name), 'gift', 'віддам безкоштовно, прийму в дар']]],
+      ['Теми для всієї Німеччини', TOPICS.map(t => [`topic_${t[0]}`, t[1], t[2], t[3]])],
     ];
   }
   const roomName = id => { for (const g of rooms()) for (const r of g[1]) if (r[0] === id) return r[1]; return 'Чат'; };
@@ -75,8 +75,8 @@
   const msgHtml = m => `<div class="msg ${m.uid === me.uid ? 'mine' : ''}" data-id="${esc(m.id)}">
       <div class="msg-h"><b>${esc(m.name || '?')}</b>${m.place ? ` <span class="muted">· ${esc(m.place)}</span>` : ''}<span class="muted small" style="margin-left:auto">${timeOf(m.at)}</span></div>
       ${m.photo && /^data:image\/jpeg;base64,/.test(m.photo) ? `<img class="msg-img" src="${m.photo}" alt="Фото">` : ''}${m.text ? `<div class="msg-t">${esc(m.text)}</div>` : ''}
-      <div class="msg-a">${m.uid === me.uid || admin ? `<button class="btn ghost sm" data-act="del" data-id="${esc(m.id)}">${ico('trash-2')}Видалити</button>` : `<button class="btn ghost sm" data-act="report" data-id="${esc(m.id)}">${ico('flag')}Пожаловаться</button><button class="btn ghost sm" data-act="hide" data-uid="${esc(m.uid)}">${ico('ban')}Не показывать</button>`}</div></div>`;
-  const listHtml = () => { const v = msgs.filter(m => !hidden().includes(m.uid)); return v.length ? v.map(msgHtml).join('') : `<div class="empty">${ico('message-circle')}<div>Сообщений пока нет. Напишите первым!</div></div>`; };
+      <div class="msg-a">${m.uid === me.uid || admin ? `<button class="btn ghost sm" data-act="del" data-id="${esc(m.id)}">${ico('trash-2')}Видалити</button>` : `<button class="btn ghost sm" data-act="report" data-id="${esc(m.id)}">${ico('flag')}Поскаржитися</button><button class="btn ghost sm" data-act="hide" data-uid="${esc(m.uid)}">${ico('ban')}Не показувати</button>`}</div></div>`;
+  const listHtml = () => { const v = msgs.filter(m => !hidden().includes(m.uid)); return v.length ? v.map(msgHtml).join('') : `<div class="empty">${ico('message-circle')}<div>Повідомлень поки немає. Напишіть першим!</div></div>`; };
   function paint(scroll) {
     const box = document.getElementById('chat-list'); if (!box) return;
     const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
@@ -87,7 +87,7 @@
   async function poll(first) {
     if (busy || document.hidden) return; busy = true;
     try { const ch = await load(); err = ''; if (ch || first) paint(first); }
-    catch (e) { err = e.status === 403 ? 'Нет доступа к этой комнате.' : 'Нет связи с сервером. Проверьте интернет — сообщения появятся, когда связь вернётся.'; paint(false); }
+    catch (e) { err = e.status === 403 ? 'Немає доступу до цієї кімнати.' : 'Немає зв’язку із сервером. Перевірте інтернет — повідомлення з’являться, коли зв’язок повернеться.'; paint(false); }
     busy = false;
   }
   const stop = () => { if (timer) clearInterval(timer); timer = null; };
@@ -104,11 +104,11 @@
   });
   let photo = '';
 
-  const RULES = `<ul><li>Пишите вежливо. Оскорбления, угрозы, политическая агитация и реклама запрещены — такие сообщения удаляются, а автора блокируют.</li>
-    <li>Не пишите в общий чат номер телефона, адрес, номер счёта, данные паспорта или карты — их увидят все.</li>
-    <li>Сообщения видят все пользователи приложения. Свои сообщения вы можете удалить в любой момент.</li>
-    <li>Чат — не замена врачу, юристу или ведомству. В экстренном случае звоните <b>112</b>.</li>
-    <li>На плохое сообщение нажмите «Пожаловаться» — его проверит модератор.</li></ul>`;
+  const RULES = `<ul><li>Пишіть ввічливо. Образи, погрози, політична агітація та реклама заборонені — такі повідомлення видаляються, а автора блокують.</li>
+    <li>Не пишіть у загальний чат номер телефону, адресу, номер рахунку, дані паспорта чи картки — їх побачать усі.</li>
+    <li>Повідомлення бачать усі користувачі застосунку. Свої повідомлення ви можете видалити будь-коли.</li>
+    <li>Чат — не заміна лікарю, юристу чи відомству. У разі невідкладної ситуації телефонуйте <b>112</b>.</li>
+    <li>На погане повідомлення натисніть «Поскаржитися» — його перевірить модератор.</li></ul>`;
 
   App.views.chat = {
     title: p => p ? roomName(p) : 'Чат',
@@ -117,42 +117,42 @@
     render(el, p) {
       stop(); el.classList.add('stack');
       if (!on()) {
-        el.innerHTML = `<div class="card"><h2>${ico('message-circle')} Чат скоро заработает</h2><p>Здесь можно будет общаться с другими пользователями «Опоры»: в комнате своего города, своей земли и по темам — здоровье, досуг, авто, барахолка, вещи даром.</p><p class="muted">Сервер для чата ещё подключается. Как только он заработает, чат появится после обновления приложения.</p></div>`;
+        el.innerHTML = `<div class="card"><h2>${ico('message-circle')} Чат незабаром запрацює</h2><p>Тут можна буде спілкуватися з іншими користувачами «Опори»: у кімнаті свого міста, своєї землі та за темами — здоров’я, дозвілля, авто, барахолка, речі задарма.</p><p class="muted">Сервер для чату ще підключається. Щойно він запрацює, чат з’явиться після оновлення застосунку.</p></div>`;
         return;
       }
       if (!me.agreed || !me.name) {
-        el.innerHTML = `<div class="card"><h2>Правила чата</h2>${RULES}
-          <label class="field"><span>Как вас называть в чате (имя или псевдоним)</span><input id="chat-name" maxlength="30" value="${esc(me.name || '')}" placeholder="например, Галина из Кёльна"></label>
-          <label class="row" style="gap:.6rem;align-items:flex-start"><input type="checkbox" id="chat-ok" style="width:1.5rem;height:1.5rem"><span>Я согласен(на) с правилами. Мои сообщения, имя в чате и город хранятся на сервере Google Firebase (ЕС) и видны другим пользователям.</span></label>
-          <button class="btn" data-act="join" style="margin-top:.8rem">${ico('check')}Войти в чат</button>
-          <p class="small muted">Подробнее — в «Настройки» → «Конфиденциальность».</p></div>`;
+        el.innerHTML = `<div class="card"><h2>Правила чату</h2>${RULES}
+          <label class="field"><span>Як вас називати в чаті (ім’я або псевдонім)</span><input id="chat-name" maxlength="30" value="${esc(me.name || '')}" placeholder="наприклад, Галина з Кельна"></label>
+          <label class="row" style="gap:.6rem;align-items:flex-start"><input type="checkbox" id="chat-ok" style="width:1.5rem;height:1.5rem"><span>Я погоджуюся з правилами. Мої повідомлення, ім’я в чаті та місто зберігаються на сервері чату в Німеччині й видні іншим користувачам.</span></label>
+          <button class="btn" data-act="join" style="margin-top:.8rem">${ico('check')}Увійти в чат</button>
+          <p class="small muted">Докладніше — у «Налаштування» → «Конфіденційність».</p></div>`;
         return;
       }
       if (!p) {
         el.innerHTML = rooms().map(g => `<div class="card"><h2>${esc(g[0])}</h2><div class="list">${g[1].map(r => `<button class="item big" data-go="chat/${r[0]}"><span class="badge-ico">${ico(r[2])}</span><span class="body"><b>${esc(r[1])}</b><span>${esc(r[3])}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>`).join('') +
-          `<div class="card"><div class="row"><span style="flex:1">Ваше имя в чате: <b>${esc(me.name)}</b></span><button class="btn ghost sm" data-act="rename">${ico('pencil')}Змінити</button></div>
-          <details class="acc"><summary><span class="badge-ico">${ico('info')}</span>Правила чата<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${RULES}</div></details>
-          <p class="small muted">Код участника (для модератора): ${esc((me.uid || '—').slice(0, 10))}</p></div>`;
+          `<div class="card"><div class="row"><span style="flex:1">Ваше ім’я в чаті: <b>${esc(me.name)}</b></span><button class="btn ghost sm" data-act="rename">${ico('pencil')}Змінити</button></div>
+          <details class="acc"><summary><span class="badge-ico">${ico('info')}</span>Правила чату<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${RULES}</div></details>
+          <p class="small muted">Код учасника (для модератора): ${esc((me.uid || '—').slice(0, 10))}</p></div>`;
         return;
       }
       if (!/^(city|land|topic|flea|free)_[a-z0-9]+$/.test(p)) { App.go('chat'); return; }
       if (room !== p) { room = p; msgs = []; last = ''; }
       el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden></div><div id="chat-list" class="chat-list">${listHtml()}</div>
         <div class="chat-in">${photoRoom(p) ? `<label class="btn ghost icon" aria-label="Фото">${ico('image')}<input type="file" accept="image/*" data-chatphoto hidden></label>` : ''}
-          <textarea id="chat-text" rows="2" maxlength="1000" placeholder="Сообщение…"></textarea><button class="btn" data-act="send" aria-label="Отправить">${ico('send')}</button></div>
+          <textarea id="chat-text" rows="2" maxlength="1000" placeholder="Повідомлення…"></textarea><button class="btn" data-act="send" aria-label="Надіслати">${ico('send')}</button></div>
         <div id="chat-photo" class="small muted" hidden></div></div>`;
       isAdmin().then(a => { if (a) paint(false); });
       poll(true); timer = setInterval(() => poll(false), 15000);
       const f = el.querySelector('[data-chatphoto]');
-      if (f) f.onchange = async () => { const file = f.files[0]; if (!file) return; try { photo = await shrink(file); const b = document.getElementById('chat-photo'); b.hidden = false; b.innerHTML = `${ico('image')} Фото готово к отправке <button class="btn ghost sm" data-act="nophoto">${ico('x')}</button>`; } catch (e) { UI.toast('Не удалось прочитать фото', 'info'); } };
+      if (f) f.onchange = async () => { const file = f.files[0]; if (!file) return; try { photo = await shrink(file); const b = document.getElementById('chat-photo'); b.hidden = false; b.innerHTML = `${ico('image')} Фото готове до надсилання <button class="btn ghost sm" data-act="nophoto">${ico('x')}</button>`; } catch (e) { UI.toast('Не вдалося прочитати фото', 'info'); } };
     },
     actions: {
       async join() {
         const n = (document.getElementById('chat-name').value || '').trim().replace(/\s+/g, ' ');
-        if (n.length < 2) { UI.toast('Впишите имя — хотя бы 2 буквы', 'info'); return; }
-        if (!document.getElementById('chat-ok').checked) { UI.toast('Отметьте согласие с правилами', 'info'); return; }
+        if (n.length < 2) { UI.toast('Впишіть ім’я — хоча б 2 літери', 'info'); return; }
+        if (!document.getElementById('chat-ok').checked) { UI.toast('Позначте згоду з правилами', 'info'); return; }
         me.name = n.slice(0, 30); me.agreed = 1; keep();
-        try { await signIn(); } catch (e) { UI.toast('Нет связи с сервером — попробуйте позже', 'wifi'); }
+        try { await signIn(); } catch (e) { UI.toast('Немає зв’язку із сервером — спробуйте пізніше', 'wifi'); }
         App.refresh();
       },
       rename() { me.agreed = 0; keep(); App.refresh(); },
@@ -162,27 +162,27 @@
         if (!text && !photo) return;
         btn.disabled = true;
         try { await send(text, photo); t.value = ''; photo = ''; const b = document.getElementById('chat-photo'); if (b) b.hidden = true; await poll(false); paint(true); }
-        catch (e) { UI.toast(e.status === 403 ? 'Не отправлено: подождите 10 секунд между сообщениями (или вы заблокированы)' : 'Не отправлено: нет связи с сервером', 'info'); }
+        catch (e) { UI.toast(e.status === 403 ? 'Не надіслано: зачекайте 10 секунд між повідомленнями (або вас заблоковано)' : 'Не надіслано: немає зв’язку із сервером', 'info'); }
         btn.disabled = false;
       },
       del(el) {
-        UI.confirmBox('Удалить это сообщение?', 'Видалити', async () => {
+        UI.confirmBox('Видалити це повідомлення?', 'Видалити', async () => {
           try { await api(`${DOCS()}/rooms/${room}/msgs/${el.dataset.id}`, { method: 'DELETE' }); msgs = msgs.filter(m => m.id !== el.dataset.id); paint(false); }
-          catch (e) { UI.toast('Не удалось удалить', 'info'); }
+          catch (e) { UI.toast('Не вдалося видалити', 'info'); }
         });
       },
       report(el) {
         const m = msgs.find(x => x.id === el.dataset.id); if (!m) return;
-        UI.confirmBox('Отправить жалобу на это сообщение модератору?', 'Пожаловаться', async () => {
+        UI.confirmBox('Надіслати скаргу на це повідомлення модератору?', 'Поскаржитися', async () => {
           const D = DOCS(), id = 'r' + Date.now().toString(36);
           try {
             await api(`${D}:commit`, { method: 'POST', body: JSON.stringify({ writes: [{ update: { name: `${D}/reports/${id}`, fields: { room: { stringValue: room }, msg: { stringValue: m.id }, text: { stringValue: (m.text || '[фото]').slice(0, 1000) }, by: { stringValue: me.uid } } }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }] }) });
-            UI.toast('Жалоба отправлена. Спасибо!', 'check');
-          } catch (e) { UI.toast('Не удалось отправить жалобу', 'info'); }
+            UI.toast('Скаргу надіслано. Дякуємо!', 'check');
+          } catch (e) { UI.toast('Не вдалося надіслати скаргу', 'info'); }
         });
       },
       hide(el) {
-        UI.confirmBox('Больше не показывать сообщения этого человека на этом устройстве?', 'Не показывать', () => { me.hide = hidden().concat(el.dataset.uid).slice(-200); keep(); paint(false); });
+        UI.confirmBox('Більше не показувати повідомлення цієї людини на цьому пристрої?', 'Не показувати', () => { me.hide = hidden().concat(el.dataset.uid).slice(-200); keep(); paint(false); });
       },
     },
   };

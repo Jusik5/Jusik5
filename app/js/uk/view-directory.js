@@ -9,7 +9,7 @@
     return m ? `<figure class="place-img"><img src="img/places/${k}.jpg" alt="" loading="lazy"><figcaption>Фото: ${esc(m.by)}, ${esc(m.lic)}</figcaption></figure>` : ''; };
   const placeCard = (p, c) => `<div class="card place">${photo(p)}
     <div class="hd">${p.logo ? `<img class="brand-logo" src="img/brands/${p.logo}.svg" alt="">` : `<span class="badge-ico ${c.col || ''}">${ico(c.ic)}</span>`}
-      <div style="flex:1;min-width:0"><h3>${esc(p.name)}</h3>${p.ru ? '<span class="pill green">розмовляють російською</span> ' : ''}${p.ua ? '<span class="pill green">говорят по-украински</span> ' : ''}${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ''}</div>
+      <div style="flex:1;min-width:0"><h3>${esc(p.name)}</h3>${p.ru ? '<span class="pill green">розмовляють російською</span> ' : ''}${p.ua ? '<span class="pill green">розмовляють українською</span> ' : ''}${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ''}</div>
       <button class="fav ${Store.s.favs.includes(p.id) ? 'on' : ''}" data-act="fav" data-id="${p.id}" aria-label="В обране">${ico('star')}</button></div>
     ${p.note ? `<div>${esc(p.note)}</div>` : ''}
     <div class="meta">

@@ -21,9 +21,15 @@
   if (!/^[a-z]+$/.test(place)) place = '';
   window.PLACE_ID = place || 'trier';
   window.PLACE_CHOSEN = !!place;
-  window.setPlace = function (id, town) { try { localStorage.setItem('opora.place', id); localStorage.setItem('opora.town', town || ''); } catch (e) { } location.reload(); };
+  window.setPlace = function (id, town) {
+    var c = ((window.PLACES || {}).cities || []).filter(function (x) { return x.id === id; })[0];
+    try { localStorage.setItem('opora.place', id); localStorage.setItem('opora.town', town || ''); localStorage.setItem('opora.placePack', c && c.pack ? '1' : ''); } catch (e) { }
+    location.reload();
+  };
   var shared = ['icons', 'audio-index', 'img-index', 'translit', 'pdf', 'pictures', 'places/index', 'places/cars', 'chat-config'];
-  if (window.PLACE_ID !== 'trier') shared.push('places/lands', 'places/' + window.PLACE_ID);
+  /* данные города грузим, только если они есть (отмечается при выборе города) */
+  var hasPack = ''; try { hasPack = localStorage.getItem('opora.placePack'); } catch (e) { }
+  if (window.PLACE_ID !== 'trier') { shared.push('places/lands'); if (hasPack) shared.push('places/' + window.PLACE_ID); }
   var local = ['data-phrases', 'data-directory', 'data-guides', 'data-termin', 'data-docs', 'data-kur', 'data-docs-more', 'data-city', 'data-p24', 'data-region', 'data-housing', 'data-save', 'data-schein', 'data-auto', 'data-news', 'data-extra', 'data-pharm', 'data-rx', 'data-clubs', 'data-tr', 'data-opts', 'data-letters', 'data-homemeds', 'place',
     'store', 'ui', 'view-home', 'view-money', 'view-directory', 'view-sos', 'view-info', 'view-docs', 'view-remind', 'view-pics', 'view-pharm', 'view-scan', 'view-brief', 'view-talk', 'view-search', 'view-housing', 'view-sync', 'view-car', 'view-chat', 'app', 'view-update'];
   var base = window.LANG === 'uk' ? 'js/uk/' : 'js/', html = '';

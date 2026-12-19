@@ -1,6 +1,6 @@
-/* Чат пользователей «Опоры»: комнаты своего города, своей земли и тем.
-   Сервер — Firebase (вход без регистрации, сообщения в Firestore). Работает через обычные запросы,
-   без библиотек Firebase: новые сообщения подгружаются каждые 15 секунд, пока комната открыта. */
+// Чат пользователей «Опоры»: комнаты своего города, своей земли и тем.
+// Черновик для проверки на эмуляторе Firebase; будет переведён на собственный сервер (docs/PLAN-3-NEDELI.md).
+// Новые сообщения подгружаются каждые 15 секунд, пока комната открыта.
 (function () {
   const { ico, esc } = UI;
   const C = () => window.CHAT_CONFIG || {};
@@ -122,7 +122,7 @@
       if (!me.agreed || !me.name) {
         el.innerHTML = `<div class="card"><h2>Правила чата</h2>${RULES}
           <label class="field"><span>Как вас называть в чате (имя или псевдоним)</span><input id="chat-name" maxlength="30" value="${esc(me.name || '')}" placeholder="например, Галина из Кёльна"></label>
-          <label class="row" style="gap:.6rem;align-items:flex-start"><input type="checkbox" id="chat-ok" style="width:1.5rem;height:1.5rem"><span>Я согласен(на) с правилами. Мои сообщения, имя в чате и город хранятся на сервере Google Firebase (ЕС) и видны другим пользователям.</span></label>
+          <label class="row" style="gap:.6rem;align-items:flex-start"><input type="checkbox" id="chat-ok" style="width:1.5rem;height:1.5rem"><span>Я согласен(на) с правилами. Мои сообщения, имя в чате и город хранятся на сервере чата в Германии и видны другим пользователям.</span></label>
           <button class="btn" data-act="join" style="margin-top:.8rem">${ico('check')}Войти в чат</button>
           <p class="small muted">Подробнее — в «Настройки» → «Конфиденциальность».</p></div>`;
         return;
