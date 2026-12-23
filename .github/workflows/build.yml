@@ -129,15 +129,4 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Опора ${{ steps.ver.outputs.v }}
           files: out/*
-          body: |
-            **Windows**
-            - `Opora-Setup-Lite-${{ steps.ver.outputs.v }}.exe` — лёгкий установщик (4 МБ), открывает приложение в окне Microsoft Edge. Рекомендуется.
-            - `Opora-Setup-${{ steps.ver.outputs.v }}.exe` — полный установщик со встроенным браузером.
-            - `Opora-Portable-${{ steps.ver.outputs.v }}.exe` — запуск без установки.
-
-            **Android**
-            - `Opora-Android.apk` — откройте на телефоне и разрешите установку.
-
-            Разработчик приложения: Nephrite Group LTD.
-
-            Windows может показать «Система Windows защитила ваш компьютер» → «Подробнее» → «Выполнить в любом случае».
+          body_path: docs/VYPUSK.md
