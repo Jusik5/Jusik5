@@ -17,6 +17,11 @@
   /* В письмах: город отправителя (свой посёлок, если указан) */
   P.ort = town || city.de;
   if (P.trier) return;
+  /* с обновлением приложения появились (или исчезли) данные этого города — перезагрузиться один раз */
+  try {
+    const want = city.pack ? '1' : '';
+    if ((localStorage.getItem('opora.placePack') || '') !== want) { localStorage.setItem('opora.placePack', want); if ((localStorage.getItem('opora.placePack') || '') === want) { location.reload(); return; } }
+  } catch (e) { }
 
   const pack = W.CITY_PACK && W.CITY_PACK.id === city.id ? W.CITY_PACK : null;
   const lp = (W.LAND_PACKS || {})[city.land] || null;
@@ -99,7 +104,6 @@
       hours: T(x, 'hours'), note: T(x, 'note'), tag: x.tag || (x.name ? T(x, 'label') : ''), kw: [T(x, 'label'), x.role, x.cat].join(' ') };
     if ((x.lang || []).includes('ru')) it.ru = 1;
     if ((x.lang || []).includes('uk')) it.ua = 1;
-    if (x.block) it.block = x.block;
     return it;
   };
   const items = {}; CATS.forEach(c => { items[c[0]] = []; });
@@ -119,15 +123,13 @@
   };
   W.DIRECTORY = {
     updated: (pack && pack.updated) || (W.DIRECTORY && W.DIRECTORY.updated) || '',
-    cats: CATS.map(c => ({ id: c[0], n: c[0] === 'land' ? L('Земля ', 'Земля ') + P.landName : L(c[1], c[2]), sub: L(c[3], c[4]), ic: c[5], col: c[6],
-      intro: [extraIntro[c[0]], intro(c[0])].filter(Boolean).join('<br><br>'), items: items[c[0]] })).filter(c => c.items.length || c.intro && c.id !== 'land'),
+    cats: CATS.filter(c => items[c[0]].length || extraIntro[c[0]]).map(c => ({ id: c[0], n: c[0] === 'land' ? L('Земля ', 'Земля ') + P.landName : L(c[1], c[2]), sub: L(c[3], c[4]), ic: c[5], col: c[6],
+      intro: [extraIntro[c[0]], intro(c[0])].filter(Boolean).join('<br><br>'), items: items[c[0]] })),
   };
-  if (!pack) W.DIRECTORY.cats.unshift({ id: 'find', n: L('Адреса ', 'Адреси ') + P.of, sub: L('как найти ведомства и врачей', 'як знайти відомства і лікарів'), ic: 'search', col: 'amber', items: [],
-    intro: L(`Подробных адресов ${city.ruOf} в приложении пока нет. Единый телефон ведомств — <b>115</b>: там скажут адрес и часы работы Sozialamt, Ausländerbehörde и Bürgeramt. Врача поблизости найдёте по номеру <b>116 117</b> или на сайте 116117.de.`,
-      `Докладних адрес ${city.ukOf} у застосунку поки немає. Єдиний телефон відомств — <b>115</b>: там скажуть адресу і години роботи Sozialamt, Ausländerbehörde і Bürgeramt. Лікаря поблизу знайдете за номером <b>116 117</b> або на сайті 116117.de.`) });
-  /* группы внутри категории — по полю block из пакета */
+  if (!pack || !pack.items.some(x => x.role === 'soz')) W.DIRECTORY.cats.unshift({ id: 'find', n: L('Адреса ', 'Адреси ') + P.of, sub: L('как найти ведомства и врачей', 'як знайти відомства і лікарів'), ic: 'search', col: 'amber', items: [],
+    intro: L(`${pack ? 'Адреса' : 'Подробных адресов'} ${city.ruOf} в приложении ${pack ? 'собраны пока не все' : 'пока нет'}. Единый телефон ведомств — <b>115</b>: там скажут адрес и часы работы Sozialamt, Ausländerbehörde и Bürgeramt. Врача поблизости найдёте по номеру <b>116 117</b> или на сайте 116117.de.`,
+      `${pack ? 'Адреси' : 'Докладних адрес'} ${city.ukOf} у застосунку ${pack ? 'зібрано поки не всі' : 'поки немає'}. Єдиний телефон відомств — <b>115</b>: там скажуть адресу і години роботи Sozialamt, Ausländerbehörde і Bürgeramt. Лікаря поблизу знайдете за номером <b>116 117</b> або на сайті 116117.de.`) });
   W.DIR_GROUPS = {};
-  W.DIRECTORY.cats.forEach(c => { const bl = [...new Set(c.items.map(x => x.block).filter(Boolean))]; if (bl.length > 1) W.DIR_GROUPS[c.id] = bl.map(b => [b, c.items.filter(x => x.block === b).map(x => x.id)]); });
 
   /* ---------- 3. Адресаты писем ---------- */
   const R = { rf: (W.RECIPIENTS || {}).rf || '', kk: (W.RECIPIENTS || {}).kk || '', free: (W.RECIPIENTS || {}).free || '' }, M = {}, LIST = [];
@@ -135,8 +137,9 @@
   const KEY = { soz: 'soz', gesund: 'gesund', abh: 'abh', wohngeld: 'wohn', kfz: 'kfz', fs: 'fs' };
   let wn = 0;
   (pack ? pack.items : []).forEach((x, i) => {
-    if (!x.role || !x.addr) return;
-    const lines = [x.name, ...addrLines(x.addr)].filter(Boolean).join('\n');
+    if (!x.role || !(x.block || x.addr)) return;
+    /* block — точный адрес для писем с сайта ведомства; если его нет, собираем из названия и адреса */
+    const lines = x.block || [x.name, ...addrLines(x.addr)].filter(Boolean).join('\n');
     if (x.role === 'wohnfirma') {
       const k = 'w' + (++wn); R[k] = lines; if (x.mail) M[k] = x.mail; LIST.push([k, L('Жильё: ', 'Житло: ') + x.name]);
       const it = items.wohnen.find(p => p.id === 'c' + city.id + '-' + i); if (it) it.rcp = k; return;

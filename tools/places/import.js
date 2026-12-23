@@ -19,7 +19,7 @@ for (const dir of process.argv.slice(2).filter(a => a !== '--test')) {
     if (e.type === 'result' && e.result && started[e.key]) res[started[e.key]] = e.result;
   }
 }
-const today = '2026-12-19';
+const today = new Date().toISOString().slice(0, 10).split('-').reverse().join('.');
 fs.mkdirSync(path.join(T, 'cities'), { recursive: true }); fs.mkdirSync(path.join(T, 'lands'), { recursive: true });
 /* города */
 const LAND_KEYS = /^(bw|by|be|bb|hb|hh|he|mv|ni|nw|rp|sl|sn|st|sh|th|brands1|brands2|carrules)$/;
