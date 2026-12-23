@@ -108,7 +108,7 @@
   /* дежурные номера земли: стоматолог, центр отравлений, штрафы */
   if (lp && lp.zahn && lp.zahn.phone) items.med.push({ id: 'l-zahn', name: L('Дежурный стоматолог (Zahnärztlicher Notdienst)', 'Черговий стоматолог (Zahnärztlicher Notdienst)'), phone: lp.zahn.phone, web: lp.zahn.web || '', note: lp.zahn[UK ? 'uk' : 'ru'] || '' });
   if (lp && lp.gift && lp.gift.phone) items.med.push({ id: 'l-gift', name: L('Центр отравлений', 'Центр отруєнь') + ` (${lp.gift.name || 'Giftnotruf'})`, phone: lp.gift.phone, note: L('Если кто-то проглотил лекарство, химию, ядовитое растение. Круглосуточно.', 'Якщо хтось проковтнув ліки, хімію, отруйну рослину. Цілодобово.') });
-  if (lp && lp.zbs && lp.zbs.central) items.auto.push({ id: 'l-zbs', name: lp.zbs.central, addr: (lp.zbs.block || '').split('\n').slice(1).join(', '), note: lp.zbs[UK ? 'uk' : 'ru'] || '' });
+  if (lp && lp.zbs && lp.zbs.block) items.auto.push({ id: 'l-zbs', name: L('Штрафы: ', 'Штрафи: ') + lp.zbs.block.split('\n')[0], addr: (lp.zbs.block || '').split('\n').slice(1).join(', '), note: lp.zbs[UK ? 'uk' : 'ru'] || '' });
   Object.entries(NATIONAL).forEach(([c, ids]) => ids.forEach(id => { const p = oItem(id); if (p) { const r = clean(p, false); if (r) items[c].push(r); } }));
   const intro = id => { const s = fix(oc(id).intro || ''); return s || ''; };
   const extraIntro = {
@@ -146,7 +146,7 @@
   });
   if (!R.gesund && R.soz) { R.gesund = R.soz; if (M.soz) M.gesund = M.soz; }
   if (!R.park && R.kfz) R.park = R.soz || '';
-  if (lp && lp.zbs && lp.zbs.block) { R.zbs = lp.zbs.block; LIST.push(['zbs', L('Штрафы: ', 'Штрафи: ') + lp.zbs.central]); }
+  if (lp && lp.zbs && lp.zbs.block) { R.zbs = lp.zbs.block; LIST.push(['zbs', L('Штрафы: ', 'Штрафи: ') + lp.zbs.block.split('\n')[0]]); }
   LIST.push(['rf', L('Beitragsservice (сбор за ТВ)', 'Beitragsservice (збір за ТБ)')], ['kk', L('Моя больничная касса', 'Моя лікарняна каса')], ['free', L('Другой адрес — впишу сам', 'Інша адреса — впишу сам')]);
   const order = ['soz', 'gesund', 'abh', 'wohn', 'zbs', 'kfz', 'fs'];
   LIST.sort((a, b) => (order.indexOf(a[0]) + 1 || 50) - (order.indexOf(b[0]) + 1 || 50));

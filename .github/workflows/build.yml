@@ -88,7 +88,8 @@ jobs:
 
   release:
     name: Публикация выпуска
-    # выпуск создаётся при каждой отправке кода; номер берётся из windows/package.json
+    # выпуск создаётся, только когда в windows/package.json новый номер версии;
+    # файлы уже вышедшей версии не перезаписываются
     if: github.event_name == 'push'
     needs: [windows, windows-lite, android]
     runs-on: ubuntu-latest
@@ -97,11 +98,20 @@ jobs:
       - name: Номер версии
         id: ver
         run: echo "v=$(node -p "require('./windows/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Эта версия уже вышла?
+        id: old
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tags=$(gh api --paginate "repos/${{ github.repository }}/releases" --jq '.[].tag_name')
+          if grep -qx "v${{ steps.ver.outputs.v }}" <<< "$tags"; then echo "exists=1" >> "$GITHUB_OUTPUT"; else echo "exists=0" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/download-artifact@v4
+        if: steps.old.outputs.exists == '0'
         with:
           path: out
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
+        if: steps.old.outputs.exists == '0'
         with:
           tag_name: v${{ steps.ver.outputs.v }}
           target_commitish: ${{ github.sha }}
