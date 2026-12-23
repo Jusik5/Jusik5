@@ -85,9 +85,9 @@ jobs:
       - name: Подписано ли постоянным ключом «Опоры»?
         id: sign
         working-directory: android
-        # отпечаток открытого сертификата: с ним подписана 1.14.0; с другим ключом обновление поверх не встанет
+        # отпечаток открытого сертификата: с ним подписаны версии начиная с 1.15.0; с другим ключом обновление поверх не встанет
         env:
-          WANT: 6ff215e73c140022519085cedea20dd3a56da81c124ea8b6daa92fed94bb56bd
+          WANT: 3cb0be9b750874036f6786ce03fbb2b0d1fdf2ed1a4e6f15fc50fd0b21e568dc
         run: |
           tool=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           got=$("$tool" verify --print-certs Opora-Android.apk | grep -m1 'SHA-256 digest' | sed 's/.*: //')
