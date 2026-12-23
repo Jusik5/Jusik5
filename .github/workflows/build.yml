@@ -56,6 +56,8 @@ jobs:
 
   android:
     name: Android (APK)
+    outputs:
+      signed: ${{ steps.sign.outputs.good }}
     runs-on: ubuntu-latest
     env:
       KEYSTORE_B64: ${{ secrets.OPORA_KEYSTORE_BASE64 }}
@@ -80,6 +82,16 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
           cp app/build/outputs/apk/release/app-release.apk Opora-Android.apk
+      - name: Подписано ли постоянным ключом «Опоры»?
+        id: sign
+        working-directory: android
+        # отпечаток открытого сертификата: с ним подписана 1.14.0; с другим ключом обновление поверх не встанет
+        env:
+          WANT: 6ff215e73c140022519085cedea20dd3a56da81c124ea8b6daa92fed94bb56bd
+        run: |
+          tool=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          got=$("$tool" verify --print-certs Opora-Android.apk | grep -m1 'SHA-256 digest' | sed 's/.*: //')
+          if [ "$got" = "$WANT" ]; then echo "good=1" >> "$GITHUB_OUTPUT"; echo "Ключ верный"; else echo "good=0" >> "$GITHUB_OUTPUT"; echo "::warning::APK подписан другим ключом ($got). Выпуск не будет опубликован: добавьте секреты OPORA_KEYSTORE_*"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: Opora-Android
@@ -90,7 +102,7 @@ jobs:
     name: Публикация выпуска
     # выпуск создаётся, только когда в windows/package.json новый номер версии;
     # файлы уже вышедшей версии не перезаписываются
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && needs.android.outputs.signed == '1'
     needs: [windows, windows-lite, android]
     runs-on: ubuntu-latest
     steps:
