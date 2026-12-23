@@ -223,7 +223,7 @@
   App.choosePlace = () => {
     const P = window.PLACES || { lands: {}, cities: [] }, uk = window.LANG === 'uk';
     const nm = o => uk ? o.uk : o.ru, cmp = (a, b) => nm(a).localeCompare(nm(b), uk ? 'uk' : 'ru');
-    const big = 'min-height:3.6rem;font-size:1.05rem;justify-content:flex-start;text-align:left';
+    const big = 'min-height:3.9rem;font-size:1.05rem;flex-direction:column;align-items:flex-start;justify-content:center;gap:.1rem;text-align:left';
     let land = '';
     UI.modal({
       title: 'Де ви живете?', wide: true,
@@ -232,13 +232,13 @@
         const box = ov.querySelector('#pl');
         const lands = () => {
           box.innerHTML = `<p>Оберіть федеральну землю — застосунок покаже адреси, телефони й правила для вашого місця.</p>
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${Object.entries(P.lands).map(([id, l]) => [id, l]).sort((a, b) => cmp(a[1], b[1])).map(([id, l]) => `<button class="btn soft" data-land="${id}" style="${big}">${esc(nm(l))}<span class="muted small" style="margin-left:auto">${esc(l.de)}</span></button>`).join('')}</div>`;
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${Object.entries(P.lands).map(([id, l]) => [id, l]).sort((a, b) => cmp(a[1], b[1])).map(([id, l]) => `<button class="btn soft" data-land="${id}" style="${big}">${esc(nm(l))}<span class="muted small">${esc(l.de)}</span></button>`).join('')}</div>`;
           box.querySelectorAll('[data-land]').forEach(b => { b.onclick = () => { land = b.dataset.land; cities(); }; });
         };
         const cities = () => {
           const list = P.cities.filter(c => c.land === land).sort(cmp);
           box.innerHTML = `<p><b>${esc(nm(P.lands[land]))}.</b> Оберіть своє місто:</p>
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-city="${c.id}" style="${big}">${esc(nm(c))}<span class="muted small" style="margin-left:auto">${esc(c.de)}</span></button>`).join('')}</div>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-city="${c.id}" style="${big}">${esc(nm(c))}<span class="muted small">${esc(c.de)}</span></button>`).join('')}</div>
             <button class="btn ghost" data-other style="margin-top:.8rem;width:100%">${ico('map-pin')}Мого міста немає в списку</button>
             <button class="btn ghost" data-backland style="margin-top:.4rem">${ico('arrow-left')}Інша земля</button>`;
           box.querySelectorAll('[data-city]').forEach(b => { b.onclick = () => { close(); window.setPlace(b.dataset.city, ''); }; });

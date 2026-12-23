@@ -22,8 +22,12 @@ for (const dir of process.argv.slice(2).filter(a => a !== '--test')) {
 const today = '2026-12-19';
 fs.mkdirSync(path.join(T, 'cities'), { recursive: true }); fs.mkdirSync(path.join(T, 'lands'), { recursive: true });
 /* города */
+const LAND_KEYS = /^(bw|by|be|bb|hb|hh|he|mv|ni|nw|rp|sl|sn|st|sh|th|brands1|brands2|carrules)$/;
+// черновик, лежащий на диске, проверяли без нового исследования — берём его
+for (const l of Object.keys(res)) { const id = l.slice(7), f = path.join(T, 'cities', id + '.json'); if (l.startsWith('verify:') && !l.includes(',') && !LAND_KEYS.test(id) && !(res['city:' + id] || {}).items && fs.existsSync(f)) { const d = JSON.parse(fs.readFileSync(f, 'utf8')); if (d.unverified) { delete d.unverified; res['city:' + id] = d; } } }
 for (const label of Object.keys(res).filter(l => l.startsWith('city:'))) {
   const id = label.slice(5), pack = JSON.parse(JSON.stringify(res[label])), v = res['verify:' + id];
+  if (!(pack.items || []).length) { log.push(`${id}: пусто — пропущен`); continue; }
   if (!v) { log.push(`${id}: НЕТ ПРОВЕРКИ`); if (!TEST) continue; pack.unverified = true; }
   for (const f of (v && v.fixes) || []) {
     try {
