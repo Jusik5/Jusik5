@@ -192,7 +192,7 @@
         ${s.free < 0 ? `<div class="left-day">Витрати більші за доходи на <b class="num">${eur(-s.free)}</b></div>` : ''}
         <div class="muted small" style="margin-top:.5rem">Отримано: ${eur(s.inc)} · Витрачено: ${eur(s.exp)}${s.pending.exp ? ` · Ще заплатити: ${eur(s.pending.exp)}` : ''}</div></div>
       ${empty ? `<div class="note info">${ico('info')}<div>Запишіть пенсію і допомогу кнопкою «Отримано гроші», а покупки — кнопкою «Витрачено». Застосунок покаже, скільки залишилося.</div></div>` : ''}
-      <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
+      <div class="btn-pair">
         <button class="btn" style="min-height:4.6rem;font-size:1.15rem" data-act="add-exp">${ico('trending-down')}Витрачено</button>
         <button class="btn soft" style="min-height:4.6rem;font-size:1.15rem" data-act="add-inc">${ico('trending-up')}Отримано гроші</button></div>
       <button class="btn soft block" style="min-height:4rem;font-size:1.1rem" data-go="scan">${ico('camera')}Сфотографувати чек — сума впишеться сама</button>

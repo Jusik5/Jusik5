@@ -25,7 +25,7 @@
     const kindNote = K.kind === 'bruttokalt' ? ' Ліміт оренди тут — разом із комунальними (Bruttokaltmiete), без опалення.' : K.kind === 'gesamt' ? ' Ліміт тут — усе разом: оренда, комунальні та опалення.' : '';
     return `<div class="card"><h2>Яку квартиру оплатить Sozialamt</h2>
           <div class="small muted" style="margin-bottom:.4rem">Скільки людей буде жити?</div>
-          <div class="seg">${K.rows.map(x => `<button data-act="pers" data-v="${x[0]}" class="${st.n === x[0] ? 'on' : ''}">${x[0]}</button>`).join('')}</div>
+          <div class="seg" style="--seg:3rem">${K.rows.map(x => `<button data-act="pers" data-v="${x[0]}" class="${st.n === x[0] ? 'on' : ''}">${x[0]}</button>`).join('')}</div>
           <div class="kpis"><div class="kpi"><small>Площа близько</small><b>${r[1] || '—'} м²</b></div><div class="kpi good"><small>${K.kind === 'gesamt' ? 'Усе разом до' : K.kind === 'bruttokalt' ? 'Оренда з комунальними до' : 'Оренда (Kaltmiete) до'}</small><b>${eur0(r[2])}</b></div>
             ${r[3] ? `<div class="kpi"><small>Комунальні до</small><b>${eur0(r[3])}</b></div>` : ''}${r[4] ? `<div class="kpi"><small>Опалення до</small><b>${eur0(r[4])}</b></div>` : ''}</div>
           <p class="small muted" style="margin:.7rem 0 0">Ліміти: ${esc(K.place)}, ${K.by ? `<a href="${esc(K.by)}" target="_blank" rel="noopener">за даними відомства</a>` : 'за пам’яткою Jobcenter Trier'}${K.since ? ` (з ${esc(K.since)})` : ''}.${K.note ? ' ' + esc(K.note) : ''} ${kindNote} Суми можуть оновитися: перед підписанням договору запитайте свого працівника в Sozialamt.</p></div>

@@ -14,7 +14,7 @@
   const ymText = ym => { const [y, m] = ym.split('-'); return `${m}.${y}`; };
 
   function form() {
-    const c = car(), seg = (k, opts) => `<div class="seg" style="margin:0;flex-wrap:wrap">${opts.map(o => `<button data-act="pick" data-k="${k}" data-v="${o[0]}" class="${String(c[k] || '') === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
+    const c = car(), seg = (k, opts) => `<div class="seg" style="margin:0;--seg:${2 + Math.max(...opts.map(o => String(o[1]).length)) * .58}rem">${opts.map(o => `<button data-act="pick" data-k="${k}" data-v="${o[0]}" class="${String(c[k] || '') === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
     return `<div class="card"><h2>Моя машина</h2><p class="muted">Заполните один раз — приложение покажет советы именно для вашей машины и напомнит о техосмотре. Данные остаются только на этом устройстве.</p>
       <label class="field"><span>Марка</span><select data-c="brand"><option value="">— выберите —</option>${BRANDS.map(b => `<option ${c.brand === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}<option value="other" ${c.brand === 'other' ? 'selected' : ''}>Другая марка</option></select></label>
       <label class="field"><span>Модель (необязательно)</span><input data-c="model" value="${esc(c.model || '')}" placeholder="например, Golf"></label>

@@ -45,6 +45,7 @@ public class MainActivity extends Activity {
     private Uri cameraUri;
     private Uri oldCameraUri;
     private Talk talk;
+    private Ocr ocr;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -60,6 +61,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
 
         talk = new Talk(this, web);
+        ocr = new Ocr(web);
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -186,6 +188,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void talkHush() { runOnUiThread(() -> talk.hush()); }
 
+        /* Чтение текста со снимка (чек, письмо) на самом телефоне. Ответ приходит в window.__ocr. */
+        @JavascriptInterface
+        public boolean ocrAvailable() { return true; }
+
+        @JavascriptInterface
+        public void ocrRead(String id, String jpegBase64) { ocr.read(id, jpegBase64); }
+
         /** Открыть настройки приложения: включить микрофон, если доступ был запрещён. */
         @JavascriptInterface
         public void appSettings() {
@@ -302,6 +311,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         dropPhoto(cameraUri); dropPhoto(oldCameraUri);
         if (talk != null) talk.release();
+        if (ocr != null) ocr.release();
         if (tts != null) tts.shutdown();
         super.onDestroy();
     }

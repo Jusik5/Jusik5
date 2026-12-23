@@ -152,7 +152,7 @@
     render(el) {
       el.innerHTML = `<div class="card"><h2>Надійшов лист німецькою</h2>
           <p>Сфотографуйте сторінку — застосунок підкаже головне: <b>від кого</b> лист, <b>чи терміново</b> це і <b>до якого числа</b> треба відповісти.</p>
-          <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
+          <div class="btn-pair">
             <button class="btn" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="cam">${ico('camera')}Зняти лист</button>
             <button class="btn soft" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="file">${ico('image')}Обрати фото</button></div>
           <p class="muted small" style="margin-top:.8rem">Працює без інтернету. Знімок нікуди не надсилається. Знімайте першу сторінку — на ній відправник і строк.</p>

@@ -113,7 +113,7 @@
           <div class="card"><h2>1. Мои данные</h2>
             <label class="field"><span>Имя и фамилия (латиницей)</span><input data-p="name" value="${esc(p.name || '')}" placeholder="Anna Petrenko"></label>
             <label class="field"><span>Адрес</span><input data-p="address" value="${esc(p.address || '')}" placeholder="${esc(SAMPLE_ADDR)}"></label>
-            <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="field"><span>Дата рождения</span><input data-p="birth" value="${esc(p.birth || '')}" placeholder="05.03.1950"></label>
+            <div class="btn-pair"><label class="field"><span>Дата рождения</span><input data-p="birth" value="${esc(p.birth || '')}" placeholder="05.03.1950"></label>
             <label class="field"><span>Телефон</span><input data-p="phone" value="${esc(p.phone || '')}" placeholder="0151 …"></label></div>
             <label class="field" style="margin:0"><span>Номер дела (Aktenzeichen) — из их писем</span><input data-f="az" value="${esc(v.az)}" placeholder="если есть"></label>
             <details class="acc" style="margin-top:.5rem"><summary>${ico('circle-help')}Где в письме искать номер дела<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${window.PICS.az}<p class="muted small">Номер дела стоит справа вверху в письме ведомства. Рядом написано «Aktenzeichen», «Unser Zeichen», «Geschäftszeichen» или «BG-Nummer». Перепишите его точно. Это рисунок-схема, не настоящее письмо.</p></div></details></div>

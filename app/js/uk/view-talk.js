@@ -34,7 +34,13 @@
     if (p) translate(dir, p); else { S.msg = msg || MSG.nospeech; draw(); }
   }
   function watch(ms, msg) { stopTimer(); S.timer = setTimeout(() => { S.timer = 0; giveUp(msg); }, ms); }
-  function toEnd() { const v = document.getElementById('view'); if (v) v.scrollTo({ top: v.scrollHeight, behavior: 'instant' }); }
+  /** Показать конец разговора; если последний перевод длиннее экрана — его начало. */
+  function toEnd() {
+    const v = document.getElementById('view'); if (!v) return; let top = v.scrollHeight - v.clientHeight;
+    const all = v.querySelectorAll('.talk-item'), l = all[all.length - 1];
+    if (l && !S.listen && !S.msg) top = Math.min(top, v.scrollTop + l.getBoundingClientRect().top - v.getBoundingClientRect().top - 6);
+    v.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  }
 
   function translate(dir, text) {
     const item = { id: String(++S.seq), dir, src: text, out: '', fail: false };
@@ -66,9 +72,9 @@
       if (type === 'tr' && d.text) { item.out = d.text; if (onScreen() && !S.listen) say(item); }
       else { item.fail = true; try { br().talkStatus(MY, DE); } catch (e) { } }
       const l = document.getElementById('talk-log');
-      if (l && onScreen()) { l.innerHTML = S.log.map(bubble).join(''); if (document.activeElement !== document.getElementById('talk-text')) toEnd(); return; }
+      if (l && onScreen()) { l.innerHTML = S.log.map(bubble).join(''); toEnd(); return; }
     }
-    else if (type === 'novoice') { S.msgBtn = false; S.msg = String(d.lang || '').slice(0, 2) === 'de' ? 'Телефон не зміг вимовити німецькою (немає німецького голосу або немає інтернету). Натисніть «Показати великими літерами» і покажіть екран співрозмовникові.' : 'Телефон не зміг вимовити переклад уголос (немає голосу для вашої мови або немає інтернету). Переклад написано на екрані — прочитайте його.'; }
+    else if (type === 'novoice') { S.msgBtn = false; S.msg = String(d.lang || '').slice(0, 2) === 'de' ? 'Телефон не зміг вимовити німецькою (немає німецького голосу або інтернету). Натисніть «Крупно» і покажіть екран співрозмовнику.' : 'Телефон не зміг вимовити переклад уголос (немає голосу для вашої мови або немає інтернету). Переклад написано на екрані — прочитайте його.'; }
     else return;
     draw(type === 'tr' || type === 'trfail');
   };
@@ -77,35 +83,46 @@
     const mine = x.dir === 'my';
     const body = x.fail ? `<p class="talk-out">${ico('triangle-alert')} Не вдалося перекласти.</p>`
       : x.out ? `<p class="talk-out" lang="${mine ? 'de' : MY}">${esc(x.out)}</p>` : `<p class="talk-out wait">Перекладаю…</p>`;
-    const btns = x.out ? `<div class="row talk-btns"><button class="btn sm soft" data-act="again" data-id="${x.id}">${ico('volume-2')}Повторити</button>${mine ? `<button class="btn sm ghost" data-show="${esc(x.out)}">${ico('expand')}Показати великими літерами</button>` : ''}</div>` : '';
+    const btns = x.out ? `<div class="row talk-btns"><button class="btn sm soft" data-act="again" data-id="${x.id}">${ico('volume-2')}Повторити</button>${mine ? `<button class="btn sm ghost" data-show="${esc(x.out)}">${ico('expand')}Крупно</button>` : ''}</div>` : '';
     return `<div class="talk-item ${mine ? 'mine' : 'theirs'}"><span class="talk-who">${mine ? 'Ви сказали' : 'Співрозмовник сказав'}</span><p class="talk-src" lang="${mine ? MY : 'de'}">${esc(x.src)}</p>${body}${btns}</div>`;
   }
 
   function micBtn(dir) {
-    const on = S.listen === dir, other = S.listen && !on;
-    const title = dir === 'my' ? 'Говорю я' : 'Говорять мені', sub = dir === 'my' ? 'телефон скаже німецькою' : 'Deutsch · bitte sprechen';
-    const live = S.phase === 'wait' ? 'Секунду…' : S.phase === 'think' ? 'Зрозумів, перекладаю…' : dir === 'my' ? 'Слухаю… Натисніть, коли договорите' : 'Слухаю співрозмовника… Натисніть, коли він договорить';
-    const liveSub = dir === 'my' ? '' : S.phase === 'wait' ? 'Einen Moment…' : S.phase === 'think' ? 'Moment, ich übersetze…' : 'Bitte jetzt sprechen';
-    return `<button class="talk-mic t-${dir} ${on ? 'on' : ''}" data-act="mic" data-dir="${dir}" ${other ? 'disabled' : ''}><span class="talk-mic-ico">${ico(on ? 'square' : 'mic')}</span><b>${on ? live : title}</b><span>${on ? liveSub : sub}</span></button>`;
+    const on = S.listen === dir, other = S.listen && !on, my = dir === 'my';
+    // надписи короткие: кнопка всегда одного размера и не сдвигается
+    const title = !on ? (my ? 'Говорю я' : 'Говорять мені') : S.phase === 'wait' ? 'Секунду…' : S.phase === 'think' ? 'Перекладаю…' : 'Слухаю…';
+    const sub = !on ? (my ? 'телефон скаже німецькою' : 'Deutsch · bitte sprechen') : S.phase === 'wait' ? (my ? '' : 'Einen Moment…') : S.phase === 'think' ? (my ? '' : 'Moment bitte…') : my ? 'натисніть, коли договорите' : 'Bitte sprechen · натисніть у кінці';
+    return `<button class="talk-mic t-${dir} ${on ? 'on' : ''}" data-act="mic" data-dir="${dir}" ${other ? 'disabled' : ''}><span class="talk-mic-ico">${ico(on ? 'square' : 'mic')}</span><b>${title}</b><span>${sub}</span></button>`;
   }
 
   function mainHtml() {
     const empty = !S.log.length;
     return `
+      ${empty && !S.listen ? `<div class="card"><h2>Як користуватися</h2>
+        <ol class="talk-how"><li>Натисніть унизу <b>«Говорю я»</b> і скажіть фразу своєю мовою — телефон вимовить її німецькою.</li>
+        <li>Коли відповідає лікар або продавець — натисніть <b>«Говорять мені»</b> і піднесіть телефон до нього. Ви почуєте переклад.</li>
+        <li>Говоріть короткими простими фразами — так переклад точніший.</li></ol></div>` : ''}
+      <p class="muted talk-foot">Переклад робить машина — можливі помилки. Діагноз, дози ліків і все, що треба підписати, обов’язково перевірте ще раз.${empty ? ' Мовлення розпізнає голосова служба телефона (зазвичай через інтернет). Розмова в застосунку не зберігається.' : ''}</p>
       <div class="talk-log" id="talk-log">${S.log.map(bubble).join('')}</div>
       ${S.listen ? `<div class="talk-live"><span class="talk-dot"></span><p id="talk-live">${esc(S.partial)}</p></div>` : ''}
-      ${S.msg ? `<div class="note red">${ico('circle-alert')}<div><p>${esc(S.msg)}</p>${S.msgBtn ? `<button class="btn sm" data-act="perm" style="margin-top:.5rem">${ico('settings')}Відкрити налаштування</button>` : ''}</div></div>` : ''}
-      ${S.typing ? `<div class="card"><label for="talk-text"><b>Напишіть фразу</b></label><textarea id="talk-text" rows="3" placeholder="Наприклад: У мене болить спина"></textarea>
-        <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem"><button class="btn" data-act="send" data-dir="my">На німецьку</button><button class="btn accent" data-act="send" data-dir="de">З німецької</button></div></div>` : ''}
-      <div class="talk-bar ${empty || S.typing ? 'flat' : ''}">${micBtn('my')}${micBtn('de')}</div>
-      ${empty ? `<div class="card"><h2>Як користуватися</h2>
-        <ol class="talk-how"><li>Натисніть <b>«Говорю я»</b> і скажіть фразу своєю мовою — телефон вимовить її німецькою.</li>
-        <li>Коли відповідає лікар або продавець — натисніть <b>«Говорять мені»</b> і піднесіть телефон до нього. Ви почуєте переклад.</li>
-        <li>Говоріть короткими простими фразами — так переклад точніший.</li></ol>
-        <button class="btn soft block" data-show="${esc(INTRO)}" data-hint="${esc(INTRO_HINT)}">${ico('message-circle')}Спочатку пояснити співрозмовникові</button></div>` : ''}
-      <div class="row talk-tools"><button class="btn sm ghost" data-act="type">${ico('pencil')}${S.typing ? 'Прибрати поле' : 'Написати текстом'}</button>
-        ${empty ? '' : `<button class="btn sm ghost" data-show="${esc(INTRO)}" data-hint="${esc(INTRO_HINT)}">${ico('message-circle')}Пояснити співрозмовникові</button><button class="btn sm ghost" data-act="clear">${ico('trash-2')}Очистити</button>`}</div>
-      <p class="muted talk-foot">Переклад робить машина — можливі помилки. Діагноз, дози ліків і все, що треба підписати, обов’язково перевірте ще раз. Мовлення розпізнає голосова служба телефона (зазвичай через інтернет). Розмова в застосунку не зберігається.</p>`;
+      ${S.msg ? `<div class="note red">${ico('circle-alert')}<div><p>${esc(S.msg)}</p>${S.msgBtn ? `<button class="btn sm" data-act="perm" style="margin-top:.5rem">${ico('settings')}Відкрити налаштування</button>` : ''}</div></div>` : ''}`;
+  }
+
+  /** Кнопки разговора живут вне прокручиваемой части экрана — между текстом и нижними вкладками. */
+  function dockHtml() {
+    return `${S.typing ? `<div class="talk-type"><textarea id="talk-text" rows="2" aria-label="Напишіть фразу" placeholder="Наприклад: У мене болить спина"></textarea>
+        <div class="talk-bar"><button class="btn sm" data-act="send" data-dir="my">На німецьку</button><button class="btn sm accent" data-act="send" data-dir="de">З німецької</button></div></div>` : ''}
+      <div class="talk-bar">${micBtn('my')}${micBtn('de')}</div>
+      <div class="talk-tools"><button class="btn sm ghost" data-act="type">${ico(S.typing ? 'x' : 'pencil')}${S.typing ? 'Закрити' : 'Написати'}</button>
+        <button class="btn sm ghost" data-show="${esc(INTRO)}" data-hint="${esc(INTRO_HINT)}">${ico('message-circle')}Пояснити</button>
+        ${S.log.length ? `<button class="btn sm ghost icon" data-act="clear" aria-label="Очистити">${ico('trash-2')}</button>` : ''}</div>`;
+  }
+  function dock(on) {
+    let d = document.getElementById('talk-dock');
+    if (!on) { if (d) d.remove(); return; }
+    if (!d) { d = document.createElement('div'); d.id = 'talk-dock'; document.getElementById('view').after(d); }
+    d.className = 'talk-dock' + (S.typing ? '' : ' idle');
+    d.innerHTML = dockHtml();
   }
 
   function setupHtml() {
@@ -127,11 +144,12 @@
   function draw(end) {
     if (!onScreen()) return;
     const el = document.querySelector('#view .wrap'); if (!el) return;
-    const keep = document.getElementById('talk-text'), val = keep ? keep.value : '';
+    const keep = document.getElementById('talk-text'), val = keep ? keep.value : '', focus = keep && document.activeElement === keep;
     el.innerHTML = !has() ? noPhoneHtml() : S.model === 'ready' ? mainHtml() : S.model ? setupHtml() : `<p class="muted" style="text-align:center;padding:2rem 0">Перевіряю мови…</p>`;
     el.classList.add('stack', 'talk');
-    const t = document.getElementById('talk-text'); if (t && val) t.value = val;
-    if (end) toEnd();
+    dock(has() && S.model === 'ready');
+    const t = document.getElementById('talk-text'); if (t && val) t.value = val; if (t && focus) t.focus();
+    if (end || S.listen || S.msg) toEnd();
   }
 
   App.views.talk = {
@@ -144,7 +162,7 @@
       draw();
       if (S.log.length) requestAnimationFrame(() => { if (onScreen()) toEnd(); });
     },
-    leave() { if (!has()) return; reset(); try { br().talkCancel(); br().talkHush(); } catch (e) { } },
+    leave() { dock(false); if (!has()) return; reset(); try { br().talkCancel(); br().talkHush(); } catch (e) { } },
     actions: {
       load() {
         S.model = 'loading'; S.why = ''; draw();
@@ -161,7 +179,7 @@
         draw(true);
       },
       again(b) { if (S.listen) return; const x = S.log.find(i => i.id === b.dataset.id); if (x && x.out) say(x); },
-      type() { S.typing = !S.typing; draw(); const t = document.getElementById('talk-text'); if (t) { t.focus(); t.closest('.card').scrollIntoView({ block: 'end' }); } },
+      type() { S.typing = !S.typing; draw(); const t = document.getElementById('talk-text'); if (t) t.focus(); toEnd(); },
       send(b) { const t = document.getElementById('talk-text'), v = t ? t.value.trim() : ''; if (!v) { toast('Спочатку напишіть фразу', 'info'); return; } t.value = ''; S.msg = ''; translate(b.dataset.dir, v); },
       clear() { S.log = []; S.msg = ''; try { br().talkHush(); } catch (e) { } draw(); },
       perm() { try { br().appSettings(); } catch (e) { } },

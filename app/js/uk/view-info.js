@@ -51,7 +51,7 @@
   };
 
   const tariffTable = list => list.map(o => `<div class="card"><div class="row"><h3 style="flex:1">${esc(o.name)}</h3>${o.net ? `<span class="pill">мережа: ${esc(o.net)}</span>` : ''}</div>
-    <div class="tbl-wrap"><table class="tbl"><tr><th>Тариф</th><th>Ціна</th><th>Інтернет</th><th>Дзвінки</th></tr>${o.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="num nowrap">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
+    <div class="tbl-wrap"><table class="tbl plans"><tr><th>Тариф</th><th>Ціна</th><th>Інтернет</th><th>Дзвінки</th></tr>${o.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="num nowrap">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
     ${o.note ? `<p class="small" style="margin-top:.5rem">${o.note}</p>` : ''}
     <div class="row">${o.where ? `<span class="small muted" style="flex:1">${ico('shopping-cart')} ${esc(o.where)}</span>` : ''}<a class="btn ghost sm" href="${esc(o.web)}" target="_blank" rel="noopener">${ico('globe')}Сайт</a></div></div>`).join('');
 
@@ -113,7 +113,7 @@
     title: 'Налаштування',
     render(el) {
       const s = Store.s.settings;
-      const seg = (k, opts) => `<div class="seg" style="margin:0">${opts.map(o => `<button data-act="set" data-k="${k}" data-v="${o[0]}" class="${String(s[k]) === String(o[0]) ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
+      const seg = (k, opts) => `<div class="seg" style="margin:0;--seg:${2 + Math.max(...opts.map(o => String(o[1]).length)) * .58}rem">${opts.map(o => `<button data-act="set" data-k="${k}" data-v="${o[0]}" class="${String(s[k]) === String(o[0]) ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
       el.innerHTML = `
         <div class="card"><h2>Язык · Мова</h2>
           <div class="seg" style="margin:0"><button data-act="lang" data-v="ru" class="${window.LANG === 'ru' ? 'on' : ''}">Русский</button><button data-act="lang" data-v="uk" class="${window.LANG === 'uk' ? 'on' : ''}">Українська</button></div></div>

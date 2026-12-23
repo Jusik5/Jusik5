@@ -151,7 +151,7 @@
     render(el) {
       el.innerHTML = `<div class="card"><h2>Пришло письмо на немецком</h2>
           <p>Сфотографируйте страницу — приложение подскажет главное: <b>от кого</b> письмо, <b>срочно ли</b> это и <b>до какого числа</b> нужно ответить.</p>
-          <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
+          <div class="btn-pair">
             <button class="btn" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="cam">${ico('camera')}Снять письмо</button>
             <button class="btn soft" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="file">${ico('image')}Выбрать фото</button></div>
           <p class="muted small" style="margin-top:.8rem">Работает без интернета. Снимок никуда не отправляется. Снимайте первую страницу — на ней отправитель и срок.</p>

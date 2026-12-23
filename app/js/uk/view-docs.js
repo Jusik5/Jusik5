@@ -114,7 +114,7 @@
           <div class="card"><h2>1. Мої дані</h2>
             <label class="field"><span>Ім’я та прізвище (латиницею)</span><input data-p="name" value="${esc(p.name || '')}" placeholder="Anna Petrenko"></label>
             <label class="field"><span>Адреса</span><input data-p="address" value="${esc(p.address || '')}" placeholder="${esc(SAMPLE_ADDR)}"></label>
-            <div class="grid" style="grid-template-columns:1fr 1fr;gap:.6rem"><label class="field"><span>Дата народження</span><input data-p="birth" value="${esc(p.birth || '')}" placeholder="05.03.1950"></label>
+            <div class="btn-pair"><label class="field"><span>Дата народження</span><input data-p="birth" value="${esc(p.birth || '')}" placeholder="05.03.1950"></label>
             <label class="field"><span>Телефон</span><input data-p="phone" value="${esc(p.phone || '')}" placeholder="0151 …"></label></div>
             <label class="field" style="margin:0"><span>Номер справи (Aktenzeichen) — з їхніх листів</span><input data-f="az" value="${esc(v.az)}" placeholder="якщо є"></label>
             <details class="acc" style="margin-top:.5rem"><summary>${ico('circle-help')}Де в листі шукати номер справи<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${window.PICS.az}<p class="muted small">Номер справи стоїть праворуч угорі в листі відомства. Поруч написано «Aktenzeichen», «Unser Zeichen», «Geschäftszeichen» або «BG-Nummer». Перепишіть його точно. Це малюнок-схема, не справжній лист.</p></div></details></div>

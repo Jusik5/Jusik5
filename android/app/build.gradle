@@ -47,4 +47,6 @@ android {
 dependencies {
     // Перевод на самом телефоне (языковые пакеты скачиваются один раз)
     implementation 'com.google.mlkit:translate:17.0.3'
+    // Чтение чеков и писем: модель лежит внутри файла установки, работает без интернета
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
 }

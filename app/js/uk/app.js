@@ -127,6 +127,9 @@
     return true;
   };
 
+  /** Немецкие названия помечаем, чтобы длинные слова делились по немецким правилам. */
+  const markGerman = el => el.querySelectorAll('.de, .med-n, .place h3').forEach(n => { if (!/[\u0400-\u04FF]/.test(n.textContent)) n.lang = 'de'; });
+
   function render() {
     const route = decodeURIComponent(location.hash.slice(1)) || 'home';
     track(route);
@@ -143,9 +146,9 @@
       `<h1 ${name === 'home' ? 'hidden' : ''}>${esc(title)}</h1><span id="top-extra" class="row"></span>` +
       (inner ? `<button class="btn ghost font-btn" data-fontbtn aria-label="Розмір літер">A+</button><button class="btn ghost home-btn" data-go="home" aria-label="На головну">${ico('house')}<span>Додому</span></button>` : '');
     document.title = title + ' — Опора';
-    drawNav(route);
+    drawNav(route); document.body.dataset.route = name;
     el.innerHTML = '<div class="wrap enter"></div>';
-    view.render(el.firstChild, param);
+    view.render(el.firstChild, param); markGerman(el);
     el.scrollTop = 0;
     UI.animateCounts(el);
   }
@@ -154,7 +157,7 @@
     const el = document.getElementById('view'), y = el.scrollTop;
     const [, ...rest] = (decodeURIComponent(location.hash.slice(1)) || 'home').split('/');
     el.innerHTML = '<div class="wrap"></div>';
-    current.render(el.firstChild, rest.join('/'));
+    current.render(el.firstChild, rest.join('/')); markGerman(el);
     el.scrollTop = y; UI.animateCounts(el);
   };
   App.go = r => { if (location.hash.slice(1) === r) render(); else location.hash = r; };
@@ -177,6 +180,16 @@
   });
   document.addEventListener('input', e => { if (current && current.onInput) current.onInput(e); });
   window.addEventListener('hashchange', render);
+  // открыта клавиатура телефона — нижние вкладки прячем, чтобы поле и кнопки были видны
+  let fullH = window.innerHeight, fullW = window.innerWidth;
+  const keyboard = () => {
+    if (window.innerWidth !== fullW) { fullW = window.innerWidth; fullH = window.innerHeight; }
+    fullH = Math.max(fullH, window.innerHeight);
+    const f = document.activeElement, open = !!f && /^(INPUT|TEXTAREA)$/.test(f.tagName) && fullH - window.innerHeight > 120;
+    document.body.classList.toggle('kbd', open);
+    if (open && f.scrollIntoView) f.scrollIntoView({ block: 'nearest' });
+  };
+  window.addEventListener('resize', keyboard); document.addEventListener('focusout', () => setTimeout(keyboard, 50));
   /* «Назад» с клавиатуры и мыши: Esc, Alt+←, боковая кнопка мыши */
   document.addEventListener('keydown', e => {
     if (document.querySelector('.overlay:not(.out)')) return;
@@ -213,7 +226,7 @@
   App.chooseLang = () => UI.modal({
     title: 'Язык · Мова',
     body: `<p>Выберите язык приложения. · Оберіть мову застосунку.</p>
-      <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem"><button class="btn ${window.LANG === 'ru' ? '' : 'soft'}" data-lang="ru" style="min-height:4.5rem;font-size:1.2rem">Русский</button>
+      <div class="btn-pair"><button class="btn ${window.LANG === 'ru' ? '' : 'soft'}" data-lang="ru" style="min-height:4.5rem;font-size:1.2rem">Русский</button>
       <button class="btn ${window.LANG === 'uk' ? '' : 'soft'}" data-lang="uk" style="min-height:4.5rem;font-size:1.2rem">Українська</button></div>
       <p class="muted small" style="margin-top:.9rem">Язык можно поменять в настройках. · Мову можна змінити в налаштуваннях.</p>`,
     onMount(el, close) { el.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => { close(); window.setLang(b.dataset.lang); window.LANG_CHOSEN = true; if (!window.PLACE_CHOSEN) setTimeout(App.choosePlace, 300); }; }); },
@@ -232,13 +245,13 @@
         const box = ov.querySelector('#pl');
         const lands = () => {
           box.innerHTML = `<p>Оберіть федеральну землю — застосунок покаже адреси, телефони й правила для вашого місця.</p>
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${Object.entries(P.lands).map(([id, l]) => [id, l]).sort((a, b) => cmp(a[1], b[1])).map(([id, l]) => `<button class="btn soft" data-land="${id}" style="${big}">${esc(nm(l))}<span class="muted small">${esc(l.de)}</span></button>`).join('')}</div>`;
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.6rem">${Object.entries(P.lands).map(([id, l]) => [id, l]).sort((a, b) => cmp(a[1], b[1])).map(([id, l]) => `<button class="btn soft" data-land="${id}" style="${big}">${esc(nm(l))}<span class="muted small">${esc(l.de)}</span></button>`).join('')}</div>`;
           box.querySelectorAll('[data-land]').forEach(b => { b.onclick = () => { land = b.dataset.land; cities(); }; });
         };
         const cities = () => {
           const list = P.cities.filter(c => c.land === land).sort(cmp);
           box.innerHTML = `<p><b>${esc(nm(P.lands[land]))}.</b> Оберіть своє місто:</p>
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-city="${c.id}" style="${big}">${esc(nm(c))}<span class="muted small">${esc(c.de)}</span></button>`).join('')}</div>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-city="${c.id}" style="${big}">${esc(nm(c))}<span class="muted small">${esc(c.de)}</span></button>`).join('')}</div>
             <button class="btn ghost" data-other style="margin-top:.8rem;width:100%">${ico('map-pin')}Мого міста немає в списку</button>
             <button class="btn ghost" data-backland style="margin-top:.4rem">${ico('arrow-left')}Інша земля</button>`;
           box.querySelectorAll('[data-city]').forEach(b => { b.onclick = () => { close(); window.setPlace(b.dataset.city, ''); }; });
@@ -251,7 +264,7 @@
             <label class="field"><span>Моє місто або селище</span><input id="pl-town" placeholder="наприклад, Bitburg" autocomplete="off"></label>
             <p class="small muted">Свої відомства (Sozialamt, Ausländerbehörde, Bürgeramt) дізнаєтеся за єдиним номером <b>115</b> — назвіть свою адресу.</p>
             <p><b>Найближче велике місто:</b></p>
-            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-near="${c.id}" style="${big}">${esc(nm(c))}</button>`).join('')}</div>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-near="${c.id}" style="${big}">${esc(nm(c))}</button>`).join('')}</div>
             <button class="btn ghost" data-backcity style="margin-top:.8rem">${ico('arrow-left')}Назад</button>`;
           box.querySelectorAll('[data-near]').forEach(b => { b.onclick = () => { const t = box.querySelector('#pl-town').value.trim().slice(0, 60); close(); window.setPlace(b.dataset.near, t); }; });
           box.querySelector('[data-backcity]').onclick = cities;
