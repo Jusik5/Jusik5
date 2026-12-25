@@ -178,7 +178,7 @@
       <div class="trip-when"><label class="field"><span>Сколько человек</span><select data-t="n">${[1, 2, 3, 4, 5].map(n => `<option ${w.n === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="field"><span>BahnCard</span><select data-t="bc">${[['', 'нет'], ['25', 'BahnCard 25'], ['50', 'BahnCard 50']].map(o => `<option value="${o[0]}" ${w.bc === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label></div>
       <label class="trip-calm"><input type="checkbox" data-t="old" ${w.old ? 'checked' : ''}><span>Всем, кто едет, 65 лет или больше</span></label>
-      <label class="trip-calm"><input type="checkbox" data-t="dt" ${w.dt ? 'checked' : ''}><span>У всех есть Deutschlandticket</span></label></div></details>`;
+      <label class="trip-calm"><input type="checkbox" data-t="dt" ${w.dt ? 'checked' : ''}><span>У всех есть Deutschlandticket</span></label><button class="btn ghost sm" data-go="trip/cards">${ico('ticket')}Как оформить скидку</button></div></details>`;
   }
   function itHtml(it, i, best) {
     const open = st.open === i, tags = [];
@@ -237,7 +237,7 @@
   }
 
   const TABS = [['', 'Маршрут', 'route'], ['board', 'Табло', 'clock'], ['save', 'Дешевле', 'piggy-bank'], ['help', 'Помощь', 'life-buoy']];
-  const tabs = p => `<div class="trip-tabs">${TABS.map(t => `<button data-go="trip${t[0] ? '/' + t[0] : ''}" class="${p === t[0] ? 'on' : ''}">${ico(t[2])}<span>${t[1]}</span></button>`).join('')}</div>`;
+  const tabs = p => `<div class="trip-tabs">${TABS.map(t => `<button data-go="trip${t[0] ? '/' + t[0] : ''}" class="${p === t[0] || (p === 'cards' && t[0] === 'save') ? 'on' : ''}">${ico(t[2])}<span>${t[1]}</span></button>`).join('')}</div>`;
   const srcLine = `<p class="muted small">Расписание: <a href="${esc(C.sources || '')}" target="_blank" rel="noopener">Transitous и перевозчики</a>, карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>. Откуда и куда вы едете, отправляется в эту службу, имя и другие данные — нет. Перед выездом сверьтесь с табло на вокзале.</p>`;
   const spot = (k, label, p) => `<button class="trip-spot" data-act="spot" data-k="${k}"><small>${label}</small><b>${p ? esc(full(p)) : 'Нажмите, чтобы выбрать'}</b></button>`;
 
@@ -285,11 +285,34 @@
   const block = (title, list) => list && list.length ? `<div class="card"><h2>${title}</h2>${list.map(tip).join('')}</div>` : '';
   function saveHtml() {
     const T = window.TRAVEL || {}, c = CITIES.find(x => x.id === window.PLACE_ID) || {}, mine = (T.laender || []).filter(x => x.id.split('-').includes(c.land)), rest = (T.laender || []).filter(x => !mine.includes(x));
-    return block('Лайфхаки: дешевле и спокойнее', T.tips) + block('Билеты и скидки', T.fares) + block('Билет вашей земли на день', mine) + block('Билеты других земель', rest) + cityHtml();
+    return `<button class="tile" data-go="trip/cards" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico amber">${ico('ticket')}</span><span style="flex:1"><b>Как оформить скидку</b><br><span class="muted">Deutschlandticket, BahnCard, проездные для пожилых — по шагам</span></span>${ico('chevron-right')}</button>` + block('Лайфхаки: дешевле и спокойнее', T.tips) + block('Билеты и скидки', T.fares) + block('Билет вашей земли на день', mine) + block('Билеты других земель', rest) + cityHtml();
   }
   function cityHtml() {
     const l = CITIES.filter(c => c.tr).sort((a, b) => cityName(a).localeCompare(cityName(b), uk ? 'uk' : 'ru'));
     return `<div class="card"><h2>Автобусы и трамваи по городам</h2><p class="muted small">Расписание любой остановки есть на вкладке «Табло». Здесь — сайты перевозчиков: билеты, цены, изменения.</p><div class="list">${l.map(c => `<div class="item trip-city"><span class="body"><b>${esc(cityName(c))}</b><span>${esc(c.tr[0])}</span></span><button class="btn soft sm" data-act="citystop" data-id="${c.id}" aria-label="Табло">${ico('clock')}Табло</button>${c.tr[1] ? `<a class="btn ghost sm" href="${esc(c.tr[1])}" target="_blank" rel="noopener">${ico('globe')}Сайт</a>` : ''}</div>`).join('')}</div></div>`;
+  }
+  /* ---------- как оформить карты и проездные ---------- */
+  const CG = [['dticket', 'Deutschlandticket', 'ticket'], ['social', 'Дешевле при маленьком доходе', 'piggy-bank'], ['senior', 'Проездные для пожилых', 'users'], ['bahncard', 'BahnCard: скидка на поезда', 'train-front'], ['disability', 'При инвалидности', 'heart-pulse']];
+  const SAY = {
+    dticket: ['Ich möchte das Deutschlandticket als Chipkarte, ohne Smartphone.', 'Я хочу Deutschlandticket на пластиковой карте, без смартфона.'],
+    social: ['Ich bekomme Grundsicherung. Gibt es für mich ein vergünstigtes Ticket?', 'Я получаю Grundsicherung. Есть ли для меня билет со скидкой?'],
+    senior: ['Gibt es ein Ticket für Senioren? Ich möchte es bestellen.', 'Есть ли проездной для пожилых? Я хочу его заказать.'],
+    bahncard: ['Ich möchte eine Senioren-BahnCard 25 kaufen.', 'Я хочу купить BahnCard 25 для пожилых.'],
+    disability: ['Ich möchte einen Schwerbehindertenausweis beantragen.', 'Я хочу подать заявление на удостоверение об инвалидности.'],
+  };
+  const card = x => `<details class="acc" data-card="${esc(x.id)}"><summary><span class="badge-ico green">${ico('circle-check')}</span><span>${esc(x.t)}${x.p ? `<br><small class="muted">${esc(x.p)}</small>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">
+      ${x.who ? `<h3>Кому подходит</h3><p>${esc(x.who)}</p>` : ''}${x.docs && x.docs.length ? `<h3>Что взять с собой</h3><ul class="trip-docs">${x.docs.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+      ${x.steps && x.steps.length ? `<h3>Как оформить</h3><ol class="steps">${x.steps.map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : ''}${x.end ? `<h3>Как отменить</h3><p>${esc(x.end)}</p>` : ''}
+      <div class="row">${UI.contactButtons({ phone: x.tel, web: x.web }, true)}</div></div></details>`;
+  function cardsHtml() {
+    const D = window.CARDS || {}, land = (CITIES.find(x => x.id === window.PLACE_ID) || {}).land;
+    return `<p class="muted" style="margin:0">Сначала выберите, что вам подходит. В каждой карточке — кому положено, какие взять документы и что делать по шагам.</p>` + CG.map(([k, t, i]) => {
+      const l = D[k] || []; if (!l.length) return '';
+      const mine = l.filter(x => !x.lands || x.lands.includes(land)), rest = l.filter(x => !mine.includes(x));
+      return `<div class="card"><h2>${t}</h2>${mine.map(card).join('')}${!mine.length ? '<p class="muted">Для вашей земли отдельного предложения не нашлось. Спросите в центре обслуживания перевозчика.</p>' : ''}
+        ${rest.length ? `<details class="acc trip-rest"><summary><span class="badge-ico">${ico('map-pin')}</span><span>Другие земли</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">${rest.map(card).join('')}</div></details>` : ''}
+        <div class="trip-say"><small class="muted">Покажите в кассе</small><b lang="de">${SAY[k][0]}</b><span>${SAY[k][1]}</span><button class="btn soft sm" data-say="${esc(SAY[k][0])}">${ico('volume-2')}Произнести вслух</button></div></div>`;
+    }).join('') + `<p class="muted small">Проверено: ${esc(D.updated || '')}. Цены и условия перед оформлением уточните у перевозчика.</p>`;
   }
   const helpHtml = () => block('Поезд опоздал, отменён, нужна помощь', (window.TRAVEL || {}).rights);
 
@@ -298,16 +321,16 @@
     if (!box || !box.isConnected) return;
     const v = document.getElementById('view'), y = v.scrollTop, T = window.TRAVEL || {};
     const off = !C.on && (tab === '' || tab === 'board') ? `<div class="note">${ico('info')}<div>Поиск расписания в этой версии выключен. Откройте сайт перевозчика.</div></div><a class="btn" href="https://www.bahn.de" target="_blank" rel="noopener">${ico('external-link')}Открыть bahn.de</a>` : '';
-    box.innerHTML = tabs(tab) + (off || (tab === 'board' ? boardHtml() : tab === 'save' ? saveHtml() : tab === 'help' ? helpHtml() : routeHtml())) + (tab === '' || tab === 'board' ? srcLine : `<p class="muted small">Проверено: ${esc(T.updated || '')}. Цены перед покупкой уточните на сайте перевозчика.</p>`);
+    box.innerHTML = tabs(tab) + (off || (tab === 'board' ? boardHtml() : tab === 'save' ? saveHtml() : tab === 'help' ? helpHtml() : tab === 'cards' ? cardsHtml() : routeHtml())) + (tab === '' || tab === 'board' ? srcLine : tab === 'cards' ? '' : `<p class="muted small">Проверено: ${esc(T.updated || '')}. Цены перед покупкой уточните на сайте перевозчика.</p>`);
     v.scrollTop = y;
   }
   const textOf = it => `${full(st.from)} → ${full(st.to)}\n${dayText(it.s)}, ${hm(it.s)} – ${hm(it.e)}, ${changes(it.n)}\n` + it.legs.filter(l => !l.w).map(l => `${hm(l.s)} ${l.f}${l.ft ? ' (Gleis ' + l.ft + ')' : ''} — ${l.name} → ${l.head}\n${hm(l.e)} ${l.t}${l.tt ? ' (Gleis ' + l.tt + ')' : ''}`).join('\n');
 
   App.views.trip = {
-    title: p => p === 'board' ? 'Табло отправлений' : p === 'save' ? 'Как ехать дешевле' : p === 'help' ? 'Права пассажира' : 'Поездка',
+    title: p => p === 'board' ? 'Табло отправлений' : p === 'save' ? 'Как ехать дешевле' : p === 'help' ? 'Права пассажира' : p === 'cards' ? 'Как оформить скидку' : 'Поездка',
     back: 'cat/town',
     render(el, p) {
-      box = el; tab = TABS.some(t => t[0] === p) ? p : ''; el.classList.add('stack');
+      box = el; tab = TABS.some(t => t[0] === p) || p === 'cards' ? p : ''; el.classList.add('stack');
       if (!st.from) st.from = home(); if (!bd.stop) bd.stop = home(); if (!st.date || berlin(st.date, st.time) < Date.now() - 36e5) setNow();
       draw();
     },

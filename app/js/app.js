@@ -50,6 +50,7 @@
       ['money', 'Мои деньги', 'wallet', 'сколько осталось до конца месяца'],
       ['scan', 'Чек: сфотографировать', 'camera', 'приложение само найдёт сумму'],
       ['save', 'Как экономить', 'piggy-bank', 'скидки, бесплатное, советы'],
+      ['trip/cards', 'Скидки на проезд: как оформить', 'ticket', 'Deutschlandticket, BahnCard, льготы'],
       ['jobs', 'Подработка', 'briefcase', 'варианты и правила']]],
     ['living', 'Жильё и быт', 'house', 'amber', 'квартира, связь, посылки, машина', [
       ['housing', 'Найти жильё', 'house', 'что оплатит Sozialamt, письма фирмам'],
@@ -77,7 +78,8 @@
   SECTIONS.forEach(s => { s[5] = s[5].filter(i => !HIDE.includes(i[0])); });
   /* к какому разделу относится экран — для подсветки и кнопки «Назад» */
   const HOME_OF = {};
-  SECTIONS.forEach(s => s[5].forEach(i => { if (!HOME_OF[i[0]]) HOME_OF[i[0]] = s[0]; const r = i[0].split('/')[0]; if (!HOME_OF[r]) HOME_OF[r] = s[0]; }));
+  SECTIONS.forEach(s => s[5].forEach(i => { if (!HOME_OF[i[0]]) HOME_OF[i[0]] = s[0]; }));
+  SECTIONS.forEach(s => s[5].forEach(i => { const r = i[0].split('/')[0]; if (!HOME_OF[r]) HOME_OF[r] = s[0]; }));
   const sectionOf = route => route.startsWith('cat/') ? route.slice(4) : HOME_OF[route] || HOME_OF[route.split('/')[0]] || '';
 
   const App = window.App;

@@ -1,0 +1,12 @@
+// tools/travel/cards.json → app/js/data-cards.js и app/js/uk/data-cards.js (как оформить проездные и скидки)
+const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+const d = JSON.parse(fs.readFileSync(path.join(__dirname, 'travel/cards.json'), 'utf8'));
+for (const l of ['ru', 'uk']) {
+  const out = { updated: '25.12.2026' };
+  for (const k of ['dticket', 'social', 'senior', 'bahncard', 'disability']) out[k] = (d[k] || []).map(x => {
+    const y = { id: k + '-' + x.id, t: x['title_' + l], p: x['price_' + l], who: x['who_' + l], docs: x['docs_' + l], steps: x['steps_' + l], end: x['cancel_' + l], web: x.web, tel: x.phone, lands: x.lands };
+    for (const n in y) if (!y[n] || !y[n].length) delete y[n];
+    return y;
+  });
+  fs.writeFileSync(path.join(root, 'app/js', l === 'uk' ? 'uk' : '', 'data-cards.js'), '/* Как оформить Deutschlandticket, BahnCard, проездные для пожилых и льготы. Источники — tools/travel/cards.json. Собирается: node tools/build-cards.js */\nwindow.CARDS = ' + JSON.stringify(out, null, 1) + ';\n');
+}

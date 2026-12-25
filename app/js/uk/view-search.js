@@ -17,6 +17,7 @@
     (window.SYMPTOMS || []).forEach(s => add('Аптека', 'stethoscope', s.n, 'Що прийняти і коли до лікаря', 'pharm/q=' + s.n, s.kw));
     window.DIRECTORY.cats.forEach(c => c.items.forEach(p => add('Адреси і телефони', c.ic, p.name, [p.addr, p.phone].filter(Boolean).join(' · '), 'dir/' + c.id, [p.note, p.kw, p.tag, c.n].join(' '))));
     const T = window.TRAVEL || {};
+    const K = window.CARDS || {}; ['dticket', 'social', 'senior', 'bahncard', 'disability'].forEach(k => (K[k] || []).forEach(x => add('Поїздки', 'ticket', x.t, x.p, 'trip/cards', (x.who || '') + ' ' + (x.steps || []).join(' '))));
     [['tips', 'save'], ['fares', 'save'], ['laender', 'save'], ['rights', 'help']].forEach(([k, r]) => (T[k] || []).forEach(x => add('Поїздки', 'train-front', x.t, x.p, 'trip/' + r, x.x)));
     (window.PHRASES || []).forEach(c => c.list.forEach(p => out.push({ kind: 'Фрази німецькою', icon: 'volume-2', title: p[0], sub: p[1], say: p[0], hay: (p[0] + ' ' + p[1]).toLowerCase() })));
     (window.GLOSSARY || []).forEach(g => out.push({ kind: 'Фрази німецькою', icon: 'volume-2', title: g[0], sub: g[1], say: g[0].split(' / ')[0].replace(/\(.*\)/, '').trim(), hay: (g[0] + ' ' + g[1]).toLowerCase() }));
