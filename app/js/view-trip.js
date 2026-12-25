@@ -1,0 +1,308 @@
+/* Поездка: маршрут на поезде и автобусе, табло остановки, как сэкономить. Данные — trip-config.js, советы — data-travel.js. */
+(function () {
+  const { ico, esc } = UI;
+  const C = window.TRIP_CONFIG || {}, CITIES = window.PLACES.cities;
+  const TRAIN = ['HIGHSPEED_RAIL', 'LONG_DISTANCE', 'NIGHT_RAIL'], LOCAL = ['REGIONAL_RAIL', 'REGIONAL_FAST_RAIL', 'SUBURBAN', 'METRO', 'SUBWAY', 'TRAM', 'BUS', 'FERRY', 'FUNICULAR'];
+  const RAIL = TRAIN.concat(['REGIONAL_RAIL', 'REGIONAL_FAST_RAIL', 'SUBURBAN']);
+  const uk = window.LANG === 'uk';
+  const cityName = c => uk ? c.uk : c.ru;
+  const station = c => c && c.st ? { name: c.st[0], sub: cityName(c) + (/ Hbf$/.test(c.st[0]) ? ' — главный вокзал' : ' — вокзал'), lat: c.st[1], lon: c.st[2], city: c.id } : null;
+  const home = () => station(CITIES.find(c => c.id === window.PLACE_ID));
+  const tz = { timeZone: 'Europe/Berlin' };
+  const hm = t => new Date(t).toLocaleTimeString('de-DE', Object.assign({ hour: '2-digit', minute: '2-digit' }, tz));
+  const ymd = t => new Date(t).toLocaleDateString('sv-SE', tz);
+  const dayText = t => new Date(t).toLocaleDateString(uk ? 'uk-UA' : 'ru-RU', Object.assign({ weekday: 'short', day: 'numeric', month: 'long' }, tz));
+  /** Дата и время по Германии → момент времени (летнее и зимнее время учитывается). */
+  const berlin = (d, t) => {
+    const guess = Date.parse(d + 'T' + t + ':00Z'), shown = Date.parse(ymd(guess) + 'T' + hm(guess) + ':00Z');
+    return new Date(guess - (shown - guess));
+  };
+  const dur = m => { const h = Math.floor(m / 60), r = m % 60; return (h ? h + ' ч ' : '') + (r || !h ? r + ' мин' : ''); };
+  const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c;
+  const changes = n => n ? n + ' ' + plural(n, 'пересадка', 'пересадки', 'пересадок') : 'без пересадок';
+
+  const st = { from: null, to: null, date: '', time: '', arrive: false, kind: 'all', calm: true, res: null, busy: false, err: '', open: -1, cheap: null };
+  const bd = { stop: null, rail: true, rows: null, next: '', busy: false, err: '' };
+  let ask = 0;
+
+  async function get(path, params) {
+    const u = C.api + path + '?' + Object.keys(params).filter(k => params[k] !== '' && params[k] != null).map(k => k + '=' + encodeURIComponent(params[k])).join('&');
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 30000);
+    try {
+      const r = await fetch(u, { signal: stop.signal });
+      if (!r.ok) throw new Error(r.status === 429 ? 'busy' : 'server');
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  const why = e => navigator.onLine === false ? 'Нет интернета. Расписание загружается только через интернет.' : e && e.message === 'busy' ? 'Сейчас слишком много запросов. Подождите минуту и нажмите ещё раз.' : 'Служба расписаний не ответила. Попробуйте ещё раз через минуту или откройте сайт перевозчика.';
+
+  /* ---------- выбор места ---------- */
+  const norm = s => String(s).toLowerCase().replace(/\u0451/g, '\u0435').replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
+  function cityHits(q) {
+    const n = norm(q.trim()); if (n.length < 2) return [];
+    return CITIES.filter(c => c.st && [c.ru, c.uk, c.de].some(x => norm(x).startsWith(n))).slice(0, 4).map(station);
+  }
+  async function placeHits(q) {
+    const h = home() || {}, r = await get('/v1/geocode', { text: q, language: 'de', place: h.lat ? h.lat + ',' + h.lon : '', placeBias: h.lat ? 2 : '' });
+    const seen = {};
+    return r.filter(x => !x.country || /^(DE|LU|FR|BE|NL|CH|AT|PL|CZ|DK|UA)$/.test(x.country)).map(x => {
+      const town = ((x.areas || []).find(a => a.default) || {}).name || '';
+      return { name: x.name.trim(), sub: [x.type === 'STOP' ? 'остановка' : x.type === 'ADDRESS' ? 'адрес' : 'место', x.zip, x.name.includes(town) ? '' : town].filter(Boolean).join(', '), town: x.name.includes(town) ? '' : town, lat: x.lat, lon: x.lon, id: x.type === 'STOP' ? x.id : '' };
+    }).filter(x => { const k = x.name + x.sub; return seen[k] ? false : (seen[k] = 1); }).slice(0, 7);
+  }
+  function pickPlace(title, done, recent) {
+    UI.modal({
+      title,
+      body: `<label class="field"><span>Город, остановка или адрес</span><input id="tp-q" autocomplete="off" placeholder="например, Гамбург или Porta Nigra"></label>
+        <p class="small muted" style="margin:0 0 .5rem">Названия городов можно писать по-русски, улицы и остановки — по-немецки, как на табличке.</p><div class="list" id="tp-list"></div>`,
+      onMount(el, close) {
+        const inp = el.querySelector('#tp-q'), box = el.querySelector('#tp-list'); let hits = [], timer = 0, n = 0;
+        const draw = (list, tail) => { hits = list; box.innerHTML = list.map((p, i) => `<button class="item" data-i="${i}"><span class="badge-ico">${ico(p.city ? 'train-front' : p.id ? 'bus' : 'map-pin')}</span><span class="body"><b>${esc(p.name)}</b><span>${esc(p.sub || '')}</span></span></button>`).join('') + (tail || ''); };
+        const start = () => draw((recent || []).slice(0, 5));
+        start(); setTimeout(() => inp.focus(), 250);
+        inp.oninput = () => {
+          clearTimeout(timer); const q = inp.value.trim(), my = ++n, local = cityHits(q);
+          if (q.length < 2) { start(); return; }
+          draw(local, q.length > 2 && C.on ? '<p class="muted small">Ищу…</p>' : '');
+          if (q.length < 3 || !C.on) return;
+          timer = setTimeout(async () => {
+            try { const more = await placeHits(q); if (my !== n) return; draw(local.concat(more.filter(m => !local.some(l => l.name === m.name))), local.length + more.length ? '' : '<p class="muted">Ничего не нашлось. Проверьте, как пишется название по-немецки.</p>'); }
+            catch (e) { if (my === n) draw(local, `<p class="muted">${why(e)}</p>`); }
+          }, 600);
+        };
+        box.onclick = e => { const b = e.target.closest('[data-i]'); if (b) { close(); done(hits[b.dataset.i]); } };
+      },
+    });
+  }
+  const recents = () => (Store.s.tripPlaces = Store.s.tripPlaces || []);
+  const remember = p => { if (!p) return; Store.s.tripPlaces = [p].concat(recents().filter(x => x.name !== p.name || x.sub !== p.sub)).slice(0, 6); Store.save(); };
+  const at = p => p.lat + ',' + p.lon;
+  const full = p => p.name + (p.town ? ', ' + p.town : '');
+
+  /* ---------- поиск маршрута ---------- */
+  function setNow() { const n = Date.now() + 10 * 6e4; st.date = ymd(n); st.time = hm(n); }
+  const query = (kind, page) => ({
+    fromPlace: at(st.from), toPlace: at(st.to), time: berlin(st.date, st.time).toISOString(), arriveBy: st.arrive ? 'true' : '', numItineraries: 4,
+    minTransferTime: st.calm ? 15 : '', detailedTransfers: 'false', detailedLegs: 'false', pageCursor: page || '',
+    transitModes: (kind === 'local' ? LOCAL : kind === 'bus' ? TRAIN.concat(LOCAL, ['COACH']) : TRAIN.concat(LOCAL)).join(','),
+  });
+  const rides = it => it.legs.filter(l => l.mode !== 'WALK');
+  /** Едет ли весь путь по Deutschlandticket: только местный транспорт, не FlixTrain и не междугородний автобус. */
+  const flat = it => rides(it).every(l => LOCAL.includes(l.mode) && !/flix/i.test(l.agencyName || '') && !/^FLX/i.test(l.displayName || ''));
+  /** Короткий путь по самому вокзалу (до 5 минут) не показываем: время поездки — от отправления до прибытия поезда. */
+  function trim(it) {
+    const L = it.legs, small = l => l.w && Date.parse(l.e) - Date.parse(l.s) <= 3e5;
+    if (L.length > 1 && small(L[0])) { L.shift(); it.s = L[0].s; }
+    if (L.length > 1 && small(L[L.length - 1])) { L.pop(); it.e = L[L.length - 1].e; }
+    return it;
+  }
+  const clean = d => (d.itineraries || []).filter(it => rides(it).length).map(it => trim({
+    s: it.startTime, e: it.endTime, n: Math.max(0, rides(it).length - 1), flat: flat(it),
+    legs: it.legs.map(l => ({ w: l.mode === 'WALK' ? 1 : 0, m: l.mode, name: String(l.displayName || l.routeShortName || '').replace(/\s*\(\d+\)$/, ''), no: ((l.displayName || '').match(/\((\d+)\)$/) || [])[1] || '', head: l.headsign || '', ag: l.agencyName || '', s: l.startTime, e: l.endTime, ps: l.scheduledStartTime, pe: l.scheduledEndTime,
+      f: l.from.name, ft: l.from.track || '', t: l.to.name, tt: l.to.track || '', x: l.cancelled ? 1 : 0 })),
+  }));
+  async function find(page, side) {
+    if (!st.from || !st.to) { UI.toast('Выберите, откуда и куда ехать', 'map-pin'); return; }
+    if (at(st.from) === at(st.to)) { UI.toast('Откуда и куда — одно и то же место', 'circle-alert'); return; }
+    if (st.busy) return;
+    if (!page && berlin(st.date, st.time) < Date.now() - 36e5 * 2) { UI.toast('Это время уже прошло. Проверьте дату и время.', 'clock'); return; }
+    const my = ++ask; st.busy = true; st.err = ''; if (!page) { st.res = null; st.cheap = null; st.open = -1; remember(st.to); remember(st.from); } draw();
+    try {
+      const d = await get('/v5/plan', query(st.kind, page)); if (my !== ask) return;
+      const list = clean(d);
+      if (!page) st.res = { list, prev: d.previousPageCursor, next: d.nextPageCursor };
+      else {
+        const have = new Set(st.res.list.map(i => i.s + i.e + i.n)), add = list.filter(i => !have.has(i.s + i.e + i.n));
+        const open = st.open >= 0 ? st.res.list[st.open] : null;
+        st.res.list = st.res.list.concat(add).sort((a, b) => a.s < b.s ? -1 : a.s > b.s ? 1 : a.e < b.e ? -1 : 1);
+        st.open = open ? st.res.list.indexOf(open) : -1;
+        if (side === 'prev') st.res.prev = d.previousPageCursor; else st.res.next = d.nextPageCursor;
+        if (!add.length) UI.toast('Других поездок не нашлось', 'info');
+      }
+    } catch (e) { if (my !== ask) return; st.err = why(e); }
+    st.busy = false; draw();
+    if (!page) { const r = document.getElementById('trip-res'); if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  }
+  async function findCheap() {
+    if (st.busy) return; st.busy = true; const my = ++ask; draw();
+    try { const d = await get('/v5/plan', query('local')); if (my !== ask) return; const l = clean(d).filter(i => i.flat).sort((a, b) => (Date.parse(a.e) - Date.parse(a.s)) - (Date.parse(b.e) - Date.parse(b.s))); st.cheap = l[0] || 'none'; }
+    catch (e) { if (my !== ask) return; UI.toast(why(e), 'circle-alert'); }
+    st.busy = false; draw();
+  }
+
+  /* ---------- вид ---------- */
+  const legIcon = m => m === 'WALK' ? 'footprints' : /BUS|COACH/.test(m) ? 'bus' : m === 'FERRY' ? 'sailboat' : 'train-front';
+  const mins = i => Math.round((Date.parse(i.e) - Date.parse(i.s)) / 6e4);
+  const pl = t => t ? ` · платформа (Gleis/Steig) <b>${esc(t)}</b>` : '';
+  const late = (now, plan) => { const d = Math.round((Date.parse(now) - Date.parse(plan)) / 6e4); return d > 0 ? ` <b class="t-late">+${d} мин</b>` : ''; };
+  function legsHtml(it) {
+    const L = it.legs; let h = '', prev = null;
+    L.forEach((l, i) => {
+      if (l.w) {
+        if (i === 0 || i === L.length - 1) { const m = mins(l); h += `<li class="t-walk">${ico('footprints')}<div>Пешком ${dur(m)}${i === 0 ? ' до остановки <b>' + esc(l.t) + '</b>' : ' до места'}</div></li>`; }
+        return;
+      }
+      if (prev) { const gap = Math.round((Date.parse(l.s) - Date.parse(prev.e)) / 6e4); h += `<li class="t-change ${gap < 8 ? 'warn' : ''}">${ico('repeat')}<div>Пересадка: ${dur(gap)}${prev.t !== l.f ? ', перейти на «' + esc(l.f) + '»' : ''}${gap < 8 ? '. <b>Времени мало</b>' : ''}</div></li>`; }
+      h += `<li class="t-leg">${ico(legIcon(l.m))}<div><div><b class="t-line">${esc(l.name || 'поезд')}</b> <span lang="de">→ ${esc(l.head)}</span>${l.no ? ` <span class="muted small">№ ${esc(l.no)}</span>` : ''}${l.x ? ' <b class="t-late">отменён</b>' : ''}</div>
+        <div><b>${hm(l.s)}</b>${late(l.s, l.ps)} <span lang="de">${esc(l.f)}</span>${pl(l.ft)}</div>
+        <div><b>${hm(l.e)}</b>${late(l.e, l.pe)} <span lang="de">${esc(l.t)}</span>${pl(l.tt)}</div>
+        <div class="muted small">в пути ${dur(mins(l))}${l.ag ? ' · ' + esc(l.ag) : ''}</div></div></li>`;
+      prev = l;
+    });
+    return `<ul class="t-legs">${h}</ul>`;
+  }
+  function itHtml(it, i, best) {
+    const open = st.open === i, tags = [];
+    if (it.legs.some(l => l.x)) tags.push('<span class="chip bad">есть отмена</span>');
+    if (best.fast === it) tags.push('<span class="chip">самый быстрый</span>');
+    if (best.few === it) tags.push('<span class="chip">меньше пересадок</span>');
+    if (it.flat) tags.push('<span class="chip good">подходит Deutschlandticket</span>');
+    const nextDay = ymd(it.e) !== ymd(it.s);
+    return `<div class="card trip-it"><button class="trip-head" data-act="open" data-i="${i}" aria-expanded="${open}"><span class="trip-time">${hm(it.s)} – ${hm(it.e)}</span>${ico(open ? 'chevron-down' : 'chevron-right')}
+      <span class="trip-sub"><i>${dayText(it.s)}${nextDay ? ' → ' + dayText(it.e) : ''}</i><i>${dur(mins(it))}</i><i>${changes(it.n)}</i></span></button>
+      <div class="trip-lines">${it.legs.filter(l => !l.w).map(l => `<span class="t-line">${esc(l.name || 'поезд')}</span>`).join('<i>›</i>')}</div>
+      ${tags.length ? `<div class="row trip-tags">${tags.join('')}</div>` : ''}
+      ${open ? legsHtml(it) + `<div class="row"><button class="btn" data-act="keep" data-i="${i}">${ico('star')}Сохранить поездку</button><button class="btn soft" data-act="share" data-i="${i}">${ico('share-2')}Отправить близким</button></div>` : ''}</div>`;
+  }
+  /* Ссылка на поиск билета у Deutsche Bahn с заполненными полями. */
+  const bahnUrl = () => { const n = p => encodeURIComponent(full(p)); return st.from && st.to ? `https://www.bahn.de/buchung/fahrplan/suche#sts=true&so=${n(st.from)}&zo=${n(st.to)}&kl=2&r=13:16:KLASSENLOS:1&soid=${encodeURIComponent('O=' + full(st.from))}&zoid=${encodeURIComponent('O=' + full(st.to))}&hd=${st.date}T${st.time}:00&hza=${st.arrive ? 'A' : 'D'}&ar=false&s=true&d=false&fm=false&bp=false` : 'https://www.bahn.de'; };
+
+  function resultsHtml() {
+    if (st.busy && !st.res) return `<div class="card"><p class="muted" style="margin:0">Ищу поезда и автобусы… Обычно это несколько секунд.</p></div>`;
+    if (st.err && !st.res) return `<div class="note red">${ico('circle-alert')}<div>${st.err}</div></div><a class="btn soft" href="${esc(bahnUrl())}" target="_blank" rel="noopener">${ico('external-link')}Открыть bahn.de</a>`;
+    if (!st.res) return '';
+    const l = st.res.list;
+    if (!l.length) return `<div class="note">${ico('info')}<div>На это время ничего не нашлось.${st.kind === 'local' ? ' Попробуйте выехать утром или выберите «Все поезда».' : ' Попробуйте другое время или место рядом.'}</div></div>`;
+    const by = f => l.filter(i => i.legs.every(x => !x.x)).slice().sort(f)[0], best = { fast: by((a, b) => mins(a) - mins(b)), few: by((a, b) => a.n - b.n || mins(a) - mins(b)) };
+    if (best.few === best.fast || l.every(i => i.n === l[0].n)) best.few = null;
+    const ch = st.cheap, fast = best.fast;
+    const cheapHtml = st.kind === 'local' ? '' : ch === 'none' ? `<p>Только местными поездами в это время доехать не получится. Попробуйте выехать рано утром.</p>`
+      : ch ? `<p>Только местными поездами: <b>${dayText(ch.s)}, ${hm(ch.s)} – ${hm(ch.e)}</b>, ${dur(mins(ch))}, ${changes(ch.n)}.${fast && mins(ch) > mins(fast) ? ` Это дольше на ${dur(mins(ch) - mins(fast))}, зато с Deutschlandticket платить больше ничего не нужно.` : ''}</p><button class="btn soft" data-act="local">${ico('train-front')}Показать эти поездки</button>`
+        : l.some(i => i.flat) ? '' : `<p>Есть Deutschlandticket? Посмотрите, можно ли доехать только местными поездами — без отдельного билета.</p><button class="btn soft" data-act="cheap" ${st.busy ? 'disabled' : ''}>${ico('ticket')}Найти путь по Deutschlandticket</button>`;
+    return `<button class="btn ghost trip-more" data-act="prev" ${st.busy ? 'disabled' : ''}>${ico('arrow-left')}Раньше</button>
+      ${l.map((it, i) => itHtml(it, i, best)).join('')}
+      <button class="btn ghost trip-more" data-act="next" ${st.busy ? 'disabled' : ''}>Позже${ico('arrow-right')}</button>${st.err ? `<p class="muted">${st.err}</p>` : ''}
+      <div class="card"><h2>Как заплатить меньше</h2>${cheapHtml}${landHtml()}${whenHtml()}
+        <div class="row"><a class="btn" href="${esc(bahnUrl())}" target="_blank" rel="noopener">${ico('ticket')}Цена и билет на bahn.de</a><button class="btn ghost" data-go="trip/save">${ico('lightbulb')}Все способы сэкономить</button></div>
+        <p class="small muted" style="margin:.7rem 0 0">Цен на билеты в приложении нет: они меняются каждый час. Если поля на bahn.de не заполнились, впишите города сами.</p></div>`;
+  }
+  /** Земельный билет, если обе точки — города одной земли. */
+  function landHtml() {
+    const a = CITIES.find(c => c.id === (st.from || {}).city), b = CITIES.find(c => c.id === (st.to || {}).city), T = window.TRAVEL; if (!a || !b || !T) return '';
+    const t = (T.laender || []).find(x => { const k = x.id.split('-'); return k.includes(a.land) && k.includes(b.land); });
+    return t ? `<p><b>${esc(t.t)}</b>${t.p ? ' — ' + esc(t.p) : ''}. ${esc(t.x)}</p>` : '';
+  }
+  /** Подсказка о дне и времени: когда поезда полнее и билеты дороже. */
+  function whenHtml() {
+    const d = new Date(st.date + 'T12:00:00Z').getUTCDay(), h = Number(st.time.slice(0, 2)), days = Math.round((berlin(st.date, '12:00') - Date.now()) / 864e5), out = [];
+    if (d === 5 || d === 0) out.push('В пятницу и воскресенье поезда самые полные, а билеты обычно дороже. Если можете, поезжайте во вторник, среду или четверг.');
+    else if (d === 1 && h < 10) out.push('В понедельник утром много пассажиров. После 10 часов обычно спокойнее.');
+    else if (d > 0 && d < 6 && ((h >= 6 && h < 9) || (h >= 16 && h < 19))) out.push('В это время многие едут на работу или с работы. С 10 до 15 часов обычно свободнее.');
+    if (days < 7 && st.kind !== 'local') out.push('До поездки меньше недели: дешёвых билетов Sparpreis может уже не быть. В следующий раз покупайте заранее.');
+    return out.map(x => `<p>${x}</p>`).join('');
+  }
+
+  const TABS = [['', 'Маршрут', 'route'], ['board', 'Табло', 'clock'], ['save', 'Дешевле', 'piggy-bank'], ['help', 'Помощь', 'life-buoy']];
+  const tabs = p => `<div class="trip-tabs">${TABS.map(t => `<button data-go="trip${t[0] ? '/' + t[0] : ''}" class="${p === t[0] ? 'on' : ''}">${ico(t[2])}<span>${t[1]}</span></button>`).join('')}</div>`;
+  const srcLine = `<p class="muted small">Расписание: <a href="${esc(C.sources || '')}" target="_blank" rel="noopener">Transitous и перевозчики</a>, карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>. Откуда и куда вы едете, отправляется в эту службу, имя и другие данные — нет. Перед выездом сверьтесь с табло на вокзале.</p>`;
+  const spot = (k, label, p) => `<button class="trip-spot" data-act="spot" data-k="${k}"><small>${label}</small><b>${p ? esc(full(p)) : 'Нажмите, чтобы выбрать'}</b></button>`;
+
+  function savedHtml() {
+    const l = (Store.s.trips || []).filter(t => Date.parse(t.it.e) > Date.now() - 864e5); if (!l.length) return '';
+    return `<div class="card"><h2>Мои поездки</h2>${l.map(t => `<details class="acc"><summary><span class="badge-ico green">${ico('train-front')}</span><span>${esc(t.from)} → ${esc(t.to)}<br><small class="muted">${dayText(t.it.s)}, ${hm(t.it.s)} – ${hm(t.it.e)}</small></span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">${legsHtml(t.it)}<p class="small muted">Сохранено на устройстве, видно и без интернета. Опоздания и смену платформы смотрите на вокзале.</p><button class="btn ghost sm" data-act="drop" data-id="${esc(t.id)}">${ico('trash-2')}Удалить</button></div></details>`).join('')}</div>`;
+  }
+  function routeHtml() {
+    const seg = (k, opts) => `<div class="seg" style="--seg:${opts.length > 2 ? 9 : 6.6}rem">${opts.map(o => `<button data-act="set" data-k="${k}" data-v="${o[0]}" class="${String(st[k]) === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
+    return `<div class="card"><div class="trip-ends"><div>${spot('from', 'Откуда', st.from)}${spot('to', 'Куда', st.to)}</div><button class="btn ghost icon" data-act="swap" aria-label="Поменять местами">${ico('arrow-up-down')}</button></div>
+        ${seg('arrive', [['false', 'Выехать'], ['true', 'Приехать к']])}
+        <div class="trip-when"><label class="field"><span>День</span><input type="date" data-t="date" value="${st.date}" min="${ymd(Date.now())}"></label><label class="field"><span>Время</span><input type="time" data-t="time" value="${st.time}"></label></div>
+        ${seg('kind', [['all', 'Все поезда'], ['local', 'По Deutschlandticket'], ['bus', 'И дальние автобусы']])}
+        <label class="trip-calm"><input type="checkbox" data-t="calm" ${st.calm ? 'checked' : ''}><span>Спокойные пересадки: не меньше 15 минут</span></label>
+        <button class="btn trip-go" data-act="find" ${st.busy ? 'disabled' : ''}>${ico('search')}${st.busy ? 'Ищу…' : 'Найти'}</button></div>
+      <div id="trip-res" class="stack">${resultsHtml()}</div>${savedHtml()}`;
+  }
+
+  /* ---------- табло ---------- */
+  async function board(more) {
+    if (!bd.stop) return; if (bd.busy) return; bd.busy = true; bd.err = ''; if (!more) bd.rows = null; draw();
+    try {
+      const q = { n: 20, language: 'de', pageCursor: more ? bd.next : '', mode: bd.rail ? RAIL.join(',') : '' };
+      if (bd.stop.id) q.stopId = bd.stop.id; else { q.center = at(bd.stop); q.radius = 200; }
+      if (!more) q.time = new Date().toISOString();
+      const d = await get('/v5/stoptimes', q);
+      const rows = (d.stopTimes || []).map(s => ({ t: s.place.departure, p: s.place.scheduledDeparture, tr: s.place.track || '', n: String(s.displayName || s.routeShortName || '').replace(/\s*\(\d+\)$/, ''), h: s.headsign || '', m: s.mode, x: s.cancelled || s.tripCancelled ? 1 : 0, rt: s.realTime })).filter(r => r.t);
+      bd.rows = more ? (bd.rows || []).concat(rows) : rows; bd.next = d.nextPageCursor || ''; bd.at = Date.now();
+    } catch (e) { bd.err = why(e); }
+    bd.busy = false; draw();
+  }
+  function boardHtml() {
+    const r = bd.rows; let day = ymd(Date.now());
+    return `<div class="card">${spot('stop', 'Вокзал или остановка', bd.stop)}
+        <div class="seg" style="--seg:6.6rem;margin-top:.7rem"><button data-act="rail" data-v="1" class="${bd.rail ? 'on' : ''}">Поезда</button><button data-act="rail" data-v="" class="${bd.rail ? '' : 'on'}">Весь транспорт</button></div>
+        <button class="btn trip-go" data-act="board" ${bd.busy ? 'disabled' : ''}>${ico('refresh-cw')}${bd.busy ? 'Загружаю…' : r ? 'Обновить' : 'Показать расписание'}</button></div>
+      ${bd.err ? `<div class="note red">${ico('circle-alert')}<div>${bd.err}</div></div>` : ''}
+      ${r ? `<div class="card"><h2>Отправление</h2>${r.length ? `<ul class="t-board">${r.map(x => { const d = ymd(x.t), head = d !== day ? `<li class="t-day">${dayText(x.t)}</li>` : ''; day = d; return head + `<li class="${x.x ? 'off' : ''}"><b class="t-at">${hm(x.p || x.t)}${x.x ? '' : late(x.t, x.p || x.t)}</b><span class="t-line">${esc(x.n)}</span><span class="t-to" lang="de">${esc(x.h)}</span>${x.x ? '<b class="t-late">отменён</b>' : x.tr ? `<span class="t-pl">Gleis/Steig <b>${esc(x.tr)}</b></span>` : ''}</li>`; }).join('')}</ul><button class="btn ghost trip-more" data-act="boardmore" ${bd.busy ? 'disabled' : ''}>Показать ещё${ico('arrow-right')}</button>` : `<p class="muted">Ближайших отправлений не нашлось.${bd.rail ? ' Возможно, здесь ходят только автобусы — нажмите «Весь транспорт».' : ''}</p>`}
+        <p class="small muted" style="margin:.7rem 0 0">Опоздания показаны не для всех перевозчиков: если их нет, это ещё не значит, что поезд идёт вовремя.</p></div>` : ''}`;
+  }
+
+  /* ---------- советы ---------- */
+  const tip = x => `<details class="acc"><summary><span class="badge-ico">${ico('circle-check')}</span><span>${esc(x.t)}${x.p ? `<br><small class="muted">${esc(x.p)}</small>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in"><p>${esc(x.x)}</p><div class="row">${UI.contactButtons({ phone: x.tel, web: x.web }, true)}</div></div></details>`;
+  const block = (title, list) => list && list.length ? `<div class="card"><h2>${title}</h2>${list.map(tip).join('')}</div>` : '';
+  function saveHtml() {
+    const T = window.TRAVEL || {}, c = CITIES.find(x => x.id === window.PLACE_ID) || {}, mine = (T.laender || []).filter(x => x.id.split('-').includes(c.land)), rest = (T.laender || []).filter(x => !mine.includes(x));
+    return block('Лайфхаки: дешевле и спокойнее', T.tips) + block('Билеты и скидки', T.fares) + block('Билет вашей земли на день', mine) + block('Билеты других земель', rest) + cityHtml();
+  }
+  function cityHtml() {
+    const l = CITIES.filter(c => c.tr).sort((a, b) => cityName(a).localeCompare(cityName(b), uk ? 'uk' : 'ru'));
+    return `<div class="card"><h2>Автобусы и трамваи по городам</h2><p class="muted small">Расписание любой остановки есть на вкладке «Табло». Здесь — сайты перевозчиков: билеты, цены, изменения.</p><div class="list">${l.map(c => `<div class="item trip-city"><span class="body"><b>${esc(cityName(c))}</b><span>${esc(c.tr[0])}</span></span><button class="btn soft sm" data-act="citystop" data-id="${c.id}" aria-label="Табло">${ico('clock')}Табло</button>${c.tr[1] ? `<a class="btn ghost sm" href="${esc(c.tr[1])}" target="_blank" rel="noopener">${ico('globe')}Сайт</a>` : ''}</div>`).join('')}</div></div>`;
+  }
+  const helpHtml = () => block('Поезд опоздал, отменён, нужна помощь', (window.TRAVEL || {}).rights);
+
+  let box = null, tab = '';
+  function draw() {
+    if (!box || !box.isConnected) return;
+    const v = document.getElementById('view'), y = v.scrollTop, T = window.TRAVEL || {};
+    const off = !C.on && (tab === '' || tab === 'board') ? `<div class="note">${ico('info')}<div>Поиск расписания в этой версии выключен. Откройте сайт перевозчика.</div></div><a class="btn" href="https://www.bahn.de" target="_blank" rel="noopener">${ico('external-link')}Открыть bahn.de</a>` : '';
+    box.innerHTML = tabs(tab) + (off || (tab === 'board' ? boardHtml() : tab === 'save' ? saveHtml() : tab === 'help' ? helpHtml() : routeHtml())) + (tab === '' || tab === 'board' ? srcLine : `<p class="muted small">Проверено: ${esc(T.updated || '')}. Цены перед покупкой уточните на сайте перевозчика.</p>`);
+    v.scrollTop = y;
+  }
+  const textOf = it => `${full(st.from)} → ${full(st.to)}\n${dayText(it.s)}, ${hm(it.s)} – ${hm(it.e)}, ${changes(it.n)}\n` + it.legs.filter(l => !l.w).map(l => `${hm(l.s)} ${l.f}${l.ft ? ' (Gleis ' + l.ft + ')' : ''} — ${l.name} → ${l.head}\n${hm(l.e)} ${l.t}${l.tt ? ' (Gleis ' + l.tt + ')' : ''}`).join('\n');
+
+  App.views.trip = {
+    title: p => p === 'board' ? 'Табло отправлений' : p === 'save' ? 'Как ехать дешевле' : p === 'help' ? 'Права пассажира' : 'Поездка',
+    back: 'cat/town',
+    render(el, p) {
+      box = el; tab = TABS.some(t => t[0] === p) ? p : ''; el.classList.add('stack');
+      if (!st.from) st.from = home(); if (!bd.stop) bd.stop = home(); if (!st.date || berlin(st.date, st.time) < Date.now() - 36e5) setNow();
+      draw();
+    },
+    leave() { box = null; ask++; st.busy = false; },
+    onInput(e) {
+      const k = e.target.dataset.t; if (!k) return;
+      if (k === 'calm') st.calm = e.target.checked; else if (e.target.value) st[k] = e.target.value;
+    },
+    actions: {
+      spot(b) {
+        const k = b.dataset.k;
+        pickPlace(k === 'from' ? 'Откуда едем' : k === 'to' ? 'Куда едем' : 'Вокзал или остановка', p => { if (k === 'stop') { bd.stop = p; bd.rows = null; draw(); board(); } else { st[k] = p; st.res = null; st.cheap = null; draw(); } }, recents().concat(home() || []).filter((x, i, a) => a.findIndex(y => y.name === x.name) === i));
+      },
+      swap() { [st.from, st.to] = [st.to, st.from]; st.res = null; st.cheap = null; draw(); },
+      set(b) { const v = b.dataset.v; st[b.dataset.k] = v === 'true' ? true : v === 'false' ? false : v; st.res = null; st.cheap = null; draw(); },
+      find() { find(); }, prev() { find(st.res.prev, 'prev'); }, next() { find(st.res.next, 'next'); },
+      open(b) { const i = Number(b.dataset.i); st.open = st.open === i ? -1 : i; draw(); },
+      cheap() { findCheap(); }, local() { st.kind = 'local'; find(); },
+      keep(b) {
+        const it = st.res.list[b.dataset.i], from = full(st.from), to = full(st.to), l = Store.s.trips = (Store.s.trips || []).filter(t => Date.parse(t.it.e) > Date.now() - 864e5);
+        if (l.some(t => t.it.s === it.s && t.it.e === it.e && t.to === to)) { UI.toast('Эта поездка уже сохранена', 'check'); return; }
+        const id = 't' + Date.now(); l.push({ id, from, to, it }); l.sort((a, b2) => a.it.s < b2.it.s ? -1 : 1);
+        Store.upsert('events', { title: 'Поездка: ' + to, date: ymd(it.s), time: hm(it.s), place: from, note: textOf(it) });
+        Store.save(); App.syncNotify && App.syncNotify(); UI.toast('Сохранено: поездка внизу экрана и в «Встречах»', 'check'); draw();
+      },
+      drop(b) { Store.s.trips = (Store.s.trips || []).filter(t => t.id !== b.dataset.id); Store.save(); draw(); },
+      share(b) { UI.shareText(textOf(st.res.list[b.dataset.i])); },
+      board() { board(); }, boardmore() { board(true); },
+      rail(b) { bd.rail = !!b.dataset.v; board(); },
+      citystop(b) { bd.stop = station(CITIES.find(c => c.id === b.dataset.id)); bd.rail = false; bd.rows = null; App.go('trip/board'); setTimeout(() => board(), 50); },
+    },
+  };
+})();

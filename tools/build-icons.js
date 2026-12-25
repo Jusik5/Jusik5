@@ -2,7 +2,7 @@
 // Запуск: npm i lucide-static && node tools/build-icons.js <путь к node_modules/lucide-static/icons>
 const fs = require('fs'), path = require('path');
 const dir = process.argv[2] || 'node_modules/lucide-static/icons';
-const names = `house ban wallet book-open siren languages smartphone wifi settings phone map-pin globe clock plus trash-2 pencil check x
+const names = `ticket arrow-up-down refresh-cw lightbulb route house ban wallet book-open siren languages smartphone wifi settings phone map-pin globe clock plus trash-2 pencil check x
 chevron-right chevron-left chevron-down search star heart-pulse hospital shield landmark shopping-cart fuel pill users bus stethoscope scale
 file-text volume-2 download upload sun moon type calendar piggy-bank target list-checks repeat triangle-alert info copy trending-up
 trending-down hand-heart church utensils banknote receipt zap shirt gift circle-help user id-card flame droplets lock credit-card mail

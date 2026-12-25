@@ -1,0 +1,422 @@
+{
+ "berlin": [
+  "Berlin Hbf",
+  52.52498,
+  13.36911
+ ],
+ "hamburg": [
+  "Hamburg Hbf",
+  53.55238,
+  10.00749
+ ],
+ "muenchen": [
+  "München Hbf",
+  48.13988,
+  11.55749
+ ],
+ "koeln": [
+  "Köln Hbf",
+  50.94313,
+  6.95809
+ ],
+ "frankfurt": [
+  "Frankfurt am Main Hbf",
+  50.10629,
+  8.66196
+ ],
+ "stuttgart": [
+  "Stuttgart Hbf",
+  48.78475,
+  9.18322
+ ],
+ "duesseldorf": [
+  "Düsseldorf Hbf",
+  51.2196,
+  6.79487
+ ],
+ "leipzig": [
+  "Leipzig Hbf",
+  51.3458,
+  12.38218
+ ],
+ "dortmund": [
+  "Dortmund Hbf",
+  51.51789,
+  7.45872
+ ],
+ "essen": [
+  "Essen Hbf",
+  51.45174,
+  7.01394
+ ],
+ "bremen": [
+  "Bremen Hbf",
+  53.08348,
+  8.81383
+ ],
+ "dresden": [
+  "Dresden Hbf",
+  51.04002,
+  13.73153
+ ],
+ "hannover": [
+  "Hannover Hbf",
+  52.37697,
+  9.74103
+ ],
+ "nuernberg": [
+  "Nürnberg Hbf",
+  49.44582,
+  11.08214
+ ],
+ "duisburg": [
+  "Duisburg Hbf",
+  51.42994,
+  6.77618
+ ],
+ "bochum": [
+  "Bochum Hbf",
+  51.47839,
+  7.22286
+ ],
+ "wuppertal": [
+  "Wuppertal Hbf",
+  51.25456,
+  7.15006
+ ],
+ "bielefeld": [
+  "Bielefeld Hbf",
+  52.02926,
+  8.53272
+ ],
+ "bonn": [
+  "Bonn Hbf",
+  50.73196,
+  7.09736
+ ],
+ "mannheim": [
+  "Mannheim Hbf",
+  49.47941,
+  8.46965
+ ],
+ "karlsruhe": [
+  "Karlsruhe Hbf",
+  48.99352,
+  8.40218
+ ],
+ "muenster": [
+  "Münster Hbf",
+  51.95694,
+  7.63607
+ ],
+ "augsburg": [
+  "Augsburg Hbf",
+  48.3656,
+  10.88571
+ ],
+ "wiesbaden": [
+  "Wiesbaden Hbf",
+  50.07079,
+  8.24373
+ ],
+ "moenchengladbach": [
+  "Mönchengladbach Hbf",
+  51.19716,
+  6.44529
+ ],
+ "gelsenkirchen": [
+  "Gelsenkirchen Hbf",
+  51.50514,
+  7.10301
+ ],
+ "aachen": [
+  "Aachen Hbf",
+  50.76776,
+  6.09139
+ ],
+ "braunschweig": [
+  "Braunschweig Hbf",
+  52.25222,
+  10.54029
+ ],
+ "kiel": [
+  "Kiel Hbf",
+  54.31498,
+  10.13198
+ ],
+ "chemnitz": [
+  "Chemnitz Hbf",
+  50.83963,
+  12.93069
+ ],
+ "halle": [
+  "Halle (Saale) Hbf",
+  51.47751,
+  11.98709
+ ],
+ "magdeburg": [
+  "Magdeburg Hbf",
+  52.13051,
+  11.62696
+ ],
+ "freiburg": [
+  "Freiburg im Breisgau Hbf",
+  47.9977,
+  7.84117
+ ],
+ "krefeld": [
+  "Krefeld Hbf",
+  51.32572,
+  6.56988
+ ],
+ "mainz": [
+  "Mainz Hbf",
+  50.00156,
+  8.25834
+ ],
+ "luebeck": [
+  "Lübeck Hbf",
+  53.86618,
+  10.66918
+ ],
+ "erfurt": [
+  "Erfurt Hbf",
+  50.97244,
+  11.0375
+ ],
+ "oberhausen": [
+  "Oberhausen Hbf",
+  51.47488,
+  6.85159
+ ],
+ "rostock": [
+  "Rostock Hbf",
+  54.07759,
+  12.13221
+ ],
+ "kassel": [
+  "Kassel Hbf",
+  51.31826,
+  9.4895
+ ],
+ "hagen": [
+  "Hagen Hbf",
+  51.36275,
+  7.46025
+ ],
+ "potsdam": [
+  "Potsdam Hbf",
+  52.39151,
+  13.0667
+ ],
+ "saarbruecken": [
+  "Saarbrücken Hbf",
+  49.24107,
+  6.99102
+ ],
+ "hamm": [
+  "Hamm Hbf",
+  51.67808,
+  7.80782
+ ],
+ "ludwigshafen": [
+  "Ludwigshafen am Rhein Hbf",
+  49.47699,
+  8.43332
+ ],
+ "oldenburg": [
+  "Oldenburg Hbf",
+  53.14432,
+  8.22271
+ ],
+ "muelheim": [
+  "Mülheim an der Ruhr Hbf",
+  51.43134,
+  6.88651
+ ],
+ "osnabrueck": [
+  "Osnabrück Hbf",
+  52.27285,
+  8.06178
+ ],
+ "leverkusen": [
+  "Leverkusen Mitte",
+  51.03151,
+  6.99166
+ ],
+ "darmstadt": [
+  "Darmstadt Hbf",
+  49.87304,
+  8.62985
+ ],
+ "heidelberg": [
+  "Heidelberg Hbf",
+  49.40392,
+  8.67546
+ ],
+ "solingen": [
+  "Solingen Hbf",
+  51.16077,
+  7.00419
+ ],
+ "herne": [
+  "Herne Bahnhof",
+  51.54365,
+  7.21783
+ ],
+ "regensburg": [
+  "Regensburg Hbf",
+  49.012,
+  12.09978
+ ],
+ "neuss": [
+  "Neuss Hbf",
+  51.20353,
+  6.68311
+ ],
+ "paderborn": [
+  "Paderborn Hbf",
+  51.71298,
+  8.7405
+ ],
+ "ingolstadt": [
+  "Ingolstadt Hbf",
+  48.74454,
+  11.43734
+ ],
+ "offenbach": [
+  "Offenbach am Main Hbf",
+  50.09926,
+  8.76074
+ ],
+ "fuerth": [
+  "Fürth Hbf",
+  49.4703,
+  10.99123
+ ],
+ "wuerzburg": [
+  "Würzburg Hbf",
+  49.80189,
+  9.9359
+ ],
+ "ulm": [
+  "Ulm Hbf",
+  48.39935,
+  9.98293
+ ],
+ "heilbronn": [
+  "Heilbronn Hbf",
+  49.14331,
+  9.20771
+ ],
+ "pforzheim": [
+  "Pforzheim Hbf",
+  48.89411,
+  8.70301
+ ],
+ "wolfsburg": [
+  "Wolfsburg Hbf",
+  52.4295,
+  10.78778
+ ],
+ "goettingen": [
+  "Göttingen Bahnhof",
+  51.53746,
+  9.92621
+ ],
+ "bottrop": [
+  "Bottrop Hbf",
+  51.50997,
+  6.93669
+ ],
+ "reutlingen": [
+  "Reutlingen Hbf",
+  48.49614,
+  9.21131
+ ],
+ "erlangen": [
+  "Erlangen Bahnhof",
+  49.59583,
+  11.00164
+ ],
+ "bremerhaven": [
+  "Bremerhaven Hbf",
+  53.53491,
+  8.59956
+ ],
+ "koblenz": [
+  "Koblenz Hbf",
+  50.35065,
+  7.58873
+ ],
+ "bergischgladbach": [
+  "Bergisch Gladbach (S-Bahn)",
+  50.99146,
+  7.12455
+ ],
+ "remscheid": [
+  "Remscheid Hbf",
+  51.17804,
+  7.19965
+ ],
+ "recklinghausen": [
+  "Recklinghausen Hbf",
+  51.61667,
+  7.20351
+ ],
+ "jena": [
+  "Jena Paradies",
+  50.92485,
+  11.58746
+ ],
+ "moers": [
+  "Moers Bahnhof",
+  51.45114,
+  6.64153
+ ],
+ "salzgitter": [
+  "Salzgitter-Lebenstedt Bahnhof",
+  52.15115,
+  10.33249
+ ],
+ "siegen": [
+  "Siegen Hbf",
+  50.87594,
+  8.01651
+ ],
+ "guetersloh": [
+  "Gütersloh Hbf",
+  51.90694,
+  8.38507
+ ],
+ "hildesheim": [
+  "Hildesheim Hbf",
+  52.16063,
+  9.9535
+ ],
+ "hanau": [
+  "Hanau Hbf",
+  50.12084,
+  8.92836
+ ],
+ "kaiserslautern": [
+  "Kaiserslautern Hbf",
+  49.43626,
+  7.76825
+ ],
+ "schwerin": [
+  "Schwerin Hbf",
+  53.63474,
+  11.40746
+ ],
+ "cottbus": [
+  "Cottbus Hbf",
+  51.75047,
+  14.32747
+ ],
+ "trier": [
+  "Trier Hbf",
+  49.75685,
+  6.65245
+ ]
+}

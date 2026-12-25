@@ -95,6 +95,7 @@
       ['docs', 'notebook-pen', 'amber', 'Написати лист'],
       ['scan', 'camera', '', 'Чек: записати покупку'],
       ['guides/termin', 'calendar', 'green', 'Запис до лікаря'],
+      ['trip', 'train-front', '', 'Поїзд, автобус: маршрут'],
       ['pharm', 'pill', 'red', 'Що турбує?'],
       ['events', 'calendar', '', 'Мої зустрічі'],
     ];
