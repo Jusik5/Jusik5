@@ -27,5 +27,7 @@ for (const id of Object.keys(meta.lands)) { const p = read(path.join(T, 'lands',
 js('lands.js', 'LAND_PACKS', lands, 'Сведения по федеральным землям.');
 const cars = read(path.join(T, 'cars.json'));
 js('cars.js', 'CAR_DATA', cars || { brands: [], rules: [] }, 'Марки машин и правила.');
-js('index.js', 'PLACES', { lands: meta.lands, cities: meta.cities.map(c => Object.assign({}, c, { pack: c.id === 'trier' || have.includes(c.id) ? 1 : 0, st: stations[c.id] || null, tr: transit[c.id] || (c.id === 'trier' ? ['VRT / Stadtwerke Trier', 'https://www.vrt-info.de'] : null) })) }, 'Земли и города.');
+// название перевозчика — без русских пояснений: файл общий для русского и украинского
+const plain = t => t && [t[0].replace(/\([^()]*[\u0400-\u04FF][^()]*\)/g, m => (m.match(/[A-Z]{3,}/) ? ', ' + m.match(/[A-Z]{3,}/)[0] : '')).replace(/[\u0400-\u04FF]+/g, '').replace(/\s+,/g, ',').replace(/,\s*,/g, ',').replace(/\s{2,}/g, ' ').trim(), t[1]];
+js('index.js', 'PLACES', { lands: meta.lands, cities: meta.cities.map(c => Object.assign({}, c, { pack: c.id === 'trier' || have.includes(c.id) ? 1 : 0, st: stations[c.id] || null, tr: plain(transit[c.id]) || (c.id === 'trier' ? ['VRT / Stadtwerke Trier', 'https://www.vrt-info.de'] : null) })) }, 'Земли и города.');
 console.log(`городов с данными: ${have.length}/${meta.cities.length - 1}, земель: ${Object.keys(lands).length}, машины: ${cars ? 'да' : 'нет'}`);
