@@ -232,7 +232,7 @@
     // Last Minute: в субботу и воскресенье продают билеты на следующую неделю (акция DB до 12.12.2027)
     const add = (d0, n) => new Date(Date.parse(d0 + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10), sat = add(st.date, -((d + 6) % 7) - 2), sun = add(sat, 1), now = ymd(Date.now());
     const last = st.kind !== 'local' && now <= sun && st.date <= '2027-12-12';
-    if (last && days < 15) out.push(`Вихідні перед поїздкою, <b>${dayText(sat + 'T12:00:00Z')} и ${dayText(sun + 'T12:00:00Z')}</b>: на bahn.de продають квитки Last Minute від 6,99 €. Їх небагато, тому дивіться зранку.`);
+    if (last && days < 15) out.push(`Вихідні перед поїздкою, <b>${dayText(sat + 'T12:00:00Z')} і ${dayText(sun + 'T12:00:00Z')}</b>: на bahn.de продають квитки Last Minute від 6,99 €. Їх небагато, тому дивіться зранку.`);
     else if (days < 7 && st.kind !== 'local') out.push('До поїздки менше тижня: дешевих квитків Sparpreis може вже не бути. Наступного разу купуйте заздалегідь.');
     return out.map(x => `<p>${x}</p>`).join('');
   }

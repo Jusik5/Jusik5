@@ -46,7 +46,7 @@
   function price(it, who, flat) {
     const legs = it.legs.filter(l => !l.w), n = Math.min(5, Math.max(1, who.n || 1));
     if (flat && who.dt) return { kind: 'free' };
-    if (!legs.length || ymd(it.s) > UNTIL) return { kind: 'mixed' }; // тариф сменится — старых цен не показываем
+    if (!legs.length || ymd(legs[0].s) > UNTIL) return { kind: 'mixed' }; // тариф сменится — старых цен не показываем
     const long = legs.filter(l => LONG.includes(l.m) || isFlix(l)), coach = legs.some(l => l.m === 'COACH'), abroad = legs.some(l => (l.ls || ['?']).includes('?'));
     if (coach || (long.length && long.every(isFlix))) return { kind: 'flix', from: coach ? 0 : 6.99 * n, bus: coach };
     if (long.some(isFlix)) return { kind: 'mixed' };
