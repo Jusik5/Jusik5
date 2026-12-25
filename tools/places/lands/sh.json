@@ -1,0 +1,291 @@
+{
+ "land": {
+  "de": "Schleswig-Holstein",
+  "ru": "Шлезвиг-Гольштейн",
+  "uk": "Шлезвіг-Гольштейн",
+  "ruIn": "в Шлезвиг-Гольштейне",
+  "ukIn": "у Шлезвіг-Гольштейні",
+  "ruOf": "Шлезвиг-Гольштейна",
+  "ukOf": "Шлезвіг-Гольштейну",
+  "capital_de": "Kiel"
+ },
+ "zbs": {
+  "central": false,
+  "block": "",
+  "ru": "В Шлезвиг-Гольштейне нет одной общей штрафной службы на всю землю. Штрафами за нарушения на дороге (скорость, телефон за рулём, аварии) занимается ваш район (Kreis) или город без района (kreisfreie Stadt) — отдел Bußgeldstelle или Ordnungsamt. Штрафы за неправильную стоянку и остановку выписывают сами общины с населением больше 20 000 человек (и некоторые другие общины и управления Amt). Отвечать и писать возражение (Einspruch) нужно по адресу, который указан в самом письме. Срок для возражения — 2 недели после получения Bußgeldbescheid.",
+  "uk": "У Шлезвіг-Гольштейні немає єдиної штрафної служби на всю землю. Штрафами за порушення на дорозі (швидкість, телефон за кермом, ДТП) займається ваш район (Kreis) або місто без району (kreisfreie Stadt) — відділ Bußgeldstelle чи Ordnungsamt. Штрафи за неправильну стоянку та зупинку виписують самі громади з населенням понад 20 000 мешканців (і деякі інші громади та управління Amt). Відповідати й подавати заперечення (Einspruch) треба на адресу, вказану в самому листі. Строк для заперечення — 2 тижні після отримання Bußgeldbescheid.",
+  "src": "https://www.amt-schlei-ostsee.de/amtsverwaltung/was-erledige-ich-wo/formulare/leistungen/ansicht/vorgang/kfz-ordnungswidrigkeiten-verwarnungsgeld-bussg/ (текст Landesportal Schleswig-Holstein, раздел Zuständigkeit); https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/Arbeitsschutz/Zustaendigkeiten/OwiG/owig (срок 2 недели)"
+ },
+ "gift": {
+  "name": "Giftinformationszentrum-Nord (GIZ-Nord), Universitätsmedizin Göttingen — für Niedersachsen, Schleswig-Holstein, Hamburg und Bremen, 24 Stunden",
+  "phone": "0551 19240",
+  "src": "https://www.giz-nord.de/"
+ },
+ "zahn": {
+  "phone": "0431 260926 969",
+  "web": "https://www.zahnaerztlicher-notdienst-sh.de/",
+  "ru": "Дежурный зубной врач работает по всей земле с пятницы 15:00 до понедельника 6:00. В праздники — с 15:00 предыдущего рабочего дня до 6:00 следующего рабочего дня. Узнать, какая практика дежурит рядом с вами: сайт zahnaerztlicher-notdienst-sh.de или единый номер для всей земли 0431 260926 969. Сначала позвоните в дежурную практику: врач скажет, прийти в часы приёма или назначит отдельное время.",
+  "uk": "Черговий стоматолог працює по всій землі з п'ятниці 15:00 до понеділка 6:00. У свята — з 15:00 попереднього робочого дня до 6:00 наступного робочого дня. Дізнатися, яка практика чергує поблизу: сайт zahnaerztlicher-notdienst-sh.de або єдиний номер для всієї землі 0431 260926 969. Спершу зателефонуйте до чергової практики: лікар скаже, чи прийти в години прийому, чи призначить окремий час.",
+  "src": "https://www.zahnaerzte-sh.de/patienten/notfallbereitschaftsdienst/"
+ },
+ "blind": {
+  "amount": "350 € в месяц для взрослых (с 01.04.2026); 250 € до 18 лет; 450 € для слепоглухих. Blindenhilfe по SGB XII — до 951,92 € в месяц для взрослых (с 01.07.2026)",
+  "ru": "Landesblindengeld платят слепым людям, которые живут в Шлезвиг-Гольштейне, независимо от дохода и сбережений. Взрослым — 350 евро в месяц, слепоглухим — 450 евро. Выплаты по уходу (Pflegeversicherung) засчитываются и уменьшают сумму. Если доход и сбережения небольшие, дополнительно можно получить Blindenhilfe по SGB XII — до 951,92 евро в месяц (Landesblindengeld при этом вычитается полностью). Деньги дают только по заявлению. Заявление подают в Sozialamt (отдел Soziales) вашего района или города — там дадут бланки и помогут заполнить. Нужно удостоверение инвалида с отметкой Bl; если его нет, сначала подайте заявление в Landesamt für Arbeitsschutz, Soziales und Gesundheit (LASG).",
+  "uk": "Landesblindengeld виплачують незрячим людям, які живуть у Шлезвіг-Гольштейні, незалежно від доходу та заощаджень. Дорослим — 350 євро на місяць, сліпоглухим — 450 євро. Виплати з догляду (Pflegeversicherung) зараховуються і зменшують суму. Якщо дохід і заощадження невеликі, додатково можна отримати Blindenhilfe за SGB XII — до 951,92 євро на місяць (Landesblindengeld при цьому вираховується повністю). Гроші дають лише за заявою. Заяву подають до Sozialamt (відділ Soziales) вашого району чи міста — там видадуть бланки й допоможуть заповнити. Потрібне посвідчення особи з інвалідністю з позначкою Bl; якщо його немає, спершу подайте заяву до Landesamt für Arbeitsschutz, Soziales und Gesundheit (LASG).",
+  "src": "https://www.schleswig-holstein.de/DE/landesregierung/themen/soziales/blindengeld-blindenhilfe"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) в Шлезвиг-Гольштейне оформляет земельное ведомство Landesamt für Arbeitsschutz, Soziales und Gesundheit (LASG) — раньше оно называлось Landesamt für soziale Dienste. Куда обращаться, зависит от места жительства: Neumünster (район Plön, города Neumünster и Kiel) — 04321 913 7000; Lübeck (Herzogtum Lauenburg, Segeberg, Stormarn, Ostholstein, город Lübeck) — 0451 1406 7000; Heide (Dithmarschen, Nordfriesland, Pinneberg, Steinburg) — 0481 696 0; Schleswig (Rendsburg-Eckernförde, Schleswig-Flensburg, город Flensburg) — 04621 806 0. Заявление подают на бланке (его можно скачать на сайте, попросить прислать или забрать) либо в свободной форме — тогда бланк пришлют по почте. Приложите свежие заключения врачей с описанием нарушений, одних диагнозов мало. Рассмотрение в среднем длится около 6 месяцев. Личный приём — только по записи. Если срок удостоверения кончается, новое заявление не нужно: за 5–6 недель пришлите новую фотографию и попросите выдать новое.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) у Шлезвіг-Гольштейні оформлює земельне відомство Landesamt für Arbeitsschutz, Soziales und Gesundheit (LASG) — раніше воно називалося Landesamt für soziale Dienste. Куди звертатися, залежить від місця проживання: Neumünster (район Plön, міста Neumünster і Kiel) — 04321 913 7000; Lübeck (Herzogtum Lauenburg, Segeberg, Stormarn, Ostholstein, місто Lübeck) — 0451 1406 7000; Heide (Dithmarschen, Nordfriesland, Pinneberg, Steinburg) — 0481 696 0; Schleswig (Rendsburg-Eckernförde, Schleswig-Flensburg, місто Flensburg) — 04621 806 0. Заяву подають на бланку (його можна завантажити на сайті, попросити надіслати або забрати) чи в довільній формі — тоді бланк надішлють поштою. Додайте свіжі висновки лікарів з описом порушень, самих діагнозів замало. Розгляд у середньому триває близько 6 місяців. Особистий прийом — лише за записом. Якщо строк посвідчення спливає, нова заява не потрібна: за 5–6 тижнів надішліть нову фотографію й попросіть видати нове.",
+  "web": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/MenschenMitBehinderung/behinderung_node",
+  "src": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/MenschenMitBehinderung/_AnsprechpartnerZusaendigkeitKreiseSchwbR ; https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/MenschenMitBehinderung/MenschenMitBehinderungFAQ"
+ },
+ "benefits": [
+  {
+   "name": "Landesblindengeld (auch für Taubblinde)",
+   "ru": "Ежемесячные деньги от земли слепым людям, без проверки дохода: 350 евро взрослым, 250 евро до 18 лет, 450 евро слепоглухим (с 01.04.2026). Заявление — в Sozialamt вашего района или города.",
+   "uk": "Щомісячні гроші від землі незрячим людям, без перевірки доходу: 350 євро дорослим, 250 євро до 18 років, 450 євро сліпоглухим (з 01.04.2026). Заява — до Sozialamt вашого району чи міста.",
+   "web": "https://www.schleswig-holstein.de/DE/landesregierung/themen/soziales/blindengeld-blindenhilfe",
+   "src": "https://www.schleswig-holstein.de/DE/landesregierung/themen/soziales/blindengeld-blindenhilfe"
+  },
+  {
+   "name": "Blindenhilfe nach SGB XII",
+   "ru": "Дополнительная помощь слепым людям с небольшим доходом и сбережениями: до 951,92 евро в месяц взрослым (с 01.07.2026). Landesblindengeld вычитается полностью. Сбережения до 10 000 евро на человека не учитываются. Заявление — в Sozialamt.",
+   "uk": "Додаткова допомога незрячим людям з невеликим доходом і заощадженнями: до 951,92 євро на місяць дорослим (з 01.07.2026). Landesblindengeld вираховується повністю. Заощадження до 10 000 євро на особу не враховуються. Заява — до Sozialamt.",
+   "web": "https://www.schleswig-holstein.de/DE/landesregierung/themen/soziales/blindengeld-blindenhilfe",
+   "src": "https://www.schleswig-holstein.de/DE/landesregierung/themen/soziales/blindengeld-blindenhilfe"
+  },
+  {
+   "name": "Wertmarke: kostenlose Fahrt mit Bus und Nahverkehrszügen (Beiblatt zum Schwerbehindertenausweis)",
+   "ru": "С удостоверением инвалида с оранжевой полосой можно получить вкладыш с маркой (Wertmarke) и ездить бесплатно на автобусах и региональных поездах (RB, RE, IRE) по всей Германии. Обычно марка стоит 104 евро в год или 53 евро за полгода. Бесплатно её получают слепые и беспомощные люди (отметки Bl, H) и некоторые группы людей с низким доходом. Заявление — в LASG. В поездах IC, EC и ICE марка не действует.",
+   "uk": "З посвідченням особи з інвалідністю з помаранчевою смугою можна отримати вкладку з маркою (Wertmarke) і їздити безплатно автобусами та регіональними поїздами (RB, RE, IRE) по всій Німеччині. Зазвичай марка коштує 104 євро на рік або 53 євро за пів року. Безплатно її отримують незрячі й безпорадні люди (позначки Bl, H) та деякі групи людей з низьким доходом. Заява — до LASG. У поїздах IC, EC та ICE марка не діє.",
+   "web": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/MenschenMitBehinderung/MenschenMitBehinderungFAQ",
+   "src": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/MenschenMitBehinderung/MenschenMitBehinderungFAQ"
+  },
+  {
+   "name": "Pflegestützpunkte Schleswig-Holstein (kostenlose Pflegeberatung)",
+   "ru": "Бесплатная и независимая консультация по уходу: как получить выплаты по уходу, помощь по дому, вспомогательные средства, жильё в пожилом возрасте. Пункты есть во всех районах и городах без района. Можно прийти, позвонить, а при необходимости сотрудник приедет к вам домой.",
+   "uk": "Безплатна й незалежна консультація з догляду: як отримати виплати з догляду, допомогу вдома, допоміжні засоби, житло в літньому віці. Пункти є в усіх районах і містах без району. Можна прийти, зателефонувати, а за потреби працівник приїде до вас додому.",
+   "web": "https://www.schleswig-holstein.de/DE/fachinhalte/P/pflege/beratung/Pflegestuetzpunkte",
+   "src": "https://www.schleswig-holstein.de/DE/fachinhalte/P/pflege/beratung/Pflegestuetzpunkte"
+  },
+  {
+   "name": "Pflege-Nottelefon Schleswig-Holstein",
+   "ru": "Круглосуточный телефон для тех, кто ухаживает за близкими или сам нуждается в уходе и чувствует, что не справляется: 01802 494847 (6 центов за звонок). Советы дают специалисты по социальной работе, психологии, праву и уходу, разговор конфиденциальный.",
+   "uk": "Цілодобовий телефон для тих, хто доглядає близьких або сам потребує догляду й відчуває, що не дає ради: 01802 494847 (6 центів за дзвінок). Поради дають фахівці із соціальної роботи, психології, права та догляду, розмова конфіденційна.",
+   "web": "https://www.schleswig-holstein.de/DE/fachinhalte/P/pflege/beratung/Beratung_Box_Pflege-Nottelefon",
+   "src": "https://www.schleswig-holstein.de/DE/fachinhalte/P/pflege/beratung/Beratung_Box_Pflege-Nottelefon"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-10-31",
+   "de": "Reformationstag",
+   "ru": "День Реформации",
+   "uk": "День Реформації",
+   "note_ru": "Выходной по всей земле. В 2027 году выпадает на воскресенье.",
+   "note_uk": "Вихідний по всій землі. У 2027 році припадає на неділю."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "У земли есть страница «Ukraine aktuell» на официальном портале schleswig-holstein.de. Там есть ответы на частые вопросы на украинском, немецком и английском языках, раздел о работе в Германии, ссылки на портал Germany4Ukraine, бесплатный онлайн-курс «Ankommen in Deutschland» (TH Lübeck) и информацию Verbraucherzentrale на украинском языке. Распределением беженцев по районам занимается земельное ведомство Landesamt für Zuwanderung und Flüchtlinge (первый приём — в Neumünster). С вопросами и жалобами можно обратиться к уполномоченной земли по делам беженцев и миграции: 0431 988 1291, fb@landtag.ltsh.de. Украинские объединения в земле: Deutsch-Ukrainischer Landesverband Schleswig-Holstein (Kiel).",
+  "uk": "Земля має сторінку «Ukraine aktuell» на офіційному порталі schleswig-holstein.de. Там є відповіді на часті запитання українською, німецькою та англійською мовами, розділ про роботу в Німеччині, посилання на портал Germany4Ukraine, безплатний онлайн-курс «Ankommen in Deutschland» (TH Lübeck) та інформацію Verbraucherzentrale українською. Розподілом біженців між районами займається земельне відомство Landesamt für Zuwanderung und Flüchtlinge (перший прийом — у Neumünster). Із запитаннями та скаргами можна звернутися до уповноваженої землі у справах біженців і міграції: 0431 988 1291, fb@landtag.ltsh.de. Українські об'єднання в землі: Deutsch-Ukrainischer Landesverband Schleswig-Holstein (Kiel).",
+  "web": "https://www.schleswig-holstein.de/DE/landesregierung/themen/inneres-sicherheit-verwaltung/ukraine",
+  "src": "https://www.schleswig-holstein.de/DE/landesregierung/themen/inneres-sicherheit-verwaltung/ukraine ; https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LAZUF/lazuf_node ; https://landtag.ltsh.de/beauftragte/beauftragte.html"
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Если вы получаете Sozialhilfe или Grundsicherung от Sozialamt и у вас нет своей больничной кассы, вы всё равно получаете карточку от одной из государственных больничных касс (Krankenkasse) и ходите к врачу как обычный застрахованный. Счета оплачивает Sozialamt. Это касается и беженцев из Украины с § 24, которые получают Sozialhilfe. Кто получает деньги от Jobcenter, тот застрахован в государственной кассе обычным образом. Для тех, кто получает помощь по закону о просителях убежища (AsylbLG), в Шлезвиг-Гольштейне с 2016 года по всей земле тоже выдают электронную карточку (eGK): община записывает человека в кассу, карточка приходит по почте, а до этого дают временный лист для врача (Abrechnungsschein). Объём лечения по такой карточке меньше: острые болезни, боли, прививки.",
+  "uk": "Якщо ви отримуєте Sozialhilfe чи Grundsicherung від Sozialamt і не маєте власної лікарняної каси, ви все одно отримуєте картку від однієї з державних лікарняних кас (Krankenkasse) і ходите до лікаря як звичайний застрахований. Рахунки оплачує Sozialamt. Це стосується й біженців з України з § 24, які отримують Sozialhilfe. Хто отримує гроші від Jobcenter, той застрахований у державній касі у звичайний спосіб. Для тих, хто отримує допомогу за законом про шукачів притулку (AsylbLG), у Шлезвіг-Гольштейні з 2016 року по всій землі також видають електронну картку (eGK): громада записує людину до каси, картка надходить поштою, а доти дають тимчасовий лист для лікаря (Abrechnungsschein). Обсяг лікування за такою карткою менший: гострі хвороби, біль, щеплення.",
+  "web": "https://www.schleswig-holstein.de/DE/fachinhalte/G/gesundheitsvorsorge/FAQ-EGK-Gefluechtete/GesundheitskarteFluchtlinge",
+  "src": "https://www.bmas.de/DE/Europa-und-die-Welt/Europa/Ukraine/FAQ-DE/faq-art-de.html (Sozialhilfe: карточка от Krankenkasse, расходы несёт Sozialamt; Jobcenter: обычная страховка) ; https://www.schleswig-holstein.de/DE/fachinhalte/G/gesundheitsvorsorge/FAQ-EGK-Gefluechtete/GesundheitskarteFluchtlinge (eGK по AsylbLG во всей земле)"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Landesamt für Arbeitsschutz, Soziales und Gesundheit (LASG) — Neumünster",
+   "label_ru": "Земельное ведомство: удостоверение инвалида (Kiel, Neumünster, район Plön)",
+   "label_uk": "Земельне відомство: посвідчення особи з інвалідністю (Kiel, Neumünster, район Plön)",
+   "note_ru": "Оформляет Schwerbehindertenausweis, степень инвалидности (GdB) и марку для бесплатного проезда. Личный приём только по записи. Другие отделения: Lübeck 0451 1406 7000, Heide 0481 696 0, Schleswig 04621 806 0.",
+   "note_uk": "Оформлює Schwerbehindertenausweis, ступінь інвалідності (GdB) і марку для безплатного проїзду. Особистий прийом лише за записом. Інші відділення: Lübeck 0451 1406 7000, Heide 0481 696 0, Schleswig 04621 806 0.",
+   "addr": "Steinmetzstraße 1-11, 24534 Neumünster",
+   "phone": "04321 913 7000",
+   "mail": "schwbr.nms@lasg.landsh.de",
+   "web": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/MenschenMitBehinderung/behinderung_node",
+   "src": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/LASG/Aufgaben/MenschenMitBehinderung/_AnsprechpartnerZusaendigkeitKreiseSchwbR"
+  },
+  {
+   "cat": "amt",
+   "name": "Die Bürgerbeauftragte für soziale Angelegenheiten des Landes Schleswig-Holstein",
+   "label_ru": "Уполномоченная по социальным вопросам (бесплатная помощь в спорах с ведомствами)",
+   "label_uk": "Уповноважена із соціальних питань (безплатна допомога в суперечках з відомствами)",
+   "note_ru": "Работает при парламенте земли (Landtag). Сюда можно обратиться, если есть трудности с социальными выплатами или ведомствами. Здесь же находится служба против дискриминации (Antidiskriminierungsstelle). Сайт парламента сейчас работает с ограничениями, поэтому часы приёма уточняйте по телефону.",
+   "note_uk": "Працює при парламенті землі (Landtag). Сюди можна звернутися, якщо є труднощі із соціальними виплатами чи відомствами. Тут же розташована служба проти дискримінації (Antidiskriminierungsstelle). Сайт парламенту зараз працює з обмеженнями, тож години прийому уточнюйте телефоном.",
+   "phone": "0431 988 1240",
+   "mail": "buergerbeauftragte@landtag.ltsh.de",
+   "web": "https://landtag.ltsh.de/beauftragte/beauftragte.html",
+   "src": "https://landtag.ltsh.de/beauftragte/beauftragte.html"
+  },
+  {
+   "cat": "amt",
+   "name": "Die Landesbeauftragte für Flüchtlings-, Asyl- und Zuwanderungsfragen",
+   "label_ru": "Уполномоченная земли по делам беженцев и миграции",
+   "label_uk": "Уповноважена землі у справах біженців і міграції",
+   "note_ru": "Работает при парламенте земли. Можно обратиться с вопросами и жалобами по пребыванию, приёму беженцев и миграции.",
+   "note_uk": "Працює при парламенті землі. Можна звернутися із запитаннями та скаргами щодо перебування, прийому біженців і міграції.",
+   "phone": "0431 988 1291",
+   "mail": "fb@landtag.ltsh.de",
+   "web": "https://landtag.ltsh.de/beauftragte/beauftragte.html",
+   "src": "https://landtag.ltsh.de/beauftragte/beauftragte.html"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Landespolizei Schleswig-Holstein",
+   "label_ru": "Полиция онлайн: подать заявление через интернет",
+   "label_uk": "Поліція онлайн: подати заяву через інтернет",
+   "note_ru": "Через сайт можно подать заявление о преступлении или сообщить полиции сведения. Не для срочных случаев: при опасности звоните 110.",
+   "note_uk": "Через сайт можна подати заяву про злочин або повідомити поліції відомості. Не для термінових випадків: у разі небезпеки телефонуйте 110.",
+   "web": "https://portal.onlinewache.polizei.de/de/sh/",
+   "src": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/POLIZEI/Onlinewache/onlinewache_startseite"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Schleswig-Holstein — Service-Telefon und Beratungsstelle Kiel",
+   "label_ru": "Защита прав потребителей (договоры, счета, обман)",
+   "label_uk": "Захист прав споживачів (договори, рахунки, шахрайство)",
+   "note_ru": "Помогают с договорами, счетами, навязанными услугами, жалобами на фирмы. Запись на консультацию — по телефону для всей земли или онлайн. С 4 января 2027 года консультация в Киле снова принимает лично.",
+   "note_uk": "Допомагають з договорами, рахунками, нав'язаними послугами, скаргами на фірми. Запис на консультацію — телефоном для всієї землі або онлайн. З 4 січня 2027 року консультація в Кілі знову приймає особисто.",
+   "addr": "Walkerdamm 17, 24103 Kiel",
+   "phone": "0431 590 99 40",
+   "mail": "info@vzsh.de",
+   "web": "https://www.verbraucherzentrale.sh/kontakt",
+   "hours_ru": "Пн и Чт 10:00–18:00, Вт и Пт 10:00–13:00, Ср закрыто",
+   "hours_uk": "Пн і Чт 10:00–18:00, Вт і Пт 10:00–13:00, Ср зачинено",
+   "src": "https://www.verbraucherzentrale.sh/beratungsstellen/kiel ; https://www.verbraucherzentrale.sh/kontakt"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Schleswig-Holstein — Energieberatung",
+   "label_ru": "Консультация по энергии (свет, отопление, счета)",
+   "label_uk": "Консультація з енергії (світло, опалення, рахунки)",
+   "note_ru": "Запись на консультацию по энергии — по бесплатному номеру. Консультация проходит в отделении, по телефону или по видео; есть и консультация по электронной почте.",
+   "note_uk": "Запис на консультацію з енергії — за безплатним номером. Консультація відбувається у відділенні, телефоном або відеозв'язком; є й консультація електронною поштою.",
+   "phone": "0800 809 802 400",
+   "web": "https://www.verbraucherzentrale.sh/beratung-sh/online-terminbuchung",
+   "src": "https://www.verbraucherzentrale.sh/beratung-sh/online-terminbuchung"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD-Landesverband Schleswig-Holstein e. V.",
+   "label_ru": "Социальный союз SoVD: помощь с пенсией, инвалидностью, пособиями",
+   "label_uk": "Соціальна спілка SoVD: допомога з пенсією, інвалідністю, виплатами",
+   "note_ru": "Консультируют по пенсии, инвалидности, больничной кассе, уходу и пособиям, помогают отстаивать права. Помощь для членов союза (членский взнос). Есть отделения в районах.",
+   "note_uk": "Консультують щодо пенсії, інвалідності, лікарняної каси, догляду та виплат, допомагають обстоювати права. Допомога для членів спілки (членський внесок). Є відділення в районах.",
+   "addr": "Maria-Merian-Straße 7, 24145 Kiel",
+   "phone": "0431 65 95 94 0",
+   "mail": "info@sovd-sh.de",
+   "web": "https://www.sovd-sh.de/kontakt",
+   "src": "https://www.sovd-sh.de/kontakt"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Nord e.V.",
+   "label_ru": "Социальный союз VdK: юридическая помощь по социальным вопросам",
+   "label_uk": "Соціальна спілка VdK: юридична допомога із соціальних питань",
+   "note_ru": "Помогают членам союза в вопросах пенсии, инвалидности, ухода. Консультации есть в Kiel, Lübeck, Flensburg, Schleswig, Itzehoe, Norderstedt. Отделения закрыты до 5 января 2027 года, с 6 января работают как обычно.",
+   "note_uk": "Допомагають членам спілки в питаннях пенсії, інвалідності, догляду. Консультації є в Kiel, Lübeck, Flensburg, Schleswig, Itzehoe, Norderstedt. Відділення зачинені до 5 січня 2027 року, з 6 січня працюють як зазвичай.",
+   "addr": "Eggerstedtstraße 11 a, 24103 Kiel",
+   "phone": "0431 69 02 31 68",
+   "mail": "nord@nord.vdk.de",
+   "web": "https://nord.vdk.de/",
+   "src": "https://nord.vdk.de/impressum/ ; https://nord.vdk.de/ueber-uns/vorstand-und-geschaeftsfuehrung/"
+  },
+  {
+   "cat": "help",
+   "name": "Landesseniorenrat Schleswig-Holstein e. V.",
+   "label_ru": "Совет пожилых людей земли",
+   "label_uk": "Рада літніх людей землі",
+   "note_ru": "Представляет интересы пожилых людей перед парламентом и правительством земли. Подскажут, есть ли совет пожилых в вашем городе.",
+   "note_uk": "Представляє інтереси літніх людей перед парламентом і урядом землі. Підкажуть, чи є рада літніх людей у вашому місті.",
+   "addr": "Kantplatz 14, 24537 Neumünster",
+   "phone": "04321 6957890",
+   "mail": "geschaeftsstelle@lsr-sh.de",
+   "web": "https://www.lsr-sh.de/lsr",
+   "hours_ru": "Пн, Ср, Пт 9:00–12:00",
+   "hours_uk": "Пн, Ср, Пт 9:00–12:00",
+   "src": "https://www.lsr-sh.de/lsr"
+  },
+  {
+   "cat": "help",
+   "name": "Pflege-Nottelefon Schleswig-Holstein",
+   "label_ru": "Телефон помощи при трудностях с уходом (круглосуточно)",
+   "label_uk": "Телефон допомоги у разі труднощів з доглядом (цілодобово)",
+   "note_ru": "Для тех, кто ухаживает за близкими или сам нуждается в уходе. Разговор конфиденциальный. Звонок стоит 6 центов.",
+   "note_uk": "Для тих, хто доглядає близьких або сам потребує догляду. Розмова конфіденційна. Дзвінок коштує 6 центів.",
+   "phone": "01802 494847",
+   "web": "https://www.schleswig-holstein.de/DE/fachinhalte/P/pflege/beratung/Beratung_Box_Pflege-Nottelefon",
+   "hours_ru": "круглосуточно",
+   "hours_uk": "цілодобово",
+   "src": "https://www.schleswig-holstein.de/DE/fachinhalte/P/pflege/beratung/Beratung_Box_Pflege-Nottelefon"
+  },
+  {
+   "cat": "ru",
+   "name": "Deutsch-Ukrainischer Landesverband Schleswig-Holstein e.V. (DULV-SH)",
+   "label_ru": "Немецко-украинский союз земли",
+   "label_uk": "Німецько-український союз землі",
+   "note_ru": "Объединение украинских обществ Шлезвиг-Гольштейна. Проводит встречи, культурные и памятные мероприятия, проект «Gemeinsam Schleswig-Holstein entdecken». Связь — по электронной почте.",
+   "note_uk": "Об'єднання українських товариств Шлезвіг-Гольштейну. Проводить зустрічі, культурні й пам'ятні заходи, проєкт «Gemeinsam Schleswig-Holstein entdecken». Зв'язок — електронною поштою.",
+   "addr": "Sophienblatt 88-90, 24114 Kiel",
+   "mail": "info@dulv-sh.de",
+   "web": "https://dulv-sh.de/",
+   "lang": [
+    "uk"
+   ],
+   "src": "https://dulv-sh.de/"
+  },
+  {
+   "cat": "ru",
+   "name": "Jüdische Gemeinschaft Schleswig-Holstein K.d.ö.R.",
+   "label_ru": "Еврейское сообщество земли (общины Lübeck, Kiel, Flensburg)",
+   "label_uk": "Єврейська спільнота землі (громади Lübeck, Kiel, Flensburg)",
+   "note_ru": "Земельный союз еврейских общин Lübeck, Kiel und Region и Flensburg. Сайт есть на русском языке. В общине Kiel есть социальная консультация, уроки немецкого, встречи для переживших Холокост. Lübeck: 0451 450 54856, Flensburg: 0461 840 5116.",
+   "note_uk": "Земельний союз єврейських громад Lübeck, Kiel und Region і Flensburg. Сайт є російською мовою. У громаді Kiel є соціальна консультація, уроки німецької, зустрічі для тих, хто пережив Голокост. Lübeck: 0451 450 54856, Flensburg: 0461 840 5116.",
+   "phone": "0431 73 990 96",
+   "web": "https://www.jg-sh.de/",
+   "lang": [
+    "ru"
+   ],
+   "src": "https://www.jg-sh.de/seite/608893/kontakt.html"
+  },
+  {
+   "cat": "ru",
+   "name": "Landesverband der Jüdischen Gemeinden von Schleswig-Holstein K.d.ö.R.",
+   "label_ru": "Земельный союз еврейских общин Шлезвиг-Гольштейна",
+   "label_uk": "Земельний союз єврейських громад Шлезвіг-Гольштейну",
+   "note_ru": "Второй земельный союз еврейских общин. Управление и социальная работа — в общине Kiel (Waitzstraße 43, 24105 Kiel). Почтовый адрес союза — Bad Segeberg.",
+   "note_uk": "Другий земельний союз єврейських громад. Управління та соціальна робота — у громаді Kiel (Waitzstraße 43, 24105 Kiel). Поштова адреса союзу — Bad Segeberg.",
+   "addr": "Jean-Labowsky-Weg 1, 23795 Bad Segeberg",
+   "phone": "0431 6 57 50 30",
+   "mail": "gf@lvjgsh.de",
+   "web": "https://www.lvjgsh.de/",
+   "src": "http://www.lvjgsh.de/contact-us/"
+  }
+ ],
+ "gaps": [
+  "Landesblindengeld и Blindenhilfe: суммы подтверждены по состоянию на 2026 год (350 € с 01.04.2026; 951,92 € с 01.07.2026). Суммы на 2027 год на официальной странице не опубликованы — Blindenhilfe обычно меняется 1 июля вместе с пенсиями.",
+  "Wertmarke 104 € / 53 €: взято со страницы LASG с датой обновления 16.07.2025; актуальность суммы на 2027 год не перепроверена по другому источнику.",
+  "Landesgruppe Schleswig-Holstein der Landsmannschaft der Deutschen aus Russland: официальный контакт найти не удалось (на lmdr.de земельной группы SH не нашлось) — в items не включена.",
+  "Украинское объединение Rozmova e.V. (Kiel) и другие киевские общества (Deutsch-Ukrainische Gesellschaft Kiel, Ukrainische Hilfs- und Kulturgemeinschaft Kiel) упомянуты на сайте DULV-SH, но их собственные страницы открыть не удалось — отдельными пунктами не включены.",
+  "Горячая линия земли для беженцев из Украины (0431 988-3369, flucht-ukraine@im.landsh.de) встречается только на страницах районов и общин; на портале земли в этой сессии не подтверждена — не включена.",
+  "Страница украиноязычных FAQ земли (FAQ_ukrainisch) и немецких FAQ не загрузилась (пустое содержимое) — особенности SH для § 24 описаны только по обзорной странице «Ukraine aktuell» (последнее обновление 02.04.2025).",
+  "Bürgerbeauftragte: сайт Landtag работает в ограниченном режиме («bis zur vollständigen Wiederherstellung der Website»), подтверждены только телефон и e-mail; почтовый адрес и часы приёма не подтверждены.",
+  "Verbraucherzentrale: подтверждён адрес Beratungsstelle Kiel (Walkerdamm 17); адрес главного офиса (Geschäftsstelle) отдельно не проверялся.",
+  "Земельный Sozialticket / льготный Deutschlandticket для получателей Grundsicherung в Шлезвиг-Гольштейне не найден; найдена только городская льгота в Киле (Senior*innen-Pass, по данным finanztip.de, не проверено на сайте KVG) — это уровень города. Landespflegegeld, Landesfamilienpass и действующий Härtefallfonds на уровне земли не подтверждены.",
+  "Ordnungswidrigkeiten-Zuständigkeitsverordnung (OWiZustVO) на juris не открылась; распределение полномочий по штрафам взято из текста Landesportal (ZuFiSH), опубликованного на сайте Amt Schlei-Ostsee.",
+  "§ 264 SGB V: порядок для получателей Sozialhilfe взят из FAQ BMAS (прочитан как развёрнутая выдержка поисковой выдачи, страница целиком не открывалась); отдельной страницы земли SH о карточке для получателей SGB XII не найдено.",
+  "Центрального дорожного ведомства земли для граждан (категория auto) не выявлено: штрафы, права и регистрация машин — на уровне районов и городов.",
+  "Дата Reformationstag 31.10.2027 (воскресенье): праздник подтверждён по § 2 SFTG (gesetze.co), день недели рассчитан по календарю."
+ ],
+ "updated": "25.12.2026"
+}

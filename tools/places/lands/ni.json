@@ -1,0 +1,300 @@
+{
+ "land": {
+  "de": "Niedersachsen",
+  "ru": "Нижняя Саксония",
+  "uk": "Нижня Саксонія",
+  "ruIn": "в Нижней Саксонии",
+  "ukIn": "у Нижній Саксонії",
+  "ruOf": "Нижней Саксонии",
+  "ukOf": "Нижньої Саксонії",
+  "capital_de": "Hannover"
+ },
+ "zbs": {
+  "central": false,
+  "block": "",
+  "ru": "В Нижней Саксонии нет одной общей службы штрафов на всю землю. Штрафами за нарушения на дороге занимаются районы (Landkreis) и города без района (kreisfreie Stadt), где случилось нарушение. Отвечать и писать возражение нужно по адресу, который напечатан в самом письме (Bußgeldbescheid или Anhörungsbogen). Мелкое предупреждение со штрафом на месте может выписать и полиция.",
+  "uk": "У Нижній Саксонії немає єдиної служби штрафів на всю землю. Штрафами за порушення на дорозі опікуються райони (Landkreis) і міста без району (kreisfreie Stadt), де сталося порушення. Відповідати й подавати заперечення треба на адресу, надруковану в самому листі (Bußgeldbescheid або Anhörungsbogen). Дрібне попередження зі штрафом на місці може виписати й поліція.",
+  "src": "https://www.landtag-niedersachsen.de/Drucksachen/Drucksachen%5F18%5F02500/00501-01000/18-00701.pdf"
+ },
+ "gift": {
+  "name": "Giftinformationszentrum-Nord (GIZ-Nord), Robert-Koch-Straße 40, 37075 Göttingen",
+  "phone": "0551 19240",
+  "src": "https://www.giz-nord.de/"
+ },
+ "zahn": {
+  "phone": "",
+  "web": "https://www.kzvn.de/patienten/notfallbereitschaft/",
+  "ru": "Единого телефона зубной неотложной помощи на всю землю нет. Дежурного зубного врача ищут на сайте объединения зубных врачей KZVN: кнопка «Zum Notdienst» и карта по регионам. Дежурство работает по субботам, воскресеньям и праздникам. Сначала позвоните в дежурную практику и расскажите, что болит. Телефон дежурной практики печатают также в местной газете. В будни обращайтесь к своему зубному врачу.",
+  "uk": "Єдиного телефону невідкладної стоматологічної допомоги на всю землю немає. Чергового стоматолога шукають на сайті об'єднання стоматологів KZVN: кнопка «Zum Notdienst» і карта за регіонами. Чергування діє в суботу, неділю та свята. Спершу зателефонуйте до чергової практики й розкажіть, що болить. Телефон чергової практики друкують також у місцевій газеті. У будні звертайтеся до свого стоматолога.",
+  "src": "https://www.kzvn.de/patienten/notfallbereitschaft/"
+ },
+ "blind": {
+  "amount": "450 € в месяц (Landesblindengeld, с 01.01.2025); в стационарном учреждении (дом престарелых) 225 €. Blindenhilfe (§ 72 SGB XII): до 951,92 € в месяц с 01.07.2026",
+  "ru": "Слепым людям земля платит Landesblindengeld: 450 € в месяц, в доме престарелых или другом стационарном учреждении 225 €. Деньги дают в любом возрасте, доход и сбережения не проверяют. Нужно: отметка «Bl» в удостоверении инвалида и постоянное проживание в Нижней Саксонии. Если есть уход на дому, из суммы вычитают: при Pflegegrad 2 — 135 €, при Pflegegrad 3–5 — 165 €. Заявление подают в свой район (Landkreis), город без района или Region Hannover, это бесплатно. Платят не раньше месяца подачи заявления, поэтому не откладывайте. При маленьком доходе можно дополнительно просить Blindenhilfe в том же ведомстве: до 951,92 € в месяц (с 01.07.2026), Landesblindengeld при этом засчитывают.",
+  "uk": "Незрячим людям земля виплачує Landesblindengeld: 450 € на місяць, у будинку для літніх чи іншому стаціонарному закладі 225 €. Гроші дають у будь-якому віці, дохід і заощадження не перевіряють. Потрібно: позначка «Bl» у посвідченні особи з інвалідністю та постійне проживання в Нижній Саксонії. Якщо є догляд удома, із суми вираховують: за Pflegegrad 2 — 135 €, за Pflegegrad 3–5 — 165 €. Заяву подають до свого району (Landkreis), міста без району або Region Hannover, це безкоштовно. Платять не раніше місяця подання заяви, тож не зволікайте. За малого доходу можна додатково просити Blindenhilfe в тому самому відомстві: до 951,92 € на місяць (з 01.07.2026), Landesblindengeld при цьому зараховують.",
+  "src": "https://soziales.niedersachsen.de/startseite/soziales_amp_gesundheit/soziale_forderungen/landesblindengeld/landesblindengeld-248.html ; https://www.ms.niedersachsen.de/startseite/soziales_inklusion/inklusion_von_menschen_mit_behinderungen/hilfen_fur_blinde_menschen/hilfen-fur-blinde-menschen-14118.html"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) оформляет Земельное ведомство по социальным вопросам — Niedersächsisches Landesamt für Soziales, Jugend und Familie. Главный офис в Хильдесхайме (Domhof 1, 31134 Hildesheim), отделения в Брауншвейге, Ганновере, Люнебурге, Ольденбурге, Оснабрюке и Фердене; какое отделение ваше, зависит от места жительства. Сначала подают заявление на установление степени инвалидности (GdB). Удостоверение дают при GdB от 50. Подать можно через интернет (система NAVO, нужен вход через BundID) или на бумажном бланке по почте. Это бесплатно, доход не важен. Телефон справок по инвалидности в Хильдесхайме: 05121 304 100; легче дозвониться со вторника по четверг с 10:30 до 12:00.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) оформлює Земельне відомство з соціальних питань — Niedersächsisches Landesamt für Soziales, Jugend und Familie. Головний офіс у Гільдесгаймі (Domhof 1, 31134 Hildesheim), відділення в Брауншвейгу, Ганновері, Люнебурзі, Ольденбурзі, Оснабрюку та Фердені; яке відділення ваше, залежить від місця проживання. Спершу подають заяву на встановлення ступеня інвалідності (GdB). Посвідчення видають за GdB від 50. Подати можна через інтернет (система NAVO, потрібен вхід через BundID) або на паперовому бланку поштою. Це безкоштовно, дохід не має значення. Телефон довідок щодо інвалідності в Гільдесгаймі: 05121 304 100; найлегше додзвонитися з вівторка по четвер з 10:30 до 12:00.",
+  "web": "https://soziales.niedersachsen.de/startseite/menschen_mit_behinderung/behinderung_und_ausweis/ls_online/online-antragstellung-im-bereich-des-sozialgesetzbuches-neuntes-buch-rehabilitation-und-teilhabe-von-menschen-mit-behinderungen-sgb-ix-141.html",
+  "src": "https://soziales.niedersachsen.de/startseite/menschen_mit_behinderung/behinderung_und_ausweis/ausweis/ausweis-uber-die-eigenschaft-als-schwerbehinderter-mensch-179.html ; https://soziales.niedersachsen.de/startseite/das_landesamt/standorte/hildesheim/unsere-hauptstelle-in-hildesheim-182512.html"
+ },
+ "benefits": [
+  {
+   "name": "Landesblindengeld",
+   "ru": "450 € в месяц слепым людям с отметкой «Bl» (в стационарном учреждении 225 €). Доход и сбережения не проверяют. Заявление — в своём районе (Landkreis) или городе.",
+   "uk": "450 € на місяць незрячим людям із позначкою «Bl» (у стаціонарному закладі 225 €). Дохід і заощадження не перевіряють. Заява — у своєму районі (Landkreis) або місті.",
+   "web": "https://soziales.niedersachsen.de/startseite/soziales_amp_gesundheit/soziale_forderungen/landesblindengeld/landesblindengeld-248.html",
+   "src": "https://soziales.niedersachsen.de/startseite/soziales_amp_gesundheit/soziale_forderungen/landesblindengeld/landesblindengeld-248.html"
+  },
+  {
+   "name": "Leistungen an blinde Menschen, die zusätzlich gehörlos sind (RL Bl+Gl)",
+   "ru": "Людям, которые одновременно слепые и глухие (отметки «Bl» и «Gl»), земля даёт 2 750 € за календарный год. Нужно жить в Нижней Саксонии и не в стационарном учреждении (доме престарелых или похожем). Заявление нужно подавать заново на каждый календарный год — в Landesamt für Soziales, Jugend und Familie, Team 3SL1, Domhof 1, 31134 Hildesheim, тел. 05121 304 0, или через интернет. Правило действует с 01.01.2026 до 31.12.2031.",
+   "uk": "Людям, які водночас незрячі й глухі (позначки «Bl» і «Gl»), земля дає 2 750 € на календарний рік. Потрібно жити в Нижній Саксонії й не в стаціонарному закладі (будинку для літніх чи подібному). Заяву треба подавати заново на кожен календарний рік — до Landesamt für Soziales, Jugend und Familie, Team 3SL1, Domhof 1, 31134 Hildesheim, тел. 05121 304 0, або через інтернет. Правило діє з 01.01.2026 до 31.12.2031.",
+   "web": "https://soziales.niedersachsen.de/startseite/soziales_amp_gesundheit/soziale_forderungen/rlblindundgehoerlos/leistungen-an-blinde-menschen-die-zusatzlich-gehorlos-sind-99.html",
+   "src": "https://soziales.niedersachsen.de/download/224451/Richtlinie_BL_GL_und_Assistenzleistungsfonds.pdf"
+  },
+  {
+   "name": "Energieberatung der Verbraucherzentrale Niedersachsen",
+   "ru": "Консультация, как меньше платить за свет и отопление. Для семей с маленьким доходом (нужна справка, например решение о Grundsicherung) все консультации бесплатны; для остальных — бесплатно или не дороже 40 €. Запись по бесплатному телефону 0800 809 802 400.",
+   "uk": "Консультація, як менше платити за світло й опалення. Для родин із малим доходом (потрібна довідка, наприклад рішення про Grundsicherung) усі консультації безкоштовні; для решти — безкоштовно або не дорожче 40 €. Запис за безкоштовним телефоном 0800 809 802 400.",
+   "web": "https://www.verbraucherzentrale-niedersachsen.de/energieberatung",
+   "src": "https://www.verbraucherzentrale-niedersachsen.de/energieberatung"
+  },
+  {
+   "name": "Senioren- und Pflegestützpunkte Niedersachsen (SPN)",
+   "ru": "В районах и городах земли работают пункты для пожилых и по уходу (SPN). Там в одном месте бесплатно объясняют всё про уход, помощь на дому и переделку квартиры без порогов. Адреса и карта — на портале земли для пожилых людей.",
+   "uk": "У районах і містах землі працюють пункти для літніх людей і з питань догляду (SPN). Там в одному місці безкоштовно пояснюють усе про догляд, допомогу вдома й переобладнання квартири без порогів. Адреси й карта — на порталі землі для літніх людей.",
+   "web": "https://www.senioren-in-niedersachsen.de/",
+   "src": "https://www.senioren-in-niedersachsen.de/"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-10-31",
+   "de": "Reformationstag",
+   "ru": "День Реформации",
+   "uk": "День Реформації",
+   "note_ru": "Выходной по всей Нижней Саксонии. В 2027 году выпадает на воскресенье, поэтому отдельного выходного не будет.",
+   "note_uk": "Вихідний по всій Нижній Саксонії. У 2027 році припадає на неділю, тож окремого вихідного не буде."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "У земли есть официальная страница «Krieg in der Ukraine» (niedersachsen.de/ukraine), часть разделов на украинском языке. Главное оттуда: вид на жительство по § 24 действует до 4 марта 2027 года; разрешения, которые были действительны на 1 февраля 2026 года, продлены автоматически — идти в Ausländerbehörde и получать новую карточку не нужно. Кто может работать, получает деньги в Jobcenter; пенсионеры и нетрудоспособные — в Sozialamt. Кому негде жить, тех размещает Landesaufnahmebehörde Niedersachsen; вопросы о распределении и жилье: zuweisung-ukraine@lab.niedersachsen.de. Общего телефона горячей линии на странице нет. Ближе к марту 2027 года проверьте на странице, продлён ли срок дальше.",
+  "uk": "Земля має офіційну сторінку «Krieg in der Ukraine» (niedersachsen.de/ukraine), частина розділів українською мовою. Головне звідти: посвідка на проживання за § 24 чинна до 4 березня 2027 року; дозволи, які були чинні на 1 лютого 2026 року, продовжено автоматично — йти до Ausländerbehörde й отримувати нову картку не потрібно. Хто може працювати, отримує гроші в Jobcenter; пенсіонери й непрацездатні — у Sozialamt. Кому ніде жити, тих розміщує Landesaufnahmebehörde Niedersachsen; питання щодо розподілу й житла: zuweisung-ukraine@lab.niedersachsen.de. Загального телефону гарячої лінії на сторінці немає. Ближче до березня 2027 року перевірте на сторінці, чи продовжено термін далі.",
+  "web": "https://www.niedersachsen.de/ukraine",
+  "src": "https://www.niedersachsen.de/ukraine/informationen-und-unterstutzung-fur-gefluchtete-und-helfende-209095.html"
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Кто получает деньги от Jobcenter, тот застрахован в обычной больничной кассе. Кто получает деньги от Sozialamt (пенсионеры, нетрудоспособные), не считается застрахованным, но всё равно получает от государственной больничной кассы карточку (Krankenversichertenkarte) и ходит с ней к врачу как все; расходы потом оплачивает Sozialamt. Так написано на странице земли для беженцев из Украины. В экстренном случае идите сразу в больницу, расчёты делают позже. Если карточки ещё нет, спросите в своём Sozialamt, как оформить её в выбранной кассе.",
+  "uk": "Хто отримує гроші від Jobcenter, той застрахований у звичайній лікарняній касі. Хто отримує гроші від Sozialamt (пенсіонери, непрацездатні), не вважається застрахованим, але однаково отримує від державної лікарняної каси картку (Krankenversichertenkarte) і ходить із нею до лікаря, як усі; витрати потім оплачує Sozialamt. Так написано на сторінці землі для біженців з України. В екстреному випадку йдіть одразу до лікарні, розрахунки роблять пізніше. Якщо картки ще немає, спитайте у своєму Sozialamt, як оформити її в обраній касі.",
+  "web": "https://www.niedersachsen.de/ukraine/informationen-und-unterstutzung-fur-gefluchtete-und-helfende-209095.html",
+  "src": "https://www.niedersachsen.de/ukraine/informationen-und-unterstutzung-fur-gefluchtete-und-helfende-209095.html"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Niedersächsisches Landesamt für Soziales, Jugend und Familie – Hauptstelle Hildesheim",
+   "label_ru": "Земельное ведомство по социальным вопросам (инвалидность)",
+   "label_uk": "Земельне відомство з соціальних питань (інвалідність)",
+   "note_ru": "Оформляет степень инвалидности и удостоверение инвалида. Отделения также в Брауншвейге, Ганновере, Люнебурге, Ольденбурге, Оснабрюке и Фердене. Справочный телефон по инвалидности: 05121 304 100.",
+   "note_uk": "Оформлює ступінь інвалідності та посвідчення. Відділення також у Брауншвейгу, Ганновері, Люнебурзі, Ольденбурзі, Оснабрюку та Фердені. Довідковий телефон щодо інвалідності: 05121 304 100.",
+   "addr": "Domhof 1, 31134 Hildesheim",
+   "phone": "05121 304 0",
+   "web": "https://soziales.niedersachsen.de/",
+   "hours_ru": "Приём на месте (консультация по инвалидности): пн, ср, пт 9:00–12:00, в другое время — по договорённости. Телефон 05121 304 100: пн–чт 9:00–12:00, вт также 13:00–15:30. Легче дозвониться вт–чт 10:30–12:00 или во вторник 13:00–15:30.",
+   "hours_uk": "Прийом на місці (консультація щодо інвалідності): пн, ср, пт 9:00–12:00, в інший час — за домовленістю. Телефон 05121 304 100: пн–чт 9:00–12:00, вт також 13:00–15:30. Найлегше додзвонитися вт–чт 10:30–12:00 або у вівторок 13:00–15:30.",
+   "src": "https://soziales.niedersachsen.de/startseite/das_landesamt/standorte/hildesheim/unsere-hauptstelle-in-hildesheim-182512.html"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Niedersachsen e. V.",
+   "label_ru": "Защита прав потребителей",
+   "label_uk": "Захист прав споживачів",
+   "note_ru": "Помогают при спорах с продавцами, банками, телефонными и энергетическими фирмами, при навязанных договорах. Запись на консультацию через сайт или по сервисному телефону. С 23 по 31 декабря 2026 года консультационные пункты закрыты.",
+   "note_uk": "Допомагають у суперечках із продавцями, банками, телефонними й енергетичними фірмами, при нав'язаних договорах. Запис на консультацію через сайт або за сервісним телефоном. З 23 по 31 грудня 2026 року консультаційні пункти зачинені.",
+   "addr": "Landschaftstraße 3, 30159 Hannover",
+   "phone": "0511 911 960",
+   "mail": "info@vzniedersachsen.de",
+   "web": "https://www.verbraucherzentrale-niedersachsen.de/",
+   "src": "https://www.verbraucherzentrale-niedersachsen.de/impressum"
+  },
+  {
+   "cat": "help",
+   "name": "Energieberatung der Verbraucherzentrale Niedersachsen",
+   "label_ru": "Консультация по экономии света и отопления",
+   "label_uk": "Консультація з економії світла й опалення",
+   "note_ru": "Бесплатная горячая линия. При маленьком доходе (со справкой) все консультации бесплатны, для остальных — не дороже 40 €.",
+   "note_uk": "Безкоштовна гаряча лінія. За малого доходу (з довідкою) усі консультації безкоштовні, для решти — не дорожче 40 €.",
+   "phone": "0800 809 802 400",
+   "web": "https://www.verbraucherzentrale-niedersachsen.de/energieberatung",
+   "src": "https://www.verbraucherzentrale-niedersachsen.de/energieberatung"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Niedersachsen-Bremen e.V.",
+   "label_ru": "Социальный союз VdK — помощь с пенсией, инвалидностью, уходом",
+   "label_uk": "Соціальна спілка VdK — допомога з пенсією, інвалідністю, доглядом",
+   "note_ru": "Консультируют своих членов по социальному праву и помогают спорить с ведомствами и кассами. Членство платное. Офис закрыт с 24 декабря 2026 по 3 января 2027 года.",
+   "note_uk": "Консультують своїх членів із соціального права й допомагають у суперечках із відомствами та касами. Членство платне. Офіс зачинений з 24 грудня 2026 до 3 січня 2027 року.",
+   "addr": "Nikolausstraße 11, 26135 Oldenburg",
+   "phone": "0441 21029 0",
+   "mail": "niedersachsen-bremen@vdk.de",
+   "web": "https://niedersachsen-bremen.vdk.de/",
+   "hours_ru": "пн–чт 8:30–12:00 и 13:00–15:00, пт 8:30–12:00",
+   "hours_uk": "пн–чт 8:30–12:00 і 13:00–15:00, пт 8:30–12:00",
+   "src": "https://niedersachsen-bremen.vdk.de/ueber-uns/kontakt/"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD-Landesverband Niedersachsen e.V.",
+   "label_ru": "Социальный союз SoVD — помощь с пенсией, уходом, инвалидностью",
+   "label_uk": "Соціальна спілка SoVD — допомога з пенсією, доглядом, інвалідністю",
+   "note_ru": "Консультируют по пенсии, уходу, инвалидности, здоровью, Bürgergeld, доверенностям и распоряжениям на случай болезни. Консультационные центры есть по всей земле.",
+   "note_uk": "Консультують щодо пенсії, догляду, інвалідності, здоров'я, Bürgergeld, довіреностей і розпоряджень на випадок хвороби. Консультаційні центри є по всій землі.",
+   "addr": "Herschelstraße 31, 30159 Hannover",
+   "phone": "0511 70148 0",
+   "mail": "info@sovd-nds.de",
+   "web": "https://www.sovd-nds.de/",
+   "src": "https://www.sovd-nds.de/kontakt"
+  },
+  {
+   "cat": "help",
+   "name": "Pflege-Notruftelefon Niedersachsen (SoVD)",
+   "label_ru": "Телефон помощи при проблемах с уходом",
+   "label_uk": "Телефон допомоги при проблемах із доглядом",
+   "note_ru": "Телефон союза SoVD для тех, за кем ухаживают, и для их родных: сюда можно сообщить о проблемах с уходом и получить совет. Звонок стоит 0,06 €.",
+   "note_uk": "Телефон спілки SoVD для тих, кого доглядають, і для їхніх рідних: сюди можна повідомити про проблеми з доглядом і отримати пораду. Дзвінок коштує 0,06 €.",
+   "phone": "0180 2000 872",
+   "web": "https://www.sovd-nds.de/",
+   "src": "https://www.hannover.de/Leben-in-der-Region-Hannover/Soziales/Senioren/Information-Beratung/Sozialverband-Deutschland-SoVD"
+  },
+  {
+   "cat": "amt",
+   "name": "Beschwerdestelle Pflege – Büro der Landespatientenschutzbeauftragten (Sozialministerium)",
+   "label_ru": "Жалобы на плохой уход",
+   "label_uk": "Скарги на поганий догляд",
+   "note_ru": "Нейтральная служба при министерстве. Сюда можно сообщить о плохом уходе, грязи, нехватке помощи в доме престарелых или от службы ухода. Обращения рассматривают конфиденциально.",
+   "note_uk": "Нейтральна служба при міністерстві. Сюди можна повідомити про поганий догляд, бруд, брак допомоги в будинку для літніх чи від служби догляду. Звернення розглядають конфіденційно.",
+   "addr": "Hannah-Arendt-Platz 2, 30159 Hannover",
+   "phone": "0511 120 4186",
+   "mail": "pflegeanliegen@ms.niedersachsen.de",
+   "web": "https://www.patientenschutz.niedersachsen.de",
+   "src": "https://www.ms.niedersachsen.de/download/206309/Flyer_Beschwerdestelle_Pflege.pdf.pdf"
+  },
+  {
+   "cat": "help",
+   "name": "Landesseniorenrat Niedersachsen e.V.",
+   "label_ru": "Земельный совет пожилых людей",
+   "label_uk": "Земельна рада літніх людей",
+   "note_ru": "Объединяет советы пожилых людей в районах и городах земли. Сообщает о проектах, встречах и консультациях для пожилых.",
+   "note_uk": "Об'єднує ради літніх людей у районах і містах землі. Повідомляє про проєкти, зустрічі й консультації для літніх.",
+   "phone": "0511 1236425",
+   "web": "https://landesseniorenrat.de/",
+   "src": "https://landesseniorenrat.de/",
+   "addr": "Odeonstraße 12, 30159 Hannover"
+  },
+  {
+   "cat": "help",
+   "name": "Senioren in Niedersachsen – Landesportal (Senioren- und Pflegestützpunkte)",
+   "label_ru": "Портал земли для пожилых людей и адреса пунктов SPN",
+   "label_uk": "Портал землі для літніх людей і адреси пунктів SPN",
+   "note_ru": "Портал министерства социальных дел. Здесь список и карта пунктов для пожилых и по уходу (SPN), где бесплатно консультируют.",
+   "note_uk": "Портал міністерства соціальних справ. Тут список і карта пунктів для літніх людей і з питань догляду (SPN), де безкоштовно консультують.",
+   "web": "https://www.senioren-in-niedersachsen.de/",
+   "src": "https://www.senioren-in-niedersachsen.de/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland e. V. – Landesgruppe Niedersachsen",
+   "label_ru": "Землячество немцев из России, земельная группа",
+   "label_uk": "Земляцтво німців із Росії, земельна група",
+   "note_ru": "Объединение поздних переселенцев. Председатель — Лилли Бишофф. Местные группы есть в Барзингхаузене, Брауншвейге, Целле, Гифхорне, Ганновере, Люнебурге, Нойштадте/Нинбурге, Оснабрюке, Остероде–Гёттингене, Ротенбурге и Вольфсбурге.",
+   "note_uk": "Об'єднання пізніх переселенців. Голова — Ліллі Бішофф. Місцеві групи є в Барзінгаузені, Брауншвейгу, Целле, Гіфгорні, Ганновері, Люнебурзі, Нойштадті/Нінбурзі, Оснабрюку, Остероде–Геттінгені, Ротенбурзі та Вольфсбурзі.",
+   "addr": "Königsworther Str. 2, 30167 Hannover",
+   "phone": "0511 1694094",
+   "mail": "niedersachsen@lmdr.de",
+   "web": "https://lmdr.de/standort/niedersachsen/",
+   "lang": [
+    "ru"
+   ],
+   "src": "https://lmdr.de/standort/niedersachsen/"
+  },
+  {
+   "cat": "ru",
+   "name": "Ukrainischer Verein in Niedersachsen e. V. (UVN)",
+   "label_ru": "Украинское объединение в Нижней Саксонии",
+   "label_uk": "Українське об'єднання в Нижній Саксонії",
+   "note_ru": "Консультации, переводы и поддержка для беженцев из Украины, бесплатная психологическая помощь взрослым и детям. Адрес действует с 01.07.2026.",
+   "note_uk": "Консультації, переклади й підтримка для біженців з України, безкоштовна психосоціальна допомога дорослим і дітям. Адреса чинна з 01.07.2026.",
+   "addr": "Hans-Böckler-Allee 26 (CTH), 30173 Hannover",
+   "phone": "0157 53087566",
+   "web": "https://www.uvnev.de/",
+   "hours_ru": "Телефон: пн–пт 10:00–16:00. Консультации: пн 10:00–15:00; вт и чт 10:00–13:00; ср и пт 10:00–16:00.",
+   "hours_uk": "Телефон: пн–пт 10:00–16:00. Консультації: пн 10:00–15:00; вт і чт 10:00–13:00; ср і пт 10:00–16:00.",
+   "lang": [
+    "uk"
+   ],
+   "src": "https://www.uvnev.de/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landesverband der Jüdischen Gemeinden von Niedersachsen K.d.ö.R.",
+   "label_ru": "Земельный союз еврейских общин",
+   "label_uk": "Земельна спілка єврейських громад",
+   "note_ru": "Объединяет еврейские общины земли; список общин есть на сайте.",
+   "note_uk": "Об'єднує єврейські громади землі; перелік громад є на сайті.",
+   "addr": "Bödekerstraße 11, 30161 Hannover",
+   "phone": "0511 812762",
+   "mail": "info@lvjgnds.de",
+   "web": "https://www.lvjgnds.de/",
+   "src": "https://www.lvjgnds.de/impressum.html"
+  },
+  {
+   "cat": "help",
+   "name": "Flüchtlingsrat Niedersachsen e.V.",
+   "label_ru": "Совет по делам беженцев Нижней Саксонии",
+   "label_uk": "Рада у справах біженців Нижньої Саксонії",
+   "note_ru": "Независимая организация, консультирует беженцев по вопросам пребывания и социальных прав. Закрыто с 23 декабря 2026 по 3 января 2027 года.",
+   "note_uk": "Незалежна організація, консультує біженців щодо перебування й соціальних прав. Зачинено з 23 грудня 2026 до 3 січня 2027 року.",
+   "addr": "Röpkestraße 12, 30173 Hannover",
+   "phone": "0511 98 24 60 30",
+   "mail": "nds@nds-fluerat.org",
+   "web": "https://www.nds-fluerat.org/",
+   "hours_ru": "Телефон: пн, вт, чт, пт 10:00–12:30; вт и чт также 14:00–16:00",
+   "hours_uk": "Телефон: пн, вт, чт, пт 10:00–12:30; вт і чт також 14:00–16:00",
+   "src": "https://www.nds-fluerat.org/ueber-uns/kontakt/"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Polizei Niedersachsen",
+   "label_ru": "Полиция онлайн — подать заявление через интернет",
+   "label_uk": "Поліція онлайн — подати заяву через інтернет",
+   "note_ru": "Через интернет можно подать заявление о преступлении, например о мошенничестве или краже, и сообщить полиции сведения. Для срочных случаев не подходит: при опасности всегда звоните 110.",
+   "note_uk": "Через інтернет можна подати заяву про злочин, наприклад про шахрайство чи крадіжку, і повідомити поліції відомості. Для термінових випадків не підходить: у разі небезпеки завжди телефонуйте 110.",
+   "web": "https://portal.onlinewache.polizei.de",
+   "src": "https://www.polizei-nds.de/startseite/wir_uber_uns/onlinewache/onlinewache-der-polizei-niedersachsen-112182.html"
+  }
+ ],
+ "gaps": [
+  "Firecrawl was unavailable (credits exhausted); research was done with WebSearch/WebFetch only.",
+  "Landesblindengeld: 450 € / 225 € confirmed as valid since 01.01.2025; no separate figure for 2027 published on the pages read. Blindenhilfe 951,92 € is the rate from 01.07.2026; the rate from 01.07.2027 is not yet known.",
+  "Zahnärztlicher Notdienst: no Land-wide phone number exists on the KZVN page; the search site notfallbereitschaft.kzvn.de could not be read (only page title returned), so the exact search procedure (by PLZ/region) is not confirmed.",
+  "Bußgeld: the source for 'no central Bußgeldstelle' is the Landesregierung answer in Landtag Drs. 18/701 of 16.04.2018; no newer official page was read. Region Hannover specifics (which municipality is Bußgeldbehörde) not verified.",
+  "Holidays: § 2 NFeiertagsG was read on schure.de (a law reproduction), not on the official VORIS portal. Reformationstag 31.10.2027 falls on a Sunday.",
+  "Ukraine: the Land page still states SGB II/SGB XII for § 24 holders; possible federal changes for people who arrived after 1 April 2025 (switch to AsylbLG) were not verified in this session. The validity date 4 March 2027 must be re-checked in early 2027. The page shows no update date and no hotline.",
+  "Gesundheit: the Land page confirms a Krankenkasse card for Sozialamt recipients, but does not name § 264 SGB V or describe the choice of Krankenkasse; healthcare for people still under AsylbLG (card vs. Behandlungsschein in Niedersachsen) not found.",
+  "Pflege-Notruftelefon 0180 2000 872: number and price confirmed only on hannover.de (third party); the SoVD page for it returned 404, hours unknown.",
+  "Landesseniorenrat Niedersachsen: only phone and website confirmed; address, e-mail and office hours not shown on the page.",
+  "LmDR Landesgruppe Niedersachsen: office hours for Hannover not stated.",
+  "Landesverband der Jüdischen Gemeinden: two addresses on the site (Bödekerstraße 11 in Impressum, Haeckelstraße 10 in Datenschutz); social/Russian-language counselling not described. The second Jewish umbrella body (Landesverband der Israelitischen Kultusgemeinden von Niedersachsen) was not researched.",
+  "Ukrainischer Verein in Niedersachsen: e-mail not shown on its site; it is Hannover-based, no formal Land-wide Ukrainian umbrella association was found.",
+  "Verbraucherzentrale Niedersachsen: regular phone hours not shown on the pages read.",
+  "Not found / not researched: Land-level Sozialticket or discounted Deutschlandticket, Landespflegegeld (none found on the pages read), Härtefallfonds, Landesfamilienpass, Rundfunk specifics; central traffic authority (none identified); Onlinewache portal host onlinewache.polizei.niedersachsen.de was in maintenance, the link portal.onlinewache.polizei.de is taken from polizei-nds.de.",
+  "Landesblindenfonds ended on 31.12.2025 (no longer available) - do not list it as a benefit."
+ ],
+ "updated": "25.12.2026"
+}

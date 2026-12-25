@@ -1,0 +1,276 @@
+{
+ "land": {
+  "de": "Bremen",
+  "ru": "Бремен",
+  "uk": "Бремен",
+  "ruIn": "в Бремене",
+  "ukIn": "у Бремені",
+  "ruOf": "Бремена",
+  "ukOf": "Бремена",
+  "capital_de": "Bremen"
+ },
+ "zbs": {
+  "central": false,
+  "block": "",
+  "ru": "Одной общей службы штрафов на всю землю нет. Земля Бремен состоит из двух городов, и у каждого своя Bußgeldstelle.\n\nГород Бремен: Ordnungsamt, Abteilung 2 – Bußgeldstelle, Pfalzburger Straße 69 A, 28207 Bremen, тел. 0421 361 88624, bussgeldstelle@ordnungsamt.bremen.de. Приём только по записи.\n\nБремерхафен: Bürger- und Ordnungsamt / Bußgeldstelle, Hinrich-Schmalfeldt-Straße 30, Stadthaus 5, 27576 Bremerhaven, тел. 0471 590 3769, bussgeldstelle@magistrat.bremerhaven.de. Приём тоже только по записи.\n\nВажно: в Бремене штраф можно оплатить только переводом (получатель Landeshauptkasse Bremen), наличными нельзя. В переводе всегда указывайте номер Kassenzeichen из письма. Возражение (Einspruch) по электронной почте не принимается — только письмом. Пишите всегда в ту службу, которая прислала письмо.",
+  "uk": "Єдиної служби штрафів на всю землю немає. Земля Бремен складається з двох міст, і кожне має свою Bußgeldstelle.\n\nМісто Бремен: Ordnungsamt, Abteilung 2 – Bußgeldstelle, Pfalzburger Straße 69 A, 28207 Bremen, тел. 0421 361 88624, bussgeldstelle@ordnungsamt.bremen.de. Прийом лише за записом.\n\nБремергафен: Bürger- und Ordnungsamt / Bußgeldstelle, Hinrich-Schmalfeldt-Straße 30, Stadthaus 5, 27576 Bremerhaven, тел. 0471 590 3769, bussgeldstelle@magistrat.bremerhaven.de. Прийом теж лише за записом.\n\nВажливо: у Бремені штраф можна сплатити тільки переказом (отримувач Landeshauptkasse Bremen), готівкою не можна. У переказі завжди вказуйте номер Kassenzeichen з листа. Заперечення (Einspruch) електронною поштою не приймають — лише листом. Пишіть завжди до тієї служби, яка надіслала лист.",
+  "src": "https://www.service.bremen.de/die-senatorin-fuer-inneres-und-sport/ordnungsamt/ordnungsamt-abteilung-2-bussgeldstelle-167952 ; https://www.bremerhaven.de/de/verwaltung-politik-sicherheit/buergerservice/adressen-oeffnungszeiten/buerger-und-ordnungsamt-bussgeldstelle.35373.html"
+ },
+ "gift": {
+  "name": "Giftinformationszentrum-Nord (GIZ-Nord), Göttingen",
+  "phone": "0551 19240",
+  "src": "https://www.giz-nord.de/"
+ },
+ "zahn": {
+  "phone": "0421 12233",
+  "web": "https://www.kzv-bremen.de/patienten/notfall",
+  "ru": "Дежурных зубных врачей публикует объединение KZV Bremen. Для города Бремен список на каждый день есть на сайте kzv-bremen.de/patienten/notfall, для Бремерхафена — kzv-bremen.de/patienten/notfall_brh. В выходные и праздники врачи принимают обычно с 10 до 12 и с 17 до 19 часов. В городе Бремен каждый вечер один врач дежурит ещё с 21 до 23 часов. В Бремерхафене есть дежурство и в среду с 17 до 19 часов. Изменения в графике для города Бремен можно узнать по телефону 0421 12233. Перед поездкой позвоните дежурному врачу.",
+  "uk": "Чергових стоматологів публікує об'єднання KZV Bremen. Для міста Бремен список на кожен день є на сайті kzv-bremen.de/patienten/notfall, для Бремергафена — kzv-bremen.de/patienten/notfall_brh. У вихідні та свята лікарі приймають зазвичай з 10 до 12 та з 17 до 19 години. У місті Бремен щовечора один лікар чергує ще з 21 до 23 години. У Бремергафені є чергування і в середу з 17 до 19 години. Зміни в графіку для міста Бремен можна дізнатися за телефоном 0421 12233. Перед поїздкою зателефонуйте черговому лікарю.",
+  "src": "https://www.kzv-bremen.de/patienten/notfall ; https://www.kzv-bremen.de/patienten/notfall_brh"
+ },
+ "blind": {
+  "amount": "559,73 € в месяц для взрослых (данные на 01.07.2026); с Pflegegrad 2 — 212,73 €, с Pflegegrad 3–5 не выплачивается. Сумма на 2027 год не подтверждена.",
+  "ru": "В Бремене пособие для слепых называется Landespflegegeld. Оно не зависит от дохода и сбережений. Взрослым платят 559,73 евро в месяц, детям от 1 года до 18 лет — 279,87 евро. Выплаты кассы по уходу (Pflegekasse) полностью засчитываются: при Pflegegrad 2 остаётся 212,73 евро, при Pflegegrad 3–5 пособие не платят. Слепым считается человек, у которого лучший глаз видит не более 2 процентов.\n\nКак получить: нужна справка от глазного врача. Если в удостоверении инвалида уже стоит знак Bl, отдельная проверка не нужна. В городе Бремен заявление подают в свой Sozialzentrum ведомства Amt für Soziale Dienste. Деньги платят с месяца подачи заявления, за прошлое время не доплачивают — подавайте сразу.\n\nКроме этого, при низком доходе можно просить Blindenhilfe в социальном ведомстве — это отдельная помощь.",
+  "uk": "У Бремені допомога для незрячих називається Landespflegegeld. Вона не залежить від доходу та заощаджень. Дорослим платять 559,73 євро на місяць, дітям від 1 року до 18 років — 279,87 євро. Виплати каси догляду (Pflegekasse) повністю зараховуються: при Pflegegrad 2 залишається 212,73 євро, при Pflegegrad 3–5 допомогу не платять. Незрячою вважають людину, у якої краще око бачить не більше ніж 2 відсотки.\n\nЯк отримати: потрібна довідка від окуліста. Якщо в посвідченні особи з інвалідністю вже є позначка Bl, окрема перевірка не потрібна. У місті Бремен заяву подають до свого Sozialzentrum відомства Amt für Soziale Dienste. Гроші платять з місяця подання заяви, за минулий час не доплачують — подавайте одразу.\n\nКрім цього, при низькому доході можна просити Blindenhilfe в соціальному відомстві — це окрема допомога.",
+  "src": "https://www.service.bremen.de/dienstleistungen/landespflegegeld-fuer-blinde-und-schwerstbehinderte-menschen-11443 ; https://www.dbsv.org/blindengeld-in-bremen.html"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) во всей земле Бремен оформляет одно ведомство — Amt für Versorgung und Inklusion Bremen (AVIB), раньше оно называлось Versorgungsamt. Удостоверение дают при степени инвалидности (GdB) не меньше 50.\n\nГлавное здание в городе Бремен: Doventorscontrescarpe 172 D, 28195 Bremen, тел. 0421 361 5541, office@avib.bremen.de. Открыто с понедельника по четверг с 9:00 до 12:30, в четверг ещё с 13:30 до 17:00, в другое время — по договорённости. Трамвай 2 или автобус 25 до остановки Doventor, трамвай 10 до остановки Doventorsteinweg. Обычной парковки рядом нет, есть только места для инвалидов со знаком aG.\n\nОтделение в Бремерхафене: Barkhausenstraße 22, 27568 Bremerhaven, первый этаж, комнаты E 38 и E 39, тел. 0471 590 2252 или 0471 590 2284. Открыто с понедельника по четверг с 9 до 13 часов. Там принимают первое заявление и заявление на пересмотр, если здоровье ухудшилось, и дают консультацию.\n\nС 28 по 30 декабря 2026 года оба здания закрыты, обычная работа — с 4 января 2027 года.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) у всій землі Бремен оформлює одне відомство — Amt für Versorgung und Inklusion Bremen (AVIB), раніше воно називалося Versorgungsamt. Посвідчення дають при ступені інвалідності (GdB) не менше ніж 50.\n\nГоловна будівля в місті Бремен: Doventorscontrescarpe 172 D, 28195 Bremen, тел. 0421 361 5541, office@avib.bremen.de. Відчинено з понеділка до четверга з 9:00 до 12:30, у четвер ще з 13:30 до 17:00, в інший час — за домовленістю. Трамвай 2 або автобус 25 до зупинки Doventor, трамвай 10 до зупинки Doventorsteinweg. Звичайної парковки поруч немає, є лише місця для людей з інвалідністю з позначкою aG.\n\nВідділення в Бремергафені: Barkhausenstraße 22, 27568 Bremerhaven, перший поверх, кімнати E 38 та E 39, тел. 0471 590 2252 або 0471 590 2284. Відчинено з понеділка до четверга з 9 до 13 години. Там приймають першу заяву та заяву на перегляд, якщо здоров'я погіршилося, і консультують.\n\nЗ 28 до 30 грудня 2026 року обидві будівлі зачинені, звичайна робота — з 4 січня 2027 року.",
+  "web": "https://www.avib.bremen.de",
+  "src": "https://www.avib.bremen.de/das-amt/anschriften-und-oeffnungszeiten-2132 ; https://www.bremerhaven.de/de/verwaltung-politik-sicherheit/buergerservice/adressen-oeffnungszeiten/amt-fuer-menschen-mit-behinderung/amt-fuer-versorgung-und-integration-bremen.29577.html"
+ },
+ "benefits": [
+  {
+   "name": "Landespflegegeld für schwerstbehinderte Menschen",
+   "ru": "Это пособие в Бремене платят не только слепым, но и людям с очень тяжёлой инвалидностью: например, при потере обеих рук или трёх конечностей, при параличе нижней части тела с нарушением работы мочевого пузыря и кишечника, при тяжёлом поражении мозга. Сумма — 559,73 евро в месяц, от дохода и сбережений не зависит. Выплаты кассы по уходу полностью вычитаются, поэтому пособие может стать меньше или пропасть. Нужна справка врача и, если есть, решение Pflegekasse. В городе Бремен заявление подают в Sozialzentrum (Amt für Soziale Dienste). Платят с месяца подачи заявления.",
+   "uk": "Цю допомогу в Бремені платять не лише незрячим, а й людям з дуже тяжкою інвалідністю: наприклад, при втраті обох рук або трьох кінцівок, при паралічі нижньої частини тіла з порушенням роботи сечового міхура й кишківника, при тяжкому ураженні мозку. Сума — 559,73 євро на місяць, від доходу та заощаджень не залежить. Виплати каси догляду повністю віднімаються, тому допомога може зменшитися або зникнути. Потрібна довідка лікаря і, якщо є, рішення Pflegekasse. У місті Бремен заяву подають до Sozialzentrum (Amt für Soziale Dienste). Платять з місяця подання заяви.",
+   "web": "https://www.service.bremen.de/dienstleistungen/landespflegegeld-fuer-blinde-und-schwerstbehinderte-menschen-11443",
+   "src": "https://www.service.bremen.de/dienstleistungen/landespflegegeld-fuer-blinde-und-schwerstbehinderte-menschen-11443"
+  },
+  {
+   "name": "Blindenhilfe (SGB XII) zusätzlich zum Landespflegegeld",
+   "ru": "Blindenhilfe — это другая помощь, не то же самое, что Landespflegegeld. Она зависит от дохода и сбережений и идёт по федеральному закону о социальной помощи. При маленьком доходе её можно просить дополнительно; Landespflegegeld при этом засчитывается полностью или частично. Спросите в своём социальном ведомстве.",
+   "uk": "Blindenhilfe — це інша допомога, не те саме, що Landespflegegeld. Вона залежить від доходу та заощаджень і надається за федеральним законом про соціальну допомогу. При малому доході її можна просити додатково; Landespflegegeld при цьому зараховується повністю або частково. Запитайте у своєму соціальному відомстві.",
+   "web": "https://www.service.bremen.de/dienstleistungen/landespflegegeld-fuer-blinde-und-schwerstbehinderte-menschen-11443",
+   "src": "https://www.service.bremen.de/dienstleistungen/landespflegegeld-fuer-blinde-und-schwerstbehinderte-menschen-11443"
+  },
+  {
+   "name": "Energiebudgetberatung der Verbraucherzentrale Bremen (Projekt «Zappenduster!»)",
+   "ru": "Если накопился долг за свет, газ или отопление или пришла угроза отключения, звоните в Verbraucherzentrale Bremen. Там консультируют людей с такими долгами. Телефоны: 0421 160 777 или 0471 26194. Не ждите отключения — звоните сразу, как пришло письмо.",
+   "uk": "Якщо накопичився борг за світло, газ чи опалення або прийшла погроза відключення, телефонуйте до Verbraucherzentrale Bremen. Там консультують людей з такими боргами. Телефони: 0421 160 777 або 0471 26194. Не чекайте відключення — телефонуйте одразу, як прийшов лист.",
+   "web": "https://www.verbraucherzentrale-bremen.de",
+   "src": "https://www.verbraucherzentrale.de/energie/energiekosten-im-griff-alles-rund-um-strom-und-heizung-79061"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-10-31",
+   "de": "Reformationstag",
+   "ru": "День Реформации",
+   "uk": "День Реформації",
+   "note_ru": "Государственный праздник в Бремене. В 2027 году выпадает на воскресенье, дополнительного выходного нет.",
+   "note_uk": "Державне свято в Бремені. У 2027 році припадає на неділю, додаткового вихідного немає."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "У земли Бремен есть портал услуг service.bremen.de; страницы для беженцев из Украины есть там и на украинском, и на русском языке.\n\nЧто подтверждено на портале:\n• Горячая линия социального ведомства по вопросам Украины: 0421 361 61130, с понедельника по пятницу с 7 до 18 часов, ukraine@soziales.bremen.de.\n• Кому негде жить, идут в пункт первичного приёма: Erstaufnahmeeinrichtung, Lindenstraße 110, 28755 Bremen, тел. 0421 361 40490. Там дают кровать и питание. Это относится и к Бремерхафену.\n• Чтобы получать выплаты, сначала нужны регистрация и вид на жительство. Этим занимается Migrationsamt Bremen: тел. 0421 361 88630. В Бремерхафене — Bürger- und Ordnungsamt: тел. 0471 590 3799.\n• Людям трудоспособного возраста выплаты назначает Jobcenter. Кто достиг пенсионного возраста или уже получает пенсию по возрасту, обращается не в Jobcenter, а в свой Sozialzentrum ведомства Amt für Soziale Dienste и подаёт заявление на Sozialhilfe (SGB XII). Там же решают вопрос оплаты жилья. Перед тем как снять квартиру, обязательно получите согласие этого ведомства.\n• Сайты welcometobremen.de и welcometobremerhaven.de показывают, где есть консультации для приехавших.\n\nСрок защиты: сейчас вид на жительство по § 24 действует до 4 марта 2027 года. Евросоюз уже продлил защиту до 4 марта 2028 года. Немецкое постановление об автоматическом продлении до 4 марта 2028 года 17 декабря 2026 года передано в Бундесрат и ещё не вступило в силу — следите за сообщениями Migrationsamt.",
+  "uk": "Земля Бремен має портал послуг service.bremen.de; сторінки для біженців з України є там і українською, і російською мовою.\n\nЩо підтверджено на порталі:\n• Гаряча лінія соціального відомства з питань України: 0421 361 61130, з понеділка до п'ятниці з 7 до 18 години, ukraine@soziales.bremen.de.\n• Кому немає де жити, йдуть до пункту первинного прийому: Erstaufnahmeeinrichtung, Lindenstraße 110, 28755 Bremen, тел. 0421 361 40490. Там дають ліжко й харчування. Це стосується і Бремергафена.\n• Щоб отримувати виплати, спершу потрібні реєстрація та посвідка на проживання. Цим займається Migrationsamt Bremen: тел. 0421 361 88630. У Бремергафені — Bürger- und Ordnungsamt: тел. 0471 590 3799.\n• Людям працездатного віку виплати призначає Jobcenter. Хто досяг пенсійного віку або вже отримує пенсію за віком, звертається не до Jobcenter, а до свого Sozialzentrum відомства Amt für Soziale Dienste і подає заяву на Sozialhilfe (SGB XII). Там само вирішують питання оплати житла. Перш ніж винайняти квартиру, обов'язково отримайте згоду цього відомства.\n• Сайти welcometobremen.de та welcometobremerhaven.de показують, де є консультації для прибулих.\n\nСтрок захисту: зараз посвідка на проживання за § 24 чинна до 4 березня 2027 року. Євросоюз уже продовжив захист до 4 березня 2028 року. Німецьку постанову про автоматичне продовження до 4 березня 2028 року 17 грудня 2026 року передано до Бундесрату, вона ще не набула чинності — стежте за повідомленнями Migrationsamt.",
+  "web": "https://www.service.bremen.de/dienstleistungen/ukraine-sozialleistungen-und-wohnraum-fuer-gefluechtete-menschen-aus-der-ukraine-170854",
+  "src": "https://www.service.bremen.de/dienstleistungen/ukraine-sozialleistungen-und-wohnraum-fuer-gefluechtete-menschen-aus-der-ukraine-170854 ; https://www.bremerhaven.de/de/aktuelles/aenderung-des-aufnahmeverfahrens-von-schutzsuchenden-aus-der-ukraine.129432.html ; https://welcometobremen.de/en/ukraine/ ; https://dserver.bundestag.de/brd/2026/0765-26.pdf"
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Для тех, кто получает помощь по закону о просителях убежища (AsylbLG): в земле Бремен их лечение с 1 октября 2005 года ведёт касса AOK Bremen/Bremerhaven («бременская модель»). Социальное ведомство само записывает человека в AOK, и он ходит к врачу как обычный застрахованный.\n\nДля беженцев из Украины портал земли пишет: кто получает выплаты от Jobcenter (SGB II), тот обязательно застрахован в немецкой больничной кассе. Кто получает Grundsicherung im Alter от Amt für Soziale Dienste (SGB XII), тоже обеспечен на случай болезни. Помощь дают врачи с практикой, дежурная служба врачей и зубных врачей и все больницы. Как именно вам оформят карточку больничной кассы, спросите в своём Sozialzentrum: «Wie bin ich krankenversichert? Bekomme ich eine Gesundheitskarte?»",
+  "uk": "Для тих, хто отримує допомогу за законом про шукачів притулку (AsylbLG): у землі Бремен їхнє лікування з 1 жовтня 2005 року веде каса AOK Bremen/Bremerhaven («бременська модель»). Соціальне відомство саме реєструє людину в AOK, і вона ходить до лікаря як звичайний застрахований.\n\nДля біженців з України портал землі пише: хто отримує виплати від Jobcenter (SGB II), той обов'язково застрахований у німецькій лікарняній касі. Хто отримує Grundsicherung im Alter від Amt für Soziale Dienste (SGB XII), теж забезпечений на випадок хвороби. Допомогу надають лікарі з власною практикою, чергова служба лікарів і стоматологів та всі лікарні. Як саме вам оформлять картку лікарняної каси, запитайте у своєму Sozialzentrum: «Wie bin ich krankenversichert? Bekomme ich eine Gesundheitskarte?»",
+  "web": "https://www.service.bremen.de/dienstleistungen/ukraine-sozialleistungen-und-wohnraum-fuer-gefluechtete-menschen-aus-der-ukraine-170854",
+  "src": "https://static.bremische-buergerschaft.de/dokumente/wp21/land/drucksache/D21L0198.pdf (Drs. 21/198 от 05.12.2023, приложение: Verwaltungsanweisung zu § 4 AsylbLG, Stand 19.04.2017)"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Amt für Versorgung und Inklusion Bremen (AVIB) – Außenstelle Bremerhaven",
+   "label_ru": "Ведомство по делам инвалидов (отделение в Бремерхафене)",
+   "label_uk": "Відомство у справах осіб з інвалідністю (відділення в Бремергафені)",
+   "note_ru": "Принимает заявления на удостоверение инвалида: первое заявление и пересмотр при ухудшении здоровья. Даёт консультации. Первый этаж, комнаты E 38 и E 39. Второй телефон: 0471 590 2284. С 28 по 30.12.2026 закрыто, снова работает с 04.01.2027.",
+   "note_uk": "Приймає заяви на посвідчення особи з інвалідністю: першу заяву та перегляд при погіршенні здоров'я. Консультує. Перший поверх, кімнати E 38 та E 39. Другий телефон: 0471 590 2284. З 28 до 30.12.2026 зачинено, знову працює з 04.01.2027.",
+   "addr": "Barkhausenstraße 22, 27568 Bremerhaven",
+   "phone": "0471 590 2252",
+   "web": "https://www.avib.bremen.de",
+   "hours_ru": "Пн–Чт 9:00–13:00",
+   "hours_uk": "Пн–Чт 9:00–13:00",
+   "src": "https://www.bremerhaven.de/de/verwaltung-politik-sicherheit/buergerservice/adressen-oeffnungszeiten/amt-fuer-menschen-mit-behinderung/amt-fuer-versorgung-und-integration-bremen.29577.html"
+  },
+  {
+   "cat": "auto",
+   "name": "Ordnungsamt Bremen, Abteilung 2 – Bußgeldstelle",
+   "label_ru": "Служба штрафов города Бремен",
+   "label_uk": "Служба штрафів міста Бремен",
+   "note_ru": "Штрафы за парковку, скорость, красный свет. Оплата только переводом с номером Kassenzeichen. Возражение по электронной почте не принимают. Водительские права при запрете на вождение можно прислать почтой или опустить в ящик у здания.",
+   "note_uk": "Штрафи за паркування, швидкість, червоне світло. Оплата лише переказом з номером Kassenzeichen. Заперечення електронною поштою не приймають. Посвідчення водія при забороні керування можна надіслати поштою або вкинути у скриньку біля будівлі.",
+   "addr": "Pfalzburger Straße 69 A, 28207 Bremen",
+   "phone": "0421 361 88624",
+   "mail": "bussgeldstelle@ordnungsamt.bremen.de",
+   "web": "https://www.service.bremen.de/die-senatorin-fuer-inneres-und-sport/ordnungsamt/ordnungsamt-abteilung-2-bussgeldstelle-167952",
+   "hours_ru": "Только по записи",
+   "hours_uk": "Лише за записом",
+   "src": "https://www.service.bremen.de/die-senatorin-fuer-inneres-und-sport/ordnungsamt/ordnungsamt-abteilung-2-bussgeldstelle-167952"
+  },
+  {
+   "cat": "auto",
+   "name": "Bürger- und Ordnungsamt Bremerhaven – Bußgeldstelle",
+   "label_ru": "Служба штрафов Бремерхафена",
+   "label_uk": "Служба штрафів Бремергафена",
+   "note_ru": "Штрафы за нарушения правил движения в Бремерхафене. Stadthaus 5, 2-й этаж. Прийти можно только по записи. Водительские права сдают в комнате 217 в часы работы.",
+   "note_uk": "Штрафи за порушення правил руху в Бремергафені. Stadthaus 5, 2-й поверх. Прийти можна лише за записом. Посвідчення водія здають у кімнаті 217 у години роботи.",
+   "addr": "Hinrich-Schmalfeldt-Straße 30, Stadthaus 5, 27576 Bremerhaven",
+   "phone": "0471 590 3769",
+   "mail": "bussgeldstelle@magistrat.bremerhaven.de",
+   "web": "https://www.bremerhaven.de/de/verwaltung-politik-sicherheit/buergerservice/adressen-oeffnungszeiten/buerger-und-ordnungsamt-bussgeldstelle.35373.html",
+   "hours_ru": "Пн 8:00–12:00 и 15:00–17:00, Ср 8:00–13:00, Пт 8:00–12:00",
+   "hours_uk": "Пн 8:00–12:00 та 15:00–17:00, Ср 8:00–13:00, Пт 8:00–12:00",
+   "src": "https://www.bremerhaven.de/de/verwaltung-politik-sicherheit/buergerservice/adressen-oeffnungszeiten/buerger-und-ordnungsamt-bussgeldstelle.35373.html"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Bremen – Beratungszentrum Bremen",
+   "label_ru": "Защита прав потребителей (Бремен)",
+   "label_uk": "Захист прав споживачів (Бремен)",
+   "note_ru": "Помогают при спорах с продавцами, договорами, счетами за свет и газ. Сначала позвоните и запишитесь. По этому же телефону — консультация при долгах за энергию.",
+   "note_uk": "Допомагають у суперечках з продавцями, договорами, рахунками за світло й газ. Спершу зателефонуйте й запишіться. За цим самим телефоном — консультація при боргах за енергію.",
+   "addr": "Altenweg 4, 28195 Bremen",
+   "phone": "0421 160 777",
+   "mail": "info@vz-hb.de",
+   "web": "https://www.verbraucherzentrale-bremen.de/beratungsstellen/bremen",
+   "hours_ru": "Телефон: Пн–Пт 10:00–13:00. Приём: Пн, Вт, Чт 10:00–13:00, после обеда до 17:00 по записи; Ср 10:00–17:00 по записи; Пт 10:00–13:00 по записи",
+   "hours_uk": "Телефон: Пн–Пт 10:00–13:00. Прийом: Пн, Вт, Чт 10:00–13:00, після обіду до 17:00 за записом; Ср 10:00–17:00 за записом; Пт 10:00–13:00 за записом",
+   "src": "https://www.verbraucherzentrale-bremen.de/beratungsstellen/bremen ; https://www.verbraucherzentrale-bremen.de/kontakt-hb"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Bremen – Beratungsstelle Bremerhaven",
+   "label_ru": "Защита прав потребителей (Бремерхафен)",
+   "label_uk": "Захист прав споживачів (Бремергафен)",
+   "note_ru": "Отделение в Бремерхафене, в здании Arbeitnehmerkammer. Запись по общему телефону.",
+   "note_uk": "Відділення в Бремергафені, у будівлі Arbeitnehmerkammer. Запис за загальним телефоном.",
+   "addr": "Barkhausenstraße 16, 27568 Bremerhaven",
+   "phone": "0421 160 777",
+   "web": "https://www.verbraucherzentrale-bremen.de/beratungsstellen/bremerhaven",
+   "hours_ru": "Пн и Ср 10:00–16:00, Пт 10:00–13:00; Вт и Чт по записи",
+   "hours_uk": "Пн і Ср 10:00–16:00, Пт 10:00–13:00; Вт і Чт за записом",
+   "src": "https://www.verbraucherzentrale-bremen.de/beratungsstellen/bremerhaven ; https://www.verbraucherzentrale-bremen.de/kontakt-hb"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD Sozialverband Deutschland, Landesverband Bremen e.V.",
+   "label_ru": "Социальный союз SoVD (Бремен)",
+   "label_uk": "Соціальна спілка SoVD (Бремен)",
+   "note_ru": "Для членов союза — бесплатная юридическая помощь по пенсии, Grundsicherung, уходу, инвалидности, здоровью. Приём по предварительной записи по телефону. С 24.12.2026 по 01.01.2027 закрыто.",
+   "note_uk": "Для членів спілки — безплатна юридична допомога щодо пенсії, Grundsicherung, догляду, інвалідності, здоров'я. Прийом за попереднім записом телефоном. З 24.12.2026 до 01.01.2027 зачинено.",
+   "addr": "Breitenweg 10/12, 28195 Bremen",
+   "phone": "0421 163 8490",
+   "mail": "info@sovd-hb.de",
+   "web": "https://www.sovd-hb.de",
+   "hours_ru": "Пн 9:00–16:00, Вт 9:00–17:30, Ср 9:00–16:00, Чт 9:00–15:30, Пт 9:00–12:30",
+   "hours_uk": "Пн 9:00–16:00, Вт 9:00–17:30, Ср 9:00–16:00, Чт 9:00–15:30, Пт 9:00–12:30",
+   "src": "https://www.sovd-hb.de/kontakt ; https://www.sovd-hb.de/"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Niedersachsen-Bremen, Kreisverband Bremen – Geschäftsstelle Bremen",
+   "label_ru": "Социальный союз VdK (Бремен)",
+   "label_uk": "Соціальна спілка VdK (Бремен)",
+   "note_ru": "Союз помогает своим членам в вопросах социального права: пенсия, инвалидность, уход.",
+   "note_uk": "Спілка допомагає своїм членам у питаннях соціального права: пенсія, інвалідність, догляд.",
+   "addr": "Am Wall 196 A, 28195 Bremen",
+   "phone": "0421 165 4817",
+   "mail": "gs-bremen@vdk.de",
+   "web": "https://niedersachsen-bremen.vdk.de/vor-ort/kv-bremen/",
+   "hours_ru": "Пн–Чт 9:00–12:00",
+   "hours_uk": "Пн–Чт 9:00–12:00",
+   "src": "https://niedersachsen-bremen.vdk.de/vor-ort/kv-bremen/"
+  },
+  {
+   "cat": "ru",
+   "name": "Jüdische Gemeinde im Lande Bremen",
+   "label_ru": "Еврейская община земли Бремен",
+   "label_uk": "Єврейська громада землі Бремен",
+   "note_ru": "Община для всей земли Бремен. На сайте есть раздел «Senioren / Soziales».",
+   "note_uk": "Громада для всієї землі Бремен. На сайті є розділ «Senioren / Soziales».",
+   "addr": "Schwachhauser Heerstraße 117, 28211 Bremen",
+   "phone": "0421 498 5104",
+   "mail": "juedische.gemeinde.bremen@ewetel.net",
+   "web": "https://www.jg-bremen.de",
+   "hours_ru": "Пн–Чт 9:00–16:00, Пт 9:00–13:00",
+   "hours_uk": "Пн–Чт 9:00–16:00, Пт 9:00–13:00",
+   "src": "https://www.jg-bremen.de/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland e.V. – Landesgruppe Bremen",
+   "label_ru": "Землячество немцев из России (группа земли Бремен)",
+   "label_uk": "Земляцтво німців з Росії (група землі Бремен)",
+   "note_ru": "Председатель группы — Frieda Banik. Адреса и телефона в Бремене на сайте нет, связь по электронной почте.",
+   "note_uk": "Голова групи — Frieda Banik. Адреси й телефону в Бремені на сайті немає, зв'язок електронною поштою.",
+   "mail": "banikfrieda@yahoo.de",
+   "web": "https://lmdr.de/standort/bremen/",
+   "src": "https://lmdr.de/standort/bremen/"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Polizei",
+   "label_ru": "Заявление в полицию через интернет",
+   "label_uk": "Заява до поліції через інтернет",
+   "note_ru": "На портале сначала выбирают свою землю. Через интернет можно сообщить о простых случаях: кража, мошенничество, порча имущества. При опасности или насилии сразу звоните 110. О дорожных авариях сообщайте в ближайший участок полиции.",
+   "note_uk": "На порталі спершу обирають свою землю. Через інтернет можна повідомити про прості випадки: крадіжка, шахрайство, пошкодження майна. У разі небезпеки чи насильства одразу телефонуйте 110. Про дорожні аварії повідомляйте до найближчого відділку поліції.",
+   "web": "https://portal.onlinewache.polizei.de/de/",
+   "src": "https://portal.onlinewache.polizei.de/de/"
+  },
+  {
+   "cat": "help",
+   "name": "Kassenzahnärztliche Vereinigung im Lande Bremen (KZV Bremen)",
+   "label_ru": "Объединение зубных врачей земли Бремен",
+   "label_uk": "Об'єднання стоматологів землі Бремен",
+   "note_ru": "Публикует график дежурных зубных врачей для Бремена и Бремерхафена. Телефон дежурной службы для города Бремен: 0421 12233.",
+   "note_uk": "Публікує графік чергових стоматологів для Бремена та Бремергафена. Телефон чергової служби для міста Бремен: 0421 12233.",
+   "addr": "Universitätsallee 25, 28359 Bremen",
+   "phone": "0421 220 070",
+   "mail": "info@kzv-bremen.de",
+   "web": "https://www.kzv-bremen.de/patienten/notfall",
+   "src": "https://www.kzv-bremen.de/patienten/notfall_brh ; https://www.kzv-bremen.de/patienten/notfall"
+  },
+  {
+   "cat": "amt",
+   "name": "Amt für Versorgung und Inklusion Bremen (AVIB)",
+   "label_ru": "Ведомство по делам инвалидов (главное здание, Бремен)",
+   "label_uk": "Відомство у справах осіб з інвалідністю (головна будівля, Бремен)",
+   "note_ru": "Устанавливает степень инвалидности и выдаёт удостоверение инвалида для всей земли Бремен. Обычной парковки рядом нет. С 28 по 30.12.2026 закрыто, снова работает с 04.01.2027.",
+   "note_uk": "Встановлює ступінь інвалідності та видає посвідчення особи з інвалідністю для всієї землі Бремен. Звичайної парковки поруч немає. З 28 до 30.12.2026 зачинено, знову працює з 04.01.2027.",
+   "addr": "Doventorscontrescarpe 172 D, 28195 Bremen",
+   "phone": "0421 361 5541",
+   "mail": "office@avib.bremen.de",
+   "web": "https://www.avib.bremen.de",
+   "hours_ru": "Пн–Чт 9:00–12:30, Чт также 13:30–17:00, в другое время по договорённости",
+   "hours_uk": "Пн–Чт 9:00–12:30, Чт також 13:30–17:00, в інший час за домовленістю",
+   "src": "https://www.avib.bremen.de/das-amt/anschriften-und-oeffnungszeiten-2132 ; https://www.avib.bremen.de/"
+  }
+ ],
+ "gaps": [
+  "Источники: сайты *.bremen.de (service.bremen.de, avib.bremen.de, soziales.bremen.de, polizei.bremen.de) отвечают 403 из этой среды; кредиты Firecrawl закончились после первых 5 страниц. Открыты и прочитаны только: Bußgeldstelle Bremen, Landespflegegeld (service.bremen.de), KZV Bremen (2 стр.), bremerhaven.de, giz-nord.de, verbraucherzentrale(-bremen).de, sovd-hb.de, vdk.de, jg-bremen.de, lmdr.de, dbsv.org, dgb.de, welcometobremen.de, portal.onlinewache.polizei.de, Bürgerschaft Drs. 21/198. Остальное ниже нужно перепроверить.",
+  "Landespflegegeld/Blindengeld: сумма 559,73 € подтверждена на 01.07.2026; сумма на 2027 год не опубликована/не найдена. Куда подавать заявление в Бремерхафене — не подтверждено.",
+  "StadtTicket Bremen (льготный проездной): по выдаче поиска 39,90 € в месяц для взрослых с 01.01.2026, для получателей SGB II/SGB XII/AsylbLG, только город Бремен — страница service.bremen.de не открылась, в данные не включено. Цена на 2027 год неизвестна.",
+  "Bremen-Pass (скидки на культуру и др. для получателей SGB II/XII/AsylbLG с пропиской в городе Бремен, выдают Sozialzentren и Jobcenter) — только из выдачи поиска, страница не открыта; это городская, а не земельная льгота. Есть ли аналог в Бремерхафене — не проверено.",
+  "Härtefallfonds gegen Energie- und Wassersperren (проверку и выплату ведёт Verbraucherzentrale Bremen для Бремена и Бремерхафена) — известно только из выдачи поиска по документам Сената 2023/2025 гг.; текущие условия на 2026/2027 не подтверждены.",
+  "Gesundheit: подтверждена только схема для AsylbLG (§ 264 Abs. 1 SGB V, AOK Bremen/Bremerhaven, документ 2017 г. в приложении к Drs. 21/198). Порядок для получателей Grundsicherung/Sozialhilfe (SGB XII) без собственной кассы (§ 264 Abs. 2 SGB V, выбор кассы, eGK) в Бремене не подтверждён — gesetze-im-internet.de отвечал 503, soziales.bremen.de 403.",
+  "Украинские объединения в земле Бремен (зонтичные союзы) — не найдены.",
+  "Landesseniorenvertretung Bremen: сайт seniorenvertretung-bremen.de не разрешён сетью сессии; из выдачи поиска (документ 2024 г.): Bahnhofsplatz 29, 28195 Bremen, тел. 0421 361 6769, seniorenvertretung@seniorenvertretung-bremen.de — не подтверждено, в данные не включено.",
+  "Onlinewache: на открытой странице портала Бремен прямо не назван (нужно выбрать землю); что портал обслуживает Бремен, известно только из выдачи поиска по service.bremen.de.",
+  "Landsmannschaft der Deutschen aus Russland, Landesgruppe Bremen: есть только имя председателя и личный e-mail с сайта lmdr.de, без адреса и телефона. Русскоязычный приём в Jüdische Gemeinde и в союзах не подтверждён — поле lang не заполнено.",
+  "Verbraucherzentrale: отдельный телефон Energieberatung (энергосбережение) не найден; для «Energiebudgetberatung» на странице verbraucherzentrale.de (Stand 26.03.2026) даны номера 0421 160777 и 0471 26194 без пояснения, какой для какого города.",
+  "Reformationstag: подтверждён по обзору DGB (не первичный текст закона; закон о праздниках Бремена на transparenz.bremen.de не открыт).",
+  "SoVD в Бремерхафене, VdK в Бремерхафене, Landesbehindertenbeauftragter, Landesamt-уровень для Grundsicherung — не исследованы/не подтверждены.",
+  "Giftnotruf: GIZ-Nord подтверждён как центр для Бремена, круглосуточно, 0551 19240."
+ ],
+ "updated": "25.12.2026"
+}

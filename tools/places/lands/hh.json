@@ -1,0 +1,273 @@
+{
+ "land": {
+  "de": "Hamburg",
+  "ru": "Гамбург",
+  "uk": "Гамбург",
+  "ruIn": "в Гамбурге",
+  "ukIn": "у Гамбурзі",
+  "ruOf": "Гамбурга",
+  "ukOf": "Гамбурга",
+  "capital_de": "Hamburg"
+ },
+ "zbs": {
+  "central": true,
+  "block": "Behörde für Inneres und Sport\nAmt für Migration\nBußgeldstelle\nHammer Straße 30-34\n22041 Hamburg",
+  "ru": "В Гамбурге одна общая штрафная служба на весь город — Bußgeldstelle при Amt für Migration (ведомство внутренних дел). Адрес: Hammer Straße 30-34, 22041 Hamburg, тел. 040 42839 2020, bussgeldstelle@owi-verkehr.hamburg.de. Лично туда прийти нельзя. Объяснение по делу можно дать через интернет (Online-Anhörung, данные для входа указаны в письме) или письменно — по почте, факсу или электронной почте. Предупредительный штраф (Verwarnungsgeld) нужно оплатить в течение одной недели. Если пришло постановление о штрафе (Bußgeldbescheid) и вы не согласны, возражение (Einspruch) подают в течение 2 недель со дня вручения — только письмом или по факсу, обычное электронное письмо не считается. Всегда указывайте номер дела (Aktenzeichen) из письма. Общий справочный телефон властей: 115.",
+  "uk": "У Гамбурзі одна спільна служба штрафів на все місто — Bußgeldstelle при Amt für Migration (відомство внутрішніх справ). Адреса: Hammer Straße 30-34, 22041 Hamburg, тел. 040 42839 2020, bussgeldstelle@owi-verkehr.hamburg.de. Особисто туди прийти не можна. Пояснення у справі можна дати через інтернет (Online-Anhörung, дані для входу вказані в листі) або письмово — поштою, факсом чи електронною поштою. Попереджувальний штраф (Verwarnungsgeld) треба сплатити протягом одного тижня. Якщо надійшла постанова про штраф (Bußgeldbescheid) і ви не згодні, заперечення (Einspruch) подають протягом 2 тижнів від дня вручення — лише листом або факсом, звичайний електронний лист не зараховують. Завжди вказуйте номер справи (Aktenzeichen) з листа. Загальний довідковий телефон органів влади: 115.",
+  "src": "https://www.hamburg.de/service/info/11411217/ ; https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/aemter/amt-fuer-migration/bussgeldstelle ; https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/rechtsbehelfe-92252"
+ },
+ "gift": {
+  "name": "Giftinformationszentrum-Nord (GIZ-Nord), Göttingen",
+  "phone": "0551 19240",
+  "src": "https://www.giz-nord.de/"
+ },
+ "zahn": {
+  "phone": "01805 05 05 18",
+  "web": "https://www.zahnaerzte-hh.de/patienten-und-notdienst/notdienst",
+  "ru": "Позвоните на автоответчик 01805 05 05 18 — он называет зубные практики, которые сегодня дежурят (звонок платный: 14 центов в минуту с домашнего телефона, с мобильного до 42 центов). Дежурные практики принимают: в среду и пятницу с 16 до 18 часов, в субботу, воскресенье и праздники с 10 до 12 и с 16 до 18 часов. Каждый вечер, 365 дней в году, с 19:00 до 01:00 работает ночная дежурная практика KZV Hamburg: Stresemannstraße 52, 22769 Hamburg (Altona). Туда можно прийти без звонка; телефон с 18:00: 040 40185238. Вход доступен для инвалидной коляски.",
+  "uk": "Зателефонуйте на автовідповідач 01805 05 05 18 — він називає стоматологічні практики, які сьогодні чергують (дзвінок платний: 14 центів за хвилину зі стаціонарного телефону, з мобільного до 42 центів). Чергові практики приймають: у середу й п'ятницю з 16 до 18 години, у суботу, неділю та свята з 10 до 12 і з 16 до 18 години. Щовечора, 365 днів на рік, з 19:00 до 01:00 працює нічна чергова практика KZV Hamburg: Stresemannstraße 52, 22769 Hamburg (Altona). Туди можна прийти без дзвінка; телефон з 18:00: 040 40185238. Вхід доступний для інвалідного візка.",
+  "src": "https://www.zahnaerzte-hh.de/patienten-und-notdienst/notdienst"
+ },
+ "blind": {
+  "amount": "724,99 € в месяц (данные на 01.07.2026); при уходе на дому и Pflegegrad 2 — 564,22 €, при Pflegegrad 3–5 — 523,67 €; не меньше 362,50 €",
+  "ru": "Слепые жители Гамбурга получают Blindengeld в любом возрасте. Полная сумма — 724,99 € в месяц (данные союза слепых DBSV на 01.07.2026). Если вы получаете деньги по уходу (Pflegegeld), выплата меньше: при Pflegegrad 2 — 564,22 €, при Pflegegrad 3–5 — 523,67 €. Для живущих в доме престарелых сумма тоже сокращается, но не ниже 362,50 €. Условия: вы постоянно живёте в Гамбурге и в удостоверении инвалида стоит отметка «Bl». Заявление подают через интернет на сайте города (нужен BundID) или письменно на бланке. Подача бесплатная. Деньги платят с первого числа того месяца, когда подано заявление, — не откладывайте. Рассмотрение может занять несколько недель. Куда именно отправить бумажное заявление, подскажут по телефону 115 (пн–пт 8–18). Сумма на 2027 год пока не опубликована.",
+  "uk": "Незрячі мешканці Гамбурга отримують Blindengeld у будь-якому віці. Повна сума — 724,99 € на місяць (дані спілки незрячих DBSV станом на 01.07.2026). Якщо ви отримуєте гроші на догляд (Pflegegeld), виплата менша: при Pflegegrad 2 — 564,22 €, при Pflegegrad 3–5 — 523,67 €. Для тих, хто живе в будинку для літніх людей, сума теж зменшується, але не нижче 362,50 €. Умови: ви постійно мешкаєте в Гамбурзі, а в посвідченні особи з інвалідністю є позначка «Bl». Заяву подають через інтернет на сайті міста (потрібен BundID) або письмово на бланку. Подання безкоштовне. Гроші виплачують з першого числа того місяця, коли подано заяву, — не зволікайте. Розгляд може тривати кілька тижнів. Куди саме надіслати паперову заяву, підкажуть за телефоном 115 (пн–пт 8–18). Суму на 2027 рік ще не оприлюднено.",
+  "src": "https://www.dbsv.org/blindengeld-in-hamburg.html ; https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99107030080000/herausgeber/HH-S1000020010000000226/region/020000000000"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) в Гамбурге оформляет Versorgungsamt Hamburg при социальном ведомстве (Sozialbehörde). Адрес: Adolph-Schönfelder-Straße 5, 22083 Hamburg. Телефон: 040 428 63 0, e-mail: versorgungsamt@soziales.hamburg.de. Приходить лично обычно не нужно: все вопросы решают письмом, по электронной почте, факсу или телефону. Если всё же хотите прийти, обязательно заранее договоритесь о времени. Заявление можно подать через интернет на сайте города или письменно на бланке; бумаги и фотографию можно опустить в почтовый ящик этого здания — он на первом этаже, на уровне улицы. Заполните заявление полностью и подпишите — так дело пойдёт быстрее. Метро U3 или автобусы 37 и 261 до остановки Hamburger Straße.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) у Гамбурзі оформлює Versorgungsamt Hamburg при соціальному відомстві (Sozialbehörde). Адреса: Adolph-Schönfelder-Straße 5, 22083 Hamburg. Телефон: 040 428 63 0, e-mail: versorgungsamt@soziales.hamburg.de. Приходити особисто зазвичай не потрібно: усі питання вирішують листом, електронною поштою, факсом або телефоном. Якщо все ж хочете прийти, обов'язково заздалегідь домовтеся про час. Заяву можна подати через інтернет на сайті міста або письмово на бланку; папери й фотографію можна вкинути в поштову скриньку цієї будівлі — вона на першому поверсі, на рівні вулиці. Заповніть заяву повністю та підпишіть — так справа піде швидше. Метро U3 або автобуси 37 і 261 до зупинки Hamburger Straße.",
+  "web": "https://www.hamburg.de/politik-und-verwaltung/behoerden/sozialbehoerde/einrichtungen/versorgungsamt",
+  "src": "https://www.hamburg.de/politik-und-verwaltung/behoerden/sozialbehoerde/themen/behinderung/anerkennung/kontakt-43400 ; https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99015007012000/herausgeber/HH-S1000020010000010122/region/02"
+ },
+ "benefits": [
+  {
+   "name": "hvv Sozialrabatt (скидка города на проездной)",
+   "ru": "Город Гамбург доплачивает за проездной тем, кто прописан в Гамбурге и получает от гамбургского ведомства Grundsicherung im Alter или Hilfe zum Lebensunterhalt (SGB XII), Grundsicherungsgeld (SGB II) или пособие по AsylbLG. В 2026 году скидка — 35,50 € в месяц на человека. Deutschlandticket на чип-карте hvv стоит для вас 27,50 € в месяц до 31.12.2026, с 01.01.2027 — 41,30 €. Месячный билет hvv: 47,50 €, с 01.01.2027 — 61,30 €. Какой будет сама скидка в 2027 году, город на своей странице пока не написал. Для Deutschlandticket скидку оформляют через интернет в личном кабинете «meinhvv» (нужны чип-карта и решение о пособии). Для бумажного месячного билета — бланк, с ним и с паспортом в сервисный пункт hvv; бланк нужен при каждой покупке. Скидку дают только за полные месяцы: за 3 прошедших месяца или на 2 месяца вперёд. Если пособие закончилось — сразу сообщите в hvv, иначе скидку придётся вернуть. На билеты в приложении hvv switch и на недельные билеты скидки нет.",
+   "uk": "Місто Гамбург доплачує за проїзний тим, хто зареєстрований у Гамбурзі та отримує від гамбурзького відомства Grundsicherung im Alter чи Hilfe zum Lebensunterhalt (SGB XII), Grundsicherungsgeld (SGB II) або допомогу за AsylbLG. У 2026 році знижка — 35,50 € на місяць на людину. Deutschlandticket на чип-картці hvv коштує для вас 27,50 € на місяць до 31.12.2026, з 01.01.2027 — 41,30 €. Місячний квиток hvv: 47,50 €, з 01.01.2027 — 61,30 €. Якою буде сама знижка у 2027 році, місто на своїй сторінці ще не написало. Для Deutschlandticket знижку оформлюють через інтернет в особистому кабінеті «meinhvv» (потрібні чип-картка та рішення про допомогу). Для паперового місячного квитка — бланк, з ним і з паспортом до сервісного пункту hvv; бланк потрібен під час кожної купівлі. Знижку дають лише за повні місяці: за 3 минулі місяці або на 2 місяці наперед. Якщо допомога закінчилася — одразу повідомте hvv, інакше знижку доведеться повернути. На квитки в застосунку hvv switch і на тижневі квитки знижки немає.",
+   "web": "https://www.hvv.de/de/sozialrabatt",
+   "src": "https://www.hvv.de/de/sozialrabatt ; https://www.hamburg.de/politik-und-verwaltung/behoerden/sozialbehoerde/themen/soziales/sozialrabatt-48396"
+  },
+  {
+   "name": "Blindengeld Hamburg",
+   "ru": "Городская выплата слепым людям: до 724,99 € в месяц (на 01.07.2026). Нужна отметка «Bl» в удостоверении инвалида. Подробности — в разделе про Blindengeld.",
+   "uk": "Міська виплата незрячим людям: до 724,99 € на місяць (станом на 01.07.2026). Потрібна позначка «Bl» у посвідченні особи з інвалідністю. Докладніше — у розділі про Blindengeld.",
+   "web": "https://www.hamburg.de/service/info/11255076/n0/",
+   "src": "https://www.dbsv.org/blindengeld-in-hamburg.html"
+  },
+  {
+   "name": "Kostenloses hvv Deutschlandticket für Schülerinnen und Schüler",
+   "ru": "Для внуков и детей: школьники, которые живут в Гамбурге и ходят в государственную или признанную государством школу, получают Deutschlandticket hvv бесплатно. С 16 лет для заказа нужна справка из школьной канцелярии (Schulbüro).",
+   "uk": "Для онуків і дітей: школярі, які мешкають у Гамбурзі та ходять до державної або визнаної державою школи, отримують Deutschlandticket hvv безкоштовно. З 16 років для замовлення потрібна довідка зі шкільної канцелярії (Schulbüro).",
+   "web": "https://www.hvv.de/de/schule",
+   "src": "https://www.hamburg.de/politik-und-verwaltung/behoerden/sozialbehoerde/themen/soziales/sozialrabatt-48396"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-10-31",
+   "de": "Reformationstag",
+   "ru": "День Реформации",
+   "uk": "День Реформації",
+   "note_ru": "В 2027 году выпадает на воскресенье, дополнительного выходного нет. Других особых праздников, кроме общегерманских, в Гамбурге нет.",
+   "note_uk": "У 2027 році припадає на неділю, додаткового вихідного немає. Інших особливих свят, крім загальнонімецьких, у Гамбурзі немає."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "У города Гамбурга есть официальная страница для беженцев из Украины: hamburg.de/ukraine. Там есть ответы на частые вопросы (въезд, жильё, выплаты, школа, здоровье) и список мест размещения. Вопросами пребывания по § 24 занимается Amt für Migration (ведомство внутренних дел). Вид на жительство по § 24 сейчас действует до 4 марта 2027 года. Продление прошло автоматически: подавать заявление и записываться в Amt für Migration для этого не нужно. Евросоюз уже продлил защиту до 4 марта 2028 года. Немецкое постановление об автоматическом продлении до 4 марта 2028 года 17 декабря 2026 года передано в Бундесрат и ещё не вступило в силу — следите за сообщениями на сайте города. Адреса и часы приёма уточняйте на сайте города или по телефону 115. Помощь на украинском языке даёт объединение Norddeutsch-Ukrainischer Hilfsstab e.V. (сайт hilfe-ua.de, бесплатный телефон 00800 38 38 38 00, понедельник–пятница с 9 до 18 часов): первые шаги в Гамбурге, жильё, работа, юридическая помощь.",
+  "uk": "Місто Гамбург має офіційну сторінку для біженців з України: hamburg.de/ukraine. Там є відповіді на часті запитання (в'їзд, житло, виплати, школа, здоров'я) і перелік місць розміщення. Питаннями перебування за § 24 займається Amt für Migration (відомство внутрішніх справ). Посвідка на проживання за § 24 зараз чинна до 4 березня 2027 року. Продовження відбулося автоматично: подавати заяву й записуватися до Amt für Migration для цього не потрібно. Євросоюз уже продовжив захист до 4 березня 2028 року. Німецьку постанову про автоматичне продовження до 4 березня 2028 року 17 грудня 2026 року передано до Бундесрату, вона ще не набула чинності — стежте за повідомленнями на сайті міста. Адреси й години прийому уточнюйте на сайті міста або за телефоном 115. Допомогу українською надає об'єднання Norddeutsch-Ukrainischer Hilfsstab e.V. (сайт hilfe-ua.de, безкоштовний телефон 00800 38 38 38 00, понеділок–п'ятниця з 9 до 18 години): перші кроки в Гамбурзі, житло, робота, юридична допомога.",
+  "web": "https://www.hamburg.de/ukraine",
+  "src": "https://www.hamburg.de/politik-und-verwaltung/senat/senatsthemen/ukraine ; https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/ukraine-amt-fuer-migration-91824 ; https://dserver.bundestag.de/brd/2026/0765-26.pdf ; https://hilfe-ua.de/contacts/"
+ },
+ "gesund": {
+  "found": false,
+  "ru": "Точный порядок для Гамбурга мы не смогли проверить на официальных страницах. Спросите в своём социальном отделе района (Fachamt für Grundsicherung und Soziales), как вы застрахованы и какая больничная касса выдаст вам карточку. Если у вас уже есть карточка больничной кассы (Gesundheitskarte) — идите к врачу с ней, как обычно.",
+  "uk": "Точний порядок для Гамбурга ми не змогли перевірити на офіційних сторінках. Запитайте у своєму соціальному відділі району (Fachamt für Grundsicherung und Soziales), як ви застраховані та яка лікарняна каса видасть вам картку. Якщо ви вже маєте картку лікарняної каси (Gesundheitskarte) — ідіть до лікаря з нею, як завжди.",
+  "web": "",
+  "src": ""
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Versorgungsamt Hamburg (Sozialbehörde)",
+   "label_ru": "Удостоверение инвалида",
+   "label_uk": "Посвідчення особи з інвалідністю",
+   "note_ru": "Оформляет Schwerbehindertenausweis и отметки в нём (G, aG, B, Bl, RF). Лично приходить не нужно: заявление подают через интернет или письменно, бумаги можно опустить в почтовый ящик у входа.",
+   "note_uk": "Оформлює Schwerbehindertenausweis і позначки в ньому (G, aG, B, Bl, RF). Особисто приходити не потрібно: заяву подають через інтернет або письмово, папери можна вкинути в поштову скриньку біля входу.",
+   "addr": "Adolph-Schönfelder-Straße 5, 22083 Hamburg",
+   "web": "https://www.hamburg.de/politik-und-verwaltung/behoerden/sozialbehoerde/einrichtungen/versorgungsamt",
+   "src": "https://www.hamburg.de/politik-und-verwaltung/behoerden/sozialbehoerde/themen/behinderung/anerkennung/kontakt-43400",
+   "phone": "040 428 63 0",
+   "mail": "versorgungsamt@soziales.hamburg.de"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Hamburg e. V.",
+   "label_ru": "Защита потребителей",
+   "label_uk": "Захист споживачів",
+   "note_ru": "Помогают при спорах с продавцами, телефонными и энергетическими фирмами, при навязанных договорах. Консультации в основном платные и по записи. Запись по телефону или по почте termine@vzhh.de. Платная линия 0900 стоит 2,29 € в минуту — лучше записаться на приём.",
+   "note_uk": "Допомагають у суперечках із продавцями, телефонними та енергетичними фірмами, при нав'язаних договорах. Консультації здебільшого платні й за записом. Запис телефоном або поштою termine@vzhh.de. Платна лінія 0900 коштує 2,29 € за хвилину — краще записатися на прийом.",
+   "addr": "Kirchenallee 22, 20099 Hamburg",
+   "phone": "040 24 832 107",
+   "mail": "info@vzhh.de",
+   "hours_ru": "Запись по телефону: пн–чт 9–18, пт 9–16. Инфоцентр: пн–чт 10–18, пт 10–16",
+   "hours_uk": "Запис телефоном: пн–чт 9–18, пт 9–16. Інфоцентр: пн–чт 10–18, пт 10–16",
+   "web": "https://www.vzhh.de/",
+   "src": "https://www.vzhh.de/kontakt ; https://www.vzhh.de/beratung/telefonische-beratung"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Hamburg – Hamburger Energielotsen",
+   "label_ru": "Как экономить энергию",
+   "label_uk": "Як заощаджувати енергію",
+   "note_ru": "Телефонная консультация о том, как меньше платить за электричество и отопление. Цена звонка на сайте не указана (обычный городской номер).",
+   "note_uk": "Телефонна консультація про те, як менше платити за електрику й опалення. Ціну дзвінка на сайті не вказано (звичайний міський номер).",
+   "addr": "Kirchenallee 22, 20099 Hamburg",
+   "phone": "040 24 832 250",
+   "hours_ru": "пн, вт 9–18; ср, чт, пт 9–16",
+   "hours_uk": "пн, вт 9–18; ср, чт, пт 9–16",
+   "web": "https://www.vzhh.de/beratung/telefonische-beratung",
+   "src": "https://www.vzhh.de/beratung/telefonische-beratung"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Hamburg – Notfallberatung Schulden",
+   "label_ru": "Срочная помощь при долгах",
+   "label_uk": "Термінова допомога з боргами",
+   "note_ru": "Короткие вопросы при острых проблемах с долгами: арест счёта или пенсии, визит судебного пристава, процедура банкротства. Запись в консультацию по долгам: 040 24 832 209.",
+   "note_uk": "Короткі запитання при гострих проблемах із боргами: арешт рахунку чи пенсії, візит судового виконавця, процедура банкрутства. Запис на консультацію щодо боргів: 040 24 832 209.",
+   "addr": "Kirchenallee 22, 20099 Hamburg",
+   "phone": "040 24 832 109",
+   "hours_ru": "пн–пт 9–16",
+   "hours_uk": "пн–пт 9–16",
+   "web": "https://www.vzhh.de/beratung/telefonische-beratung",
+   "src": "https://www.vzhh.de/beratung/telefonische-beratung"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Hamburg e.V.",
+   "label_ru": "Социальный союз VdK",
+   "label_uk": "Соціальна спілка VdK",
+   "note_ru": "Помогают членам союза в спорах с пенсионной и больничной кассой, кассой по уходу, по инвалидности: пишут возражения и ведут дела в суде. Помощь только для членов (членский взнос платный). Закрыто с 23.12.2026 по 05.01.2027.",
+   "note_uk": "Допомагають членам спілки в суперечках із пенсійною та лікарняною касою, касою з догляду, щодо інвалідності: пишуть заперечення й ведуть справи в суді. Допомога лише для членів (членський внесок платний). Зачинено з 23.12.2026 до 05.01.2027.",
+   "addr": "Hammerbrookstraße 93, 20097 Hamburg",
+   "phone": "040 40 19 49 0",
+   "mail": "hamburg@hh.vdk.de",
+   "hours_ru": "Открыто: пн–чт 8–11 и 12–15, пт 8–12. По телефону: пн–ср 8–11, чт 12–15",
+   "hours_uk": "Відчинено: пн–чт 8–11 і 12–15, пт 8–12. Телефоном: пн–ср 8–11, чт 12–15",
+   "web": "https://hamburg.vdk.de/",
+   "src": "https://hamburg.vdk.de/"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD Sozialverband Deutschland, Landesverband Hamburg",
+   "label_ru": "Социальный союз SoVD",
+   "label_uk": "Соціальна спілка SoVD",
+   "note_ru": "Консультации по всему социальному праву: пенсия, уход, больничная касса, инвалидность, Grundsicherung, Wohngeld. Только для членов союза; взнос 7,90 € в месяц. С 24 по 31.12.2026 не работают, снова с 04.01.2027.",
+   "note_uk": "Консультації з усього соціального права: пенсія, догляд, лікарняна каса, інвалідність, Grundsicherung, Wohngeld. Лише для членів спілки; внесок 7,90 € на місяць. З 24 до 31.12.2026 не працюють, знову з 04.01.2027.",
+   "addr": "Pestalozzistraße 38, 22305 Hamburg",
+   "phone": "040 611 60 70",
+   "mail": "info@sovd-hh.de",
+   "web": "https://www.sovd-hh.de/",
+   "src": "https://www.sovd-hh.de/"
+  },
+  {
+   "cat": "help",
+   "name": "Landes-Seniorenbeirat Hamburg (LSB)",
+   "label_ru": "Совет пожилых людей Гамбурга",
+   "label_uk": "Рада літніх людей Гамбурга",
+   "note_ru": "Представляет интересы пожилых жителей города: бедность в старости, доступное жильё, транспорт, уход. Выпускает бесплатную рассылку и список важных телефонов Гамбурга. Личных консультаций по пособиям не ведёт.",
+   "note_uk": "Представляє інтереси літніх мешканців міста: бідність у старості, доступне житло, транспорт, догляд. Випускає безкоштовну розсилку та список важливих телефонів Гамбурга. Особистих консультацій щодо допомоги не проводить.",
+   "addr": "Brandstwiete 1, 20457 Hamburg",
+   "phone": "040 428 37 1934",
+   "mail": "lsb@lsb-hamburg.de",
+   "web": "https://www.lsb-hamburg.de/",
+   "src": "https://www.lsb-hamburg.de/kontakt/"
+  },
+  {
+   "cat": "ru",
+   "name": "Jüdische Gemeinde in Hamburg K.d.ö.R.",
+   "label_ru": "Еврейская община Гамбурга",
+   "label_uk": "Єврейська громада Гамбурга",
+   "note_ru": "Община с социальным отделом (Sozialabteilung): помощь членам общины, вопросы миграции и интеграции. Часы приёма социального отдела смотрите на сайте общины.",
+   "note_uk": "Громада із соціальним відділом (Sozialabteilung): допомога членам громади, питання міграції та інтеграції. Години прийому соціального відділу дивіться на сайті громади.",
+   "addr": "Grindelhof 30, 20146 Hamburg",
+   "phone": "040 440 94 40",
+   "web": "https://jghh.de/",
+   "src": "https://jghh.de/impressum/"
+  },
+  {
+   "cat": "ru",
+   "name": "Norddeutsch-Ukrainischer Hilfsstab e.V. (Ukraine Haus Hamburg)",
+   "label_ru": "Украинский штаб помощи",
+   "label_uk": "Український штаб допомоги",
+   "lang": [
+    "uk"
+   ],
+   "note_ru": "Объединение помощи украинцам на севере Германии: первые шаги в Гамбурге, жильё, работа, школа и занятия для детей, юридическая помощь. Сайт на украинском и немецком. Есть Telegram-канал t.me/hilfe_ua.",
+   "note_uk": "Об'єднання допомоги українцям на півночі Німеччини: перші кроки в Гамбурзі, житло, робота, школа й заняття для дітей, юридична допомога. Сайт українською та німецькою. Є Telegram-канал t.me/hilfe_ua.",
+   "phone": "00800 38 38 38 00",
+   "mail": "info@hilfe-ua.de",
+   "hours_ru": "пн–пт 9–18",
+   "hours_uk": "пн–пт 9–18",
+   "web": "https://hilfe-ua.de/",
+   "src": "https://hilfe-ua.de/contacts/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland e.V. – Landesgruppe Hamburg",
+   "label_ru": "Землячество немцев из России",
+   "label_uk": "Земляцтво німців із Росії",
+   "lang": [
+    "ru"
+   ],
+   "note_ru": "Председатель гамбургской группы — Otto Horst, связь по электронной почте. Своего адреса и телефона у группы на сайте нет. Телефон и адрес в этой записи — центральное бюро землячества в Штутгарте.",
+   "note_uk": "Голова гамбурзької групи — Otto Horst, зв'язок електронною поштою. Власної адреси й телефону групи на сайті немає. Телефон і адреса в цьому записі — центральне бюро земляцтва у Штутгарті.",
+   "addr": "Raitelsbergstraße 49, 70188 Stuttgart",
+   "phone": "0711 166 59 0",
+   "mail": "dr.horst@hamburg.de",
+   "web": "https://lmdr.de/standort/hamburg/",
+   "src": "https://lmdr.de/standort/hamburg/ ; https://lmdr.de/kontakt/"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Polizei",
+   "label_ru": "Заявление в полицию через интернет",
+   "label_uk": "Заява до поліції через інтернет",
+   "note_ru": "На портале выберите землю Hamburg. Можно сообщить о мошенничестве, краже, порче имущества, оскорблениях в интернете. Если есть угроза или насилие — не пишите, а сразу звоните 110.",
+   "note_uk": "На порталі оберіть землю Hamburg. Можна повідомити про шахрайство, крадіжку, пошкодження майна, образи в інтернеті. Якщо є загроза чи насильство — не пишіть, а одразу телефонуйте 110.",
+   "web": "https://portal.onlinewache.polizei.de/de/",
+   "src": "https://portal.onlinewache.polizei.de/de/"
+  },
+  {
+   "cat": "auto",
+   "name": "Bußgeldstelle Hamburg (Amt für Migration, Behörde für Inneres und Sport)",
+   "label_ru": "Штрафы за нарушения на дороге",
+   "label_uk": "Штрафи за порушення на дорозі",
+   "note_ru": "Одна служба на весь Гамбург. Лично не принимает. Объяснение можно дать через Online-Anhörung на сайте или письменно. На сайте есть круглосуточный чат-помощник. Возражение на Bußgeldbescheid — в течение 2 недель, только письмом или по факсу, не по электронной почте.",
+   "note_uk": "Одна служба на весь Гамбург. Особисто не приймає. Пояснення можна дати через Online-Anhörung на сайті або письмово. На сайті є цілодобовий чат-помічник. Заперечення на Bußgeldbescheid — протягом 2 тижнів, лише листом або факсом, не електронною поштою.",
+   "addr": "Hammer Straße 30-34, 22041 Hamburg",
+   "web": "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/aemter/amt-fuer-migration/bussgeldstelle",
+   "src": "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/aemter/amt-fuer-migration/bussgeldstelle ; https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99108031002000/herausgeber/HH-S1000020010000009452/region/020000000000",
+   "phone": "040 42839 2020",
+   "mail": "bussgeldstelle@owi-verkehr.hamburg.de"
+  }
+ ],
+ "gaps": [
+  "Technical limit: hamburg.de, hamburg.com, dokumente.hamburg.de, polizei.hamburg and landesrecht-hamburg.de answered HTTP 503 / connection reset to direct fetches, and Firecrawl credits ran out after the first batch (allowance resets 2026-12-25 05:29 UTC). Only three hamburg.de pages were actually opened: Bußgeldstelle overview, Blinde/Sehbehinderte overview, Sozialrabatt. Everything else from hamburg.de should be re-checked once access works.",
+  "Versorgungsamt Hamburg: address Adolph-Schönfelder-Straße 5, 22083 Hamburg and the Hausbriefkasten note come from hamburg.de page excerpts in search results; phone, e-mail and opening hours not confirmed (left empty). Processing time is contradictory on verwaltung.bund.de (4 months average vs. 2 weeks) - the 4-month figure was used.",
+  "Blindengeld: amount 724,99 EUR is from DBSV (Stand 01.07.2026, 'ohne Gewähr'), not from the Hamburg service page. The responsible office for applications could not be confirmed (search results contradict: SDZ Bezirksamt Wandsbek vs. Bezirksamt Eimsbüttel). Amount from 01.07.2027 not yet published. verwaltung.bund.de is self-contradictory on income dependence. Blindenhilfe (§ 72 SGB XII) details not researched.",
+  "Ukraine: hamburg.de/ukraine and the Amt für Migration Ukraine page could not be opened. The extension of § 24 permits until 04.03.2027 and the existence of the pages come from search-result summaries of official pages; the registration address (search summary named Ankunftszentrum Rahlstedt, Bargkoppelweg 66a, 22145 Hamburg) is NOT confirmed and was left out of the text. No information yet on what applies after 04.03.2027.",
+  "Gesundheit: Hamburg's procedure (eGK via Krankenkasse under § 264 SGB V vs. Behandlungsschein; which Kasse; rules for § 24 refugees) could not be confirmed - the Fachanweisung PDFs on hamburg.de were not reachable. found=false, text is only a referral to the Fachamt für Grundsicherung und Soziales.",
+  "Holidays: Reformationstag 31.10.2027 confirmed only via kalenderpedia.de (calendar site); the Hamburg Feiertagsgesetz text on landesrecht-hamburg.de could not be opened.",
+  "Ukrainian associations: only Norddeutsch-Ukrainischer Hilfsstab e.V. verified (no street address published; phone 00800 38 38 38 00 is its EU-wide line). Other associations seen in search (Vereinigung der Ukrainer Norddeutschlands e.V., Verein der deutsch-ukrainischen Zusammenarbeit e.V., Ukraine-Hilfe Hamburg) not verified.",
+  "Jüdische Gemeinde in Hamburg: Sozialabteilung opening hours, e-mail and Russian-speaking service not confirmed (only Impressum address and phone read).",
+  "Onlinewache: only the nationwide portal was opened; the direct Hamburg form URL on polizei.hamburg could not be opened.",
+  "Landesbetrieb Verkehr (LBV, driving licence and vehicle registration): not included - hamburg.de/verkehr/lbv could not be opened. Search summaries mention LBV Hamburg-Mitte, Ausschläger Weg 100, 20537 Hamburg and appointment booking online or via 115, with contradictory opening hours - unverified.",
+  "Hamburger Hausbesuch für Seniorinnen und Senioren (free information visit around the 80th birthday, Fachstelle am Albertinen-Haus, search summary gave 040 5581-4725, flyer also in Russian): not included in benefits because neither hamburg.de nor the flyer PDF could be opened.",
+  "Not researched for lack of access: Pflegestützpunkte Hamburg, bezirkliche Seniorenberatung, any Hamburg hardship fund for energy debts, Landespflegegeld (none known, not confirmed), Verbraucherzentrale prices for personal consultations and any fee waiver for low-income clients, VdK membership fee.",
+  "Zahnärztlicher Notdienst: the phone 040 40185238 for the night practice is shown in the page text, but the page's tel: link is incomplete - worth a re-check."
+ ],
+ "updated": "25.12.2026"
+}

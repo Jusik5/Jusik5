@@ -1,0 +1,297 @@
+{
+ "land": {
+  "de": "Saarland",
+  "ru": "Саар",
+  "uk": "Саарланд",
+  "ruIn": "в Сааре",
+  "ukIn": "у Саарланді",
+  "ruOf": "Саара",
+  "ukOf": "Саарланду",
+  "capital_de": "Saarbrücken"
+ },
+ "zbs": {
+  "central": true,
+  "block": "Landesverwaltungsamt\nZentrale Bußgeldbehörde\nAm Markt 7\n66386 St. Ingbert",
+  "ru": "В Сааре штрафами за нарушения на дороге занимается одна служба на всю землю — Zentrale Bußgeldbehörde (ZBB). Это отдел 3 земельного управления Landesverwaltungsamt в городе St. Ingbert. Телефон 0681 501 00, почта zbb@lava.saarland.de. Отвечать на письмо нужно письменно и в срок, который указан в письме.",
+  "uk": "У Саарланді штрафами за порушення на дорозі займається одна служба на всю землю — Zentrale Bußgeldbehörde (ZBB). Це відділ 3 земельного управління Landesverwaltungsamt у місті St. Ingbert. Телефон 0681 501 00, пошта zbb@lava.saarland.de. Відповідати на лист треба письмово і в строк, зазначений у листі.",
+  "src": "https://www.saarland.de/lava/DE/wir-%C3%BCber-uns/organisation/orga_abteilung3 ; https://www.saarland.de/lava/DE/service/kontakt/adresse-anfahrt"
+ },
+ "gift": {
+  "name": "Giftinformationszentrum (GIZ) Mainz — Rheinland-Pfalz / Hessen / Saarland",
+  "phone": "06131 192 40",
+  "src": "https://www.saarland.de/mukmav/DE/aktuelles/aktuelle-meldungen/2021/gentechnikundchemikalien/q1/pm_2021-03-30_055_Giftinformationszentrum"
+ },
+ "zahn": {
+  "phone": "0681 963 1919",
+  "web": "https://www.kzv-saarland.de/notdienst/suche",
+  "ru": "В выходные и праздники: откройте сайт kzv-saarland.de/notdienst/suche, введите свой почтовый индекс (PLZ) — сайт покажет дежурного зубного врача и его телефон. В будни (понедельник–пятница) вне часов приёма дежурит клиника Klinikum Saarbrücken (Winterberg): 0681 963 1919. Дежурный врач только снимает боль и останавливает острое воспаление, дальше лечит ваш обычный зубной врач. Если отёк мешает глотать или дышать — звоните 112.",
+  "uk": "У вихідні та свята: відкрийте сайт kzv-saarland.de/notdienst/suche, введіть свій поштовий індекс (PLZ) — сайт покаже чергового стоматолога і його телефон. У будні (понеділок–п'ятниця) поза годинами прийому чергує клініка Klinikum Saarbrücken (Winterberg): 0681 963 1919. Черговий лікар лише знімає біль і зупиняє гостре запалення, далі лікує ваш звичайний стоматолог. Якщо набряк заважає ковтати чи дихати — телефонуйте 112.",
+  "src": "https://www.kzv-saarland.de/notdienst/suche"
+ },
+ "blind": {
+  "amount": "470 € в месяц с 01.01.2027 (слепые от 18 лет), до 18 лет — 337 €; слепоглухие от 18 лет — 695 €, до 18 лет — 496 €",
+  "ru": "В Сааре пособие для слепых называется Teilhabegeld. С 1 января 2027 года взрослый слепой человек получает 470 евро в месяц, слепоглухой — 695 евро. Доход и сбережения не учитываются. Но сумма уменьшается, если вы получаете уход от Pflegekasse или живёте в доме престарелых. Заявление подают в Landesamt für Soziales, Hochstraße 67, 66115 Saarbrücken. Телефоны по первой букве фамилии: A–J (кроме G) — 0681 9978 2474; G, K, L, W — 0681 9978 2291; M–Z (кроме W) — 0681 9978 2468. В том же заявлении можно попросить ещё и Blindenhilfe по § 72 SGB XII — она зависит от дохода и сбережений.",
+  "uk": "У Саарланді допомога для сліпих називається Teilhabegeld. З 1 січня 2027 року доросла сліпа людина отримує 470 євро на місяць, сліпоглуха — 695 євро. Дохід і заощадження не враховуються. Але сума зменшується, якщо ви отримуєте догляд від Pflegekasse або живете в будинку для літніх людей. Заяву подають до Landesamt für Soziales, Hochstraße 67, 66115 Saarbrücken. Телефони за першою літерою прізвища: A–J (крім G) — 0681 9978 2474; G, K, L, W — 0681 9978 2291; M–Z (крім W) — 0681 9978 2468. У тій самій заяві можна попросити ще й Blindenhilfe за § 72 SGB XII — вона залежить від доходу та заощаджень.",
+  "src": "https://www.saarland.de/las/DE/themen/teilhabegeld/teilhabegeld"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) в Сааре оформляет одно ведомство на всю землю — Landesamt für Soziales, Abteilung B, Hochstraße 67, 66115 Saarbrücken. Справочная: 0681 9978 2181, почта schwerbehinderung@las.saarland.de. Заявление можно подать онлайн (так быстрее), на бланке или простым письмом. Приложите копии свежих заключений врачей (не старше 2 лет), подпишите согласие на запрос документов (Einwilligungserklärung) и дайте фото. Важно: принимают только документы на немецком языке. Заключения из другой страны нужно подать вместе с переводом. У врачей за границей ведомство ничего не запрашивает. Удостоверение выдают при степени инвалидности (GdB) от 50. Рассмотрение сейчас идёт дольше обычного.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) у Саарланді оформлює одне відомство на всю землю — Landesamt für Soziales, Abteilung B, Hochstraße 67, 66115 Saarbrücken. Довідкова: 0681 9978 2181, пошта schwerbehinderung@las.saarland.de. Заяву можна подати онлайн (так швидше), на бланку або звичайним листом. Додайте копії свіжих висновків лікарів (не старші за 2 роки), підпишіть згоду на запит документів (Einwilligungserklärung) і дайте фото. Важливо: приймають лише документи німецькою мовою. Висновки з іншої країни треба подати разом із перекладом. У лікарів за кордоном відомство нічого не запитує. Посвідчення видають при ступені інвалідності (GdB) від 50. Розгляд зараз триває довше, ніж зазвичай.",
+  "web": "https://gatewaylas.saarland.de/fv/spa/Ozg/portal",
+  "src": "https://www.saarland.de/las/DE/themen/schwerbehinderung/antragsverfahren"
+ },
+ "benefits": [
+  {
+   "name": "Fair-Ticket / Fair-Ticket Plus (saarVV)",
+   "ru": "Дешёвый месячный проездной на все автобусы и поезда Саара. Для тех, кто получает Grundsicherung или Sozialhilfe (SGB XII), Bürgergeld (SGB II), помощь по AsylbLG или Wohngeld. С 1 января 2027 года: Fair-Ticket — 38,10 евро в месяц (в будни с 9:00, в выходные и праздники весь день), Fair-Ticket Plus — 51,20 евро (без ограничений по времени). Нужна карта SOZIALCARD и документ с фото. Покупают в центрах обслуживания, в автобусах и в автоматах. Через интернет купить нельзя. Передавать билет другому человеку нельзя.",
+   "uk": "Дешевий місячний проїзний на всі автобуси та потяги Саарланду. Для тих, хто отримує Grundsicherung або Sozialhilfe (SGB XII), Bürgergeld (SGB II), допомогу за AsylbLG чи Wohngeld. З 1 січня 2027 року: Fair-Ticket — 38,10 євро на місяць (у будні з 9:00, у вихідні та свята весь день), Fair-Ticket Plus — 51,20 євро (без обмежень у часі). Потрібна картка SOZIALCARD і документ із фото. Купують у центрах обслуговування, в автобусах і в автоматах. Через інтернет купити не можна. Передавати квиток іншій людині не можна.",
+   "web": "https://saarvv.de/abo/fair-ticket-und-fair-ticket-plus/",
+   "src": "https://saarvv.de/abo/fair-ticket-und-fair-ticket-plus/"
+  },
+  {
+   "name": "SOZIALCARD Saarland",
+   "ru": "Карта, которая подтверждает право на льготы. Без неё не продадут Fair-Ticket. Она также даёт скидки в областях здоровья, досуга, образования и спорта. Карту выдаёт то ведомство, которое платит вам пособие (Sozialamt, Jobcenter, Wohngeldstelle). Спросите там: «Ich möchte die SOZIALCARD beantragen».",
+   "uk": "Картка, яка підтверджує право на пільги. Без неї не продадуть Fair-Ticket. Вона також дає знижки у сферах здоров'я, дозвілля, освіти та спорту. Картку видає те відомство, яке платить вам допомогу (Sozialamt, Jobcenter, Wohngeldstelle). Запитайте там: «Ich möchte die SOZIALCARD beantragen».",
+   "web": "https://saarvv.de/abo/fair-ticket-und-fair-ticket-plus/",
+   "src": "https://www.jobcenter-rvsbr.de/sozialcard ; https://saarvv.de/abo/fair-ticket-und-fair-ticket-plus/"
+  },
+  {
+   "name": "Teilhabegeld für blinde und taubblinde Menschen",
+   "ru": "Ежемесячные деньги от земли для слепых и слепоглухих людей. С 01.01.2027: 470 евро для слепых и 695 евро для слепоглухих от 18 лет. Доход и сбережения не важны. Заявление — в Landesamt für Soziales в Саарбрюккене.",
+   "uk": "Щомісячні гроші від землі для сліпих і сліпоглухих людей. З 01.01.2027: 470 євро для сліпих і 695 євро для сліпоглухих від 18 років. Дохід і заощадження не мають значення. Заява — до Landesamt für Soziales у Саарбрюккені.",
+   "web": "https://www.saarland.de/las/DE/themen/teilhabegeld/teilhabegeld",
+   "src": "https://www.saarland.de/las/DE/themen/teilhabegeld/teilhabegeld"
+  },
+  {
+   "name": "Pflegestützpunkte im Saarland",
+   "ru": "Бесплатная консультация по уходу для больных, пожилых и для родных, которые ухаживают. В Сааре восемь таких пунктов: в каждом районе (Landkreis) и в Regionalverband Saarbrücken. Там помогут разобраться со степенью ухода (Pflegegrad), найти службу ухода и оформить бумаги. Разговор конфиденциальный. Адреса и телефоны — на сайте земли.",
+   "uk": "Безкоштовна консультація з догляду для хворих, літніх людей і для рідних, які доглядають. У Саарланді вісім таких пунктів: у кожному районі (Landkreis) і в Regionalverband Saarbrücken. Там допоможуть розібратися зі ступенем догляду (Pflegegrad), знайти службу догляду та оформити папери. Розмова конфіденційна. Адреси й телефони — на сайті землі.",
+   "web": "https://www.saarland.de/masfg/DE/portale/sozialesleben/leistungensoziales/pflege/pflegestuetzpunkte",
+   "src": "https://www.saarland.de/masfg/DE/portale/sozialesleben/leistungensoziales/pflege/pflegestuetzpunkte"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-05-27",
+   "de": "Fronleichnam",
+   "ru": "Праздник Тела Христова",
+   "uk": "Свято Тіла Христового",
+   "note_ru": "Четверг. Выходной во всём Сааре: ведомства, врачи и магазины закрыты.",
+   "note_uk": "Четвер. Вихідний у всьому Саарланді: відомства, лікарі та магазини зачинені."
+  },
+  {
+   "date": "2027-08-15",
+   "de": "Mariä Himmelfahrt",
+   "ru": "Успение Богородицы",
+   "uk": "Успіння Богородиці",
+   "note_ru": "Праздник во всём Сааре. В 2027 году выпадает на воскресенье, дополнительного выходного нет.",
+   "note_uk": "Свято в усьому Саарланді. У 2027 році припадає на неділю, додаткового вихідного немає."
+  },
+  {
+   "date": "2027-11-01",
+   "de": "Allerheiligen",
+   "ru": "День всех святых",
+   "uk": "День усіх святих",
+   "note_ru": "Понедельник. Выходной во всём Сааре: ведомства, врачи и магазины закрыты.",
+   "note_uk": "Понеділок. Вихідний у всьому Саарланді: відомства, лікарі та магазини зачинені."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "У земли есть портал для беженцев из Украины: saarland.de/DE/portale/ukraine. Там же вопросы и ответы на украинском и немецком. Горячая линия земли: 0681 501 4204, понедельник–пятница с 8 до 12 часов. Особенность Саара: одна центральная служба по делам иностранцев на всю землю — Zentrale Ausländerbehörde в городе Lebach. Регистрация новых беженцев — в приёмном пункте Lebach: понедельник–четверг 8–12 и 13–15:30, пятница 8–12. Через 14 дней после регистрации можно без записи прийти за видом на жительство по адресу Schlesierallee 17, Lebach, первый этаж справа. Если документ уже есть — только по записи. Возьмите с собой человека, который переведёт. Вид на жительство по § 24 для граждан Украины, который был действителен 1 февраля 2026 года, автоматически продлён до 4 марта 2027 года. Идти в ведомство для этого не нужно. Справку о продлении можно заказать письменно (по почте или электронной почте), она стоит 18 евро.",
+  "uk": "Земля має портал для біженців з України: saarland.de/DE/portale/ukraine. Там само запитання й відповіді українською та німецькою. Гаряча лінія землі: 0681 501 4204, понеділок–п'ятниця з 8 до 12 години. Особливість Саарланду: одна центральна служба у справах іноземців на всю землю — Zentrale Ausländerbehörde у місті Lebach. Реєстрація нових біженців — у приймальному пункті Lebach: понеділок–четвер 8–12 і 13–15:30, п'ятниця 8–12. Через 14 днів після реєстрації можна без запису прийти по посвідку на проживання за адресою Schlesierallee 17, Lebach, перший поверх праворуч. Якщо документ уже є — лише за записом. Візьміть із собою людину, яка перекладе. Посвідка за § 24 для громадян України, чинна на 1 лютого 2026 року, автоматично продовжена до 4 березня 2027 року. Іти до відомства для цього не потрібно. Довідку про продовження можна замовити письмово, вона коштує 18 євро.",
+  "web": "https://www.saarland.de/DE/portale/ukraine/home",
+  "src": "https://www.saarland.de/DE/portale/ukraine/home ; https://www.saarland.de/mibs/DE/aktuelles/aktuelle-meldungen/_documents/Update_Lebach"
+ },
+ "gesund": {
+  "found": false,
+  "ru": "Отдельного правила именно для Саара найти не удалось. Действует общий закон Германии (§ 264 SGB V): если вы получаете Sozialhilfe или Grundsicherung и у вас нет своей больничной кассы, вы сами выбираете кассу (Krankenkasse) в своём районе. Касса выдаёт вам обычную электронную карту здоровья (Gesundheitskarte), а расходы кассе возвращает Sozialamt. С этой картой вы идёте к врачу как все. Спросите в своём Sozialamt: «Welche Krankenkasse kann ich nach § 264 SGB V wählen?»",
+  "uk": "Окремого правила саме для Саарланду знайти не вдалося. Діє загальний закон Німеччини (§ 264 SGB V): якщо ви отримуєте Sozialhilfe або Grundsicherung і не маєте власної лікарняної каси, ви самі обираєте касу (Krankenkasse) у своєму районі. Каса видає вам звичайну електронну картку здоров'я (Gesundheitskarte), а витрати касі повертає Sozialamt. З цією карткою ви йдете до лікаря як усі. Запитайте у своєму Sozialamt: «Welche Krankenkasse kann ich nach § 264 SGB V wählen?»",
+  "web": "https://www.gesetze-im-internet.de/sgb_5/__264.html",
+  "src": "https://www.gesetze-im-internet.de/sgb_5/__264.html"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Landesamt für Soziales (LAS)",
+   "label_ru": "Земельное ведомство по социальным вопросам",
+   "label_uk": "Земельне відомство із соціальних питань",
+   "note_ru": "Оформляет удостоверение инвалида (Schwerbehindertenausweis) и пособие для слепых (Teilhabegeld) для всего Саара. Указан телефон справочной по инвалидности.",
+   "note_uk": "Оформлює посвідчення особи з інвалідністю (Schwerbehindertenausweis) і допомогу для сліпих (Teilhabegeld) для всього Саарланду. Вказано телефон довідкової з питань інвалідності.",
+   "addr": "Hochstraße 67, 66115 Saarbrücken",
+   "phone": "0681 9978 2181",
+   "mail": "schwerbehinderung@las.saarland.de",
+   "web": "https://www.saarland.de/las/DE/themen/schwerbehinderung/antragsverfahren",
+   "src": "https://www.saarland.de/las/DE/themen/schwerbehinderung/antragsverfahren"
+  },
+  {
+   "cat": "auto",
+   "name": "Landesverwaltungsamt — Zentrale Bußgeldbehörde (ZBB)",
+   "label_ru": "Центральная служба штрафов Саара",
+   "label_uk": "Центральна служба штрафів Саарланду",
+   "note_ru": "Одна служба на всю землю. Сюда пишут ответ на письмо о штрафе за нарушение на дороге и возражение (Einspruch).",
+   "note_uk": "Одна служба на всю землю. Сюди пишуть відповідь на лист про штраф за порушення на дорозі та заперечення (Einspruch).",
+   "addr": "Am Markt 7, 66386 St. Ingbert",
+   "phone": "0681 501 00",
+   "mail": "zbb@lava.saarland.de",
+   "web": "https://www.saarland.de/lava/DE/wir-%C3%BCber-uns/organisation/orga_abteilung3",
+   "src": "https://www.saarland.de/lava/DE/wir-%C3%BCber-uns/organisation/orga_abteilung3"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Polizei Saarland",
+   "label_ru": "Полиция Саара онлайн",
+   "label_uk": "Поліція Саарланду онлайн",
+   "note_ru": "Заявление в полицию через интернет: обман, кража, порча вещей, «трюк с внуком» (Enkeltrick). На портале сначала выберите землю Saarland. Это не для срочных случаев — при опасности звоните 110.",
+   "note_uk": "Заява до поліції через інтернет: шахрайство, крадіжка, пошкодження речей, «трюк з онуком» (Enkeltrick). На порталі спершу оберіть землю Saarland. Це не для термінових випадків — у разі небезпеки телефонуйте 110.",
+   "web": "https://portal.onlinewache.polizei.de/de/",
+   "src": "https://www.saarland.de/polizei/DE/home/online-wache-saar"
+  },
+  {
+   "cat": "amt",
+   "name": "Zentrale Ausländerbehörde des Saarlandes / Landesaufnahmestelle Lebach",
+   "label_ru": "Центральная служба по делам иностранцев",
+   "label_uk": "Центральна служба у справах іноземців",
+   "note_ru": "Одна служба на весь Саар. Регистрация беженцев из Украины и выдача вида на жительство по § 24. Выдача документа — Schlesierallee 17, первый этаж справа. Без записи можно, если после регистрации прошло 14 дней. Если документ уже есть — только по записи.",
+   "note_uk": "Одна служба на весь Саарланд. Реєстрація біженців з України та видача посвідки на проживання за § 24. Видача документа — Schlesierallee 17, перший поверх праворуч. Без запису можна, якщо після реєстрації минуло 14 днів. Якщо документ уже є — лише за записом.",
+   "addr": "Dillinger Str. 67/2, 66822 Lebach",
+   "hours_ru": "Пн–Чт 8:00–12:00 и 13:00–15:30, Пт 8:00–12:00",
+   "hours_uk": "Пн–Чт 8:00–12:00 і 13:00–15:30, Пт 8:00–12:00",
+   "web": "https://www.saarland.de/mibs/DE/aktuelles/aktuelle-meldungen/_documents/Update_Lebach",
+   "src": "https://www.saarland.de/mibs/DE/aktuelles/aktuelle-meldungen/_documents/Update_Lebach ; https://www.saarland.de/lava/DE/service/kontakt/adresse-anfahrt"
+  },
+  {
+   "cat": "amt",
+   "name": "Ukraine-Hotline der Landesregierung",
+   "label_ru": "Горячая линия земли для беженцев из Украины",
+   "label_uk": "Гаряча лінія землі для біженців з України",
+   "note_ru": "Вопросы к земельной администрации: пребывание, служба по делам иностранцев, жильё.",
+   "note_uk": "Запитання до земельної адміністрації: перебування, служба у справах іноземців, житло.",
+   "phone": "0681 501 4204",
+   "hours_ru": "Пн–Пт 8:00–12:00",
+   "hours_uk": "Пн–Пт 8:00–12:00",
+   "web": "https://www.saarland.de/DE/portale/ukraine/home",
+   "src": "https://www.saarland.de/DE/portale/ukraine/home"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Saarland — Beratungsstelle Saarbrücken",
+   "label_ru": "Защита прав потребителей",
+   "label_uk": "Захист прав споживачів",
+   "note_ru": "Помогают, если навязали договор, пришёл странный счёт или обманули в интернете. Сначала запишитесь по телефону: понедельник и среда 9:00–11:30, вторник и четверг 13:00–15:00. Здание Ärztehaus Saar, 3-й этаж, вход без ступеней.",
+   "note_uk": "Допомагають, якщо нав'язали договір, прийшов дивний рахунок або обдурили в інтернеті. Спершу запишіться телефоном: понеділок і середа 9:00–11:30, вівторок і четвер 13:00–15:00. Будівля Ärztehaus Saar, 3-й поверх, вхід без сходів.",
+   "addr": "Trierer Str. 40, 66111 Saarbrücken",
+   "phone": "0681 500 89 55",
+   "hours_ru": "Пн–Чт 9:00–12:00 и 13:00–15:00, Пт 9:00–12:00",
+   "hours_uk": "Пн–Чт 9:00–12:00 і 13:00–15:00, Пт 9:00–12:00",
+   "web": "https://www.verbraucherzentrale-saarland.de/beratungsstellen/saarbruecken",
+   "src": "https://www.verbraucherzentrale-saarland.de/beratungsstellen/saarbruecken"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Saarland — Energieberatung",
+   "label_ru": "Консультация по энергии",
+   "label_uk": "Консультація з енергії",
+   "note_ru": "Советы, как меньше платить за свет и отопление. Только по записи. Приём в помещениях Verbraucherzentrale, 3-й этаж.",
+   "note_uk": "Поради, як менше платити за світло та опалення. Лише за записом. Прийом у приміщеннях Verbraucherzentrale, 3-й поверх.",
+   "addr": "Trierer Straße 40, 66111 Saarbrücken",
+   "phone": "0681 500 89 15",
+   "hours_ru": "Пн 14:30–17:30 и чт 14:45–17:45, только по записи",
+   "hours_uk": "Пн 14:30–17:30 і чт 14:45–17:45, лише за записом",
+   "web": "https://www.verbraucherzentrale-saarland.de/beratungsstellen/saarbruecken-energieberatung",
+   "src": "https://www.verbraucherzentrale-saarland.de/beratungsstellen/saarbruecken-energieberatung"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Saarland e.V. — Landesgeschäftsstelle",
+   "label_ru": "Социальный союз VdK",
+   "label_uk": "Соціальна спілка VdK",
+   "note_ru": "Помогает членам союза с пенсией, инвалидностью, уходом и спорами с ведомствами. Указан бесплатный сервисный телефон. Членство платное.",
+   "note_uk": "Допомагає членам спілки з пенсією, інвалідністю, доглядом і спорами з відомствами. Вказано безкоштовний сервісний телефон. Членство платне.",
+   "addr": "Neugeländstraße 11, 66117 Saarbrücken",
+   "phone": "0800 835 72 27",
+   "hours_ru": "Пн–Пт 9:00–12:30, Чт ещё 14:00–16:00",
+   "hours_uk": "Пн–Пт 9:00–12:30, Чт ще 14:00–16:00",
+   "web": "https://saarland.vdk.de/kontakt/",
+   "src": "https://saarland.vdk.de/ueber-uns/landesgeschaeftsstelle/ ; https://saarland.vdk.de/kontakt/"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD-Landesverband Rheinland-Pfalz/Saarland — Büro Kaiserslautern",
+   "label_ru": "Социальный союз SoVD",
+   "label_uk": "Соціальна спілка SoVD",
+   "note_ru": "Один союз на две земли — Рейнланд-Пфальц и Саар. Офис находится в Кайзерслаутерне, не в Сааре. Консультации по социальному праву для членов союза. По электронной почте юридических советов не дают.",
+   "note_uk": "Одна спілка на дві землі — Рейнланд-Пфальц і Саарланд. Офіс розташований у Кайзерслаутерні, не в Саарланді. Консультації із соціального права для членів спілки. Електронною поштою юридичних порад не дають.",
+   "addr": "Spittelstraße 3, 67655 Kaiserslautern",
+   "phone": "0631 73657",
+   "hours_ru": "Пн–Пт 10:00–14:00",
+   "hours_uk": "Пн–Пт 10:00–14:00",
+   "web": "https://www.sovd-rlp-saarland.de/kontakt-1",
+   "src": "https://www.sovd-rlp-saarland.de/kontakt-1"
+  },
+  {
+   "cat": "help",
+   "name": "Landesseniorenbeirat des Saarlandes — Geschäftsstelle",
+   "label_ru": "Земельный совет пожилых людей",
+   "label_uk": "Земельна рада літніх людей",
+   "note_ru": "Представляет интересы пожилых людей перед парламентом и правительством земли. Это не консультация по личным делам, но сюда можно сообщить об общей проблеме пожилых людей.",
+   "note_uk": "Представляє інтереси літніх людей перед парламентом і урядом землі. Це не консультація з особистих справ, але сюди можна повідомити про загальну проблему літніх людей.",
+   "addr": "Mainzer Straße 34, 66111 Saarbrücken",
+   "phone": "0681 501 83273",
+   "mail": "landesseniorenbeirat@soziales.saarland.de",
+   "web": "https://www.saarland.de/masfg/DE/portale/sozialesleben/leistungensoziales/senioren",
+   "src": "https://www.saarland.de/masfg/DE/portale/sozialesleben/leistungensoziales/senioren"
+  },
+  {
+   "cat": "help",
+   "name": "Pflegestützpunkte im Saarland",
+   "label_ru": "Пункты консультаций по уходу",
+   "label_uk": "Пункти консультацій з догляду",
+   "note_ru": "Восемь пунктов по всей земле. Бесплатно и конфиденциально советуют больным, пожилым и их родным. Найдите на сайте пункт своего района.",
+   "note_uk": "Вісім пунктів по всій землі. Безкоштовно й конфіденційно радять хворим, літнім людям та їхнім рідним. Знайдіть на сайті пункт свого району.",
+   "web": "https://www.saarland.de/masfg/DE/portale/sozialesleben/leistungensoziales/pflege/pflegestuetzpunkte",
+   "src": "https://www.saarland.de/masfg/DE/portale/sozialesleben/leistungensoziales/pflege/pflegestuetzpunkte"
+  },
+  {
+   "cat": "ru",
+   "name": "Synagogengemeinde Saar K.d.ö.R.",
+   "label_ru": "Еврейская община Саара",
+   "label_uk": "Єврейська громада Саарланду",
+   "note_ru": "Единая еврейская община земли, находится в Саарбрюккене.",
+   "note_uk": "Єдина єврейська громада землі, розташована в Саарбрюккені.",
+   "addr": "Lortzingstraße 8, 66111 Saarbrücken",
+   "phone": "0681 910380",
+   "mail": "info@sgsaar.de",
+   "web": "https://sgsaar.de/",
+   "src": "https://sgsaar.de/impressum/"
+  },
+  {
+   "cat": "ru",
+   "name": "UkraineFreundeSaar e.V.",
+   "label_ru": "Общество «Друзья Украины в Сааре»",
+   "label_uk": "Товариство «Друзі України в Саарланді»",
+   "note_ru": "Общественная организация. Помогает беженцам из Украины освоиться в Сааре, проводит украинские культурные встречи, собирает помощь для Украины.",
+   "note_uk": "Громадська організація. Допомагає біженцям з України освоїтися в Саарланді, проводить українські культурні зустрічі, збирає допомогу для України.",
+   "addr": "Schillerplatz 14, 66111 Saarbrücken",
+   "web": "https://www.ukrainefreundesaar.de/",
+   "src": "https://www.ukrainefreundesaar.de/",
+   "mail": "vorstand@ukrainefreundesaar.de"
+  }
+ ],
+ "gaps": [
+  "Teilhabegeld: сумма за 2026 год на официальной странице уже не показана (там только суммы с 01.01.2027). Сумма 450 евро за 2026 год встретилась только в результате поиска (bsvsaar.org), страница не открывалась — в пакет не включена.",
+  "Gesundheit: не найден официальный источник именно по Саару о том, как Sozialamt организует лечение для получателей Grundsicherung/Sozialhilfe без кассы и для беженцев по § 24 (eGK или Behandlungsschein). В поле gesund описан только федеральный § 264 SGB V, found=false.",
+  "Landsmannschaft der Deutschen aus Russland, Landesgruppe Saarland: на lmdr.de страница Саара отдаёт 404. Контакт (Kirkel, 06841 982713) есть только в стороннем каталоге kulturstiftung.org и похож на частный адрес — в items не включён.",
+  "Украинские объединения: подтверждён только UkraineFreundeSaar e.V. (адрес взят из заголовка сайта; телефон, часы работы и адрес «Ukrainisches Haus» не подтверждены). Земельного объединения украинских организаций не найдено.",
+  "Ukraine-Hotline 0681 501 4204: портал земли указывает Пн–Пт 8–12; на сайте Regionalverband Saarbrücken в результате поиска стояло 8–16 (страница не открывалась). Взято время с портала земли.",
+  "§ 24: на странице «Update Lebach» в одном абзаце стоит дата 1 февраля 2026, в следующем — 1 февраля 2025 (видимо, опечатка ведомства). Что будет после 4 марта 2027 года, в источниках не сказано.",
+  "Zentrale Ausländerbehörde Lebach: телефон и почта не подтверждены. Адрес Dillinger Str. 67/2 — это адрес самой службы, документы по § 24 выдают по Schlesierallee 17.",
+  "Zentrale Bußgeldbehörde: прямого телефона нет, только коммутатор 0681 501 00. Адрес онлайн-ответа на Anhörung (online-anhoerung-zbb.saarland.de) виден только в результате поиска, страница не открывалась.",
+  "Даты праздников 2027 (27.05, 15.08, 01.11) взяты из выдержки со страницы DGB; сам список праздников Саара подтверждён на saarland.de (Sonn- und Feiertagsrecht).",
+  "Не проверялись и не включены: Landespflegegeld, Härtefallfonds, Ehrenamtskarte, Familienpass на уровне земли — официальных источников в этой сессии не открывалось.",
+  "SOZIALCARD: порядок получения подтверждён только для Jobcenter Regionalverband Saarbrücken; как именно её выдают Sozialamt и Wohngeldstelle в других районах — не проверено. Список скидок по карте, кроме проездного, не найден.",
+  "Verbraucherzentrale Saarland: по результату поиска офисы закрыты с 23.12.2026 и открываются 04.01.2027; VdK Saarland тоже закрыт до 04.01.2027 (обе пометки только из результатов поиска).",
+  "Zahnnotdienst: отдельного единого телефона на выходные нет — дежурного врача показывает поиск по PLZ на kzv-saarland.de. Телефон 0681 963 1919 действует только в будни вне часов приёма."
+ ],
+ "updated": "25.12.2026"
+}

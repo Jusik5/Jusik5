@@ -1,0 +1,315 @@
+{
+ "land": {
+  "de": "Rheinland-Pfalz",
+  "ru": "Рейнланд-Пфальц",
+  "uk": "Рейнланд-Пфальц",
+  "ruIn": "в Рейнланд-Пфальце",
+  "ukIn": "у Рейнланд-Пфальці",
+  "ruOf": "Рейнланд-Пфальца",
+  "ukOf": "Рейнланд-Пфальцу",
+  "capital_de": "Mainz"
+ },
+ "zbs": {
+  "central": true,
+  "block": "Zentrale Bußgeldstelle\nMaximilianstraße 6\n67346 Speyer",
+  "ru": "В Рейнланд-Пфальце есть одна общая служба штрафов для всей земли — Zentrale Bußgeldstelle в Шпайере. Она занимается нарушениями, которые зафиксировала полиция (скорость, дистанция, ДТП, алкоголь за рулём). Телефон 06232 8720 600, приём по будням с 9 до 12 часов. Ответить на письмо можно через интернет («Online-Anhörung») или по почте, обязательно укажите номер дела (Aktenzeichen). Важно: возражение (Einspruch) через контактную форму на сайте подать нельзя — отправляйте его письмом или факсом 06131 4868 9700. Если письмо пришло от города или района (например, за парковку), отвечайте по адресу, указанному в самом письме.",
+  "uk": "У Рейнланд-Пфальці є одна спільна служба штрафів для всієї землі — Zentrale Bußgeldstelle у Шпаєрі. Вона розглядає порушення, які зафіксувала поліція (швидкість, дистанція, ДТП, алкоголь за кермом). Телефон 06232 8720 600, прийом у будні з 9 до 12 години. Відповісти на лист можна через інтернет («Online-Anhörung») або поштою, обов'язково вкажіть номер справи (Aktenzeichen). Важливо: заперечення (Einspruch) через контактну форму на сайті подати не можна — надсилайте його листом або факсом 06131 4868 9700. Якщо лист надійшов від міста чи району (наприклад, за паркування), відповідайте на адресу, зазначену в самому листі.",
+  "src": "https://www.polizei.rlp.de/bussgeldstelle ; https://www.polizei.rlp.de/formular-zbs"
+ },
+ "gift": {
+  "name": "Giftinformationszentrum (GIZ) der Länder Rheinland-Pfalz und Hessen sowie für das Saarland, Universitätsmedizin Mainz",
+  "phone": "06131 192 40",
+  "src": "https://www.unimedizin-mainz.de/giz/index.html"
+ },
+ "zahn": {
+  "phone": "",
+  "web": "https://www.kzvrlp.de/patienten/notdienst/",
+  "ru": "Единого номера на всю землю нет — дежурный зубной врач ищется по региону. Рейнхессен (Майнц, Бинген, Ингельхайм, Альцай, Вормс): 06131 6246 999, с субботы 8:00 до понедельника 8:00 и в праздники. Регион Трир: 01805 065 100 (платный, 14 центов в минуту с городского телефона). Регион Кобленц: 0180 50 40 30 8. Пфальц: список дежурных врачей на сайте zahnnotfall-pfalz.de (для Людвигсхафена, Франкенталя и Грюнштадта дежурство ведётся в Мангейме). Перед визитом обязательно позвоните в практику. Возьмите карточку больничной кассы — лечение боли по ней бесплатно.",
+  "uk": "Єдиного номера на всю землю немає — чергового стоматолога шукають за регіоном. Рейнгессен (Майнц, Бінген, Інгельгайм, Альцай, Вормс): 06131 6246 999, із суботи 8:00 до понеділка 8:00 та у свята. Регіон Трір: 01805 065 100 (платний, 14 центів за хвилину зі стаціонарного телефону). Регіон Кобленц: 0180 50 40 30 8. Пфальц: список чергових лікарів на сайті zahnnotfall-pfalz.de (для Людвігсгафена, Франкенталя і Грюнштадта чергування ведеться в Мангаймі). Перед візитом обов'язково зателефонуйте до практики. Візьміть картку лікарняної каси — лікування болю за нею безкоштовне.",
+  "src": "https://www.kzvrlp.de/patienten/notdienst/ ; https://bzk-koblenz.de/notfalldienst/ ; https://zahnnotfall-pfalz.de/"
+ },
+ "blind": {
+  "amount": "410 € в месяц для взрослых (205 € до 18 лет)",
+  "ru": "Слепые и приравненные к ним люди с очень тяжёлым нарушением зрения получают земельное пособие Landesblindengeld — 410 евро в месяц (до 18 лет — 205 евро). Пособие не зависит от дохода и сбережений. Пока человек живёт в доме престарелых или похожем учреждении, выплата приостанавливается. Заявление подают в Kreisverwaltung своего района, а в большом городе — в Stadtverwaltung (социальное ведомство) по месту жительства; там же дают бланки и говорят, какие документы нужны. Если денег всё равно не хватает, дополнительно можно просить Blindenhilfe по SGB XII в социальном ведомстве — Landesblindengeld выплачивается в первую очередь.",
+  "uk": "Незрячі та прирівняні до них люди з дуже тяжким порушенням зору отримують земельну допомогу Landesblindengeld — 410 євро на місяць (до 18 років — 205 євро). Допомога не залежить від доходу та заощаджень. Поки людина живе в будинку для літніх людей чи подібному закладі, виплата призупиняється. Заяву подають до Kreisverwaltung свого району, а у великому місті — до Stadtverwaltung (соціального відомства) за місцем проживання; там же видають бланки й пояснюють, які документи потрібні. Якщо грошей усе одно бракує, додатково можна просити Blindenhilfe за SGB XII у соціальному відомстві — Landesblindengeld виплачується в першу чергу.",
+  "src": "https://lsjv.rlp.de/themen/inklusion/landeshilfen-bei-sinnesbehinderungen ; https://www.rhein-pfalz-kreis.de/buergerservice/leistungen/RLP:entry:9852340:ANLR-VLR/landesblindengeld/"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) во всей земле оформляет одно ведомство — Landesamt für Soziales, Jugend und Versorgung (LSJV). У него четыре отделения с бюро для граждан: Майнц, Кобленц, Ландау и Трир. Сначала подают заявление на установление степени инвалидности (GdB). Ведомство советует подавать его через интернет на портале «Schweb.NET Online». Бумажный бланк можно взять в отделениях LSJV, в городской или общинной администрации (Stadt- или Verbandsgemeindeverwaltung) и в союзах инвалидов. При степени 50 и выше по заявлению выдают удостоверение с фотографией. Бюро для граждан работают в понедельник, вторник и четверг с 9 до 16, в пятницу с 9 до 13; в среду закрыты.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) у всій землі оформлює одне відомство — Landesamt für Soziales, Jugend und Versorgung (LSJV). Воно має чотири відділення з бюро для громадян: Майнц, Кобленц, Ландау і Трір. Спершу подають заяву на встановлення ступеня інвалідності (GdB). Відомство радить подавати її через інтернет на порталі «Schweb.NET Online». Паперовий бланк можна взяти у відділеннях LSJV, у міській чи громадській адміністрації (Stadt- або Verbandsgemeindeverwaltung) та в спілках людей з інвалідністю. За ступеня 50 і вище за заявою видають посвідчення з фотографією. Бюро для громадян працюють у понеділок, вівторок і четвер з 9 до 16, у п'ятницю з 9 до 13; у середу зачинені.",
+  "web": "https://lsjv.rlp.de/themen/inklusion/feststellung-der-behinderung",
+  "src": "https://lsjv.rlp.de/themen/inklusion/feststellung-der-behinderung ; https://lsjv.rlp.de/landesamt"
+ },
+ "benefits": [
+  {
+   "name": "Landespflegegeld (Landespflegegeldgesetz Rheinland-Pfalz)",
+   "ru": "Земельное пособие для людей с тяжёлой инвалидностью — 384 евро в месяц (до 18 лет — половина). Доход и сбережения не учитываются. Из суммы вычитают выплаты кассы по уходу; при степени ухода 3 и выше пособие уже не платят, потому что деньги кассы больше. Платят только со дня подачи заявления, поэтому не откладывайте. Заявление подают в социальное ведомство своего города или района (Stadt- или Kreisverwaltung).",
+   "uk": "Земельна допомога для людей з тяжкою інвалідністю — 384 євро на місяць (до 18 років — половина). Дохід і заощадження не враховуються. Із суми вираховують виплати каси догляду; за ступеня догляду 3 і вище допомогу вже не платять, бо гроші каси більші. Платять лише від дня подання заяви, тож не зволікайте. Заяву подають до соціального відомства свого міста чи району (Stadt- або Kreisverwaltung).",
+   "web": "https://www.landesrecht.rlp.de/bsrp/document/jlr-PflGGRPrahmen/part/X",
+   "src": "https://www.mainz.de/vv/produkte/soziale_leistungen/landespflegegeld-beantragen"
+  },
+  {
+   "name": "Pflegestützpunkte Rheinland-Pfalz",
+   "ru": "В земле работают 135 пунктов помощи по уходу (Pflegestützpunkt). Там бесплатно объясняют всё об уходе: какие выплаты положены, как получить степень ухода, какие службы есть рядом. Обратиться могут и сам человек, и его родные. Ближайший пункт можно найти на сайте земельного ведомства LSJV.",
+   "uk": "У землі працюють 135 пунктів допомоги з догляду (Pflegestützpunkt). Там безкоштовно пояснюють усе про догляд: які виплати належать, як отримати ступінь догляду, які служби є поруч. Звернутися можуть і сама людина, і її рідні. Найближчий пункт можна знайти на сайті земельного відомства LSJV.",
+   "web": "https://lsjv.rlp.de/themen/pflege/menschen-mit-pflegebedarf/pflegestuetzpunkte",
+   "src": "https://lsjv.rlp.de/themen/pflege/menschen-mit-pflegebedarf/pflegestuetzpunkte"
+  },
+  {
+   "name": "Gemeindeschwester plus (Landesprogramm)",
+   "ru": "Бесплатная земельная программа для очень пожилых людей, которые живут дома и ещё не нуждаются в уходе. Сотрудница программы по желанию приходит домой, выслушивает, подсказывает, что может облегчить быт, знакомит с соседской помощью и досугом, а при вопросах об уходе связывает с Pflegestützpunkt. Сама она за больными не ухаживает. Программа есть не во всех районах — спросите в своей Kreisverwaltung или Stadtverwaltung.",
+   "uk": "Безкоштовна земельна програма для дуже літніх людей, які живуть удома і ще не потребують догляду. Фахівчиня за бажанням приходить додому, вислуховує, підказує, що може полегшити побут, знайомить із сусідською допомогою та дозвіллям, а щодо питань догляду зв'язує з Pflegestützpunkt. Сама вона хворих не доглядає. Програма є не в усіх районах — запитайте у своїй Kreisverwaltung або Stadtverwaltung.",
+   "web": "",
+   "src": "https://www.kreis-neuwied.de/leben-im-landkreis/soziales/angebote-zur-pflege/gemeindeschwesterplus/"
+  },
+  {
+   "name": "Landesberatungsstelle Barrierefrei Bauen und Wohnen (Verbraucherzentrale Rheinland-Pfalz)",
+   "ru": "Земельная консультация о том, как приспособить квартиру для пожилого человека или человека с инвалидностью (ванная, пороги, лестницы). Приём только по записи: 06131 28 48 71, понедельник, среда и четверг с 10 до 13 часов.",
+   "uk": "Земельна консультація про те, як пристосувати квартиру для літньої людини чи людини з інвалідністю (ванна, пороги, сходи). Прийом лише за записом: 06131 28 48 71, понеділок, середа і четвер з 10 до 13 години.",
+   "web": "https://www.verbraucherzentrale-rlp.de/barrierefreiheit",
+   "src": "https://www.verbraucherzentrale-rlp.de/beratungsstellen/mainz"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-05-27",
+   "de": "Fronleichnam",
+   "ru": "Праздник Тела Христова",
+   "uk": "Свято Тіла Христового",
+   "note_ru": "Выходной во всей земле (четверг). Магазины и ведомства закрыты.",
+   "note_uk": "Вихідний у всій землі (четвер). Магазини та відомства зачинені."
+  },
+  {
+   "date": "2027-11-01",
+   "de": "Allerheiligen",
+   "ru": "День всех святых",
+   "uk": "День усіх святих",
+   "note_ru": "Выходной во всей земле (понедельник). Это «тихий» праздник: действуют особые ограничения.",
+   "note_uk": "Вихідний у всій землі (понеділок). Це «тихе» свято: діють особливі обмеження."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "У земли есть официальный сайт для беженцев из Украины — ukraine.rlp.de. Ответы на частые вопросы там даны и на украинском языке: въезд и пребывание, школа и детский сад, работа, здоровье, бытовые вопросы. Работает бесплатная земельная горячая линия «Info-Hotline Ukraine»: 0800 0003 695; вопрос можно задать и письменно через форму на сайте. Внимание: часть текстов на сайте написана в 2022 году и с тех пор не обновлялась, поэтому сроки и правила по § 24 уточняйте в своём ведомстве по делам иностранцев (Ausländerbehörde).",
+  "uk": "Земля має офіційний сайт для біженців з України — ukraine.rlp.de. Відповіді на поширені запитання там подано й українською мовою: в'їзд і перебування, школа та дитячий садок, робота, здоров'я, повсякденні питання. Працює безкоштовна земельна гаряча лінія «Info-Hotline Ukraine»: 0800 0003 695; запитання можна поставити й письмово через форму на сайті. Увага: частину текстів на сайті написано у 2022 році й відтоді не оновлено, тому строки та правила щодо § 24 уточнюйте у своєму відомстві у справах іноземців (Ausländerbehörde).",
+  "web": "https://ukraine.rlp.de/",
+  "src": "https://ukraine.rlp.de/ ; https://ukraine.rlp.de/ueber-uns/ukraine-hotline ; https://ukraine.rlp.de/einreise-fluchtaufnahme-aufenthalt"
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Кто получает помощь как проситель убежища (AsylbLG), в большинстве городов и районов земли идёт к врачу с бумажным талоном — Krankenbehandlungsschein. Его выдаёт социальное ведомство города или района. Только в Трире, Майнце, Кобленце, районе Кузель и районе Зюдлихе Вайнштрассе вместо талона выдают электронную карточку здоровья через больничную кассу. Беженцы из Украины с § 24, по данным земельного сайта, с 1 июня 2022 года получают обычную поддержку по SGB II или SGB XII, как признанные беженцы. Если у вас нет карточки больничной кассы, спросите в своём Sozialamt или Jobcenter, через какую кассу вас обслуживают.",
+  "uk": "Хто отримує допомогу як шукач притулку (AsylbLG), у більшості міст і районів землі йде до лікаря з паперовим талоном — Krankenbehandlungsschein. Його видає соціальне відомство міста чи району. Лише в Трірі, Майнці, Кобленці, районі Кузель і районі Зюдліхе Вайнштрассе замість талона видають електронну картку здоров'я через лікарняну касу. Біженці з України з § 24, за даними земельного сайту, з 1 червня 2022 року отримують звичайну підтримку за SGB II або SGB XII, як визнані біженці. Якщо у вас немає картки лікарняної каси, запитайте у своєму Sozialamt або Jobcenter, через яку касу вас обслуговують.",
+  "web": "https://ukraine.rlp.de/gesundheit-zdorovja",
+  "src": "https://ukraine.rlp.de/gesundheit-zdorovja ; https://mwwg.rlp.de/themen/gesundheit/gesundheitliche-versorgung/krankenhaeuser-und-hospize/elektronische-gesundheitskarte-fuer-fluechtlinge-in-rheinland-pfalz"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Landesamt für Soziales, Jugend und Versorgung (LSJV) – Bürger-Service-Büro Mainz",
+   "label_ru": "Земельное ведомство по инвалидности — Майнц",
+   "label_uk": "Земельне відомство з питань інвалідності — Майнц",
+   "note_ru": "Удостоверение инвалида и степень инвалидности (GdB). Бюро для граждан находится на Schießgartenstraße, а не в главном здании на Rheinallee. В среду закрыто.",
+   "note_uk": "Посвідчення особи з інвалідністю та ступінь інвалідності (GdB). Бюро для громадян розташоване на Schießgartenstraße, а не в головній будівлі на Rheinallee. У середу зачинено.",
+   "addr": "Schießgartenstraße 6, 55116 Mainz",
+   "phone": "06131 967 0",
+   "mail": "poststelle-mz@lsjv.rlp.de",
+   "web": "https://lsjv.rlp.de/landesamt",
+   "hours_ru": "Пн, вт, чт 9:00–16:00; пт 9:00–13:00; ср закрыто",
+   "hours_uk": "Пн, вт, чт 9:00–16:00; пт 9:00–13:00; ср зачинено",
+   "src": "https://lsjv.rlp.de/landesamt"
+  },
+  {
+   "cat": "amt",
+   "name": "Landesamt für Soziales, Jugend und Versorgung (LSJV) – Dienstort Koblenz",
+   "label_ru": "Земельное ведомство по инвалидности — Кобленц",
+   "label_uk": "Земельне відомство з питань інвалідності — Кобленц",
+   "note_ru": "Отделение для севера земли: удостоверение инвалида и степень инвалидности. В среду закрыто.",
+   "note_uk": "Відділення для півночі землі: посвідчення особи з інвалідністю та ступінь інвалідності. У середу зачинено.",
+   "addr": "Baedekerstraße 2-20, 56073 Koblenz",
+   "phone": "0261 4041 1",
+   "mail": "poststelle-ko@lsjv.rlp.de",
+   "web": "https://lsjv.rlp.de/landesamt",
+   "hours_ru": "Пн, вт, чт 9:00–16:00; пт 9:00–13:00; ср закрыто",
+   "hours_uk": "Пн, вт, чт 9:00–16:00; пт 9:00–13:00; ср зачинено",
+   "src": "https://lsjv.rlp.de/landesamt"
+  },
+  {
+   "cat": "amt",
+   "name": "Landesamt für Soziales, Jugend und Versorgung (LSJV) – Dienstort Landau",
+   "label_ru": "Земельное ведомство по инвалидности — Ландау",
+   "label_uk": "Земельне відомство з питань інвалідності — Ландау",
+   "note_ru": "Отделение для Пфальца: удостоверение инвалида и степень инвалидности. В среду закрыто.",
+   "note_uk": "Відділення для Пфальцу: посвідчення особи з інвалідністю та ступінь інвалідності. У середу зачинено.",
+   "addr": "Reiterstraße 16, 76829 Landau",
+   "phone": "06341 26 1",
+   "mail": "poststelle-ld@lsjv.rlp.de",
+   "web": "https://lsjv.rlp.de/landesamt",
+   "hours_ru": "Пн, вт, чт 9:00–16:00; пт 9:00–13:00; ср закрыто",
+   "hours_uk": "Пн, вт, чт 9:00–16:00; пт 9:00–13:00; ср зачинено",
+   "src": "https://lsjv.rlp.de/landesamt"
+  },
+  {
+   "cat": "amt",
+   "name": "Landesamt für Soziales, Jugend und Versorgung (LSJV) – Dienstort Trier",
+   "label_ru": "Земельное ведомство по инвалидности — Трир",
+   "label_uk": "Земельне відомство з питань інвалідності — Трір",
+   "note_ru": "Отделение для региона Трир: удостоверение инвалида и степень инвалидности. В среду закрыто.",
+   "note_uk": "Відділення для регіону Трір: посвідчення особи з інвалідністю та ступінь інвалідності. У середу зачинено.",
+   "addr": "Moltkestraße 19 und In der Reichsabtei 6, 54292 Trier",
+   "phone": "0651 1447 0",
+   "mail": "poststelle-tr@lsjv.rlp.de",
+   "web": "https://lsjv.rlp.de/landesamt",
+   "hours_ru": "Пн, вт, чт 9:00–16:00; пт 9:00–13:00; ср закрыто",
+   "hours_uk": "Пн, вт, чт 9:00–16:00; пт 9:00–13:00; ср зачинено",
+   "src": "https://lsjv.rlp.de/landesamt"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Rheinland-Pfalz e.V.",
+   "label_ru": "Защита прав потребителей (главный офис)",
+   "label_uk": "Захист прав споживачів (головний офіс)",
+   "note_ru": "Независимая помощь при спорах с продавцами, банками, страховыми, телефонными и энергетическими фирмами, при навязанных договорах. Консультационный пункт в Майнце находится по этому же адресу.",
+   "note_uk": "Незалежна допомога у суперечках із продавцями, банками, страховими, телефонними та енергетичними фірмами, у разі нав'язаних договорів. Консультаційний пункт у Майнці розташований за цією ж адресою.",
+   "addr": "Seppel-Glückert-Passage 10, 55116 Mainz",
+   "phone": "06131 28 48 0",
+   "mail": "info@vz-rlp.de",
+   "web": "https://www.verbraucherzentrale-rlp.de/kontakt-rlp",
+   "hours_ru": "Пункт в Майнце: пн, вт 10:00–15:00; ср 10:00–14:00; чт 10:00–13:00 и 14:00–17:00; пт 10:00–13:00",
+   "hours_uk": "Пункт у Майнці: пн, вт 10:00–15:00; ср 10:00–14:00; чт 10:00–13:00 і 14:00–17:00; пт 10:00–13:00",
+   "src": "https://www.verbraucherzentrale-rlp.de/kontakt-rlp ; https://www.verbraucherzentrale-rlp.de/beratungsstellen/mainz"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Rheinland-Pfalz – Energieberatung",
+   "label_ru": "Консультация по энергии и отоплению",
+   "label_uk": "Консультація з енергії та опалення",
+   "note_ru": "Независимые советы, как меньше платить за свет и отопление. По бесплатному номеру можно записаться на приём и получить короткую консультацию.",
+   "note_uk": "Незалежні поради, як менше платити за світло й опалення. За безкоштовним номером можна записатися на прийом і отримати коротку консультацію.",
+   "phone": "0800 60 75 600",
+   "mail": "energie@vz-rlp.de",
+   "web": "https://www.verbraucherzentrale-rlp.de/kontakt-rlp",
+   "src": "https://www.verbraucherzentrale-rlp.de/kontakt-rlp"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Rheinland-Pfalz e.V.",
+   "label_ru": "Социальный союз VdK (земельный офис)",
+   "label_uk": "Соціальна спілка VdK (земельний офіс)",
+   "note_ru": "Помогает своим членам в делах о пенсии, инвалидности, уходе и больничной кассе, в том числе в спорах с ведомствами. Нужно вступить в союз и платить членский взнос. Здание без барьеров.",
+   "note_uk": "Допомагає своїм членам у справах про пенсію, інвалідність, догляд і лікарняну касу, зокрема у суперечках із відомствами. Потрібно вступити до спілки й сплачувати членський внесок. Будівля безбар'єрна.",
+   "addr": "Kaiserstraße 62, 55116 Mainz",
+   "phone": "06131 669 700",
+   "mail": "kontakt@rlp.vdk.de",
+   "web": "https://rheinland-pfalz.vdk.de/kontakt/",
+   "src": "https://rheinland-pfalz.vdk.de/kontakt/"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD-Landesverband Rheinland-Pfalz/Saarland",
+   "label_ru": "Социальный союз SoVD (земельный офис)",
+   "label_uk": "Соціальна спілка SoVD (земельний офіс)",
+   "note_ru": "Консультации по социальному праву: пенсия, инвалидность, уход. По электронной почте дают только общие сведения, юридических советов по почте нет.",
+   "note_uk": "Консультації із соціального права: пенсія, інвалідність, догляд. Електронною поштою надають лише загальні відомості, юридичних порад поштою немає.",
+   "addr": "Spittelstraße 3, 67655 Kaiserslautern",
+   "phone": "0631 736 57",
+   "mail": "info@sovd-rps.de",
+   "web": "https://www.sovd-rlp-saarland.de/kontakt-1",
+   "hours_ru": "Пн–пт 10:00–14:00",
+   "hours_uk": "Пн–пт 10:00–14:00",
+   "src": "https://www.sovd-rlp-saarland.de/kontakt-1"
+  },
+  {
+   "cat": "help",
+   "name": "Landesseniorenvertretung Rheinland-Pfalz e.V.",
+   "label_ru": "Земельный совет пожилых людей",
+   "label_uk": "Земельна рада літніх людей",
+   "note_ru": "Объединение советов пожилых людей городов и районов земли. Представляет интересы пенсионеров перед властями; подскажет, есть ли совет пожилых в вашем городе.",
+   "note_uk": "Об'єднання рад літніх людей міст і районів землі. Представляє інтереси пенсіонерів перед владою; підкаже, чи є рада літніх людей у вашому місті.",
+   "addr": "c/o Christiane Gerhardt, Hölderlinstraße 8, 55131 Mainz",
+   "phone": "06131 240 1700",
+   "mail": "info@landesseniorenvertretung-rlp.de",
+   "web": "https://www.landesseniorenvertretung-rlp.de/wir-ueber-uns/geschaeftsstelle/",
+   "src": "https://www.landesseniorenvertretung-rlp.de/wir-ueber-uns/geschaeftsstelle/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland e.V. – Landesgruppe Rheinland-Pfalz",
+   "label_ru": "Землячество немцев из России (земельная группа)",
+   "label_uk": "Земляцтво німців із Росії (земельна група)",
+   "note_ru": "Консультации, помощь в профессиональной и культурной интеграции, встречи и мероприятия для поздних переселенцев. Председатель — Валентина Дедерер. На сайте есть карта местных групп.",
+   "note_uk": "Консультації, допомога у професійній і культурній інтеграції, зустрічі та заходи для пізніх переселенців. Голова — Валентина Дедерер. На сайті є мапа місцевих груп.",
+   "mail": "v.dederer@lmdr.de",
+   "web": "https://lmdr.de/standort/rheinland-pfalz/",
+   "lang": [
+    "ru"
+   ],
+   "src": "https://lmdr.de/standort/rheinland-pfalz/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landesverband der Jüdischen Gemeinden von Rheinland-Pfalz K.d.ö.R.",
+   "label_ru": "Земельный союз еврейских общин",
+   "label_uk": "Земельна спілка єврейських громад",
+   "note_ru": "Объединяет еврейские общины земли. Подскажет, какая община ближе к вашему дому.",
+   "note_uk": "Об'єднує єврейські громади землі. Підкаже, яка громада ближча до вашого дому.",
+   "addr": "117er Ehrenhof 3 A, 55118 Mainz",
+   "phone": "06131 554 6350",
+   "mail": "info@lvjgrp.de",
+   "web": "https://www.zentralratderjuden.de/landesverbaende",
+   "src": "https://www.mainz.de/verzeichnisse/adressverzeichnis/Landesverband_der_juedischen_Gemeinden_Rheinland-Pfalz"
+  },
+  {
+   "cat": "help",
+   "name": "Info-Hotline Ukraine des Landes Rheinland-Pfalz",
+   "label_ru": "Горячая линия земли для беженцев из Украины",
+   "label_uk": "Гаряча лінія землі для біженців з України",
+   "note_ru": "Бесплатная многоязычная линия земли для беженцев из Украины и для тех, кто им помогает. Вопрос можно отправить и письменно через форму на сайте.",
+   "note_uk": "Безкоштовна багатомовна лінія землі для біженців з України та для тих, хто їм допомагає. Запитання можна надіслати й письмово через форму на сайті.",
+   "phone": "0800 0003 695",
+   "web": "https://ukraine.rlp.de/ueber-uns/ukraine-hotline",
+   "src": "https://ukraine.rlp.de/"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Polizei Rheinland-Pfalz",
+   "label_ru": "Заявление в полицию через интернет",
+   "label_uk": "Заява до поліції через інтернет",
+   "note_ru": "Через сайт можно сообщить о простом преступлении: мошенничество, кража, порча имущества. Сначала выберите землю, где это произошло. Если есть угроза или насилие — сразу звоните 110. О ДТП сообщайте в ближайший участок полиции.",
+   "note_uk": "Через сайт можна повідомити про простий злочин: шахрайство, крадіжку, пошкодження майна. Спершу оберіть землю, де це сталося. Якщо є загроза чи насильство — одразу телефонуйте 110. Про ДТП повідомляйте до найближчого відділку поліції.",
+   "web": "https://portal.onlinewache.polizei.de/de/",
+   "src": "https://www.polizei.rlp.de/onlinewache"
+  },
+  {
+   "cat": "auto",
+   "name": "Zentrale Bußgeldstelle des Landes Rheinland-Pfalz",
+   "label_ru": "Центральная служба штрафов земли",
+   "label_uk": "Центральна служба штрафів землі",
+   "note_ru": "Штрафы за нарушения на дороге, которые зафиксировала полиция. Вход в здание — с улицы Kleine Pfaffengasse 10. Второе отделение находится в Цвайбрюккене (Göteborger Straße 35), телефон тот же.",
+   "note_uk": "Штрафи за порушення на дорозі, які зафіксувала поліція. Вхід до будівлі — з вулиці Kleine Pfaffengasse 10. Друге відділення розташоване у Цвайбрюккені (Göteborger Straße 35), телефон той самий.",
+   "addr": "Maximilianstraße 6, 67346 Speyer",
+   "phone": "06232 8720 600",
+   "web": "https://www.polizei.rlp.de/bussgeldstelle",
+   "hours_ru": "Пн–пт 9:00–12:00",
+   "hours_uk": "Пн–пт 9:00–12:00",
+   "src": "https://www.polizei.rlp.de/bussgeldstelle"
+  }
+ ],
+ "gaps": [
+  "Landesblindengeld and Landespflegegeld: 410 EUR and 384 EUR are the amounts shown on the official pages on 24.12.2026; no page states an amount specifically for 2027, so a change from 01.01.2027 could not be ruled out.",
+  "Blindenhilfe (§ 72 SGB XII) amount not researched; only its relation to Landesblindengeld is confirmed (lsjv.rlp.de).",
+  "Zahn: no Land-wide emergency number exists; the phone field is left empty. Pfalz has no hotline, only the daily list on zahnnotfall-pfalz.de. Cost of the Koblenz number 0180 50 40 30 8 is not stated on the BZK page.",
+  "Gesund: no Rheinland-Pfalz source read for people on Grundsicherung/Sozialhilfe (SGB XII) without own Krankenkasse (eGK under § 264 SGB V); the text only covers AsylbLG (Behandlungsschein vs. eGK in Trier, Mainz, Koblenz, Kusel, Südliche Weinstraße) and the 2022 statement on SGB II/XII for § 24. The mwwg.rlp.de list of municipalities may be outdated.",
+  "ukraine.rlp.de: much of the FAQ dates from 2022 (latest news item 10.03.2025); current validity/extension of § 24 permits is not stated there. Languages and opening hours of the Info-Hotline Ukraine (0800 0003 695) are not given on the page ('mehrsprachig' only).",
+  "No Land-wide Ukrainian umbrella association found; only city-level associations (Ukrainischer Verein Mainz e.V., Ukrainian Community Koblenz e.V.) appeared in search results and were not opened - left for the city packs.",
+  "Land-level Sozialticket / discounted Deutschlandticket, Landesfamilienpass and Härtefallfonds: not researched to a confirmed result; nothing included.",
+  "Gemeindeschwester plus: confirmed only via a Kreis page (Neuwied) as a Land-funded programme; the ministry page (masffj.rlp.de) returned 404, so no Land-wide list of participating municipalities and no official age threshold.",
+  "Landsmannschaft der Deutschen aus Russland, Landesgruppe Rheinland-Pfalz: only the chair's e-mail is published on lmdr.de; no phone or postal address confirmed (a Koblenz address on a third-party site was not used).",
+  "Landesverband der Jüdischen Gemeinden: contact taken from the Mainz city directory, not from the association's own site; e-mail info@lvjgrp.de reconstructed from an obfuscated address on that page.",
+  "Landesseniorenvertretung: the site header shows a second number (06131 36 44 61) that differs from the Geschäftsstelle number used (06131 240 1700).",
+  "SoVD: Mainz office listed as 'N.N.' (no contact); only the Kaiserslautern office is given.",
+  "Zentrale Bußgeldstelle: responsibility for fines issued by municipalities (parking, municipal speed cameras) is inferred from 'in erster Linie ... von der Polizei angezeigt'; no page read that lists municipal Bußgeldstellen.",
+  "Onlinewache: polizei.rlp.de/onlinewache redirects to the nationwide portal portal.onlinewache.polizei.de; no direct Rheinland-Pfalz form URL captured.",
+  "Giftinformationszentrum: the Land's own ukraine.rlp.de health page lists the Berlin number (030 19240) instead; the Mainz number 06131 19240 is taken from the Universitätsmedizin Mainz page."
+ ],
+ "updated": "25.12.2026"
+}

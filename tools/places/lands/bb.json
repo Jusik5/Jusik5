@@ -6,61 +6,75 @@
   "ruIn": "в Бранденбурге",
   "ukIn": "у Бранденбурзі",
   "ruOf": "Бранденбурга",
-  "ukOf": "Бранденбурга",
+  "ukOf": "Бранденбургу",
   "capital_de": "Potsdam"
  },
  "zbs": {
   "central": true,
   "block": "Zentraldienst der Polizei des Landes Brandenburg\nZentrale Bußgeldstelle\nOranienburger Straße 31a\n16775 Gransee",
-  "ru": "В Бранденбурге есть одна центральная служба штрафов полиции — в городе Гранзее (Gransee). Она занимается нарушениями, которые зафиксировала полиция земли (например, полицейские камеры скорости). Телефон: 03306 750 7600, почта: zentrale.bussgeldstelle@polizei.brandenburg.de. Звонить и задавать вопросы можно с понедельника по четверг с 8:00 до 11:30. В письме обязательно укажите номер дела (Aktenzeichen). Внимание: если штраф пришёл от города или района (Landkreis, Stadt), то отвечать нужно туда — адрес указан в самом письме.",
-  "uk": "У Бранденбурзі є одна центральна служба штрафів поліції — у місті Гранзее (Gransee). Вона розглядає порушення, які зафіксувала поліція землі (наприклад, поліцейські камери швидкості). Телефон: 03306 750 7600, пошта: zentrale.bussgeldstelle@polizei.brandenburg.de. Співробітники відповідають з понеділка по четвер з 8:00 до 11:30. У листі обов'язково вкажіть номер справи (Aktenzeichen). Увага: якщо штраф надіслало місто чи район (Landkreis, Stadt), відповідати треба туди — адреса є в самому листі.",
-  "src": "https://polizei.brandenburg.de/standorte_und_erreichbarkeiten/id/66820 ; https://polizei.brandenburg.de/seite/bussgeldverfahren/59951"
+  "ru": "В Бранденбурге есть одна центральная служба штрафов полиции — в городе Гранзе (Gransee). Она присылает письма за нарушения в движении: скорость, красный свет, расстояние. Но часть штрафов (например, за парковку или камеры самого города) выписывает местный Ordnungsamt города или района. Поэтому всегда отвечайте на тот адрес, который стоит в вашем письме. Ответить можно письменно на бланке (Anhörungsbogen) или через интернет — ссылка и код доступа указаны в письме. За ответ платить не нужно.",
+  "uk": "У Бранденбурзі є одна центральна служба штрафів поліції — у місті Ґранзе (Gransee). Вона надсилає листи за порушення під час руху: швидкість, червоне світло, дистанція. Проте частину штрафів (наприклад, за паркування або з камер самого міста) виписує місцевий Ordnungsamt міста чи району. Тому завжди відповідайте на ту адресу, що вказана у вашому листі. Відповісти можна письмово на бланку (Anhörungsbogen) або через інтернет — посилання і код доступу є в листі. За відповідь платити не треба.",
+  "src": "https://polizei.brandenburg.de/seite/ich-habe-einen-bussgeldbescheid-bekommen/59918 ; https://verwaltung.brandenburg.de/verwalt/de/detail/?bus_id=123444648&bus_type=pst&bus_areaId="
  },
  "gift": {
-  "name": "Giftnotruf der Charité – Universitätsmedizin Berlin (zuständig auch für Brandenburg)",
+  "name": "Giftnotruf der Charité (Giftinformationszentrum für Berlin und Brandenburg)",
   "phone": "030 19240",
-  "src": "https://bravors.brandenburg.de/verwaltungsvorschriften/vereinbarung_giftnotruf_2025 ; https://giftnotruf.charite.de/en/"
+  "src": "https://giftnotruf.charite.de/"
  },
  "zahn": {
   "phone": "",
-  "web": "https://www.kzvlb.de/patienten/notdienstsuche",
-  "ru": "Дежурного зубного врача в Бранденбурге ищут на сайте зубоврачебной ассоциации KZVLB: введите свой адрес — и увидите ближайшую дежурную практику. Сначала обязательно позвоните в практику, не приходите без звонка. Возьмите с собой карточку больничной кассы и паспорт. Дежурный врач помогает только при срочной боли, травме, кровотечении или воспалении с температурой. Единого телефона на всю землю нет.",
-  "uk": "Черговий стоматолог у Бранденбурзі знаходиться на сайті стоматологічної асоціації KZVLB: введіть свою адресу — і побачите найближчу чергову практику. Спершу обов'язково зателефонуйте до практики, не приходьте без дзвінка. Візьміть картку лікарняної каси та паспорт. Черговий лікар допомагає лише при гострому болю, травмі, кровотечі або запаленні з температурою. Єдиного телефону на всю землю немає.",
-  "src": "https://www.kzvlb.de/patienten/notdienstsuche ; https://www.kzvlb.de/patienten/zahnaerztlicher-bereitschaftsdienst"
+  "web": "https://www.kzvlb.de/patienten/zahnaerztlicher-bereitschaftsdienst/bereitschaftsdienstsuche",
+  "ru": "Единого телефона зубной неотложки в Бранденбурге нет. Дежурного зубного врача ищут на сайте KZV Land Brandenburg: вводите свой адрес и нажимаете «Suche starten» — покажут ближайшего дежурного врача. Неотложка — это травма зуба или челюсти, кровотечение после лечения, гнойник с температурой. Если зуб болит давно, обычно хватает обезболивающего, а на следующий день идите к своему врачу. Ночью делают только самое необходимое.",
+  "uk": "Єдиного телефону стоматологічної невідкладної допомоги в Бранденбурзі немає. Чергового стоматолога шукають на сайті KZV Land Brandenburg: вводите свою адресу й натискаєте «Suche starten» — покажуть найближчого чергового лікаря. Невідкладний випадок — це травма зуба чи щелепи, кровотеча після лікування, гнійник із температурою. Якщо зуб болить давно, зазвичай досить знеболювального, а наступного дня йдіть до свого лікаря. Уночі роблять лише найнеобхідніше.",
+  "src": "https://www.kzvlb.de/patienten/zahnaerztlicher-bereitschaftsdienst ; https://www.kzvlb.de/bereitschaftsdienst/ ; https://www.116117.de/de/zahnaerztliche-notdienste.php"
  },
  "blind": {
-  "amount": "443,03 € в месяц для слепых от 18 лет (с 1 июля 2026; дети до 18 лет — 221,51 €)",
-  "ru": "В Бранденбурге деньги для слепых называются «Landesteilhabegeld» (раньше — Landespflegegeld). С 1 июля 2026 года взрослым слепым платят 443,03 € в месяц. Сумма каждый год 1 июля растёт вместе с пенсиями. Деньги дают независимо от дохода, но только по заявлению — и не задним числом, а с месяца подачи заявления. Подавать заявление нужно в Sozialamt своего района (Landkreis) или города (kreisfreie Stadt). Если вы получаете деньги по уходу из Pflegekasse (Pflegegeld, начиная с Pflegegrad 2), часть их вычитают из этой суммы.",
-  "uk": "У Бранденбурзі гроші для незрячих називаються «Landesteilhabegeld» (раніше — Landespflegegeld). З 1 липня 2026 року дорослим незрячим виплачують 443,03 € на місяць. Сума щороку 1 липня зростає разом із пенсіями. Гроші дають незалежно від доходу, але лише за заявою — і не заднім числом, а з місяця подання заяви. Заяву подають до Sozialamt свого району (Landkreis) або міста (kreisfreie Stadt). Якщо ви отримуєте гроші на догляд від Pflegekasse (Pflegegeld, починаючи з Pflegegrad 2), частину з них віднімають від цієї суми.",
-  "src": "https://masgz.brandenburg.de/masgz/de/themen/soziales/soziale-leistungen/ ; https://www.betanet.de/landespflegegeld.html ; https://fimportal.de/api/v0/xzufi-services/L100041/110725615/de/pdf"
+  "amount": "По закону (с 1.7.2024): 425 € в месяц взрослым слепым, 212,50 € до 18 лет, 850 € слепоглухим. С 1.7.2026 сумма каждый год растёт вместе с пенсиями; по справочнику betanet (Stand 28.07.2026) сейчас 443,03 € взрослым и 221,51 € до 18 лет — официального подтверждения этой цифры найти не удалось.",
+  "ru": "В Бранденбурге эта выплата называется Teilhabegeld (раньше Landespflegegeld), закон — Landesteilhabegeldgesetz. Её платят слепым людям независимо от дохода и сбережений. Заявление подают в Sozialamt своего района (Landkreis) или города. Платят с первого числа месяца, в котором подано заявление, — не откладывайте. Если есть Pflegegrad и уход дома, часть вычитают: при Pflegegrad 2 — 46 % от Pflegegeld второй степени, при Pflegegrad 3–5 — 33 % от Pflegegeld третьей степени. В доме престарелых выплату уменьшают, но не больше чем наполовину. При низком доходе дополнительно можно просить Blindenhilfe по § 72 SGB XII в Sozialamt.",
+  "uk": "У Бранденбурзі ця виплата називається Teilhabegeld (раніше Landespflegegeld), закон — Landesteilhabegeldgesetz. Її платять незрячим людям незалежно від доходу та заощаджень. Заяву подають до Sozialamt свого району (Landkreis) або міста. Платять із першого числа місяця, коли подано заяву, — не зволікайте. Якщо є Pflegegrad і догляд удома, частину вираховують: при Pflegegrad 2 — 46 % від Pflegegeld другого ступеня, при Pflegegrad 3–5 — 33 % від Pflegegeld третього ступеня. У будинку для літніх виплату зменшують, але не більше ніж наполовину. За низького доходу додатково можна просити Blindenhilfe за § 72 SGB XII у Sozialamt.",
+  "src": "https://bravors.brandenburg.de/sixcms/media.php/76/GVBl_I_25_2024.pdf ; https://masgz.brandenburg.de/sixcms/media.php/9/122_24_MSGIV_Erhoehung_Landespflegegeld_20240628.pdf ; https://verwaltung.brandenburg.de/verwalt/de/detail/?bus_id=105900580&bus_type=pst&bus_areaId= ; https://www.betanet.de/blindenhilfe-landesblindengeld.html (сумма 2026)"
  },
  "versorgung": {
-  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) во всём Бранденбурге выдаёт одно ведомство — Landesamt für Soziales und Versorgung (LASV) в Котбусе: Lipezker Straße 45, 03048 Cottbus. Заявление можно подать онлайн на schwerbehindertenantrag.brandenburg.de или на бумажном бланке (бланк есть на сайте LASV). Подавать стоит, если болезнь длится больше 6 месяцев. Приложите заключения врачей. Телефон по вопросам инвалидности: 0355 2893 800, почта: service@lasv.brandenburg.de. Лично приходить только по записи (termin-lasv.brandenburg.de).",
-  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) у всьому Бранденбурзі видає одне відомство — Landesamt für Soziales und Versorgung (LASV) у Котбусі: Lipezker Straße 45, 03048 Cottbus. Заяву можна подати онлайн на schwerbehindertenantrag.brandenburg.de або на паперовому бланку (бланк є на сайті LASV). Подавати варто, якщо хвороба триває понад 6 місяців. Додайте висновки лікарів. Телефон з питань інвалідності: 0355 2893 800, пошта: service@lasv.brandenburg.de. Особисто приходити лише за записом (termin-lasv.brandenburg.de).",
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) во всём Бранденбурге оформляет одно ведомство — Landesamt für Soziales und Versorgung (LASV) в Котбусе. Быстрее всего подать заявление через интернет: schwerbehindertenantrag.brandenburg.de, туда же можно загрузить копии справок от врачей (не старше двух лет). Можно и на бумаге. Обязательно подпишите согласие, чтобы LASV мог запросить врачей. Справки по телефону: Service-Center 0355 2893 800. Лично помогают заполнить заявление в Bürgerbüro: Котбус (Lipezker Straße 45, Haus 6), Франкфурт-на-Одере (Robert-Havemann-Str. 4), Потсдам (Zeppelinstraße 48) — вторник и четверг 9–12 и 13–15. Марка для бесплатного проезда (Wertmarke) с 1.1.2027 стоит 115 € на год или 59 € на полгода; некоторым её дают бесплатно.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) в усьому Бранденбурзі оформлює одне відомство — Landesamt für Soziales und Versorgung (LASV) у Котбусі. Найшвидше подати заяву через інтернет: schwerbehindertenantrag.brandenburg.de, там же можна завантажити копії довідок від лікарів (не старші за два роки). Можна й на папері. Обов’язково підпишіть згоду, щоб LASV міг звернутися до лікарів. Довідки телефоном: Service-Center 0355 2893 800. Особисто допоможуть заповнити заяву в Bürgerbüro: Котбус (Lipezker Straße 45, Haus 6), Франкфурт-на-Одері (Robert-Havemann-Str. 4), Потсдам (Zeppelinstraße 48) — вівторок і четвер 9–12 та 13–15. Марка для безплатного проїзду (Wertmarke) з 1.1.2027 коштує 115 € на рік або 59 € на пів року; декому її дають безплатно.",
   "web": "https://schwerbehindertenantrag.brandenburg.de/",
-  "src": "https://lasv.brandenburg.de/sixcms/media.php/9/Faltblatt_LASV_Schwerbehinderung_web.pdf ; https://lasv.brandenburg.de/sixcms/media.php/9/Faltblatt_LASV_Online-Service-Leistungen_web.pdf ; https://lasv.brandenburg.de/sixcms/media.php/9/11_09%20Antrag_SchwbR_barrierefrei.pdf"
+  "src": "https://lasv.brandenburg.de/lasv/de/schwerbehinderung/ ; https://lasv.brandenburg.de/lasv/de/lasv-stellt-sich-vor/kontakt/ ; https://lasv.brandenburg.de/lasv/de/lasv-stellt-sich-vor/standorte/"
  },
  "benefits": [
   {
-   "name": "Landesteilhabegeld (Brandenburg)",
-   "ru": "Деньги от земли Бранденбург для слепых (443,03 € в месяц), глухих (135,51 €) и слепоглухих (886,05 €) — с 1 июля 2026 года. Не зависит от дохода. Заявление — в Sozialamt района или города.",
-   "uk": "Гроші від землі Бранденбург для незрячих (443,03 € на місяць), глухих (135,51 €) і сліпоглухих (886,05 €) — з 1 липня 2026 року. Не залежить від доходу. Заява — до Sozialamt району або міста.",
-   "web": "https://masgz.brandenburg.de/masgz/de/themen/soziales/soziale-leistungen/",
-   "src": "https://masgz.brandenburg.de/masgz/de/themen/soziales/soziale-leistungen/ ; https://www.betanet.de/landespflegegeld.html"
+   "name": "Mobilitätsticket Brandenburg",
+   "ru": "Дешёвый месячный проездной для тех, кто получает Grundsicherung, Sozialhilfe (SGB XII), Bürgergeld (SGB II), помощь по AsylbLG или Eingliederungshilfe, и для членов их семьи. Сначала в Jobcenter или Sozialamt берут карточку VBB-Kundenkarte с фото, потом каждый месяц покупают талон там, где продают обычные проездные. Исключение — получатели Bürgergeld: если их Jobcenter находится в Потсдаме, Котбусе, Франкфурте-на-Одере, Бранденбурге-на-Хафеле или в районах Barnim, Elbe-Elster, Dahme-Spreewald, Märkisch-Oderland, Oberspreewald-Lausitz, Prignitz, Teltow-Fläming, билет им продают только в телефоне (Handyticket), без карточки — спросите в Jobcenter. Цена в месяц сейчас / с 1.1.2027: Котбус, Франкфурт (Одер), Бранденбург-на-Хафеле AB — 26,20 / 26,50 €; Потсдам AB — 28,50 / 29,60 €; один район (Landkreis) — 59,30 / 61,50 €. В Берлин с ним ехать нельзя. Для дальних поездок может быть выгоднее Deutschlandticket (63 €, с 1.1.2027 — 66,80 €).",
+   "uk": "Дешевий місячний проїзний для тих, хто отримує Grundsicherung, Sozialhilfe (SGB XII), Bürgergeld (SGB II), допомогу за AsylbLG чи Eingliederungshilfe, та для членів їхньої родини. Спершу в Jobcenter або Sozialamt беруть картку VBB-Kundenkarte з фото, потім щомісяця купують талон там, де продають звичайні проїзні. Виняток — отримувачі Bürgergeld: якщо їхній Jobcenter розташований у Потсдамі, Котбусі, Франкфурті-на-Одері, Бранденбурзі-на-Гафелі або в районах Barnim, Elbe-Elster, Dahme-Spreewald, Märkisch-Oderland, Oberspreewald-Lausitz, Prignitz, Teltow-Fläming, квиток їм продають лише в телефоні (Handyticket), без картки — спитайте в Jobcenter. Ціна на місяць зараз / з 1.1.2027: Котбус, Франкфурт (Одер), Бранденбург-на-Гафелі AB — 26,20 / 26,50 €; Потсдам AB — 28,50 / 29,60 €; один район (Landkreis) — 59,30 / 61,50 €. До Берліна з ним їхати не можна. Для далеких поїздок може бути вигідніший Deutschlandticket (63 €, з 1.1.2027 — 66,80 €).",
+   "web": "https://www.vbb.de/tickets/monatskarten/mobilitaetsticket-brandenburg/",
+   "src": "https://www.vbb.de/tickets/monatskarten/mobilitaetsticket-brandenburg/"
   },
   {
-   "name": "Mobilitätsticket Brandenburg (VBB)",
-   "ru": "Дешёвый проездной на месяц (примерно вдвое дешевле обычного) для тех, кто получает Grundsicherung im Alter, Sozialhilfe или Bürgergeld. Справку-право даёт Sozialamt или Jobcenter. Действует на автобусах и поездах VBB в Бранденбурге, но не в Берлине. Цена зависит от зоны (например, Потсдам AB — 28,50 € в месяц по тарифу 2026).",
-   "uk": "Дешевий місячний проїзний (приблизно вдвічі дешевший за звичайний) для тих, хто отримує Grundsicherung im Alter, Sozialhilfe або Bürgergeld. Довідку-право видає Sozialamt або Jobcenter. Діє в автобусах і поїздах VBB у Бранденбурзі, але не в Берліні. Ціна залежить від зони (наприклад, Потсдам AB — 28,50 € на місяць за тарифом 2026).",
-   "web": "https://www.vbb.de/tickets/monatskarten/mobilitaetsticket-brandenburg/",
-   "src": "https://www.vbb.de/tickets/monatskarten/mobilitaetsticket-brandenburg/ ; https://svf-ffo.de/files/2026/02/infoblatt_vbb_mobilitaetsticket_digital_deutsch_2026.pdf"
+   "name": "Landesteilhabegeld (Teilhabegeld) für gehörlose, taubblinde und schwerstbehinderte Menschen",
+   "ru": "Деньги от земли Бранденбург, не зависят от дохода и сбережений. По закону с 1.7.2024 в месяц: глухим с рождения или с детства (до 7 лет) — 130 €; слепоглухим (знак TBl) — 850 €; людям без обеих ног выше колена, без обеих рук или с параличом, если у них нет права на выплаты кассы по уходу, — 235 €. С 1.7.2026 суммы каждый год растут вместе с пенсиями (по справочнику betanet сейчас 135,51 €, 886,05 € и 244,97 €). Если подходят две группы, платят одну, более высокую сумму. Заявление — в Sozialamt района или города; платят с месяца подачи заявления.",
+   "uk": "Гроші від землі Бранденбург, не залежать від доходу та заощаджень. За законом із 1.7.2024 на місяць: глухим від народження або з дитинства (до 7 років) — 130 €; сліпоглухим (позначка TBl) — 850 €; людям без обох ніг вище коліна, без обох рук або з паралічем, якщо вони не мають права на виплати каси з догляду, — 235 €. Із 1.7.2026 суми щороку зростають разом із пенсіями (за довідником betanet зараз 135,51 €, 886,05 € і 244,97 €). Якщо підходять дві групи, платять одну, вищу суму. Заяву подають до Sozialamt району чи міста; платять із місяця подання заяви.",
+   "web": "https://verwaltung.brandenburg.de/verwalt/de/detail/?bus_id=105900580&bus_type=pst&bus_areaId=",
+   "src": "https://bravors.brandenburg.de/sixcms/media.php/76/GVBl_I_25_2024.pdf ; https://masgz.brandenburg.de/sixcms/media.php/9/122_24_MSGIV_Erhoehung_Landespflegegeld_20240628.pdf ; https://www.betanet.de/landespflegegeld.html (суммы 2026)"
+  },
+  {
+   "name": "VBB-Abo 63vorOrt (Seniorenticket ab 63)",
+   "ru": "Проездной для всех, кому 63 года и больше, доход не важен. Есть только в трёх городах: Франкфурт-на-Одере, Котбус и Бранденбург-на-Хафеле (зона AB), действует круглые сутки. Цена 34,30 € в месяц, с 1.1.2027 — 36,00 €. Только по абонементу со списанием со счёта, билет именной, брать с собой другого человека нельзя. Прежний билет для пожилых VBB-Abo 65plus с 2026 года отменён.",
+   "uk": "Проїзний для всіх, кому 63 роки й більше, дохід не має значення. Є лише в трьох містах: Франкфурт-на-Одері, Котбус і Бранденбург-на-Гафелі (зона AB), діє цілодобово. Ціна 34,30 € на місяць, з 1.1.2027 — 36,00 €. Лише за абонементом зі списанням із рахунку, квиток іменний, брати з собою іншу людину не можна. Колишній квиток для літніх VBB-Abo 65plus із 2026 року скасовано.",
+   "web": "https://www.vbb.de/abonnements/vbb-abo-63vorort/",
+   "src": "https://www.vbb.de/abonnements/vbb-abo-63vorort/"
   },
   {
    "name": "Kostenlose Energieberatung der Verbraucherzentrale Brandenburg",
-   "ru": "Бесплатная консультация по счетам за свет, газ и отопление — в пункте, по телефону или видео. Запись: 0331 98 22 999 5 (пн–пт 9–17).",
-   "uk": "Безкоштовна консультація щодо рахунків за світло, газ та опалення — у пункті, телефоном або відео. Запис: 0331 98 22 999 5 (пн–пт 9–17).",
-   "web": "https://www.verbraucherzentrale-brandenburg.de/",
-   "src": "https://www.verbraucherzentrale-brandenburg.de/node/107064"
+   "ru": "Консультация, как меньше платить за свет и отопление. В консультационном пункте, по телефону и по видео — бесплатно для всех. Выезд на дом стоит до 40 € (с января 2027 года, вероятно, 50 €), но для семей с низким доходом при предъявлении подтверждения (например, решение о Grundsicherung) всё бесплатно. Там же бесплатно дают на время прибор, который показывает, сколько тока берёт каждый прибор в доме. Запись: 0331 98 22 999 5 (пн–пт 9–17) или бесплатно 0800 809 802 400 (пн–чт 8–18, пт 8–16).",
+   "uk": "Консультація, як менше платити за світло й опалення. У консультаційному пункті, телефоном і по відео — безплатно для всіх. Виїзд додому коштує до 40 € (із січня 2027 року, ймовірно, 50 €), але для родин із низьким доходом за наявності підтвердження (наприклад, рішення про Grundsicherung) усе безплатно. Там само безплатно дають на якийсь час прилад, що показує, скільки струму бере кожен прилад удома. Запис: 0331 98 22 999 5 (пн–пт 9–17) або безплатно 0800 809 802 400 (пн–чт 8–18, пт 8–16).",
+   "web": "https://www.verbraucherzentrale-brandenburg.de/beratungsangebote/energiesparberatung-15772",
+   "src": "https://www.verbraucherzentrale-brandenburg.de/beratungsangebote/energiesparberatung-15772"
+  },
+  {
+   "name": "Wertmarke für Freifahrt im Nahverkehr (über LASV)",
+   "ru": "Людям с удостоверением инвалида и правом на бесплатный проезд LASV выдаёт к удостоверению листок с маркой (Beiblatt mit Wertmarke). Марка бывает бесплатной или платной. Платная с 1.1.2027 стоит 115 € на год или 59 € на полгода. Кому положена бесплатная — спросите в LASV: 0355 2893 800.",
+   "uk": "Людям із посвідченням особи з інвалідністю та правом на безплатний проїзд LASV видає до посвідчення аркуш із маркою (Beiblatt mit Wertmarke). Марка буває безплатна або платна. Платна з 1.1.2027 коштує 115 € на рік або 59 € на пів року. Кому належить безплатна — спитайте в LASV: 0355 2893 800.",
+   "web": "https://lasv.brandenburg.de/lasv/de/schwerbehinderung/",
+   "src": "https://lasv.brandenburg.de/lasv/de/schwerbehinderung/"
   }
  ],
  "holidays": [
@@ -69,209 +83,240 @@
    "de": "Ostersonntag",
    "ru": "Пасхальное воскресенье",
    "uk": "Великодня неділя",
-   "note_ru": "В Бранденбурге это официальный праздник по закону, но он всегда в воскресенье — магазины и так закрыты.",
-   "note_uk": "У Бранденбурзі це офіційне свято за законом, але воно завжди в неділю — магазини й так зачинені."
+   "note_ru": "Официальный праздник только в Бранденбурге. Это и так воскресенье — магазины закрыты.",
+   "note_uk": "Офіційне свято лише в Бранденбурзі. Це й так неділя — магазини зачинені."
   },
   {
    "date": "2027-05-16",
    "de": "Pfingstsonntag",
-   "ru": "Троица (воскресенье)",
-   "uk": "Трійця (неділя)",
-   "note_ru": "Официальный праздник в Бранденбурге, всегда в воскресенье.",
-   "note_uk": "Офіційне свято в Бранденбурзі, завжди в неділю."
+   "ru": "Воскресенье Троицы (Пятидесятница)",
+   "uk": "Неділя П’ятдесятниці (Трійця)",
+   "note_ru": "Официальный праздник только в Бранденбурге. Это и так воскресенье — магазины закрыты.",
+   "note_uk": "Офіційне свято лише в Бранденбурзі. Це й так неділя — магазини зачинені."
   },
   {
    "date": "2027-10-31",
-   "de": "Reformationstag",
+   "de": "Reformationstag (Reformationsfest)",
    "ru": "День Реформации",
    "uk": "День Реформації",
-   "note_ru": "Праздник во всём Бранденбурге (в Берлине — нет). В 2027 году выпадает на воскресенье, лишнего выходного не будет.",
-   "note_uk": "Свято в усьому Бранденбурзі (у Берліні — ні). У 2027 році припадає на неділю, додаткового вихідного не буде."
+   "note_ru": "Праздник во всём Бранденбурге. В 2027 году выпадает на воскресенье, отдельного выходного не будет. В Берлине это не праздник.",
+   "note_uk": "Свято в усьому Бранденбурзі. У 2027 році припадає на неділю, окремого вихідного не буде. У Берліні це не свято."
   }
  ],
  "ukraine": {
   "found": true,
-  "web": "https://mik.brandenburg.de/mik/de/themen/auslaenderangelegenheiten/ukraine-informationen-fuer-gefluechtete/",
-  "ru": "Земля Бранденбург ведёт страницу для беженцев из Украины на сайте министерства внутренних дел (MIK). Вид на жительство по § 24 выдаёт и продлевает Ausländerbehörde вашего района или города. В Бранденбурге по районам и городам распределяют только людей с разрешением по § 24. Подробная информация на русском и украинском есть также на федеральном портале Germany4Ukraine.",
-  "uk": "Земля Бранденбург має сторінку для біженців з України на сайті міністерства внутрішніх справ (MIK). Посвідку на проживання за § 24 видає і продовжує Ausländerbehörde вашого району або міста. У Бранденбурзі між районами й містами розподіляють лише людей із дозволом за § 24. Детальна інформація українською та російською є також на федеральному порталі Germany4Ukraine.",
-  "src": "https://mik.brandenburg.de/mik/de/themen/auslaenderangelegenheiten/ukraine-informationen-fuer-gefluechtete/ukraine-informationen-auf-englisch ; https://bravors.brandenburg.de/verwaltungsvorschriften/aw_auslr_2026_05 ; https://familienportal.de/familienportal/lebenslagen/zuwanderung-und-integration/informationen-ukraine"
+  "ru": "Официальная страница земли для беженцев из Украины — на сайте министерства MASGZ (на немецком, со ссылкой на украинскую версию портала Germany4Ukraine). Главное, что там написано: вид на жительство по § 24, который был действителен 1 февраля 2026 года, автоматически действует до 4 марта 2027 года, даже если на карточке стоит более ранняя дата. Идти в Ausländerbehörde не нужно, новую карточку обычно не выдают. Дальше: Совет ЕС продлил временную защиту ещё на год — до 4 марта 2028 года. Немецкое постановление о том, чтобы карточки, действительные 1 февраля 2027 года, автоматически действовали до 4 марта 2028 года, 17.12.2026 внесено в Бундесрат — следите за новостями и проверьте в начале 2027 года. По личным вопросам обращайтесь в Ausländerbehörde своего района или города; уполномоченная земли по интеграции: 0331 866 5600.",
+  "uk": "Офіційна сторінка землі для біженців з України — на сайті міністерства MASGZ (німецькою, з посиланням на українську версію порталу Germany4Ukraine). Головне, що там написано: посвідка на проживання за § 24, яка була чинна 1 лютого 2026 року, автоматично діє до 4 березня 2027 року, навіть якщо на картці стоїть раніша дата. Іти до Ausländerbehörde не потрібно, нову картку зазвичай не видають. Далі: Рада ЄС продовжила тимчасовий захист ще на рік — до 4 березня 2028 року. Німецьку постанову про те, щоб картки, чинні 1 лютого 2027 року, автоматично діяли до 4 березня 2028 року, 17.12.2026 внесено до Бундесрату — стежте за новинами й перевірте на початку 2027 року. З особистих питань звертайтеся до Ausländerbehörde свого району чи міста; уповноважена землі з питань інтеграції: 0331 866 5600.",
+  "web": "https://masgz.brandenburg.de/masgz/de/themen/auslaenderangelegenheiten/info-ukraine/",
+  "src": "https://masgz.brandenburg.de/masgz/de/themen/auslaenderangelegenheiten/info-ukraine/ ; https://dserver.bundestag.de/brd/2026/0765-26.pdf (Bundesrat-Drucksache 765/26 vom 17.12.2026) ; https://www.brandenburg.de/de/portal/bb1.c.473964.de ; https://masgz.brandenburg.de/masgz/de/beauftragte/landesintegrationsbeauftragte/"
  },
  "gesund": {
   "found": true,
+  "ru": "Подтверждено для тех, кто получает помощь по закону о просителях убежища (AsylbLG): в районах и городах Бранденбурга выдают электронную карту здоровья (eGK). Sozialamt сам записывает человека в больничную кассу (в каждом районе работает одна касса), и касса присылает карту — уже с первого месяца. Если карта задерживается, касса выдаёт временную справку (vorläufiger Anspruchsnachweis) — с ней тоже принимают. С такой картой (статус 9) доплаты не берут, но лечат в основном острые болезни и боль; зубные протезы — только в неотложных случаях и по решению Sozialamt. В центре первичного приёма земли (ZABH) карту не дают — там выдают талоны на лечение (Behandlungsschein). После 36 месяцев в Германии дают обычную карту с полным объёмом помощи. Для беженцев по § 24 и получателей Grundsicherung отдельного правила земли мы не нашли: спросите в Jobcenter или Sozialamt, в какую больничную кассу вас записали, и возьмите там карту.",
+  "uk": "Підтверджено для тих, хто отримує допомогу за законом про шукачів притулку (AsylbLG): у районах і містах Бранденбургу видають електронну картку здоров’я (eGK). Sozialamt сам записує людину до лікарняної каси (у кожному районі працює одна каса), і каса надсилає картку — вже з першого місяця. Якщо картка затримується, каса видає тимчасову довідку (vorläufiger Anspruchsnachweis) — з нею теж приймають. З такою карткою (статус 9) доплат не беруть, але лікують переважно гострі хвороби та біль; зубні протези — лише в невідкладних випадках і за рішенням Sozialamt. У центрі первинного прийому землі (ZABH) картку не дають — там видають талони на лікування (Behandlungsschein). Після 36 місяців у Німеччині дають звичайну картку з повним обсягом допомоги. Для біженців за § 24 та отримувачів Grundsicherung окремого правила землі ми не знайшли: спитайте в Jobcenter або Sozialamt, до якої лікарняної каси вас записали, і візьміть там картку.",
   "web": "https://www.kzvlb.de/fileadmin/user_upload/Seiteninhalte/Recht_u._Vertraege/Asylbewerber/Neu_2026/Fragen_und_Antworten_eGK.pdf",
-  "ru": "Если у вас нет своей больничной кассы и вы получаете Grundsicherung или Sozialhilfe, Sozialamt оформляет вас в больничную кассу по § 264 SGB V. Вы получаете обычную карточку (eGK) и ходите к врачу как все. Пока карточки нет, Sozialamt выдаёт бумагу на лечение (Behandlungsschein). Для беженцев в Бранденбурге: Sozialamt сразу регистрирует человека для карточки eGK, она бывает уже с первого месяца. На зубные протезы есть особые правила — спросите в Sozialamt заранее.",
-  "uk": "Якщо у вас немає власної лікарняної каси і ви отримуєте Grundsicherung або Sozialhilfe, Sozialamt оформлює вас до лікарняної каси за § 264 SGB V. Ви отримуєте звичайну картку (eGK) і ходите до лікаря як усі. Поки картки немає, Sozialamt видає папір на лікування (Behandlungsschein). Для біженців у Бранденбурзі: Sozialamt одразу реєструє людину для картки eGK, вона буває вже з першого місяця. На зубні протези діють особливі правила — запитайте в Sozialamt заздалегідь.",
-  "src": "https://www.kzvlb.de/fileadmin/user_upload/Seiteninhalte/Recht_u._Vertraege/Asylbewerber/Neu_2026/Fragen_und_Antworten_eGK.pdf ; https://mgs.brandenburg.de/sixcms/media.php/9/108_22_MSGIV_Rundschreiben_Gesundheitsversorgung_Gefluechtete_20220311.pdf ; https://www.kvbb.de/fileadmin/user_upload/downloads/Downloads/praxisleitfaden_asyl.pdf"
+  "src": "https://www.kzvlb.de/fileadmin/user_upload/Seiteninhalte/Recht_u._Vertraege/Asylbewerber/Neu_2026/Fragen_und_Antworten_eGK.pdf (KZV Land Brandenburg, документ от 21.03.2026)"
  },
  "items": [
   {
    "cat": "amt",
-   "name": "Landesamt für Soziales und Versorgung (LASV)",
-   "label_ru": "Земельное ведомство по социальным вопросам (инвалидность)",
-   "label_uk": "Земельне відомство з соціальних питань (інвалідність)",
-   "note_ru": "Удостоверение инвалида, льготы для инвалидов. Также есть отделения в Потсдаме (Zeppelinstraße 48) и Франкфурте-на-Одере. Приём только по записи.",
-   "note_uk": "Посвідчення особи з інвалідністю, пільги. Є також відділення в Потсдамі (Zeppelinstraße 48) і Франкфурті-на-Одері. Прийом лише за записом.",
-   "addr": "Lipezker Straße 45, 03048 Cottbus",
-   "phone": "0355 2893 0",
-   "mail": "post@lasv.brandenburg.de",
+   "name": "Landesamt für Soziales und Versorgung des Landes Brandenburg (LASV)",
+   "label_ru": "Земельное ведомство по социальным вопросам (LASV) — удостоверение инвалида",
+   "label_uk": "Земельне відомство із соціальних питань (LASV) — посвідчення особи з інвалідністю",
+   "note_ru": "Оформляет удостоверение инвалида и степень инвалидности (GdB) для всего Бранденбурга. Service-Center по вопросам инвалидности: 0355 2893 800, общий номер: 0355 2893 0. Приёмные (Bürgerbüro) есть в Котбусе, Франкфурте-на-Одере и Потсдаме. Жалобы на дом престарелых или жильё с уходом принимает отдел надзора LASV: 0355 2893 335.",
+   "note_uk": "Оформлює посвідчення особи з інвалідністю та ступінь інвалідності (GdB) для всього Бранденбургу. Service-Center з питань інвалідності: 0355 2893 800, загальний номер: 0355 2893 0. Приймальні (Bürgerbüro) є в Котбусі, Франкфурті-на-Одері та Потсдамі. Скарги на будинок для літніх чи житло з доглядом приймає відділ нагляду LASV: 0355 2893 335.",
+   "addr": "Lipezker Straße 45, Haus 5, 03048 Cottbus",
+   "phone": "0355 2893 800",
+   "mail": "service@lasv.brandenburg.de",
    "web": "https://lasv.brandenburg.de/",
-   "hours_ru": "Бюро для граждан: вт и чт 9–12 и 13–15, по записи",
-   "hours_uk": "Бюро для громадян: вт і чт 9–12 та 13–15, за записом",
-   "src": "https://lasv.brandenburg.de/sixcms/media.php/9/LASV-DIN-Lang-Falzflyer-AuW-web-07-2025-barrierefrei-ua.pdf ; https://lasv.brandenburg.de/sixcms/media.php/9/Faltblatt_LASV_Online-Service-Leistungen_web.pdf"
+   "hours_ru": "Телефон: пн и чт 8–12 и 13–15, вт 8–12 и 13–18, пт 8–12. Личный приём: вт и чт 9–12 и 13–15 или по договорённости.",
+   "hours_uk": "Телефон: пн і чт 8–12 та 13–15, вт 8–12 та 13–18, пт 8–12. Особистий прийом: вт і чт 9–12 та 13–15 або за домовленістю.",
+   "src": "https://lasv.brandenburg.de/lasv/de/lasv-stellt-sich-vor/kontakt/ ; https://lasv.brandenburg.de/lasv/de/lasv-stellt-sich-vor/standorte/ ; https://polizei.brandenburg.de/fm/32/Merkblatt%20-%20f%C3%BCr%20Seniorinnen%20und%20Senioren%2005-2026.pdf"
+  },
+  {
+   "cat": "auto",
+   "name": "Zentrale Bußgeldstelle der Polizei des Landes Brandenburg (Zentraldienst der Polizei)",
+   "label_ru": "Центральная служба штрафов полиции Бранденбурга",
+   "label_uk": "Центральна служба штрафів поліції Бранденбургу",
+   "note_ru": "Присылает письма о штрафах за нарушения в движении по всей земле. Отвечайте по адресу и номеру дела (Aktenzeichen) из своего письма. Возражение (Einspruch) лучше отправлять письмом по почте, а не по электронной почте.",
+   "note_uk": "Надсилає листи про штрафи за порушення під час руху по всій землі. Відповідайте за адресою й номером справи (Aktenzeichen) зі свого листа. Заперечення (Einspruch) краще надсилати листом поштою, а не електронною поштою.",
+   "addr": "Oranienburger Straße 31a, 16775 Gransee",
+   "mail": "zentrale.bussgeldstelle@polizei.brandenburg.de",
+   "src": "https://polizei.brandenburg.de/seite/ich-habe-einen-bussgeldbescheid-bekommen/59918 ; https://verwaltung.brandenburg.de/verwalt/de/detail/?bus_id=123444648&bus_type=pst&bus_areaId=",
+   "phone": "03306 750 7600",
+   "web": "https://polizei.brandenburg.de/liste/informationen-der-zentralen-bussgeldstel/59868"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Polizei Brandenburg",
+   "label_ru": "Полиция Бранденбурга — заявление через интернет",
+   "label_uk": "Поліція Бранденбургу — заява через інтернет",
+   "note_ru": "Через Onlinewache можно подать заявление о преступлении (кража, мошенничество, повреждение имущества) или сообщить сведения полиции, не выходя из дома. Регистрация не нужна. Это не для срочных случаев: при опасности звоните 110. Справочный телефон полиции: 0331 2835 0331.",
+   "note_uk": "Через Onlinewache можна подати заяву про злочин (крадіжка, шахрайство, пошкодження майна) або повідомити відомості поліції, не виходячи з дому. Реєстрація не потрібна. Це не для термінових випадків: у разі небезпеки телефонуйте 110. Довідковий телефон поліції: 0331 2835 0331.",
+   "web": "https://portal.onlinewache.polizei.de/de/bb/",
+   "src": "https://polizei.brandenburg.de/ ; https://polizei.brandenburg.de/seite/neues-system-zur-erstattung-von-strafanz/5557184"
   },
   {
    "cat": "help",
    "name": "Verbraucherzentrale Brandenburg e.V.",
-   "label_ru": "Центр защиты прав потребителей Бранденбурга",
-   "label_uk": "Центр захисту прав споживачів Бранденбурга",
-   "note_ru": "Помощь при обмане, договорах, счетах за энергию. Энергоконсультация бесплатно, запись по телефону 0331 98 22 999 5.",
-   "note_uk": "Допомога при шахрайстві, договорах, рахунках за енергію. Енергоконсультація безкоштовна, запис за телефоном 0331 98 22 999 5.",
-   "addr": "Babelsberger Straße 12, 14473 Potsdam",
+   "label_ru": "Защита прав потребителей Бранденбурга",
+   "label_uk": "Захист прав споживачів Бранденбургу",
+   "note_ru": "Помогают с договорами, счетами, навязанными подписками, телефоном и интернетом, страховками. Запись на консультацию и справки — по единому телефону земли или на сайте (terminbuchung). По вопросам телерадиосбора (Rundfunkbeitrag) консультируют по телефону 0331 98 229 299 в среду и пятницу с 10 до 12.",
+   "note_uk": "Допомагають із договорами, рахунками, нав’язаними підписками, телефоном та інтернетом, страховками. Запис на консультацію та довідки — за єдиним телефоном землі або на сайті (terminbuchung). Щодо внеску за телерадіомовлення (Rundfunkbeitrag) консультують телефоном 0331 98 229 299 у середу й п’ятницю з 10 до 12.",
+   "addr": "Babelsberger Str. 12, 14473 Potsdam",
    "phone": "0331 98 22 999 5",
-   "web": "https://www.verbraucherzentrale-brandenburg.de/",
-   "hours_ru": "Запись на энергоконсультацию: пн–пт 9–17",
-   "hours_uk": "Запис на енергоконсультацію: пн–пт 9–17",
-   "lang": [],
-   "src": "https://www.verbraucherzentrale-brandenburg.de/node/107064 ; https://msgiv.brandenburg.de/sixcms/media.php/9/185_23_PM_Jahresbericht_2022_2023_Verbraucherzentrale_Brandenburg_20230804.pdf"
+   "mail": "kontakt@vzb.de",
+   "web": "https://www.verbraucherzentrale-brandenburg.de/terminbuchung",
+   "hours_ru": "Телефон: пн–пт 9–17",
+   "hours_uk": "Телефон: пн–пт 9–17",
+   "src": "https://www.verbraucherzentrale-brandenburg.de/kontakt ; https://www.verbraucherzentrale-brandenburg.de/impressum"
   },
   {
    "cat": "help",
-   "name": "Sozialverband VdK Berlin-Brandenburg e.V.",
-   "label_ru": "Социальный союз VdK (Берлин-Бранденбург)",
-   "label_uk": "Соціальна спілка VdK (Берлін-Бранденбург)",
-   "note_ru": "Помощь с пенсией, инвалидностью, уходом, спорами с ведомствами (для членов). Главный офис в Берлине; в Потсдаме есть районный офис: Friedrich-Ebert-Str. 57.",
-   "note_uk": "Допомога з пенсією, інвалідністю, доглядом, суперечками з відомствами (для членів). Головний офіс у Берліні; у Потсдамі є районний офіс: Friedrich-Ebert-Str. 57.",
+   "name": "Energieberatung der Verbraucherzentrale (bundesweite Hotline)",
+   "label_ru": "Консультация по экономии энергии — бесплатный телефон",
+   "label_uk": "Консультація з економії енергії — безплатний телефон",
+   "note_ru": "Бесплатный телефон для записи на консультацию по свету, отоплению и счетам. В консультационном пункте, по телефону и видео — бесплатно; на дому — до 40 €, для людей с низким доходом (с подтверждением) бесплатно.",
+   "note_uk": "Безплатний телефон для запису на консультацію щодо світла, опалення та рахунків. У консультаційному пункті, телефоном і по відео — безплатно; вдома — до 40 €, для людей із низьким доходом (із підтвердженням) безплатно.",
+   "phone": "0800 809 802 400",
+   "web": "https://www.verbraucherzentrale-brandenburg.de/beratungsangebote/energiesparberatung-15772",
+   "hours_ru": "пн–чт 8–18, пт 8–16",
+   "hours_uk": "пн–чт 8–18, пт 8–16",
+   "src": "https://www.verbraucherzentrale-brandenburg.de/beratungsangebote/energiesparberatung-15772"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Berlin-Brandenburg e.V. – Landesgeschäftsstelle",
+   "label_ru": "Социальный союз VdK Берлин-Бранденбург",
+   "label_uk": "Соціальна спілка VdK Берлін-Бранденбург",
+   "note_ru": "Помогает своим членам с пенсией, инвалидностью, уходом (Pflegegrad), спорами с кассами и ведомствами, пишет возражения. Нужно вступить и платить членский взнос. Ближайшее отделение в Бранденбурге ищите на сайте в разделе «VdK vor Ort».",
+   "note_uk": "Допомагає своїм членам із пенсією, інвалідністю, доглядом (Pflegegrad), суперечками з касами та відомствами, пише заперечення. Треба вступити й сплачувати членський внесок. Найближче відділення в Бранденбурзі шукайте на сайті в розділі «VdK vor Ort».",
    "addr": "Linienstraße 131, 10115 Berlin",
-   "phone": "030 86 49 10 0",
-   "mail": "berlin-brandenburg@vdk.de",
-   "web": "https://www.vdk.de/berlin-brandenburg/",
-   "src": "https://berlin-brandenburg.vdk.de/assets/lv-berlin-brandenburg/dokumente/Infomaterial/Broschueren/VdK_BB_Serviceheft_01_2026_Screen.pdf ; https://berlin-brandenburg.vdk.de/assets/lv-berlin-brandenburg/dokumente/Infomaterial/Flyer/Sozialverband_VdK_Berlin-Brandenburg_Sozialrechtsschutz_gGmbH_08_23.pdf"
+   "phone": "030 864 910 0",
+   "web": "https://berlin-brandenburg.vdk.de/ueber-uns/kontakt/",
+   "hours_ru": "пн и ср 9–16, вт и чт 9–17, пт 9–14",
+   "hours_uk": "пн і ср 9–16, вт і чт 9–17, пт 9–14",
+   "src": "https://berlin-brandenburg.vdk.de/ueber-uns/kontakt/"
   },
   {
    "cat": "help",
    "name": "SoVD Landesverband Berlin-Brandenburg e.V.",
-   "label_ru": "Социальный союз SoVD (Берлин-Бранденбург)",
-   "label_uk": "Соціальна спілка SoVD (Берлін-Бранденбург)",
-   "note_ru": "Консультации по пенсии, инвалидности, Grundsicherung для членов союза. Адреса районных офисов — на сайте.",
-   "note_uk": "Консультації щодо пенсії, інвалідності, Grundsicherung для членів спілки. Адреси районних офісів — на сайті.",
-   "mail": "lbb@sovd-bbg.de",
-   "web": "https://www.sovd-bbg.de/",
-   "src": "https://soVD.de/fileadmin/bundesverband/pdf/broschueren/der-sovd/flyer-sechs-gruende-sovd.pdf ; https://mgs.brandenburg.de/sixcms/media.php/9/Einladung_Konferenz_20250925.pdf"
+   "label_ru": "Социальный союз SoVD Берлин-Бранденбург",
+   "label_uk": "Соціальна спілка SoVD Берлін-Бранденбург",
+   "note_ru": "Консультации по социальным вопросам: пенсия, инвалидность, уход, Grundsicherung. Есть выездная консультация (Mobile Sozialberatung). Офис закрыт с 21 декабря 2026 по 3 января 2027 года.",
+   "note_uk": "Консультації із соціальних питань: пенсія, інвалідність, догляд, Grundsicherung. Є виїзна консультація (Mobile Sozialberatung). Офіс зачинений із 21 грудня 2026 до 3 січня 2027 року.",
+   "addr": "Kurfürstenstraße 131, 10785 Berlin",
+   "phone": "030 263 938 0",
+   "mail": "kontakt@sovd-bbg.de",
+   "web": "https://www.sovd-bbg.de/kontakt",
+   "src": "https://www.sovd-bbg.de/kontakt ; https://www.sovd-bbg.de/"
   },
   {
    "cat": "help",
    "name": "Seniorenrat des Landes Brandenburg e.V.",
    "label_ru": "Совет пожилых людей земли Бранденбург",
-   "label_uk": "Рада людей похилого віку землі Бранденбург",
-   "note_ru": "Главное объединение, которое защищает интересы пожилых людей в Бранденбурге (с 1999 года). Связь через местные советы пожилых (Seniorenbeirat) в вашем городе.",
-   "note_uk": "Головне об'єднання, що захищає інтереси людей похилого віку в Бранденбурзі (з 1999 року). Зв'язок через місцеві ради (Seniorenbeirat) у вашому місті.",
+   "label_uk": "Рада літніх людей землі Бранденбург",
+   "note_ru": "Объединяет советы пожилых людей (Seniorenbeirat) всех районов и городов земли, представляет интересы пенсионеров. Подскажет, кто отвечает за пожилых в вашем районе. Полиция земли указывает его как контакт для вопросов о безопасности в пожилом возрасте.",
+   "note_uk": "Об’єднує ради літніх людей (Seniorenbeirat) усіх районів і міст землі, представляє інтереси пенсіонерів. Підкаже, хто відповідає за літніх у вашому районі. Поліція землі вказує її як контакт для питань про безпеку в літньому віці.",
+   "addr": "Zum Jagenstein 3, 14478 Potsdam",
+   "phone": "0331 601 29 91",
+   "mail": "seniorenrat.brandenburg@web.de",
    "web": "https://www.srlb.de/",
-   "src": "https://mgs.brandenburg.de/sixcms/media.php/9/014_25_MGS_Antrittsbesuch_Seniorenrat_2025_02_19.pdf"
+   "src": "https://www.srlb.de/ ; https://polizei.brandenburg.de/fm/32/Merkblatt%20-%20f%C3%BCr%20Seniorinnen%20und%20Senioren%2005-2026.pdf"
   },
   {
    "cat": "help",
-   "name": "Landesseniorenbeauftragter Brandenburg",
-   "label_ru": "Уполномоченный земли по делам пожилых",
-   "label_uk": "Уповноважений землі у справах людей похилого віку",
-   "note_ru": "Можно написать, если есть проблема, которую не решают на месте. Работает при министерстве социальных дел в Потсдаме.",
-   "note_uk": "Можна написати, якщо є проблема, яку не вирішують на місці. Працює при міністерстві соціальних справ у Потсдамі.",
-   "mail": "landesseniorenbeauftragter@msgiv.brandenburg.de",
-   "src": "https://masgf.brandenburg.de/sixcms/media.php/9/flyer_Landesbeauftragte_2023_barrierefrei.pdf"
+   "name": "Pflege in Not Brandenburg",
+   "label_ru": "«Уход в беде» — телефон доверия при проблемах с уходом",
+   "label_uk": "«Догляд у біді» — телефон довіри при проблемах із доглядом",
+   "note_ru": "Бесплатный телефон для тех, кого обижают или плохо ухаживают дома или в доме престарелых, и для уставших родственников. Разговор тайный, можно не называть имя. Служба не зависит от ведомств и касс. Автоответчик работает круглые сутки.",
+   "note_uk": "Безплатний телефон для тих, кого кривдять або погано доглядають удома чи в будинку для літніх, і для втомлених родичів. Розмова таємна, можна не називати ім’я. Служба не залежить від відомств і кас. Автовідповідач працює цілодобово.",
+   "phone": "0800 265 55 66",
+   "web": "https://www.pflege-in-not-brandenburg.de/",
+   "hours_ru": "пн 9–12, ср 14–18, пт 9–12 и 13–17 (как указано на сайте)",
+   "hours_uk": "пн 9–12, ср 14–18, пт 9–12 та 13–17 (як зазначено на сайті)",
+   "src": "https://www.pflege-in-not-brandenburg.de/ ; https://polizei.brandenburg.de/fm/32/Merkblatt%20-%20f%C3%BCr%20Seniorinnen%20und%20Senioren%2005-2026.pdf"
+  },
+  {
+   "cat": "help",
+   "name": "Pflegestützpunkte im Land Brandenburg",
+   "label_ru": "Пункты помощи по уходу (Pflegestützpunkt)",
+   "label_uk": "Пункти допомоги з догляду (Pflegestützpunkt)",
+   "note_ru": "Есть в каждом районе и каждом городе земли. Бесплатно объясняют, как получить Pflegegrad, какие деньги и услуги положены, как организовать уход дома. Консультируют в пункте, дома у человека, иногда по видео. Адрес своего пункта смотрите на сайте в разделе «Standorte».",
+   "note_uk": "Є в кожному районі й кожному місті землі. Безплатно пояснюють, як отримати Pflegegrad, які гроші та послуги належать, як організувати догляд удома. Консультують у пункті, вдома в людини, інколи по відео. Адресу свого пункту дивіться на сайті в розділі «Standorte».",
+   "web": "https://pflegestuetzpunkte-brandenburg.de/standorte/",
+   "src": "https://pflegestuetzpunkte-brandenburg.de/"
+  },
+  {
+   "cat": "amt",
+   "name": "Integrationsbeauftragte des Landes Brandenburg",
+   "label_ru": "Уполномоченная земли по интеграции",
+   "label_uk": "Уповноважена землі з питань інтеграції",
+   "note_ru": "Государственный контакт для мигрантов и беженцев на уровне земли. Входит в комиссию по трудным случаям (Härtefallkommission), которая может помочь, если человеку грозит выезд из страны.",
+   "note_uk": "Державний контакт для мігрантів і біженців на рівні землі. Входить до комісії зі складних випадків (Härtefallkommission), яка може допомогти, якщо людині загрожує виїзд із країни.",
+   "addr": "Haus S, Henning-von-Tresckow-Straße 2–13, 14467 Potsdam",
+   "phone": "0331 866 5600",
+   "mail": "Integrationsbeauftragte@masgz.brandenburg.de",
+   "web": "https://masgz.brandenburg.de/masgz/de/beauftragte/landesintegrationsbeauftragte/",
+   "src": "https://masgz.brandenburg.de/masgz/de/beauftragte/landesintegrationsbeauftragte/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland – Landesgruppe Berlin-Brandenburg",
+   "label_ru": "Землячество немцев из России — группа Берлин-Бранденбург",
+   "label_uk": "Земляцтво німців із Росії — група Берлін-Бранденбург",
+   "note_ru": "Объединение российских немцев и поздних переселенцев. Контактное лицо группы — Walter Gauks. Телефона на странице нет, пишите по электронной почте.",
+   "note_uk": "Об’єднання російських німців і пізніх переселенців. Контактна особа групи — Walter Gauks. Телефону на сторінці немає, пишіть електронною поштою.",
+   "mail": "w.gauks@lmdr.de",
+   "web": "https://lmdr.de/standort/berlin-brandenburg/",
+   "lang": [
+    "ru"
+   ],
+   "src": "https://lmdr.de/standort/berlin-brandenburg/"
   },
   {
    "cat": "ru",
    "name": "Landesverband der Jüdischen Gemeinden Land Brandenburg K.d.ö.R.",
-   "label_ru": "Союз еврейских общин земли Бранденбург",
-   "label_uk": "Спілка єврейських громад землі Бранденбург",
-   "note_ru": "Объединяет еврейские общины Бранденбурга, многие члены говорят по-русски. Находится в Котбусе. Точный адрес и телефон проверить в общине.",
-   "note_uk": "Об'єднує єврейські громади Бранденбурга, багато членів розмовляють російською. Розташована в Котбусі. Точну адресу й телефон уточнити в громаді.",
+   "label_ru": "Земельный союз еврейских общин Бранденбурга",
+   "label_uk": "Земельна спілка єврейських громад Бранденбургу",
+   "note_ru": "Объединяет еврейские общины земли (в том числе Котбус и Потсдам). Председатель — Геннадий Кушнир. Подскажут ближайшую общину.",
+   "note_uk": "Об’єднує єврейські громади землі (зокрема Котбус і Потсдам). Голова — Геннадій Кушнір. Підкажуть найближчу громаду.",
+   "addr": "Lehnitzstr. 36, 16515 Oranienburg",
+   "phone": "03301 578 750",
+   "mail": "infocentr@t-online.de",
+   "web": "http://www.lvjg-brandenburg.de",
    "lang": [
     "ru"
    ],
-   "src": "https://www.tagesspiegel.de/potsdam/brandenburg/landesregierung-erkennt-judischen-landesverband-west-an-7897006.html ; https://mwfk.brandenburg.de/sixcms/media.php/9/PM%20355%20J%C3%BCdischer%20Landesverband%20West.pdf"
+   "src": "https://www.zentralratderjuden.de/landesverband/landesverband-der-juedischen-gemeinden-land-brandenburg-k-d-oe-r/"
   },
   {
-   "cat": "ru",
-   "name": "Landsmannschaft der Deutschen aus Russland e.V. – Landesgruppe Berlin-Brandenburg",
-   "label_ru": "Землячество немцев из России (Берлин-Бранденбург)",
-   "label_uk": "Земляцтво німців з Росії (Берлін-Бранденбург)",
-   "note_ru": "Общество российских немцев. Отдельного офиса в Бранденбурге не нашли — пишите в центральный офис, вас направят в группу Берлин-Бранденбург.",
-   "note_uk": "Товариство російських німців. Окремого офісу в Бранденбурзі не знайшли — пишіть до центрального офісу, вас скерують до групи Берлін-Бранденбург.",
-   "addr": "Raitelsbergstraße 49, 70188 Stuttgart",
-   "mail": "Kontakt@LmDR.de",
-   "web": "https://lmdr.de/",
-   "lang": [
-    "ru"
-   ],
-   "src": "https://lmdr.de/wp-content/uploads/2024/01/10_VadW_Oktober_2023_web.pdf ; https://lmdr.de/wp-content/uploads/2023/11/2023-11-15_Strategie_LmDR.pdf"
-  },
-  {
-   "cat": "ru",
-   "name": "PUSH-UA e.V. (Potsdam)",
-   "label_ru": "Украинское общество PUSH-UA в Потсдаме",
-   "label_uk": "Українське товариство PUSH-UA у Потсдамі",
-   "note_ru": "Основано украинцами в Потсдаме в 2023 году. Место встреч, мероприятия, помощь с интеграцией.",
-   "note_uk": "Засноване українцями в Потсдамі у 2023 році. Місце зустрічей, заходи, допомога з інтеграцією.",
-   "lang": [
-    "uk"
-   ],
-   "src": "https://www.uni-potsdam.de/de/svm/mehrsprachigkeit-in-brandenburg/ukrainisch/wo-begegnen-wir-ukrainisch"
-  },
-  {
-   "cat": "ru",
-   "name": "Ukraine-Hilfe Potsdam e.V.",
-   "label_ru": "Помощь Украине — Потсдам",
-   "label_uk": "Допомога Україні — Потсдам",
-   "note_ru": "Общество, созданное в феврале 2022 года для помощи украинцам в Потсдаме.",
-   "note_uk": "Товариство, створене в лютому 2022 року для допомоги українцям у Потсдамі.",
-   "lang": [
-    "uk"
-   ],
-   "src": "https://www.uni-potsdam.de/de/svm/mehrsprachigkeit-in-brandenburg/ukrainisch/wo-begegnen-wir-ukrainisch ; https://mgs.brandenburg.de/sixcms/media.php/9/web-19072023-Migrantenorganisationen.pdf"
-  },
-  {
-   "cat": "amt",
-   "name": "Internetwache der Polizei Brandenburg",
-   "label_ru": "Онлайн-полиция Бранденбурга (заявление через интернет)",
-   "label_uk": "Онлайн-поліція Бранденбурга (заява через інтернет)",
-   "note_ru": "Здесь можно подать заявление о краже, порче имущества, мошенничестве. Это НЕ экстренный вызов — в опасности звоните 110.",
-   "note_uk": "Тут можна подати заяву про крадіжку, пошкодження майна, шахрайство. Це НЕ екстрений виклик — у небезпеці телефонуйте 110.",
-   "web": "https://www.internetwache.brandenburg.de/",
-   "src": "https://www.internetwache.brandenburg.de/fm/32/Wenn_s_drauf_ankommt_Verhaltenstipps_bei_Schadensfaellen.pdf ; https://polizei.brandenburg.de/fm/32/info110_01-2023.pdf"
-  },
-  {
-   "cat": "auto",
-   "name": "Zentrale Bußgeldstelle der Polizei Brandenburg",
-   "label_ru": "Центральная служба штрафов полиции",
-   "label_uk": "Центральна служба штрафів поліції",
-   "note_ru": "Штрафы за нарушения, которые зафиксировала полиция земли. В письме укажите номер дела (Aktenzeichen).",
-   "note_uk": "Штрафи за порушення, які зафіксувала поліція землі. У листі вкажіть номер справи (Aktenzeichen).",
-   "addr": "Oranienburger Straße 31a, 16775 Gransee",
-   "phone": "03306 750 7600",
-   "mail": "zentrale.bussgeldstelle@polizei.brandenburg.de",
-   "web": "https://polizei.brandenburg.de/standorte_und_erreichbarkeiten/id/66820",
-   "hours_ru": "пн–чт 8:00–11:30",
-   "hours_uk": "пн–чт 8:00–11:30",
-   "src": "https://polizei.brandenburg.de/standorte_und_erreichbarkeiten/id/66820"
+   "cat": "help",
+   "name": "MIR e.V. – Migrations- und Integrationsrat Land Brandenburg",
+   "label_ru": "Совет по миграции и интеграции земли Бранденбург (MIR)",
+   "label_uk": "Рада з питань міграції та інтеграції землі Бранденбург (MIR)",
+   "note_ru": "Союз организаций мигрантов Бранденбурга, находится в Бернау. Представляет интересы людей с миграционной историей перед правительством земли, может подсказать организацию земляков в вашем районе. Данные из брошюры министерства 2023 года — проверьте на сайте.",
+   "note_uk": "Спілка організацій мігрантів Бранденбургу, розташована в Бернау. Представляє інтереси людей з міграційною історією перед урядом землі, може підказати організацію земляків у вашому районі. Дані з брошури міністерства 2023 року — перевірте на сайті.",
+   "mail": "mir.brandenburg@gmail.com",
+   "web": "https://mir-brandenburg.de",
+   "src": "https://masgz.brandenburg.de/sixcms/media.php/9/web-19072023-Migrantenorganisationen.pdf"
   }
  ],
  "gaps": [
-  "Firecrawl had no credits left and WebFetch could not reach any of the Brandenburg sites it tried: bravors.brandenburg.de, polizei.brandenburg.de and giftnotruf.charite.de (hosts not allowed in this session's network). So every fact here comes from WebSearch result summaries of official pages, not from pages opened directly.",
-  "Zahn: KZVLB has no single phone number for the whole Land; only the online search (Bereitschaftsdienstsuche) was confirmed.",
-  "Teilhabegeld 244,97 € for severely disabled people: who qualifies was not confirmed, so it is left out.",
-  "Mobilitätsticket Brandenburg: the 2026 zone prices come from a summary of a VBB table that was not confirmed as the 2026 list. Prices for 2027 (VBB price change on 1 Jan 2027) were not checked.",
-  "Zentrale Bußgeldstelle: the official site gives phone 03306 750 7600, but third-party sites give 03306 750 500. Fax numbers differ, so fax was left out.",
-  "SoVD Berlin-Brandenburg: the street address and phone of the Landesgeschäftsstelle were not found.",
-  "Seniorenrat des Landes Brandenburg: the address and phone were not found. srlb.de was not confirmed as its official site.",
-  "Landesverband der Jüdischen Gemeinden Land Brandenburg: only its seat in Cottbus was found, from a press article. No address, phone or website.",
-  "LmDR Landesgruppe Berlin-Brandenburg: no contact of its own was found. The central office in Stuttgart is given instead, and its phone number differs between sources, so it is left out.",
-  "Ukrainian groups: no Land-wide umbrella association was found, only Potsdam groups (PUSH-UA, Ukraine-Hilfe Potsdam) with no contact details.",
-  "Ukraine: the exact MIK page URL for refugees in German/Ukrainian is assumed from the English subpage. No Ukrainian-language Land portal was confirmed. Rules for § 24 arrivals after 1 April 2025 (Asylbewerberleistungsgesetz instead of Bürgergeld) were not checked for Brandenburg.",
-  "Gesund: Brandenburg's practice of using a Behandlungsschein before the eGK comes from a 2022 ministry circular and a 2026 KZVLB FAQ. The general § 264 rule was not checked against a current Land source.",
-  "Internetwache: whether it works now was not checked, because an older article reported an outage. The exact current URL is assumed from internetwache.brandenburg.de PDF links.",
-  "Holidays: the current text of § 2 of the Feiertagsgesetz (amended 2015) could not be opened. It is backed by the 2003 text, the Bedarfsgewerbeverordnung and calendar sites.",
-  "No Land-wide Härtefallfonds or Land Sozialpass for pensioners was found."
+  "Teilhabegeld/Landesblindengeld: официальная сумма после индексации 1.7.2026 не найдена на сайтах земли. В законе (GVBl. I Nr. 25/2024) стоит 425 € и правило ежегодной индексации с 1.7.2026; цифра 443,03 € взята из справочника betanet (Stand 28.07.2026; на другой его странице 443,02 €). Сумма с 1.7.2027 неизвестна.",
+  "Действующая сводная редакция Landesteilhabegeldgesetz на bravors.brandenburg.de не открылась (сервер отдаёт ошибку переадресации); использованы текст изменений в GVBl 2024 и пресс-релиз министерства.",
+  "Зубная неотложка: единого телефона по земле не найдено, времена дежурств на сайте KZVLB не указаны; есть только поиск по адресу.",
+  "Здравоохранение для получателей Grundsicherung/Sozialhilfe без своей кассы (§ 264 SGB V) и для беженцев по § 24: отдельной земельной страницы не найдено. Подтверждена только схема eGK для получателей AsylbLG (KZVLB, 21.03.2026). Какая касса обслуживает какой район — не указано.",
+  "§ 24 после 4.3.2027: страница MASGZ описывает только срок до 4.3.2027. Продление до 4.3.2028 видно из Bundesrat-Drucksache 765/26 от 17.12.2026 (проект постановления, ссылается на решение Совета ЕС 2026/1912); вступило ли оно в силу — не подтверждено.",
+  "Земельного объединения украинских организаций в Бранденбурге не найдено. В брошюре министерства 2023 года есть только Ukrainische Community e.V. в Котбусе (городской уровень, контакт — личный e-mail) — в список не включён. Отдельной земельной горячей линии для украинцев не найдено.",
+  "Landsmannschaft der Deutschen aus Russland, группа Berlin-Brandenburg: есть только контактное лицо и e-mail, адреса и телефона нет; последние новости на странице 2018 года.",
+  "Seniorenrat: e-mail и факс взяты из памятки полиции (05/2026); на сайте srlb.de e-mail скрыт. Часы работы не указаны.",
+  "SoVD и VdK: списки консультационных пунктов именно в Бранденбурге не собраны (на сайтах — поиск по месту); часы работы SoVD не указаны.",
+  "Verbraucherzentrale Brandenburg: информация о консультациях на русском или украинском не найдена (страница «Fremdsprachige Inhalte» отдаёт 404).",
+  "MIR e.V.: контакты из брошюры 2023 года, сайт mir-brandenburg.de в этой сессии не открывался.",
+  "Familienpass Brandenburg, земельные Härtefallfonds и льготы по Rundfunkbeitrag на уровне земли: актуальных данных на 2026/2027 не найдено (Familienpass — для семей с детьми, пенсионерам мало полезен). Sozialticket земли — это Mobilitätsticket; цены для зон ABC и нескольких районов см. на странице VBB.",
+  "Даты праздников 2027 (28.03, 16.05, 31.10) взяты с календарного сайта feiertage-deutschland.de; сам список праздников подтверждён текстом Feiertagsgesetz (bravors.brandenburg.de/gesetze/ftg_2015, редакция от 30.04.2015).",
+  "Техническое: кредиты Firecrawl закончились в начале работы, дальше использованы WebSearch, WebFetch и прямое скачивание страниц; часть страниц (polizei.brandenburg.de, germany4ukraine.de, gesetze-im-internet.de) была недоступна."
  ],
- "unverified": true,
- "updated": "2026-12-19"
+ "updated": "25.12.2026"
 }

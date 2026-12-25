@@ -1,0 +1,309 @@
+{
+ "land": {
+  "de": "Sachsen-Anhalt",
+  "ru": "Саксония-Анхальт",
+  "uk": "Саксонія-Ангальт",
+  "ruIn": "в Саксонии-Анхальт",
+  "ukIn": "у Саксонії-Ангальт",
+  "ruOf": "Саксонии-Анхальт",
+  "ukOf": "Саксонії-Ангальт",
+  "capital_de": "Magdeburg"
+ },
+ "zbs": {
+  "central": true,
+  "block": "Polizeiinspektion Zentrale Dienste Sachsen-Anhalt\nZentrale Bußgeldstelle\nHalberstädter Straße 69\n39112 Magdeburg",
+  "ru": "В Саксонии-Анхальт есть одна Центральная служба штрафов (Zentrale Bußgeldstelle) в Магдебурге. Она относится к полиции и занимается дорожными нарушениями по всей земле. Телефон: 0391 5075 2810 (вторник 9:00–15:30, среда и четверг 13:00–15:30). Приём: пн, ср, чт, пт 9:00–12:00, вт 13:00–15:00. E-mail: zbs.pi-zd@polizei.sachsen-anhalt.de. Ответить на письмо (Anhörung) можно через интернет: owi21oa.ekom21.de/OA/15953000. Возражение (Einspruch) на Bußgeldbescheid подаётся в течение 2 недель после вручения. Если письмо пришло от города (например, за парковку) — пишите по адресу, который указан в самом письме.",
+  "uk": "У Саксонії-Ангальт є одна Центральна служба штрафів (Zentrale Bußgeldstelle) у Магдебурзі. Вона належить до поліції та розглядає дорожні порушення по всій землі. Телефон: 0391 5075 2810 (вівторок 9:00–15:30, середа й четвер 13:00–15:30). Прийом: пн, ср, чт, пт 9:00–12:00, вт 13:00–15:00. E-mail: zbs.pi-zd@polizei.sachsen-anhalt.de. Відповісти на лист (Anhörung) можна онлайн: owi21oa.ekom21.de/OA/15953000. Заперечення (Einspruch) на Bußgeldbescheid подають протягом 2 тижнів після вручення. Якщо лист надіслало місто (наприклад, за паркування) — пишіть на адресу, вказану в самому листі.",
+  "src": "https://owi21oa.ekom21.de/OA/15953000/Dialog/Contact"
+ },
+ "gift": {
+  "name": "Gemeinsames Giftinformationszentrum der Länder Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen (Helios Klinikum Erfurt)",
+  "phone": "0361 730 730",
+  "src": "https://www.helios-gesundheit.de/standorte-angebote/kliniken/erfurt/leistungen/zusaetzliche-leistungen/giftinformationszentrum/"
+ },
+ "zahn": {
+  "phone": "",
+  "web": "https://www.zaek-sa.de/patienten/zahnaerztlicher-notdienst/",
+  "ru": "Единого номера на всю землю нет. Стоматологическая палата (Zahnärztekammer Sachsen-Anhalt) ведёт список по городам и районам: там указаны телефоны и сайты с дежурным врачом. Примеры: Магдебург — 0391 9909049, Галле — 0345 61408922, Дессау-Рослау — 0340 8505040 (диспетчерская). Дежурного врача также печатают в местной газете и называют в диспетчерской скорой помощи района. Дежурная служба — только для срочных случаев: травма, кровотечение после удаления зуба, опухшая щека с температурой.",
+  "uk": "Єдиного номера на всю землю немає. Стоматологічна палата (Zahnärztekammer Sachsen-Anhalt) веде перелік за містами й районами: там є телефони та сайти з черговим лікарем. Приклади: Магдебург — 0391 9909049, Галле — 0345 61408922, Дессау-Рослау — 0340 8505040 (диспетчерська). Чергового лікаря також друкують у місцевій газеті й називають у диспетчерській швидкої допомоги району. Чергова служба — лише для термінових випадків: травма, кровотеча після видалення зуба, набрякла щока з температурою.",
+  "src": "https://www.zaek-sa.de/patienten/zahnaerztlicher-notdienst/"
+ },
+ "blind": {
+  "amount": "479,96 € в месяц для слепых взрослых (данные DBSV на 01.07.2026); 69,32 € при очень сильном нарушении зрения",
+  "ru": "Blindengeld платит земля, доход и сбережения не важны. Взрослым слепым — 479,96 € в месяц. Если есть Pflegegrad и уход на дому: при Pflegegrad 2 — 320,34 €, при Pflegegrad 3–5 — 282,29 €. В доме престарелых — 239,98 € (без сокращения, если человек сам оплачивает бóльшую часть расходов). При очень сильном нарушении зрения (hochgradig sehbehindert) — 69,32 € в месяц. Заявление подают в Landesamt für Soziales, Jugend und Gesundheit (Maxim-Gorki-Straße 7, 06114 Halle; тел. Галле 0345 514 3350, Магдебург 0391 567 2680). Нужны заявление и решение о признании слепоты (Feststellungsbescheid). Деньги платят с месяца подачи заявления — не тяните. Дополнительно можно просить Blindenhilfe в местном Sozialamt. Сумму обычно пересчитывают 1 июля — проверьте в июле 2027.",
+  "uk": "Blindengeld виплачує земля, дохід і заощадження не мають значення. Дорослим незрячим — 479,96 € на місяць. Якщо є Pflegegrad і догляд удома: при Pflegegrad 2 — 320,34 €, при Pflegegrad 3–5 — 282,29 €. У будинку для літніх — 239,98 € (без зменшення, якщо людина сама оплачує більшу частину витрат). При дуже сильному порушенні зору (hochgradig sehbehindert) — 69,32 € на місяць. Заяву подають до Landesamt für Soziales, Jugend und Gesundheit (Maxim-Gorki-Straße 7, 06114 Halle; тел. Галле 0345 514 3350, Магдебург 0391 567 2680). Потрібні заява та рішення про визнання сліпоти (Feststellungsbescheid). Гроші платять з місяця подання заяви — не зволікайте. Додатково можна просити Blindenhilfe в місцевому Sozialamt. Суму зазвичай перераховують 1 липня — перевірте в липні 2027.",
+  "src": "https://www.dbsv.org/blindengeld-in-sachsen-anhalt.html"
+ },
+ "versorgung": {
+  "ru": "Инвалидность (GdB) и удостоверение Schwerbehindertenausweis оформляет одно ведомство на всю землю — Landesamt für Soziales, Jugend und Gesundheit Sachsen-Anhalt (LAS). В город или район обращаться не нужно. Адрес: Maxim-Gorki-Straße 7, 06114 Halle (Saale). Телефон: Галле 0345 514 3350, Магдебург 0391 567 2680. E-mail: Poststelle-LAS@sachsen-anhalt.de. Подаётся заявление «Antrag auf Feststellung/Neufeststellung von Behinderungen und Merkzeichen». При GdB от 50 удостоверение выдают автоматически и присылают по почте. Нужна цветная фотография как на паспорт (не обязательно биометрическая); на обороте напишите имя, дату рождения и номер дела. Иностранцам не из ЕС нужен действующий вид на жительство; удостоверение выдают на срок его действия. Это бесплатно. Потеряли удостоверение или оно закончилось — достаточно письма в свободной форме с номером дела и фото.",
+  "uk": "Інвалідність (GdB) і посвідчення Schwerbehindertenausweis оформлює одне відомство на всю землю — Landesamt für Soziales, Jugend und Gesundheit Sachsen-Anhalt (LAS). До міста чи району звертатися не треба. Адреса: Maxim-Gorki-Straße 7, 06114 Halle (Saale). Телефон: Галле 0345 514 3350, Магдебург 0391 567 2680. E-mail: Poststelle-LAS@sachsen-anhalt.de. Подають заяву «Antrag auf Feststellung/Neufeststellung von Behinderungen und Merkzeichen». Якщо GdB від 50, посвідчення видають автоматично й надсилають поштою. Потрібна кольорова фотографія як на паспорт (не обов'язково біометрична); на звороті напишіть ім'я, дату народження та номер справи. Іноземцям не з ЄС потрібен чинний дозвіл на перебування; посвідчення видають на строк його дії. Це безкоштовно. Загубили посвідчення або воно закінчилося — досить листа в довільній формі з номером справи та фото.",
+  "web": "https://las.sachsen-anhalt.de/schwerbehindertenrecht",
+  "src": "https://halle.de/serviceportal/dienstleistungen/leistung/schwerbehindertenausweis-beantragen/7291050"
+ },
+ "benefits": [
+  {
+   "name": "Gehörlosengeld (Land Sachsen-Anhalt)",
+   "ru": "Глухим людям земля платит 69,32 € в месяц. Сумму не уменьшают из-за ухода (Pflege) или проживания в доме престарелых. Заявление — в Landesamt für Soziales, Jugend und Gesundheit, Галле. Платят с месяца подачи заявления.",
+   "uk": "Глухим людям земля виплачує 69,32 € на місяць. Суму не зменшують через догляд (Pflege) чи проживання в будинку для літніх. Заява — до Landesamt für Soziales, Jugend und Gesundheit, Галле. Платять з місяця подання заяви.",
+   "web": "https://las.sachsen-anhalt.de/",
+   "src": "https://www.dbsv.org/blindengeld-in-sachsen-anhalt.html"
+  },
+  {
+   "name": "Blindengeld für hochgradig Sehbehinderte («kleines Blindengeld»)",
+   "ru": "Если зрение очень слабое (не более 5 % на лучшем глазу), но человек ещё не считается слепым, земля платит 69,32 € в месяц. Доход и сбережения не проверяют. Из-за Pflegegrad или дома престарелых сумму не уменьшают.",
+   "uk": "Якщо зір дуже слабкий (не більше 5 % на кращому оці), але людина ще не вважається незрячою, земля виплачує 69,32 € на місяць. Дохід і заощадження не перевіряють. Через Pflegegrad чи будинок для літніх суму не зменшують.",
+   "web": "https://las.sachsen-anhalt.de/",
+   "src": "https://www.dbsv.org/blindengeld-in-sachsen-anhalt.html"
+  },
+  {
+   "name": "Hotline Pflegerechtsberatung der Verbraucherzentrale Sachsen-Anhalt",
+   "ru": "Бесплатная телефонная консультация по правам при уходе — для тех, кому нужен уход, и для родственников. Телефон 0800 100 37 11 (бесплатно). Пн, чт, пт 9–12, вт 14–18.",
+   "uk": "Безкоштовна телефонна консультація щодо прав під час догляду — для тих, хто потребує догляду, та для родичів. Телефон 0800 100 37 11 (безкоштовно). Пн, чт, пт 9–12, вт 14–18.",
+   "web": "https://www.verbraucherzentrale-sachsen-anhalt.de/beratung-st/telefonberatung",
+   "src": "https://www.verbraucherzentrale-sachsen-anhalt.de/beratung-st/telefonberatung"
+  },
+  {
+   "name": "Vernetzte Pflegeberatung Sachsen-Anhalt",
+   "ru": "По всей земле работает 141 консультационный пункт больничных касс и коммун. Туда можно прийти с вопросами об уходе, даже если вы застрахованы в другой кассе. Адреса пунктов — на сайте.",
+   "uk": "По всій землі працює 141 консультаційний пункт лікарняних кас і комун. Туди можна прийти з питаннями про догляд, навіть якщо ви застраховані в іншій касі. Адреси пунктів — на сайті.",
+   "web": "https://www.pflegeberatung-sachsen-anhalt.de/",
+   "src": "https://www.pflegeberatung-sachsen-anhalt.de/"
+  },
+  {
+   "name": "Pflegeplatzfinder Sachsen-Anhalt",
+   "ru": "С 22 сентября 2026 года свободные места в домах по уходу (на короткий срок и постоянные) можно искать в интернете по названию места или почтовому индексу. Не нужно обзванивать каждое учреждение.",
+   "uk": "З 22 вересня 2026 року вільні місця в закладах догляду (короткострокові та постійні) можна шукати онлайн за назвою населеного пункту чи поштовим індексом. Не треба обдзвонювати кожен заклад.",
+   "web": "https://pflegeplatzfinder.tau-cloud-sachsen-anhalt.de",
+   "src": "https://www.lsv-sachsen-anhalt.de/"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-01-06",
+   "de": "Heilige Drei Könige",
+   "ru": "Богоявление (Три короля)",
+   "uk": "Богоявлення (Три королі)",
+   "note_ru": "Выходной по всей земле. В 2027 году это среда.",
+   "note_uk": "Вихідний по всій землі. У 2027 році це середа."
+  },
+  {
+   "date": "2027-10-31",
+   "de": "Reformationstag",
+   "ru": "День Реформации",
+   "uk": "День Реформації",
+   "note_ru": "Праздник по всей земле. В 2027 году выпадает на воскресенье.",
+   "note_uk": "Свято по всій землі. У 2027 році припадає на неділю."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "У земли есть официальная страница для беженцев из Украины на Integrationsportal Sachsen-Anhalt (заголовок на немецком, украинском и русском). По поручению земли работает горячая линия «Koordinierungsstelle Engagement Ukraine» (Auslandsgesellschaft Sachsen-Anhalt, Магдебург): отвечают на немецком, украинском и русском. Телефон, WhatsApp, Telegram, Viber: 0176 849 981 60, пн–пт 8:00–12:00, e-mail ukraine@agsa.de. Офис: Schellingstraße 3-4, 39104 Magdeburg, тел. 0391 5371 200. На сайте ukraine.agsa.de — ответы о жилье, пособиях, статусе, врачах и ссылки по каждому району земли. По вопросам работы есть Ukraine-Hotline WelcomeCenter Sachsen-Anhalt: 0391 400669 20.",
+  "uk": "Земля має офіційну сторінку для біженців з України на Integrationsportal Sachsen-Anhalt (заголовок німецькою, українською та російською). За дорученням землі працює гаряча лінія «Koordinierungsstelle Engagement Ukraine» (Auslandsgesellschaft Sachsen-Anhalt, Магдебург): відповідають німецькою, українською та російською. Телефон, WhatsApp, Telegram, Viber: 0176 849 981 60, пн–пт 8:00–12:00, e-mail ukraine@agsa.de. Офіс: Schellingstraße 3-4, 39104 Magdeburg, тел. 0391 5371 200. На сайті ukraine.agsa.de — відповіді про житло, виплати, статус, лікарів і посилання для кожного району землі. З питань роботи є Ukraine-Hotline WelcomeCenter Sachsen-Anhalt: 0391 400669 20.",
+  "web": "https://integrationsportal.sachsen-anhalt.de/ukraine-ukrajina-ukraina",
+  "src": "https://ukraine.agsa.de/ueber-uns/"
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Если вы получаете деньги от Jobcenter, вы застрахованы в государственной больничной кассе. Если вы получаете социальную помощь от Sozialamt (например, Grundsicherung im Alter) и своей кассы у вас нет, обязательного страхования нет, но вы сами выбираете больничную кассу, и она выдаёт вам карту (Gesundheitskarte). С ней вы ходите к врачу как обычный застрахованный, а расходы кассе возвращает Sozialamt (§ 264 SGB V). Это относится и к беженцам из Украины с § 24. Сообщите в Sozialamt, какую кассу вы выбрали.",
+  "uk": "Якщо ви отримуєте гроші від Jobcenter, ви застраховані в державній лікарняній касі. Якщо ви отримуєте соціальну допомогу від Sozialamt (наприклад, Grundsicherung im Alter) і власної каси не маєте, обов'язкового страхування немає, але ви самі обираєте лікарняну касу, і вона видає вам картку (Gesundheitskarte). З нею ви ходите до лікаря як звичайний застрахований, а витрати касі відшкодовує Sozialamt (§ 264 SGB V). Це стосується й біженців з України з § 24. Повідомте Sozialamt, яку касу ви обрали.",
+  "web": "https://ukraine.agsa.de/medizinische-versorgung/",
+  "src": "https://ukraine.agsa.de/medizinische-versorgung/"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Landesamt für Soziales, Jugend und Gesundheit Sachsen-Anhalt (LAS) – Schwerbehindertenfeststellung",
+   "label_ru": "Земельное ведомство по социальным вопросам (инвалидность, Blindengeld)",
+   "label_uk": "Земельне відомство із соціальних питань (інвалідність, Blindengeld)",
+   "note_ru": "Одно ведомство на всю землю: степень инвалидности (GdB), Schwerbehindertenausweis, Blindengeld и Gehörlosengeld. Телефон для Магдебурга: 0391 567 2680.",
+   "note_uk": "Одне відомство на всю землю: ступінь інвалідності (GdB), Schwerbehindertenausweis, Blindengeld і Gehörlosengeld. Телефон для Магдебурга: 0391 567 2680.",
+   "addr": "Maxim-Gorki-Straße 7, 06114 Halle (Saale)",
+   "phone": "0345 514 3350",
+   "mail": "Poststelle-LAS@sachsen-anhalt.de",
+   "web": "https://las.sachsen-anhalt.de/",
+   "src": "https://halle.de/serviceportal/dienstleistungen/leistung/blinden-und-gehoerlosengeld-beantragen/7292076"
+  },
+  {
+   "cat": "auto",
+   "name": "Zentrale Bußgeldstelle – Polizeiinspektion Zentrale Dienste Sachsen-Anhalt",
+   "label_ru": "Центральная служба дорожных штрафов",
+   "label_uk": "Центральна служба дорожніх штрафів",
+   "note_ru": "Штрафы за дорожные нарушения по всей земле. Ответить на письмо можно онлайн. Факс: 0391 5075 2405.",
+   "note_uk": "Штрафи за дорожні порушення по всій землі. Відповісти на лист можна онлайн. Факс: 0391 5075 2405.",
+   "addr": "Halberstädter Straße 69, 39112 Magdeburg",
+   "phone": "0391 5075 2810",
+   "mail": "zbs.pi-zd@polizei.sachsen-anhalt.de",
+   "web": "https://owi21oa.ekom21.de/OA/15953000",
+   "hours_ru": "Телефон: вт 9:00–15:30, ср и чт 13:00–15:30. Приём: пн, ср, чт, пт 9:00–12:00, вт 13:00–15:00",
+   "hours_uk": "Телефон: вт 9:00–15:30, ср і чт 13:00–15:30. Прийом: пн, ср, чт, пт 9:00–12:00, вт 13:00–15:00",
+   "src": "https://owi21oa.ekom21.de/OA/15953000/Dialog/Contact"
+  },
+  {
+   "cat": "amt",
+   "name": "E-Revier – das elektronische Polizeirevier der Polizei Sachsen-Anhalt",
+   "label_ru": "Онлайн-участок полиции (заявление через интернет)",
+   "label_uk": "Онлайн-відділок поліції (заява через інтернет)",
+   "note_ru": "Через интернет можно передать полиции сообщение или заявление, указав своё имя. В срочном случае звоните 110.",
+   "note_uk": "Через інтернет можна передати поліції повідомлення чи заяву, вказавши своє ім'я. У терміновому випадку телефонуйте 110.",
+   "web": "https://polizei.sachsen-anhalt.de/das-sind-wir/polizei-interaktiv/e-revier",
+   "src": "https://polizei.sachsen-anhalt.de/das-sind-wir/polizei-interaktiv/e-revier"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Sachsen-Anhalt e.V.",
+   "label_ru": "Защита прав потребителей (главный офис)",
+   "label_uk": "Захист прав споживачів (головний офіс)",
+   "note_ru": "Помощь при спорах с договорами, счетами, телефонными и энергетическими фирмами. По сервисному телефону дают справки и записывают на приём. Онлайн-вопрос стоит 15 €.",
+   "note_uk": "Допомога в суперечках щодо договорів, рахунків, телефонних та енергетичних фірм. За сервісним телефоном дають довідки й записують на прийом. Онлайн-запитання коштує 15 €.",
+   "addr": "Steinbockgasse 1, 06108 Halle (Saale)",
+   "phone": "0345 29 27 800",
+   "mail": "vzsa@vzsa.de",
+   "web": "https://www.verbraucherzentrale-sachsen-anhalt.de/",
+   "hours_ru": "пн–чт 9–18, пт 9–13",
+   "hours_uk": "пн–чт 9–18, пт 9–13",
+   "src": "https://www.verbraucherzentrale-sachsen-anhalt.de/beratung-st/telefonberatung"
+  },
+  {
+   "cat": "help",
+   "name": "Energieberatung der Verbraucherzentrale – Terminservice",
+   "label_ru": "Консультация по энергии: запись по телефону",
+   "label_uk": "Консультація з енергії: запис телефоном",
+   "note_ru": "Консультация по отоплению, электричеству и счетам — только по записи. Звонок бесплатный.",
+   "note_uk": "Консультація щодо опалення, електрики й рахунків — лише за записом. Дзвінок безкоштовний.",
+   "phone": "0800 809 802 400",
+   "web": "https://verbraucherzentrale-energieberatung.de/",
+   "hours_ru": "пн–чт 8–18, пт 8–16",
+   "hours_uk": "пн–чт 8–18, пт 8–16",
+   "src": "https://www.verbraucherzentrale-sachsen-anhalt.de/beratung-st/telefonberatung"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Sachsen-Anhalt e.V. – Landesgeschäftsstelle",
+   "label_ru": "Социальный союз VdK (земельный офис)",
+   "label_uk": "Соціальна спілка VdK (земельний офіс)",
+   "note_ru": "Для членов союза: помощь в спорах с пенсионной и больничной кассой, Sozialamt, по инвалидности — вплоть до суда. Сейчас консультации в основном по телефону и по записи; из-за нехватки сотрудников лучше писать по почте или e-mail. Офис закрыт с 23.12.2026 по 06.01.2027.",
+   "note_uk": "Для членів спілки: допомога в суперечках з пенсійною та лікарняною касою, Sozialamt, щодо інвалідності — аж до суду. Зараз консультації переважно телефоном і за записом; через брак працівників краще писати поштою чи e-mail. Офіс зачинений з 23.12.2026 до 06.01.2027.",
+   "addr": "Jahnring 47, 39104 Magdeburg",
+   "phone": "0391 6628 4934",
+   "mail": "sachsen-anhalt@vdk.de",
+   "web": "https://sachsen-anhalt.vdk.de/",
+   "src": "https://sachsen-anhalt.vdk.de/kontakt/"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD Landesverband Mitteldeutschland e.V.",
+   "label_ru": "Социальный союз SoVD (земельный офис)",
+   "label_uk": "Соціальна спілка SoVD (земельний офіс)",
+   "note_ru": "Социальные консультации для членов союза: пенсия, инвалидность, уход, Grundsicherung. Офис закрыт с 21 декабря по 6 января.",
+   "note_uk": "Соціальні консультації для членів спілки: пенсія, інвалідність, догляд, Grundsicherung. Офіс зачинений з 21 грудня до 6 січня.",
+   "addr": "Moritzstraße 2 F, 39124 Magdeburg",
+   "phone": "0391 25 38 897",
+   "mail": "info@sovd-mitteldeutschland.de",
+   "web": "https://www.sovd-mitteldeutschland.de/",
+   "src": "https://www.sovd-mitteldeutschland.de/kontakt"
+  },
+  {
+   "cat": "help",
+   "name": "Landesseniorenvertretung Sachsen-Anhalt e.V.",
+   "label_ru": "Земельное представительство пожилых людей",
+   "label_uk": "Земельне представництво літніх людей",
+   "note_ru": "Защищает интересы пожилых людей в земле, работает с советами пенсионеров в городах. Офис закрыт с 22.12.2026 по 03.01.2027.",
+   "note_uk": "Захищає інтереси літніх людей у землі, працює з радами пенсіонерів у містах. Офіс зачинений з 22.12.2026 до 03.01.2027.",
+   "addr": "Am Fuchsberg 8, 39112 Magdeburg",
+   "phone": "0391 990 238 40",
+   "mail": "info@lsv-sachsen-anhalt.de",
+   "web": "https://www.lsv-sachsen-anhalt.de/",
+   "hours_ru": "пн, вт, чт 9–13, ср 9–15, пт по договорённости",
+   "hours_uk": "пн, вт, чт 9–13, ср 9–15, пт за домовленістю",
+   "src": "https://www.lsv-sachsen-anhalt.de/"
+  },
+  {
+   "cat": "ru",
+   "name": "Koordinierungsstelle Engagement Ukraine Sachsen-Anhalt (Auslandsgesellschaft Sachsen-Anhalt e.V.)",
+   "label_ru": "Горячая линия для беженцев из Украины",
+   "label_uk": "Гаряча лінія для біженців з України",
+   "note_ru": "Работает на всю землю. Отвечают на немецком, украинском и русском: жильё, пособия, статус, врачи, курсы. Можно писать в WhatsApp, Telegram, Viber. Телефон офиса: 0391 5371 200.",
+   "note_uk": "Працює на всю землю. Відповідають німецькою, українською та російською: житло, виплати, статус, лікарі, курси. Можна писати у WhatsApp, Telegram, Viber. Телефон офісу: 0391 5371 200.",
+   "lang": [
+    "ru",
+    "uk"
+   ],
+   "addr": "Schellingstraße 3-4, 39104 Magdeburg",
+   "phone": "0176 849 981 60",
+   "mail": "ukraine@agsa.de",
+   "web": "https://ukraine.agsa.de/",
+   "hours_ru": "пн–пт 8:00–12:00",
+   "hours_uk": "пн–пт 8:00–12:00",
+   "src": "https://ukraine.agsa.de/kontakt/"
+  },
+  {
+   "cat": "ru",
+   "name": "Deutsch-Ukrainische Vereinigung Sachsen-Anhalt e.V.",
+   "label_ru": "Немецко-украинское объединение земли",
+   "label_uk": "Німецько-українське об'єднання землі",
+   "note_ru": "Основано в 2009 году. Объединяет украинцев земли, проводит культурные встречи, собирает гуманитарную помощь и поддерживает беженцев.",
+   "note_uk": "Засноване 2009 року. Об'єднує українців землі, проводить культурні зустрічі, збирає гуманітарну допомогу та підтримує біженців.",
+   "lang": [
+    "uk"
+   ],
+   "addr": "eine welt haus Magdeburg, Schellingstraße 3-4, 39104 Magdeburg",
+   "mail": "info@Ukraine-Sachsen-Anhalt.de",
+   "web": "https://www.ukraine-sachsen-anhalt.de/",
+   "src": "https://www.agsa.de/deutsch-ukrainische-vereinigung-sachsen-anhalt-e-v.html"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland e.V. – Landesgruppe Sachsen-Anhalt",
+   "label_ru": "Землячество немцев из России (земельная группа)",
+   "label_uk": "Земляцтво німців з Росії (земельна група)",
+   "note_ru": "Председатель — Ольга Эберт. Консультации, помощь в интеграции, встречи и мероприятия. Адрес и телефон на сайте землячества не указаны; местная группа в Магдебурге: Schellingstraße 3-4, тел. 0391 5371 296.",
+   "note_uk": "Голова — Ольга Еберт. Консультації, допомога в інтеграції, зустрічі та заходи. Адреси й телефону на сайті земляцтва немає; місцева група в Магдебурзі: Schellingstraße 3-4, тел. 0391 5371 296.",
+   "lang": [
+    "ru"
+   ],
+   "web": "https://lmdr.de/standort/sachsen-anhalt/",
+   "src": "https://lmdr.de/standort/sachsen-anhalt/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landesverband Jüdischer Gemeinden Sachsen-Anhalt K.d.ö.R.",
+   "label_ru": "Земельный союз еврейских общин",
+   "label_uk": "Земельна спілка єврейських громад",
+   "note_ru": "Объединяет еврейские общины земли: Магдебург, Галле и Дессау.",
+   "note_uk": "Об'єднує єврейські громади землі: Магдебург, Галле та Дессау.",
+   "addr": "Julius-Bremer-Straße 5, 39104 Magdeburg",
+   "phone": "0391 5616022",
+   "mail": "info@lv-sachsen-anhalt.de",
+   "web": "https://www.lv-sachsen-anhalt.de/",
+   "src": "https://www.lv-sachsen-anhalt.de/impressum/"
+  },
+  {
+   "cat": "help",
+   "name": "LAMSA e.V. – Melde- und Beratungstelefon bei Diskriminierung",
+   "label_ru": "Телефон помощи при дискриминации (LAMSA)",
+   "label_uk": "Телефон допомоги в разі дискримінації (LAMSA)",
+   "note_ru": "Сюда можно сообщить о дискриминации и получить совет. WhatsApp: 0152 560 347 47. Офис LAMSA: тел. 0345 17 16 48 90.",
+   "note_uk": "Сюди можна повідомити про дискримінацію та отримати пораду. WhatsApp: 0152 560 347 47. Офіс LAMSA: тел. 0345 17 16 48 90.",
+   "addr": "Forsterstraße 42, 06112 Halle (Saale)",
+   "phone": "0391 990 788 87",
+   "mail": "info@lamsa.de",
+   "web": "https://www.lamsa.de/",
+   "src": "https://www.lamsa.de/kontakt/"
+  }
+ ],
+ "gaps": [
+  "Сайты *.sachsen-anhalt.de (las, lvwa, polizei, ms, integrationsportal, landesrecht) в этой сессии не открывались (ошибка туннеля / HTTP 503). Данные о LAS, E-Revier и украинской странице Integrationsportal взяты из выдержек поиска и со страниц halle.de, owi21oa.ekom21.de, agsa.de — стоит перепроверить напрямую.",
+  "LAS: адрес отделения в Магдебурге, часы приёма и наличие онлайн-заявления на Schwerbehindertenausweis не подтверждены. Сайт LAS в заголовках ещё называется «Sozialagentur Sachsen-Anhalt»; на halle.de и в формуляре ведомство названо Landesamt für Soziales, Jugend und Gesundheit (раньше этим занималось Landesverwaltungsamt).",
+  "Blindengeld: 479,96 € — по странице DBSV (Stand 01.07.2026); на halle.de ещё стоит старая сумма 460,44 € (с 01.07.2025) и 66,50 € для hochgradig Sehbehinderte. Официальную страницу земли открыть не удалось. Сумма на период с 01.07.2027 неизвестна.",
+  "Праздники 2027 взяты из обзора DGB, текст Feiertagsgesetz земли не открывался. В списке DGB для Саксонии-Анхальт стоит и Fronleichnam (27.05.2027) — это похоже на ошибку источника, в пакет не включён.",
+  "Zentrale Bußgeldstelle: не подтверждено, какие именно нарушения штрафуют сами города и районы (парковка, городские радары), — в тексте дан общий совет писать по адресу из письма.",
+  "Ukraine-Hotline AGSA: на ukraine.agsa.de часы пн–пт 8:00–12:00, а в старой новости agsa.de — 8–18 и другой номер (0391 537 122 5). Взяты данные с сайта проекта; сам сайт местами устарел (тексты о продлении § 24 до 04.03.2026).",
+  "Gesundheit: специальных правил земли по § 264 SGB V не найдено; описан общий порядок по сайту Koordinierungsstelle Engagement Ukraine и тексту § 264 SGB V. Порядок для получателей AsylbLG (Behandlungsschein или карта) не проверялся.",
+  "LmDR Landesgruppe Sachsen-Anhalt: на lmdr.de указана только председатель. Адрес Am Treff 1, Halle, тел. 0345 1354676, lmdr.ebert@gmail.com есть лишь на kulturstiftung.org — не подтверждён и в пакет не включён.",
+  "Земельные денежные льготы для малоимущих пенсионеров (Landespflegegeld, Sozialticket на уровне земли, Seniorenpass, Härtefallfonds) не найдены; их отсутствие официально не подтверждено.",
+  "Zahnärztlicher Notdienst: единого номера на землю нет; в пакете три городских номера, полный список по районам — на zaek-sa.de.",
+  "Verbraucherzentrale: стоимость личной консультации и бесплатность Energieberatung для получателей пособий не проверялись.",
+  "Giftnotruf: сайт Helios напрямую не открылся (403), номер 0361 730 730 прочитан в выдержке поиска с helios-gesundheit.de и ms.sachsen-anhalt.de."
+ ],
+ "updated": "25.12.2026"
+}

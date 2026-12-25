@@ -1,0 +1,295 @@
+{
+ "land": {
+  "de": "Nordrhein-Westfalen",
+  "ru": "Северный Рейн-Вестфалия",
+  "uk": "Північний Рейн-Вестфалія",
+  "ruIn": "в Северном Рейне-Вестфалии",
+  "ukIn": "у Північному Рейні-Вестфалії",
+  "ruOf": "Северного Рейна-Вестфалии",
+  "ukOf": "Північного Рейну-Вестфалії",
+  "capital_de": "Düsseldorf"
+ },
+ "zbs": {
+  "central": false,
+  "block": "",
+  "ru": "В Северном Рейне-Вестфалии нет одной общей штрафной службы на всю землю. Штрафами за нарушения на дороге занимается Bußgeldstelle того города или района (Kreis), где случилось нарушение. Например, в Кёльне это Bußgeldstelle der Stadt Köln, в Дортмунде — Bußgeldstelle при Rechtsamt города. Адрес, телефон и номер дела (Aktenzeichen) всегда напечатаны вверху письма — отвечайте только туда. На письмо «Anhörung» в Кёльне дают до одной недели.",
+  "uk": "У Північному Рейні-Вестфалії немає єдиної штрафної служби на всю землю. Штрафами за порушення на дорозі опікується Bußgeldstelle того міста чи району (Kreis), де сталося порушення. Наприклад, у Кельні це Bußgeldstelle der Stadt Köln, у Дортмунді — Bußgeldstelle при Rechtsamt міста. Адресу, телефон і номер справи (Aktenzeichen) завжди надруковано вгорі листа — відповідайте лише туди. На лист «Anhörung» у Кельні дають до одного тижня.",
+  "src": "https://www.stadt-koeln.de/artikel/73793/index.html ; https://www.dortmund.de/themen/sicherheit-und-ordnung/bussgeldstelle-der-stadt-dortmund/"
+ },
+ "gift": {
+  "name": "Informationszentrale gegen Vergiftungen (Giftzentrale Bonn), Universitätsklinikum Bonn",
+  "phone": "0228 19240",
+  "src": "https://www.gizbonn.de/"
+ },
+ "zahn": {
+  "phone": "01805 986 700",
+  "web": "https://www.zahnaerztekammernordrhein.de/patienten/zahnaerztlicher-notdienst/zahnaerztlicher-notdienst/",
+  "ru": "В земле две зубные палаты, поэтому порядок разный. Рейнская часть (Кёльн, Дюссельдорф, Бонн, Ахен, Эссен, Дуйсбург): звоните 01805 986 700 — автоответчик назовёт дежурного зубного врача. Звонок платный, 14 центов в минуту. Вестфалия-Липпе (Дортмунд, Мюнстер, Билефельд, Бохум): единого номера на сайте нет, дежурного врача ищут на странице www.zahnaerzte-wl.de/pages/notdienstsuche. Сначала всегда позвоните в практику. Возьмите карточку больничной кассы. Дежурный врач только снимает острую боль.",
+  "uk": "У землі дві стоматологічні палати, тому порядок різний. Рейнська частина (Кельн, Дюссельдорф, Бонн, Аахен, Ессен, Дуйсбург): телефонуйте 01805 986 700 — автовідповідач назве чергового стоматолога. Дзвінок платний, 14 центів за хвилину. Вестфалія-Ліппе (Дортмунд, Мюнстер, Білефельд, Бохум): єдиного номера на сайті немає, чергового лікаря шукають на сторінці www.zahnaerzte-wl.de/pages/notdienstsuche. Спершу завжди зателефонуйте до практики. Візьміть картку лікарняної каси. Черговий лікар лише знімає гострий біль.",
+  "src": "https://www.zahnaerztekammernordrhein.de/patienten/zahnaerztlicher-notdienst/zahnaerztlicher-notdienst/ ; https://www.zahnaerzte-wl.de/pages/notdienstsuche"
+ },
+ "blind": {
+  "amount": "951,92 € в месяц (18–59 лет); 473,00 € в месяц (с 60 лет); 476,78 € (до 18 лет) — данные на 01.07.2026",
+  "ru": "Blindengeld платят по закону земли GHBG. Доход и сбережения не важны. Слепым с 60 лет платят 473,00 € в месяц, от 18 до 59 лет — 951,92 €, детям — 476,78 €. Если есть Pflegegrad 2 или выше либо человек живёт в доме престарелых, сумма меньше (с 60 лет: 285,62 € при Pflegegrad 2 и 299,29 € при Pflegegrad 3–5). Важно для пенсионеров: при малом доходе можно дополнительно просить Blindenhilfe (§ 72 SGB XII) — она доплачивает разницу. Кто платит: в рейнской части земли — Landschaftsverband Rheinland (LVR), 50663 Köln, тел. 0221 809 0; в Вестфалии-Липпе — Landschaftsverband Westfalen-Lippe (LWL). Заявление подают на бланке LVR или LWL, нужна справка от глазного врача. Отдать бумаги можно и в Sozialamt своего города — там помогут и перешлют. Это бесплатно. Платят с месяца подачи заявления. Суммы обычно меняются 1 июля.",
+  "uk": "Blindengeld виплачують за законом землі GHBG. Дохід і заощадження не мають значення. Незрячим від 60 років платять 473,00 € на місяць, від 18 до 59 років — 951,92 €, дітям — 476,78 €. Якщо є Pflegegrad 2 чи вище або людина живе в будинку для літніх, сума менша (від 60 років: 285,62 € при Pflegegrad 2 і 299,29 € при Pflegegrad 3–5). Важливо для пенсіонерів: за малого доходу можна додатково просити Blindenhilfe (§ 72 SGB XII) — вона доплачує різницю. Хто платить: у рейнській частині землі — Landschaftsverband Rheinland (LVR), 50663 Köln, тел. 0221 809 0; у Вестфалії-Ліппе — Landschaftsverband Westfalen-Lippe (LWL). Заяву подають на бланку LVR або LWL, потрібна довідка від окуліста. Віддати папери можна й у Sozialamt свого міста — там допоможуть і перешлють. Це безкоштовно. Платять від місяця подання заяви. Суми зазвичай змінюються 1 липня.",
+  "src": "https://www.dbsv.org/blindengeld-in-nordrhein-westfalen.html ; https://www.stadt-koeln.de/artikel/07774/index.html ; https://www.stadt-koeln.de/service/produkt/blindenhilfe ; https://www.beckum.de/:translation/en/stadt-beckum/buergerservice/leistungen/NRW:entry:16147-VLR/blindengeld-hilfen-fuer-hochgradig-sehbehinderte-menschen/"
+ },
+ "versorgung": {
+  "ru": "В этой земле нет отдельного Versorgungsamt. Удостоверение инвалида (Schwerbehindertenausweis) оформляет ваш район (Kreis) или город без района (kreisfreie Stadt). Заявление можно взять в городской службе или заполнить в интернете в системе ELSA.NRW. Но подпись всё равно нужна на бумаге: лист распечатывают, подписывают и отправляют почтой или факсом. В заявлении назовите больничную кассу, своих врачей, больницы и реабилитации за последние 2 года. Приложите свежие заключения врачей. Нужна фотография — её можно сдать сразу или после решения. Удостоверение дают при степени инвалидности (GdB) от 50.",
+  "uk": "У цій землі немає окремого Versorgungsamt. Посвідчення особи з інвалідністю (Schwerbehindertenausweis) оформлює ваш район (Kreis) або місто без району (kreisfreie Stadt). Заяву можна взяти в міській службі або заповнити в інтернеті в системі ELSA.NRW. Але підпис усе одно потрібен на папері: аркуш роздруковують, підписують і надсилають поштою чи факсом. У заяві назвіть лікарняну касу, своїх лікарів, лікарні та реабілітації за останні 2 роки. Додайте свіжі висновки лікарів. Потрібна фотографія — її можна здати одразу або після рішення. Посвідчення дають за ступеня інвалідності (GdB) від 50.",
+  "web": "https://www.elsa.nrw.de/elsa/cgi-bin/elsa.php",
+  "src": "https://alter-pflege-demenz-nrw.de/uploads/2026/02/2025-12-16_Beratungsstandpunkt-Schwerbehinderung_allgemein-1.pdf"
+ },
+ "benefits": [
+  {
+   "name": "DeutschlandTicket Sozial",
+   "ru": "Дешёвый проездной на автобусы, трамваи, электрички и региональные поезда по всей Германии (2-й класс). Его дают тем, кто получает Grundsicherung или Sozialhilfe (SGB XII), Bürgergeld, Wohngeld, пособие по AsylbLG. Цена: до конца 2026 года — 53 € в месяц, с 1 января 2027 года — 56,80 € в месяц. Сначала возьмите в своём ведомстве подтверждение (Bescheid или Trägerkarte). Потом оформите билет в KundenCenter своей транспортной компании или в её приложении. В автомате его не продают. Продаётся ли этот билет в вашем городе и какие там правила, спросите в своей транспортной компании.",
+   "uk": "Дешевий проїзний на автобуси, трамваї, електрички та регіональні поїзди по всій Німеччині (2-й клас). Його дають тим, хто отримує Grundsicherung чи Sozialhilfe (SGB XII), Bürgergeld, Wohngeld, допомогу за AsylbLG. Ціна: до кінця 2026 року — 53 € на місяць, з 1 січня 2027 року — 56,80 € на місяць. Спершу візьміть у своєму відомстві підтвердження (Bescheid або Trägerkarte). Потім оформіть квиток у KundenCenter своєї транспортної компанії або в її застосунку. В автоматі його не продають. Чи продають цей квиток у вашому місті і які там правила, запитайте у своїй транспортній компанії.",
+   "web": "https://www.vrr.de/tickets-tarife/deutschlandticket/sozial/",
+   "src": "https://www.vrr.de/tickets-tarife/deutschlandticket/sozial/ ; https://www.vrs.de/en/tickets/ticket-assortment/germany-ticket-social"
+  },
+  {
+   "name": "Hilfe für hochgradig Sehbehinderte (Sehbehindertengeld, GHBG NRW)",
+   "ru": "77,00 € в месяц тем, кто очень плохо видит, но не слепой: лучший глаз видит не больше 5 % даже в очках, или сильно сужено поле зрения. Возраст — с 16 лет. Доход и сбережения не важны, налог не берут. Pflegegrad сумму не уменьшает. Заявление подают на бланке в LVR (рейнская часть, тел. 0221 809 0) или в LWL (Вестфалия-Липпе).",
+   "uk": "77,00 € на місяць тим, хто дуже погано бачить, але не є незрячим: краще око бачить не більше 5 % навіть в окулярах, або сильно звужене поле зору. Вік — від 16 років. Дохід і заощадження не мають значення, податок не беруть. Pflegegrad суму не зменшує. Заяву подають на бланку до LVR (рейнська частина, тел. 0221 809 0) або до LWL (Вестфалія-Ліппе).",
+   "web": "https://www.lwl-inklusionsamt-soziale-teilhabe.de/de/hilfen/blindengeld/",
+   "src": "https://www.dbsv.org/blindengeld-in-nordrhein-westfalen.html ; https://www.stadt-koeln.de/artikel/07774/index.html"
+  },
+  {
+   "name": "Gehörlosenhilfe (GHBG NRW)",
+   "ru": "77,00 € в месяц глухим людям: тем, кто потерял слух до 16 лет, или у кого из-за глухоты речь трудно понять. Доход и сбережения не важны. Заявление подают на бланке в LVR (в рейнской части этим занимается Integrationsamt, тел. 0221 809 0) или в LWL.",
+   "uk": "77,00 € на місяць глухим людям: тим, хто втратив слух до 16 років, або в кого через глухоту мовлення важко зрозуміти. Дохід і заощадження не мають значення. Заяву подають на бланку до LVR (у рейнській частині цим опікується Integrationsamt, тел. 0221 809 0) або до LWL.",
+   "web": "https://www.stadt-koeln.de/artikel/07774/index.html",
+   "src": "https://www.dbsv.org/blindengeld-in-nordrhein-westfalen.html ; https://www.stadt-koeln.de/artikel/07774/index.html"
+  },
+  {
+   "name": "Ergänzende Blindenhilfe (§ 72 SGB XII)",
+   "ru": "Слепым с 60 лет земля платит меньше (473 € вместо 951,92 €). Если доход и сбережения небольшие, разницу можно получить как Blindenhilfe. Это отдельное заявление — подайте его вместе с заявлением на Blindengeld в LVR, LWL или через Sozialamt своего города. Кто получает Blindenhilfe, полностью освобождается от платы за радио и телевидение (Rundfunkbeitrag) — на это тоже нужно отдельное заявление.",
+   "uk": "Незрячим від 60 років земля платить менше (473 € замість 951,92 €). Якщо дохід і заощадження невеликі, різницю можна отримати як Blindenhilfe. Це окрема заява — подайте її разом із заявою на Blindengeld до LVR, LWL або через Sozialamt свого міста. Хто отримує Blindenhilfe, повністю звільняється від плати за радіо й телебачення (Rundfunkbeitrag) — на це теж потрібна окрема заява.",
+   "web": "https://www.stadt-koeln.de/service/produkt/blindenhilfe",
+   "src": "https://www.stadt-koeln.de/service/produkt/blindenhilfe ; https://alter-pflege-demenz-nrw.de/uploads/2026/02/2025-12-16_Beratungsstandpunkt-Schwerbehinderung_allgemein-1.pdf"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-05-27",
+   "de": "Fronleichnam",
+   "ru": "Праздник Тела Христова",
+   "uk": "Свято Тіла Христового",
+   "note_ru": "Четверг. Выходной во всей земле: ведомства, врачи и магазины закрыты.",
+   "note_uk": "Четвер. Вихідний у всій землі: установи, лікарі та магазини зачинені."
+  },
+  {
+   "date": "2027-11-01",
+   "de": "Allerheiligen",
+   "ru": "День всех святых",
+   "uk": "День усіх святих",
+   "note_ru": "Понедельник. Выходной во всей земле: ведомства, врачи и магазины закрыты.",
+   "note_uk": "Понеділок. Вихідний у всій землі: установи, лікарі та магазини зачинені."
+  }
+ ],
+ "ukraine": {
+  "found": false,
+  "ru": "Официальная страница земли для беженцев из Украины — www.land.nrw/ukraine. По городам людей распределяет Bezirksregierung Arnsberg (www.bra.nrw.de). С 01.06.2022 беженцы из Украины, которым не хватает денег на жизнь, получают пособие в Jobcenter по месту жительства; кто не может работать — в Sozialamt. У Agentur für Arbeit NRW есть ответы на частые вопросы на украинском и русском языках. В Дюссельдорфе работает Ukrainian Consultation Centre (Bertha-von-Suttner-Platz 1, тел. 0152 56157021): советы о статусе по § 24, проживании и возвращении домой. Внимание: готовится закон (Leistungsrechtsanpassungsgesetz), по которому приехавшие с 1 апреля 2025 года будут получать меньшее пособие по AsylbLG. По данным государственного сайта sgb2.info, закон ещё обсуждают в парламенте. Кто приехал до 1 апреля 2025 года, того это не касается. Что действует сейчас, спросите в своём Jobcenter или Sozialamt.",
+  "uk": "Офіційна сторінка землі для біженців з України — www.land.nrw/ukraine. По містах людей розподіляє Bezirksregierung Arnsberg (www.bra.nrw.de). З 01.06.2022 біженці з України, яким бракує грошей на життя, отримують допомогу в Jobcenter за місцем проживання; хто не може працювати — у Sozialamt. Agentur für Arbeit NRW має відповіді на часті запитання українською та російською мовами. У Дюссельдорфі працює Ukrainian Consultation Centre (Bertha-von-Suttner-Platz 1, тел. 0152 56157021): поради щодо статусу за § 24, проживання й повернення додому. Увага: готують закон (Leistungsrechtsanpassungsgesetz), за яким ті, хто приїхав від 1 квітня 2025 року, отримуватимуть меншу допомогу за AsylbLG. За даними державного сайту sgb2.info, закон ще обговорюють у парламенті. Кого привезла війна до 1 квітня 2025 року, тих це не стосується. Що діє зараз, запитайте у своєму Jobcenter або Sozialamt.",
+  "web": "https://www.land.nrw/ukraine",
+  "src": "https://www.arbeitsagentur.de/vor-ort/rd-nrw/themen-in-nrw/ukraine ; https://www.icmpd.org/news/icmpd-opens-a-ukrainian-consultation-centre-in-duesseldorf ; https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1"
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Если вы получаете Grundsicherung или Sozialhilfe (SGB XII) и у вас нет своей больничной кассы, лечение идёт через обычную кассу по § 264 SGB V. Вы должны сразу выбрать больничную кассу (за семью выбирает глава семьи) и сообщить об этом в Sozialamt. Касса выдаёт обычную электронную карточку (Gesundheitskarte). С ней вы ходите к врачам как все, а расходы кассе возвращает Sozialamt. Исключение: кто получает помощь меньше одного месяца. Беженцы по § 24: кто приехал до 1 апреля 2025 года, получает пособие в Jobcenter или Sozialamt и карточку кассы. Для приехавших позже в 2026 году готовили закон о переводе на AsylbLG — там лечат только острые болезни и боль, а начатое лечение обещали дать закончить. Принят ли закон, уточните в своём ведомстве.",
+  "uk": "Якщо ви отримуєте Grundsicherung чи Sozialhilfe (SGB XII) і не маєте власної лікарняної каси, лікування йде через звичайну касу за § 264 SGB V. Ви маєте одразу обрати лікарняну касу (за родину обирає голова родини) і повідомити про це Sozialamt. Каса видає звичайну електронну картку (Gesundheitskarte). З нею ви ходите до лікарів, як усі, а витрати касі повертає Sozialamt. Виняток: хто отримує допомогу менше одного місяця. Біженці за § 24: хто приїхав до 1 квітня 2025 року, отримує допомогу в Jobcenter чи Sozialamt і картку каси. Для тих, хто приїхав пізніше, у 2026 році готували закон про переведення на AsylbLG — там лікують лише гострі хвороби й біль, а розпочате лікування обіцяли дати завершити. Чи закон ухвалено, уточніть у своєму відомстві.",
+  "web": "https://www.gesetze-im-internet.de/sgb_5/__264.html",
+  "src": "https://dejure.org/gesetze/SGB_V/264.html ; https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1 ; https://www.arbeitsagentur.de/vor-ort/rd-nrw/themen-in-nrw/ukraine"
+ },
+ "items": [
+  {
+   "cat": "amt",
+   "name": "Landschaftsverband Rheinland (LVR) – Blindengeldstelle, LVR-Fachbereich Soziales",
+   "label_ru": "LVR — пособия слепым, слабовидящим и глухим (рейнская часть земли)",
+   "label_uk": "LVR — допомога незрячим, слабозорим і глухим (рейнська частина землі)",
+   "note_ru": "Сюда подают заявления на Blindengeld, пособие слабовидящим и глухим, если вы живёте в рейнской части (Кёльн, Дюссельдорф, Бонн, Ахен, Эссен, Дуйсбург). Бланки выдаёт LVR.",
+   "note_uk": "Сюди подають заяви на Blindengeld, допомогу слабозорим і глухим, якщо ви живете в рейнській частині (Кельн, Дюссельдорф, Бонн, Аахен, Ессен, Дуйсбург). Бланки видає LVR.",
+   "addr": "50663 Köln",
+   "phone": "0221 809 0",
+   "web": "https://www.lvr.de",
+   "src": "https://www.stadt-koeln.de/artikel/07774/index.html"
+  },
+  {
+   "cat": "amt",
+   "name": "Landschaftsverband Westfalen-Lippe (LWL) – LWL-Inklusionsamt Soziale Teilhabe",
+   "label_ru": "LWL — пособия слепым и слабовидящим (Вестфалия-Липпе)",
+   "label_uk": "LWL — допомога незрячим і слабозорим (Вестфалія-Ліппе)",
+   "note_ru": "Сюда идут заявления на Blindengeld, если вы живёте в Вестфалии-Липпе (Дортмунд, Мюнстер, Билефельд, Бохум). Заполнить бланки поможет Sozialamt вашего города — он же перешлёт их в LWL. Нужна справка от глазного врача.",
+   "note_uk": "Сюди йдуть заяви на Blindengeld, якщо ви живете у Вестфалії-Ліппе (Дортмунд, Мюнстер, Білефельд, Бохум). Заповнити бланки допоможе Sozialamt вашого міста — він же перешле їх до LWL. Потрібна довідка від окуліста.",
+   "web": "https://www.lwl-inklusionsamt-soziale-teilhabe.de/de/hilfen/blindengeld/",
+   "src": "https://www.beckum.de/:translation/en/stadt-beckum/buergerservice/leistungen/NRW:entry:16147-VLR/blindengeld-hilfen-fuer-hochgradig-sehbehinderte-menschen/"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale NRW e. V.",
+   "label_ru": "Защита прав потребителей — главный офис земли",
+   "label_uk": "Захист прав споживачів — головний офіс землі",
+   "note_ru": "Помогают при спорах с поставщиками света, газа, телефона, при навязанных договорах. Цену консультации называют заранее, до записи. Консультации есть во многих городах — список на сайте.",
+   "note_uk": "Допомагають у суперечках із постачальниками світла, газу, телефону, при нав'язаних договорах. Ціну консультації називають заздалегідь, до запису. Консультації є в багатьох містах — список на сайті.",
+   "addr": "Helmholtzstraße 19, 40215 Düsseldorf",
+   "phone": "0211 91380 1000",
+   "mail": "service@verbraucherzentrale.nrw",
+   "web": "https://www.verbraucherzentrale.nrw",
+   "src": "https://www.verbraucherzentrale.nrw/impressum ; https://www.verbraucherzentrale.nrw/beratung"
+  },
+  {
+   "cat": "help",
+   "name": "Energielotse NRW – Verbraucherzentrale NRW",
+   "label_ru": "Бесплатная линия по вопросам энергии",
+   "label_uk": "Безкоштовна лінія з питань енергії",
+   "note_ru": "Подскажут, как меньше платить за свет и отопление, что делать с плесенью в квартире, и запишут на консультацию. Сама линия бесплатна, платите только за обычный звонок.",
+   "note_uk": "Підкажуть, як менше платити за світло й опалення, що робити з пліснявою у квартирі, і запишуть на консультацію. Сама лінія безкоштовна, платите лише за звичайний дзвінок.",
+   "hours_ru": "Пн–Пт 9:00–15:00",
+   "hours_uk": "Пн–Пт 9:00–15:00",
+   "phone": "0211 33 996 555",
+   "web": "https://www.verbraucherzentrale.nrw/energielotse",
+   "src": "https://www.verbraucherzentrale.nrw/energielotse"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Nordrhein-Westfalen e.V.",
+   "label_ru": "Социальный союз VdK — земельный офис",
+   "label_uk": "Соціальна спілка VdK — земельний офіс",
+   "note_ru": "Помогают членам союза с пенсией, инвалидностью, уходом, спорами с ведомствами и кассами. За юридической помощью обращайтесь в свой районный союз (Kreisverband) — в земле их 43, адреса на сайте.",
+   "note_uk": "Допомагають членам спілки з пенсією, інвалідністю, доглядом, суперечками з відомствами й касами. По юридичну допомогу звертайтеся до своєї районної спілки (Kreisverband) — у землі їх 43, адреси на сайті.",
+   "addr": "Fürstenwall 132, 40217 Düsseldorf",
+   "phone": "0211 38412 0",
+   "mail": "nordrhein-westfalen@vdk.de",
+   "web": "https://nrw.vdk.de/vdk-vor-ort/",
+   "src": "https://nrw.vdk.de/ueber-uns/kontakt/ ; https://nrw.vdk.de/"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD Landesverband Nordrhein-Westfalen e.V.",
+   "label_ru": "Социальный союз SoVD — земельный офис",
+   "label_uk": "Соціальна спілка SoVD — земельний офіс",
+   "note_ru": "Консультируют членов союза по пенсии, инвалидности, уходу и социальным пособиям. Адреса консультационных центров — на сайте в разделе Beratungszentren.",
+   "note_uk": "Консультують членів спілки щодо пенсії, інвалідності, догляду й соціальних виплат. Адреси консультаційних центрів — на сайті в розділі Beratungszentren.",
+   "addr": "Erkrather Str. 343, 40231 Düsseldorf",
+   "phone": "0211 386030",
+   "mail": "info@sovd-nrw.de",
+   "web": "https://www.sovd-nrw.de",
+   "src": "https://www.sovd-nrw.de/kontakt"
+  },
+  {
+   "cat": "help",
+   "name": "Landesseniorenvertretung Nordrhein-Westfalen e.V. (LSV NRW)",
+   "label_ru": "Земельное представительство пожилых людей",
+   "label_uk": "Земельне представництво літніх людей",
+   "note_ru": "Объединяет советы пожилых людей в городах земли. Можно узнать, есть ли такой совет (Seniorenvertretung) в вашем городе.",
+   "note_uk": "Об'єднує ради літніх людей у містах землі. Можна дізнатися, чи є така рада (Seniorenvertretung) у вашому місті.",
+   "hours_ru": "Пн–Чт 8:00–15:00, Пт 8:00–13:00",
+   "hours_uk": "Пн–Чт 8:00–15:00, Пт 8:00–13:00",
+   "addr": "Dunantstraße 30, 48151 Münster",
+   "phone": "0251 212050",
+   "mail": "info@lsv-nrw.de",
+   "web": "https://lsv-nrw.de",
+   "src": "https://lsv-nrw.de/kontakt/"
+  },
+  {
+   "cat": "help",
+   "name": "Blinden- und Sehbehindertenverband Nordrhein e.V.",
+   "label_ru": "Союз слепых и слабовидящих (рейнская часть)",
+   "label_uk": "Спілка незрячих і слабозорих (рейнська частина)",
+   "note_ru": "Подскажут, кто имеет право на Blindengeld и как подать заявление. Для Вестфалии есть свой союз — Blinden- und Sehbehindertenverein Westfalen (bsvw.org).",
+   "note_uk": "Підкажуть, хто має право на Blindengeld і як подати заяву. Для Вестфалії є своя спілка — Blinden- und Sehbehindertenverein Westfalen (bsvw.org).",
+   "addr": "Helen-Keller-Str. 5, 40670 Meerbusch",
+   "phone": "02159 9655 0",
+   "mail": "info@bsv-nordrhein.de",
+   "web": "https://www.bsv-nordrhein.de",
+   "src": "https://www.bsv-nordrhein.de/ ; https://www.dbsv.org/blindengeld-in-nordrhein-westfalen.html"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland e. V. – Landesgruppe Nordrhein-Westfalen",
+   "label_ru": "Землячество немцев из России — земельная группа",
+   "label_uk": "Земляцтво німців із Росії — земельна група",
+   "note_ru": "Консультации, культурные встречи, проекты по интеграции для поздних переселенцев. Офис находится в доме Gerhart-Hauptmann-Haus. Телефон на сайте не указан — пишите на почту.",
+   "note_uk": "Консультації, культурні зустрічі, інтеграційні проєкти для пізніх переселенців. Офіс розташований у будинку Gerhart-Hauptmann-Haus. Телефону на сайті немає — пишіть на пошту.",
+   "lang": [
+    "ru"
+   ],
+   "addr": "Gerhart-Hauptmann-Haus, Bismarckstraße 90, 40210 Düsseldorf",
+   "mail": "nrw@lmdr.de",
+   "web": "https://nrw.lmdr.de",
+   "src": "https://lmdr.de/standort/nordrhein-westfalen/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landesverband der Jüdischen Gemeinden von Nordrhein K.d.ö.R.",
+   "label_ru": "Союз еврейских общин Северного Рейна",
+   "label_uk": "Спілка єврейських громад Північного Рейну",
+   "note_ru": "Объединяет еврейские общины рейнской части земли. Здесь подскажут общину в вашем городе.",
+   "note_uk": "Об'єднує єврейські громади рейнської частини землі. Тут підкажуть громаду у вашому місті.",
+   "addr": "Paul-Spiegel-Platz 1, 40476 Düsseldorf",
+   "phone": "0211 46912 92",
+   "web": "https://www.lvjgnr.de",
+   "src": "https://www.zentralratderjuden.de/landesverband/landesverband-der-juedischen-gemeinden-von-nordrhein-k-d-oe-r"
+  },
+  {
+   "cat": "ru",
+   "name": "Landesverband der Jüdischen Gemeinden von Westfalen-Lippe K.d.ö.R.",
+   "label_ru": "Союз еврейских общин Вестфалии-Липпе",
+   "label_uk": "Спілка єврейських громад Вестфалії-Ліппе",
+   "note_ru": "Объединяет еврейские общины Вестфалии-Липпе. Здесь подскажут общину в вашем городе.",
+   "note_uk": "Об'єднує єврейські громади Вестфалії-Ліппе. Тут підкажуть громаду у вашому місті.",
+   "addr": "Prinz-Friedrich-Karl-Straße 12, 44135 Dortmund",
+   "phone": "0231 528495",
+   "mail": "verwaltung@lvjgwl.de",
+   "web": "https://lvjgwl.de",
+   "src": "https://www.zentralratderjuden.de/landesverband/landesverband-der-juedischen-gemeinden-von-westfalen-lippe-k-d-oe-r ; https://lvjgwl.de/kontakt/"
+  },
+  {
+   "cat": "ru",
+   "name": "Ukrainian Consultation Centre (UCC) Düsseldorf – ICMPD",
+   "label_ru": "Украинский консультационный центр в Дюссельдорфе",
+   "label_uk": "Український консультаційний центр у Дюссельдорфі",
+   "note_ru": "Открыт 18.09.2025, оплачивается из фонда AMIF и BAMF. Консультируют лично, по телефону и онлайн: временная защита (§ 24), проживание, учёба, здоровье, работа, возвращение в Украину. Работает вместе с консульством Украины в Дюссельдорфе.",
+   "note_uk": "Відкрито 18.09.2025, фінансується з фонду AMIF і BAMF. Консультують особисто, телефоном і онлайн: тимчасовий захист (§ 24), проживання, навчання, здоров'я, робота, повернення в Україну. Працює разом із консульством України в Дюссельдорфі.",
+   "lang": [
+    "uk"
+   ],
+   "addr": "Bertha-von-Suttner-Platz 1, 40227 Düsseldorf",
+   "phone": "0152 56157021",
+   "web": "https://www.icmpd.org/news/icmpd-opens-a-ukrainian-consultation-centre-in-duesseldorf",
+   "src": "https://www.icmpd.org/news/icmpd-opens-a-ukrainian-consultation-centre-in-duesseldorf"
+  },
+  {
+   "cat": "ru",
+   "name": "Blau-Gelbes Kreuz Deutsch-Ukrainischer Verein e.V. (Köln)",
+   "label_ru": "Немецко-украинский союз «Сине-жёлтый крест», Кёльн",
+   "label_uk": "Німецько-українська спілка «Синьо-жовтий хрест», Кельн",
+   "note_ru": "Консультации, помощь с немецким языком и интеграцией для людей из Украины. Телефона на сайте нет — пишите на почту или через форму на сайте.",
+   "note_uk": "Консультації, допомога з німецькою мовою та інтеграцією для людей з України. Телефону на сайті немає — пишіть на пошту або через форму на сайті.",
+   "lang": [
+    "uk"
+   ],
+   "addr": "Köln",
+   "mail": "info@bgk-verein.de",
+   "web": "https://www.bgk-verein.de",
+   "src": "https://www.bgk-verein.de/"
+  }
+ ],
+ "gaps": [
+  "Сайты органов земли (lvr.de, lwl.org, lwl-soziales.de, mags.nrw, land.nrw, bra.nrw.de, mkjfgfi.nrw, familienportal.nrw, polizei.nrw, service.nrw, recht.nrw.de, elsa.nrw.de) и gesetze-im-internet.de в этой сессии отвечали HTTP 503; Firecrawl был без кредитов. Поэтому часть фактов взята из вторичных первоисточников (страницы городов Köln, Dortmund, Beckum, DBSV, Regionalbüros Alter-Pflege-Demenz NRW, dejure.org) — нужна повторная сверка с официальными страницами.",
+  "Blindengeld: суммы взяты со страницы DBSV (Stand 01.07.2026, «ohne Gewähr»), а не с LVR/LWL. Суммы с 01.07.2027 неизвестны. Почтовый адрес LVR на двух страницах города Köln разный (50663 Köln и Hermann-Pünder-Straße 1, 50633 Köln) — указан только 50663 Köln. Адрес и телефон LWL (в поиске встречались Freiherr-vom-Stein-Platz 1, 48147 Münster, 0251 591-01) на открытой странице не подтверждены и не внесены.",
+  "Deutschlandticket Sozial: VRS называет 53 € с 01.01.2026, страница VRR (обновлена 22.12.2026) — 56,80 € без даты начала; вероятно, это цена с января 2027, но дата и единая цена по всей земле не подтверждены. Правила для получателей Wohngeld могут отличаться по городам — не проверено.",
+  "Bußgeld: правовая основа (Verordnung über die Zuständigkeiten für Verkehrsordnungswidrigkeiten NRW на recht.nrw.de) не открылась; отсутствие центральной Bußgeldstelle подтверждено только страницами городов Köln и Dortmund и неофициальным обзором bussgeldkatalog.org.",
+  "Zahnärztlicher Notdienst Westfalen-Lippe: телефон не найден, только страница поиска; как работает поиск (по PLZ) — не видно. Номер 01805 986700 действует только для Nordrhein.",
+  "Ukraine: официальный портал земли (land.nrw/ukraine, mkjfgfi.nrw, bra.nrw.de) открыть не удалось, поэтому found=false. Горячая линия 0211 837-4041 встречалась только в поисковой выдаче (familienportal.nrw) и не внесена. Земельного объединения украинских организаций в NRW не найдено.",
+  "Leistungsrechtsanpassungsgesetz (перевод беженцев из Украины, приехавших с 01.04.2025, на AsylbLG): по FAQ BMAS на 01.06.2026 закон был ещё в парламенте; статус на декабрь 2026 (принят ли, дата вступления в силу) не подтверждён.",
+  "Gesundheit: § 264 SGB V прочитан на dejure.org (gesetze-im-internet.de не открылся). Как именно в NRW организована медпомощь по AsylbLG (eGK по рамочному соглашению земли или Behandlungsschein по городам) — не подтверждено.",
+  "Праздники 2027: даты (Fronleichnam 27.05.2027, Allerheiligen 01.11.2027) взяты с ferienwiki.de; Feiertagsgesetz NRW на recht.nrw.de не открылся.",
+  "Polizei NRW Internetwache: адрес internetwache.polizei.nrw получен только из перенаправления сервера, сама страница (503) не прочитана — в items не внесена.",
+  "Verbraucherzentrale NRW: единый телефон записи на консультацию (в поиске встречался 0800 809 802 400) и цены на открытых страницах не подтверждены. Часы работы VdK NRW и SoVD NRW на сайтах не указаны.",
+  "LmDR NRW: телефон и председатель на странице не указаны. Landesverband der Jüdischen Gemeinden von Nordrhein: сайт lvjgnr.de не открылся (проверка браузера), данные взяты со страницы Zentralrat der Juden; e-mail не найден. Третий союз — Synagogen-Gemeinde Köln — не проверен.",
+  "Не найдено и не проверено: Landesfamilienpass/Härtefallfonds на уровне земли (подтверждённых программ NRW для пенсионеров не найдено), Landespflegegeld в NRW не подтверждено, центральное дорожное ведомство земли."
+ ],
+ "updated": "25.12.2026"
+}

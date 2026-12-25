@@ -1,0 +1,288 @@
+{
+ "land": {
+  "de": "Hessen",
+  "ru": "Гессен",
+  "uk": "Гессен",
+  "ruIn": "в Гессене",
+  "ukIn": "у Гессені",
+  "ruOf": "Гессена",
+  "ukOf": "Гессену",
+  "capital_de": "Wiesbaden"
+ },
+ "zbs": {
+  "central": true,
+  "block": "Regierungspräsidium Kassel\nZentrale Bußgeldstelle\n34110 Kassel",
+  "ru": "В Гессене все штрафы за нарушения правил дорожного движения оформляет одно ведомство на всю землю — Zentrale Bußgeldstelle при Regierungspräsidium Kassel. Телефон: 0561 106 4444 (пн, ср, пт 9:00–12:00; вт, чт 13:00–15:30). E-Mail: zbs@rpks.hessen.de. Ответить на письмо (Anhörung) и оплатить можно через интернет — ссылка и код доступа указаны в самом письме. При оплате переводом обязательно укажите номер дела (Aktenzeichen). Штрафы за парковку в городе может присылать и местный Ordnungsamt — смотрите, кто указан отправителем в письме.",
+  "uk": "У Гессені всі штрафи за порушення правил дорожнього руху оформлює одна установа на всю землю — Zentrale Bußgeldstelle при Regierungspräsidium Kassel. Телефон: 0561 106 4444 (пн, ср, пт 9:00–12:00; вт, чт 13:00–15:30). E-Mail: zbs@rpks.hessen.de. Відповісти на лист (Anhörung) і сплатити можна онлайн — посилання й код доступу є в самому листі. Під час переказу обов'язково вкажіть номер справи (Aktenzeichen). Штраф за паркування в місті може надіслати й місцевий Ordnungsamt — дивіться, хто зазначений відправником у листі.",
+  "src": "https://rp-kassel.hessen.de/sicherheit/zentrale-bussgeldstelle"
+ },
+ "gift": {
+  "name": "Giftinformationszentrum (GIZ) Mainz — der Länder Rheinland-Pfalz und Hessen sowie für das Saarland",
+  "phone": "06131 19240",
+  "src": "https://www.unimedizin-mainz.de/giz/index.html"
+ },
+ "zahn": {
+  "phone": "01805 60 70 11",
+  "web": "https://www.kzvh.de/patienten/notdienstKARTE/index.html",
+  "ru": "Дежурного зубного врача в Гессене подскажет единый номер 01805 60 70 11 (платный: 14 центов в минуту). Автоответчик называет дежурную практику для вашего района. Если звоните с мобильного — нужно назвать почтовый индекс (PLZ) или телефонный код города. Если практику не назвали — значит, сейчас не время дежурства; при боли обратитесь к своему зубному врачу. Дежурную практику можно найти и на карте на сайте KZV Hessen.",
+  "uk": "Чергового стоматолога в Гессені підкаже єдиний номер 01805 60 70 11 (платний: 14 центів за хвилину). Автовідповідач називає чергову практику для вашого району. Якщо телефонуєте з мобільного — треба назвати поштовий індекс (PLZ) або телефонний код міста. Якщо практику не назвали — зараз не час чергування; у разі болю зверніться до свого стоматолога. Чергову практику можна знайти й на карті на сайті KZV Hessen.",
+  "src": "https://www.kzvh.de/patienten/nvdtelefonansage/index.html"
+ },
+ "blind": {
+  "amount": "818,65 € в месяц — слепым (зрение не более 2 %); 245,60 € в месяц — при тяжёлом нарушении зрения (не более 5 %). Данные LWV Hessen, Stand Juli 2026. В доме престарелых/учреждении с 3-го месяца: 50 % (слепые) или 10 % (hochgradig sehbehindert).",
+  "ru": "Blindengeld в Гессене платит Landeswohlfahrtsverband Hessen (LWV) — один на всю землю. Деньги не зависят от дохода и сбережений. Размер — 86 % от федеральной Blindenhilfe: сейчас 818,65 € в месяц для слепых и 245,60 € для людей с очень слабым зрением. Если вы получаете Pflegegeld от Pflegekasse, часть вычитают (при Pflegegrad 2 — 159,62 €, при Pflegegrad 3–5 — 197,67 € для слепых). Взрослые слепые с низким доходом могут дополнительно попросить доплату до уровня Blindenhilfe (до 133,27 € в месяц, § 72 SGB XII) — она уже зависит от дохода. Как подать: заявление «Antrag auf Blindengeld» (бумажное или онлайн на сайте LWV) + копия Schwerbehindertenausweis с двух сторон и решение Versorgungsamt со знаком «Bl». Если знака «Bl» нет — нужна справка глазного врача по форме LWV, не старше 6 месяцев (за справку платите сами). Платят с месяца подачи заявления — не откладывайте. Адрес: LWV Hessen, Blinden- und Gehörlosenhilfe, Kölnische Straße 30, 34117 Kassel, телефон 0561 1004 0. Важно: кто получает пособие по AsylbLG, права на Blindengeld не имеет.",
+  "uk": "Blindengeld у Гессені виплачує Landeswohlfahrtsverband Hessen (LWV) — один на всю землю. Гроші не залежать від доходу та заощаджень. Розмір — 86 % від федеральної Blindenhilfe: зараз 818,65 € на місяць для незрячих і 245,60 € для людей із дуже слабким зором. Якщо ви отримуєте Pflegegeld від Pflegekasse, частину вираховують (за Pflegegrad 2 — 159,62 €, за Pflegegrad 3–5 — 197,67 € для незрячих). Дорослі незрячі з низьким доходом можуть додатково попросити доплату до рівня Blindenhilfe (до 133,27 € на місяць, § 72 SGB XII) — вона вже залежить від доходу. Як подати: заява «Antrag auf Blindengeld» (паперова або онлайн на сайті LWV) + копія Schwerbehindertenausweis з обох боків і рішення Versorgungsamt зі знаком «Bl». Якщо знака «Bl» немає — потрібна довідка окуліста за формою LWV, не старша за 6 місяців (довідку оплачуєте самі). Платять від місяця подання заяви — не зволікайте. Адреса: LWV Hessen, Blinden- und Gehörlosenhilfe, Kölnische Straße 30, 34117 Kassel, телефон 0561 1004 0. Важливо: хто отримує допомогу за AsylbLG, права на Blindengeld не має.",
+  "src": "https://www.lwv-hessen.de/fileadmin/user_upload/daten/Dokumente/Broschueren_barrierefr/Blindengeld_und_Taubblindengeld_in_Hessen_Informationen_blinde_sehbehinderte_taubblinde_Menschen_barr.pdf ; https://www.lwv-hessen.de/leben-wohnen/leben-mit-blindheitgehoerlosigkeit/blindengeld.html"
+ },
+ "versorgung": {
+  "ru": "Удостоверение инвалида (Schwerbehindertenausweis) в Гессене оформляют шесть ведомств Hessisches Amt für Versorgung und Soziales (HAVS): Darmstadt (06151 738 0), Frankfurt am Main (069 1567 1), Fulda (0661 6207 0), Gießen (0641 7936 0), Kassel (0561 2099 0), Wiesbaden (0611 7157 0). Какое ведомство ваше — зависит от места жительства; на сайте RP Gießen можно ввести свой почтовый индекс. Порядок: 1) сначала заявление на установление инвалидности (Antrag auf Feststellung einer Behinderung) — онлайн на schwerbehindertenantrag.hessen.de (можно без регистрации BundID) или бумажный бланк по почте в свой HAVS; обязательно подпишите согласие на запрос сведений у врачей (Einwilligungserklärung) — без подписи заявление не рассматривают; 2) когда придёт решение и степень (GdB) не меньше 50 — попросите сам Ausweis: пришлите свежее фото на документы и номер дела (Geschäftszeichen) из решения. Вкладыш (Beiblatt) для бесплатного проезда или скидки на налог за автомобиль можно попросить письмом в свободной форме. Часы: пн–чт 8:00–15:30, пт 8:00–12:00; по вопросам инвалидности по телефону отвечают в пн, ср и пт.",
+  "uk": "Посвідчення особи з інвалідністю (Schwerbehindertenausweis) у Гессені оформлюють шість установ Hessisches Amt für Versorgung und Soziales (HAVS): Darmstadt (06151 738 0), Frankfurt am Main (069 1567 1), Fulda (0661 6207 0), Gießen (0641 7936 0), Kassel (0561 2099 0), Wiesbaden (0611 7157 0). Яка установа ваша — залежить від місця проживання; на сайті RP Gießen можна ввести свій поштовий індекс. Порядок: 1) спершу заява на встановлення інвалідності (Antrag auf Feststellung einer Behinderung) — онлайн на schwerbehindertenantrag.hessen.de (можна без реєстрації BundID) або паперовий бланк поштою до свого HAVS; обов'язково підпишіть згоду на запит відомостей у лікарів (Einwilligungserklärung) — без підпису заяву не розглядають; 2) коли надійде рішення і ступінь (GdB) не менший за 50 — попросіть сам Ausweis: надішліть свіже фото на документи та номер справи (Geschäftszeichen) з рішення. Вкладку (Beiblatt) для безплатного проїзду чи знижки на податок за авто можна попросити листом у довільній формі. Години: пн–чт 8:00–15:30, пт 8:00–12:00; з питань інвалідності телефоном відповідають у пн, ср і пт.",
+  "web": "https://schwerbehindertenantrag.hessen.de/gateway/",
+  "src": "https://rp-giessen.hessen.de/antraege-und-infos-0 ; https://rp-giessen.hessen.de/HÄVS%20Zuständigkeiten ; https://rp-giessen.hessen.de/HAVS-Frankfurt (и аналогичные страницы HAVS-Darmstadt, -Fulda, -Giessen, -Kassel, -Wiesbaden)"
+ },
+ "benefits": [
+  {
+   "name": "Hessenpass mobil — vergünstigtes Deutschland-Ticket",
+   "ru": "Дешёвый проездной Deutschland-Ticket для жителей Гессена, которые получают Grundsicherung im Alter или другую Sozialhilfe (3-я или 4-я глава SGB XII), Bürgergeld/Grundsicherungsgeld, Wohngeld или пособие по AsylbLG. В 2026 году стоит 44 € в месяц вместо 63 €; с 1 января 2027 года, по данным ESWE Verkehr, — 57,80 € в месяц. Справку «Hessenpass mobil» присылает по почте само ведомство, которое платит вам пособие, — отдельно просить не надо (исключение: некоторые Jobcenter — там нужно спросить самому). Со справкой идёте в кассу транспортного предприятия и оформляете абонемент; оплата только списанием со счёта (SEPA), наличными нельзя. Заказать нужно до 10-го числа предыдущего месяца. Справка и абонемент действуют 12 месяцев, потом нужна новая справка.",
+   "uk": "Дешевий проїзний Deutschland-Ticket для мешканців Гессену, які отримують Grundsicherung im Alter чи іншу Sozialhilfe (3-й або 4-й розділ SGB XII), Bürgergeld/Grundsicherungsgeld, Wohngeld або допомогу за AsylbLG. У 2026 році коштує 44 € на місяць замість 63 €; з 1 січня 2027 року, за даними ESWE Verkehr, — 57,80 € на місяць. Довідку «Hessenpass mobil» надсилає поштою сама установа, яка виплачує вам допомогу, — окремо просити не треба (виняток: деякі Jobcenter — там треба запитати самому). З довідкою йдете до каси транспортного підприємства й оформлюєте абонемент; оплата лише списанням з рахунку (SEPA), готівкою не можна. Замовити треба до 10-го числа попереднього місяця. Довідка й абонемент діють 12 місяців, потім потрібна нова довідка.",
+   "web": "https://wirtschaft.hessen.de/hessenpass-mobil",
+   "src": "https://wirtschaft.hessen.de/hessenpass-mobil ; https://www.nvv.de/tickets/haeufig-unterwegs/deutschlandticket/deutschlandticket-mit-hessenpass-mobil ; https://www.eswe-verkehr.de/hessenpass-mobil.html"
+  },
+  {
+   "name": "Seniorenticket Hessen",
+   "ru": "Годовой проездной для всех, кому 65 лет и больше (с первого дня месяца, в котором исполняется 65). Доход и вид пенсии не важны. Действует по всему Гессену в автобусах, трамваях, метро, S-Bahn и региональных поездах (RMV, NVV, VRN), 2-й класс; в поездах IC/ICE не действует. Цена с 1 января 2026 года: 398 € в год или 33,80 € в месяц (вариант Basis — по будням действует с 9:00 утра). Вариант Komfort без ограничения по времени — 681,50 € в год или 57,80 € в месяц. Цену на 2027 год уточните в кассе. Кто получает Sozialhilfe или Wohngeld — сравните с Hessenpass mobil: он действует по всей Германии.",
+   "uk": "Річний проїзний для всіх, кому 65 років і більше (з першого дня місяця, у якому виповнюється 65). Дохід і вид пенсії не мають значення. Діє по всьому Гессену в автобусах, трамваях, метро, S-Bahn і регіональних потягах (RMV, NVV, VRN), 2-й клас; у потягах IC/ICE не діє. Ціна з 1 січня 2026 року: 398 € на рік або 33,80 € на місяць (варіант Basis — у будні діє з 9:00 ранку). Варіант Komfort без обмеження в часі — 681,50 € на рік або 57,80 € на місяць. Ціну на 2027 рік уточніть у касі. Хто отримує Sozialhilfe чи Wohngeld — порівняйте з Hessenpass mobil: він діє по всій Німеччині.",
+   "web": "https://www.eswe-verkehr.de/seniorenticket.html",
+   "src": "https://www.eswe-verkehr.de/seniorenticket.html"
+  },
+  {
+   "name": "Taubblindengeld (LWV Hessen)",
+   "ru": "Пособие для слепоглухих людей: степень инвалидности по зрению 100 и по слуху не меньше 70, знак «TBl» в удостоверении. Сейчас 1.637,30 € в месяц (вдвое больше Blindengeld), одинаково для детей и взрослых, не зависит от дохода. Заявление — в LWV Hessen, Kölnische Straße 30, 34117 Kassel, телефон 0561 1004 0; приложите копию удостоверения со знаком «TBl» и последнее решение Versorgungsamt.",
+   "uk": "Допомога для сліпоглухих людей: ступінь інвалідності за зором 100 і за слухом не менше 70, знак «TBl» у посвідченні. Зараз 1.637,30 € на місяць (удвічі більше за Blindengeld), однаково для дітей і дорослих, не залежить від доходу. Заява — до LWV Hessen, Kölnische Straße 30, 34117 Kassel, телефон 0561 1004 0; додайте копію посвідчення зі знаком «TBl» і останнє рішення Versorgungsamt.",
+   "web": "https://www.lwv-hessen.de/leben-wohnen/leben-mit-blindheitgehoerlosigkeit/blindengeld.html",
+   "src": "https://www.lwv-hessen.de/fileadmin/user_upload/daten/Dokumente/Broschueren_barrierefr/Blindengeld_und_Taubblindengeld_in_Hessen_Informationen_blinde_sehbehinderte_taubblinde_Menschen_barr.pdf"
+  },
+  {
+   "name": "Gehörlosengeld (LWV Hessen)",
+   "ru": "Ежемесячное пособие для глухих жителей Гессена: нужна степень инвалидности 100 и знак «Gl» в удостоверении. Заявление подают в LWV Hessen (бланк есть на сайте). Приложите копию Schwerbehindertenausweis с двух сторон, последнее решение Versorgungsamt, копию паспорта и вида на жительство. Платят с 1-го числа месяца, в котором пришло заявление. Точную сумму уточните в LWV: телефон 0561 1004 0.",
+   "uk": "Щомісячна допомога для глухих мешканців Гессену: потрібен ступінь інвалідності 100 і знак «Gl» у посвідченні. Заяву подають до LWV Hessen (бланк є на сайті). Додайте копію Schwerbehindertenausweis з обох боків, останнє рішення Versorgungsamt, копію паспорта й посвідки на проживання. Платять з 1-го числа місяця, у якому надійшла заява. Точну суму уточніть у LWV: телефон 0561 1004 0.",
+   "web": "https://www.lwv-hessen.de/leben-wohnen/leben-mit-blindheitgehoerlosigkeit/gehoerlosengeld.html",
+   "src": "https://www.lwv-hessen.de/leben-wohnen/leben-mit-blindheitgehoerlosigkeit/gehoerlosengeld.html"
+  }
+ ],
+ "holidays": [
+  {
+   "date": "2027-05-27",
+   "de": "Fronleichnam",
+   "ru": "Праздник Тела Христова",
+   "uk": "Свято Тіла Христового",
+   "note_ru": "Выходной по всему Гессену (четверг). Магазины, ведомства и врачи закрыты.",
+   "note_uk": "Вихідний по всьому Гессену (четвер). Магазини, установи та лікарі зачинені."
+  }
+ ],
+ "ukraine": {
+  "found": true,
+  "ru": "Официальная страница земли — «Hessen hilft Ukraine» Министерства внутренних дел Гессена. Бесплатный телефон земли: 0800 110 3333, E-Mail: ukraine@innen.hessen.de. Защита по § 24 даётся без заявления на убежище. Нужно как можно скорее зарегистрироваться в ближайшем Ausländerbehörde или в учреждении первичного приёма; возьмите паспорт и другие документы (свидетельства о рождении, браке). При регистрации делают фото и берут отпечатки пальцев. Вид на жительство по § 24 сейчас действует до 4 марта 2027 года. Евросоюз уже продлил защиту до 4 марта 2028 года. Немецкое постановление об автоматическом продлении до 4 марта 2028 года 17 декабря 2026 года передано в Бундесрат и ещё не вступило в силу. Внимание: на самой странице земли ещё стоят старые даты (2025 год) — сроки уточняйте в своём Ausländerbehörde. На странице есть список всех Ausländerbehörden Гессена и памятки на украинском языке. Генеральное консульство Украины во Франкфурте: Vilbeler Str. 29, 60313 Frankfurt am Main, телефон 069 29720920.",
+  "uk": "Офіційна сторінка землі — «Hessen hilft Ukraine» Міністерства внутрішніх справ Гессену. Безплатний телефон землі: 0800 110 3333, E-Mail: ukraine@innen.hessen.de. Захист за § 24 надають без заяви про притулок. Треба якнайшвидше зареєструватися в найближчому Ausländerbehörde або в установі первинного прийому; візьміть паспорт та інші документи (свідоцтва про народження, шлюб). Під час реєстрації роблять фото й знімають відбитки пальців. Посвідка на проживання за § 24 зараз чинна до 4 березня 2027 року. Євросоюз уже продовжив захист до 4 березня 2028 року. Німецьку постанову про автоматичне продовження до 4 березня 2028 року 17 грудня 2026 року передано до Бундесрату, вона ще не набула чинності. Увага: на самій сторінці землі ще стоять старі дати (2025 рік) — строки уточнюйте у своєму Ausländerbehörde. На сторінці є перелік усіх Ausländerbehörden Гессену та пам'ятки українською. Генеральне консульство України у Франкфурті: Vilbeler Str. 29, 60313 Frankfurt am Main, телефон 069 29720920.",
+  "web": "https://innen.hessen.de/hessen-hilft-ukraine",
+  "src": "https://innen.hessen.de/hessen-hilft-ukraine ; https://starweb.hessen.de/cache/DRS/21/4/04734.pdf ; https://dserver.bundestag.de/brd/2026/0765-26.pdf"
+ },
+ "gesund": {
+  "found": true,
+  "ru": "Если вы получаете Grundsicherung im Alter или другую Sozialhilfe и у вас нет своей страховки, лечение оплачивает Sozialamt через больничную кассу (§ 264 SGB V). Вы сами сразу выбираете любую Krankenkasse в своём районе, сообщаете о выборе в Sozialamt и получаете обычную электронную карточку (Gesundheitskarte). К врачу ходите с ней, как все застрахованные. Для беженцев из Украины в Гессене (ответ правительства земли, июль 2026): кто получает Bürgergeld — обычный член больничной кассы, его записывает туда Jobcenter, он же платит взносы. Кто получает базовое пособие по AsylbLG — получает лечение при острых болезнях по бумажному направлению (Krankenbehandlungsschein, обычно на квартал), его выдаёт ведомство, которое платит пособие. Кто получает «Analogleistungen» по AsylbLG — лечится по карточке больничной кассы.",
+  "uk": "Якщо ви отримуєте Grundsicherung im Alter чи іншу Sozialhilfe і не маєте власного страхування, лікування оплачує Sozialamt через лікарняну касу (§ 264 SGB V). Ви самі одразу обираєте будь-яку Krankenkasse у своєму районі, повідомляєте про вибір Sozialamt і отримуєте звичайну електронну картку (Gesundheitskarte). До лікаря ходите з нею, як усі застраховані. Для біженців з України в Гессені (відповідь уряду землі, липень 2026): хто отримує Bürgergeld — звичайний член лікарняної каси, його реєструє там Jobcenter і сам сплачує внески. Хто отримує базову допомогу за AsylbLG — лікується при гострих хворобах за паперовим направленням (Krankenbehandlungsschein, зазвичай на квартал), його видає установа, що виплачує допомогу. Хто отримує «Analogleistungen» за AsylbLG — лікується за карткою лікарняної каси.",
+  "web": "https://starweb.hessen.de/cache/DRS/21/4/04734.pdf",
+  "src": "https://starweb.hessen.de/cache/DRS/21/4/04734.pdf (Hessischer Landtag, Drucksache 21/4734, Antwort der Landesregierung, 01.07.2026) ; § 264 Abs. 2–4 SGB V, прочитан на https://dejure.org/gesetze/SGB_V/264.html"
+ },
+ "items": [
+  {
+   "cat": "auto",
+   "name": "Zentrale Bußgeldstelle Hessen (Regierungspräsidium Kassel)",
+   "label_ru": "Центральный отдел штрафов Гессена",
+   "label_uk": "Центральний відділ штрафів Гессену",
+   "note_ru": "Все штрафы за нарушения ПДД в Гессене. В письме и при оплате всегда указывайте номер дела (Aktenzeichen).",
+   "note_uk": "Усі штрафи за порушення ПДР у Гессені. У листі та під час оплати завжди вказуйте номер справи (Aktenzeichen).",
+   "addr": "Regierungspräsidium Kassel, 34110 Kassel",
+   "phone": "0561 106 4444",
+   "mail": "zbs@rpks.hessen.de",
+   "web": "https://rp-kassel.hessen.de/sicherheit/zentrale-bussgeldstelle",
+   "hours_ru": "по телефону: пн, ср, пт 9:00–12:00; вт, чт 13:00–15:30",
+   "hours_uk": "телефоном: пн, ср, пт 9:00–12:00; вт, чт 13:00–15:30",
+   "src": "https://rp-kassel.hessen.de/sicherheit/zentrale-bussgeldstelle"
+  },
+  {
+   "cat": "amt",
+   "name": "Landeswohlfahrtsverband Hessen (LWV) — Blinden- und Gehörlosenhilfe",
+   "label_ru": "LWV Hessen: пособия слепым и глухим",
+   "label_uk": "LWV Hessen: допомога незрячим і глухим",
+   "note_ru": "Одно ведомство на весь Гессен. Сюда подают заявления на Blindengeld, Taubblindengeld и Gehörlosengeld. Можно прийти лично или позвонить.",
+   "note_uk": "Одна установа на весь Гессен. Сюди подають заяви на Blindengeld, Taubblindengeld і Gehörlosengeld. Можна прийти особисто або зателефонувати.",
+   "addr": "Kölnische Straße 30, 34117 Kassel",
+   "phone": "0561 1004 0",
+   "web": "https://www.lwv-hessen.de/leben-wohnen/leben-mit-blindheitgehoerlosigkeit/blindengeld.html",
+   "src": "https://www.lwv-hessen.de/fileadmin/user_upload/daten/Dokumente/Broschueren_barrierefr/Blindengeld_und_Taubblindengeld_in_Hessen_Informationen_blinde_sehbehinderte_taubblinde_Menschen_barr.pdf"
+  },
+  {
+   "cat": "amt",
+   "name": "Hessische Ämter für Versorgung und Soziales (HAVS) — Schwerbehindertenantrag online",
+   "label_ru": "Versorgungsamt: удостоверение инвалида",
+   "label_uk": "Versorgungsamt: посвідчення особи з інвалідністю",
+   "note_ru": "Шесть ведомств: Darmstadt, Frankfurt, Fulda, Gießen, Kassel, Wiesbaden. Своё найдёте по почтовому индексу на сайте RP Gießen. Заявление можно подать через интернет без регистрации.",
+   "note_uk": "Шість установ: Darmstadt, Frankfurt, Fulda, Gießen, Kassel, Wiesbaden. Свою знайдете за поштовим індексом на сайті RP Gießen. Заяву можна подати онлайн без реєстрації.",
+   "web": "https://rp-giessen.hessen.de/antraege-und-infos-0",
+   "hours_ru": "пн–чт 8:00–15:30, пт 8:00–12:00",
+   "hours_uk": "пн–чт 8:00–15:30, пт 8:00–12:00",
+   "src": "https://rp-giessen.hessen.de/antraege-und-infos-0"
+  },
+  {
+   "cat": "amt",
+   "name": "Onlinewache der Polizei Hessen",
+   "label_ru": "Полиция Гессена: заявление через интернет",
+   "label_uk": "Поліція Гессену: заява онлайн",
+   "note_ru": "Здесь можно через интернет подать заявление о преступлении (Strafanzeige), сообщить полиции сведения или пожаловаться. На заполнение формы даётся 120 минут. После отправки придёт подтверждение с номером. В срочных случаях звоните 110.",
+   "note_uk": "Тут можна онлайн подати заяву про злочин (Strafanzeige), повідомити поліції відомості або поскаржитися. На заповнення форми дається 120 хвилин. Після надсилання прийде підтвердження з номером. У термінових випадках телефонуйте 110.",
+   "web": "https://www.polizei.hessen.de/service/onlinewache",
+   "src": "https://www.polizei.hessen.de/service/onlinewache"
+  },
+  {
+   "cat": "help",
+   "name": "Verbraucherzentrale Hessen e.V.",
+   "label_ru": "Защита прав потребителей Гессена",
+   "label_uk": "Захист прав споживачів Гессену",
+   "note_ru": "Помогают при спорах с продавцами, телефонными и энергетическими фирмами, при навязанных договорах. По этому телефону записывают на консультацию во все отделения Гессена и подсказывают адреса.",
+   "note_uk": "Допомагають у суперечках із продавцями, телефонними та енергетичними фірмами, при нав'язаних договорах. За цим телефоном записують на консультацію до всіх відділень Гессену та підказують адреси.",
+   "addr": "Große Friedberger Straße 13–17, 60313 Frankfurt am Main",
+   "phone": "069 97 20 10 900",
+   "mail": "vzh@verbraucherzentrale-hessen.de",
+   "web": "https://www.verbraucherzentrale-hessen.de/kontakt-he",
+   "hours_ru": "пн 10:00–13:00 и 14:00–17:00; вт, чт, пт 10:00–13:00; ср 14:00–17:00",
+   "hours_uk": "пн 10:00–13:00 і 14:00–17:00; вт, чт, пт 10:00–13:00; ср 14:00–17:00",
+   "src": "https://www.verbraucherzentrale-hessen.de/kontakt-he ; https://www.verbraucherzentrale-hessen.de/impressum"
+  },
+  {
+   "cat": "help",
+   "name": "Energieberatung der Verbraucherzentrale Hessen",
+   "label_ru": "Консультация по энергии: счета за свет и отопление",
+   "label_uk": "Консультація з енергії: рахунки за світло й опалення",
+   "note_ru": "Бесплатный номер: запись на консультацию и советы по телефону — как меньше платить за электричество и отопление.",
+   "note_uk": "Безплатний номер: запис на консультацію та поради телефоном — як менше платити за електрику й опалення.",
+   "phone": "0800 809 802 400",
+   "web": "https://www.verbraucherzentrale-hessen.de/kontakt-he",
+   "hours_ru": "пн–чт 8:00–18:00, пт 8:00–16:00",
+   "hours_uk": "пн–чт 8:00–18:00, пт 8:00–16:00",
+   "src": "https://www.verbraucherzentrale-hessen.de/kontakt-he"
+  },
+  {
+   "cat": "help",
+   "name": "Sozialverband VdK Hessen-Thüringen e.V. — Landesgeschäftsstelle",
+   "label_ru": "Социальный союз VdK Гессен-Тюрингия",
+   "label_uk": "Соціальна спілка VdK Гессен-Тюрингія",
+   "note_ru": "Помогают членам союза в спорах о пенсии, инвалидности, уходе (Pflege), Grundsicherung. За консультацией обращайтесь в отделение рядом с домом — адреса есть на сайте. Закрыто с 23 по 31 декабря 2026, работают снова с 4 января 2027.",
+   "note_uk": "Допомагають членам спілки в суперечках щодо пенсії, інвалідності, догляду (Pflege), Grundsicherung. По консультацію звертайтеся до відділення поруч із домом — адреси є на сайті. Зачинено з 23 до 31 грудня 2026, працюють знову з 4 січня 2027.",
+   "addr": "Gärtnerweg 3, 60322 Frankfurt am Main",
+   "phone": "069 714002 0",
+   "mail": "hessen-thueringen@vdk.de",
+   "web": "https://hessen-thueringen.vdk.de/",
+   "src": "https://hessen-thueringen.vdk.de/kontakt/verwaltung-landesgeschaeftsstelle/ ; https://hessen-thueringen.vdk.de/"
+  },
+  {
+   "cat": "help",
+   "name": "SoVD Sozialverband Deutschland — Landesverband Hessen",
+   "label_ru": "Социальный союз SoVD Гессен",
+   "label_uk": "Соціальна спілка SoVD Гессен",
+   "note_ru": "Консультации членам союза по пенсии, инвалидности, уходу и социальным пособиям. Офис закрыт с 21 декабря 2026 по 3 января 2027 включительно.",
+   "note_uk": "Консультації членам спілки щодо пенсії, інвалідності, догляду та соціальних виплат. Офіс зачинений з 21 грудня 2026 до 3 січня 2027 включно.",
+   "addr": "Bleichstraße 37, 65183 Wiesbaden",
+   "phone": "0611 85108",
+   "web": "https://www.sovd-hessen.de/",
+   "src": "https://www.sovd-hessen.de/kontakt ; https://www.sovd-hessen.de/"
+  },
+  {
+   "cat": "help",
+   "name": "Landesseniorenvertretung Hessen e.V. (LSVH)",
+   "label_ru": "Представительство пожилых людей Гессена",
+   "label_uk": "Представництво людей похилого віку Гессену",
+   "note_ru": "Объединение советов пожилых людей (Seniorenbeirat) городов и общин Гессена. Подскажут, есть ли такой совет в вашем городе и к кому там обратиться.",
+   "note_uk": "Об'єднання рад людей похилого віку (Seniorenbeirat) міст і громад Гессену. Підкажуть, чи є така рада у вашому місті та до кого там звернутися.",
+   "addr": "Feuerbachstraße 33, 65195 Wiesbaden",
+   "phone": "0611 9887119",
+   "mail": "lsvhessen@t-online.de",
+   "web": "https://landesseniorenvertretung.hessen.de/",
+   "src": "https://landesseniorenvertretung.hessen.de/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landsmannschaft der Deutschen aus Russland — Landesgruppe LmDR Hessen e.V.",
+   "label_ru": "Землячество немцев из России — Гессен",
+   "label_uk": "Земляцтво німців із Росії — Гессен",
+   "note_ru": "Консультации, помощь в интеграции, встречи и мероприятия для переселенцев. Председатель — Johann Thießen. Местные группы в городах Гессена показаны на карте на сайте.",
+   "note_uk": "Консультації, допомога в інтеграції, зустрічі та заходи для переселенців. Голова — Johann Thießen. Місцеві групи в містах Гессену показано на карті на сайті.",
+   "lang": [
+    "ru"
+   ],
+   "mail": "j.thiessen@lmdr.de",
+   "web": "https://lmdr.de/landesgruppen/hessen/",
+   "src": "https://lmdr.de/landesgruppen/hessen/"
+  },
+  {
+   "cat": "ru",
+   "name": "Landesverband der Jüdischen Gemeinden in Hessen K.d.ö.R.",
+   "label_ru": "Союз еврейских общин Гессена",
+   "label_uk": "Спілка єврейських громад Гессену",
+   "note_ru": "Объединяет 10 еврейских общин Гессена. Подскажут адрес ближайшей общины.",
+   "note_uk": "Об'єднує 10 єврейських громад Гессену. Підкажуть адресу найближчої громади.",
+   "addr": "Hebelstraße 6, 60318 Frankfurt am Main",
+   "phone": "069 44 40 49",
+   "mail": "info@lvjgh.de",
+   "web": "https://www.lvjgh.de/",
+   "src": "https://www.lvjgh.de/"
+  },
+  {
+   "cat": "amt",
+   "name": "Hessen hilft Ukraine — Hessisches Ministerium des Innern",
+   "label_ru": "Горячая линия Гессена для беженцев из Украины",
+   "label_uk": "Гаряча лінія Гессену для біженців з України",
+   "note_ru": "Бесплатный телефон земли Гессен по вопросам пребывания, регистрации и помощи беженцам из Украины. На сайте — список всех Ausländerbehörden и памятки на украинском.",
+   "note_uk": "Безплатний телефон землі Гессен з питань перебування, реєстрації та допомоги біженцям з України. На сайті — перелік усіх Ausländerbehörden і пам'ятки українською.",
+   "addr": "Friedrich-Ebert-Allee 12, 65185 Wiesbaden",
+   "phone": "0800 110 3333",
+   "mail": "ukraine@innen.hessen.de",
+   "web": "https://innen.hessen.de/hessen-hilft-ukraine",
+   "src": "https://innen.hessen.de/hessen-hilft-ukraine"
+  },
+  {
+   "cat": "ru",
+   "name": "Generalkonsulat der Ukraine in Frankfurt am Main",
+   "label_ru": "Генеральное консульство Украины во Франкфурте",
+   "label_uk": "Генеральне консульство України у Франкфурті",
+   "note_ru": "Паспорта, справки и другие консульские вопросы для граждан Украины, живущих в Гессене.",
+   "note_uk": "Паспорти, довідки та інші консульські питання для громадян України, які мешкають у Гессені.",
+   "lang": [
+    "uk"
+   ],
+   "addr": "Vilbeler Str. 29, 60313 Frankfurt am Main",
+   "phone": "069 29720920",
+   "mail": "gc_def@mfa.gov.ua",
+   "src": "https://innen.hessen.de/hessen-hilft-ukraine"
+  }
+ ],
+ "gaps": [
+  "Hessenpass mobil, цена с 2027 года: 57,80 €/мес с 01.01.2027 подтверждена только страницей ESWE Verkehr (на ней же остался устаревший текст про 31 €); страница министерства (wirtschaft.hessen.de) и NVV по-прежнему называют 44 €. Страницы rmv.de открыть не удалось (HTTP 503). Перед выпуском стоит перепроверить.",
+  "Seniorenticket Hessen: подтверждена только цена «gültig ab 1. Januar 2026» (398 € / 681,50 €); цена на 2027 год официально не подтверждена. Источник — ESWE Verkehr, страница RMV недоступна.",
+  "Gehörlosengeld Hessen: сумма на странице LWV не указана; цифры 190,38 € и сообщение об изменении закона в декабре 2026 встречались только во вторичных источниках — в пакет не включены. Действие LGlGG после 31.12.2026 не проверено.",
+  "Blindengeld: суммы 818,65 € / 245,60 € — Stand Juli 2026; с 1 июля 2027 изменятся вместе с Blindenhilfe (новая сумма неизвестна). Суммы для детей и подростков в брошюре не названы.",
+  "Zentrale Bußgeldstelle: на официальной странице почтовый адрес дан как «Regierungspräsidium Kassel, 34110 Kassel»; строка «Zentrale Bußgeldstelle» в блоке добавлена как название отдела.",
+  "Украинские зонтичные объединения в Гессене: подтверждённого первичным источником Landesverband не найдено; вместо него указаны горячая линия земли и генконсульство. Упоминания Ukrainischer Verein Frankfurt am Main e.V. и Ukrainisches Koordinationszentrum были только в поисковой выдаче без контактов.",
+  "LmDR Hessen: на странице только имя и e-mail председателя; телефона и адреса земельной группы нет.",
+  "Landesseniorenvertretung Hessen: часы приёма на сайте не подтверждены (в старых листовках 9:00/9:30–12:00).",
+  "Landesversorgungsamt при RP Gießen: отдельного контакта не найдено; указаны шесть HAVS. Телефоны и адреса HAVS взяты со страниц rp-giessen.hessen.de/HAVS-<город>; в пакет вошли только телефоны.",
+  "Страница «Hessen hilft Ukraine» частично устарела (упоминает продление до 04.03.2025); дата 04.03.2027 взята из ответа правительства земли (Drs. 21/4734, 01.07.2026). Часы работы линии 0800 110 3333 на странице не указаны. Продление после 04.03.2027 не проверялось.",
+  "Gesundheit: специального гессенского документа о порядке по § 264 SGB V для получателей SGB XII не найдено — описан федеральный порядок по тексту закона (gesetze-im-internet.de отдавал 503, текст прочитан на dejure.org). Про гессенский порядок для AsylbLG — только Drs. 21/4734. Планируемый перевод прибывших после 31.03.2025 украинцев в AsylbLG упомянут там как законопроект; принят ли он — не проверено.",
+  "Verbraucherzentrale Hessen: стоимость консультаций и украиноязычная телефонная линия (069 971 940 246 из поисковой выдачи) не подтверждены, в пакет не включены.",
+  "Другие земельные льготы (Landespflegegeld, Härtefallfonds, Sozialpass/Familienkarte уровня земли для пенсионеров) не найдены; их отсутствие официально не подтверждено.",
+  "Verwaltungsportal Hessen (verwaltungsportal.hessen.de) закрыт антибот-проверкой — страницы о Blindenhilfe и Schwerbehindertenausweis не прочитаны.",
+  "Праздники 2027 взяты с https://innen.hessen.de/buerger-staat/feiertage (Fronleichnam 27.05.2027 — единственный не общегерманский праздник в списке).",
+  "Firecrawl исчерпал кредиты в начале работы; остальное прочитано прямой загрузкой страниц и WebSearch/WebFetch."
+ ],
+ "updated": "25.12.2026"
+}
