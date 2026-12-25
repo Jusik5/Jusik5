@@ -914,3 +914,5 @@ html[data-font="2"] .trip-tabs button { font-size: clamp(.66rem, 3vw, 1rem); }
 .art-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; } .art-head .art { flex: 0 0 min(38%, 9rem); } .art-head h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 details.acc .in ol.art-steps { padding: 0; margin: .5rem 0 1rem; }
 @media (max-width: 479px) { .art-head { flex-direction: column; align-items: stretch; gap: .7rem; } .art-head .art { flex: none; } .art-head .art svg { max-height: 10rem; object-fit: cover; } }
+
+@media (max-width: 359px) { details[data-card] summary .badge-ico { display: none; } }

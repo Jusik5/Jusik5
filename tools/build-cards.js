@@ -8,5 +8,5 @@ for (const l of ['ru', 'uk']) {
     for (const n in y) if (!y[n] || !y[n].length) delete y[n];
     return y;
   });
-  fs.writeFileSync(path.join(root, 'app/js', l === 'uk' ? 'uk' : '', 'data-cards.js'), '/* Как оформить Deutschlandticket, BahnCard, проездные для пожилых и льготы. Источники — tools/travel/cards.json. Собирается: node tools/build-cards.js */\nwindow.CARDS = ' + JSON.stringify(out, null, 1) + ';\n');
+  fs.writeFileSync(path.join(root, 'app/js', l === 'uk' ? 'uk' : '', 'data-cards.js'), '/* Как оформить Deutschlandticket, BahnCard, проездные для пожилых и льготы. Источники — tools/travel/cards.json. Собирается: node tools/build-cards.js */\nwindow.CARDS = ' + JSON.stringify(out, null, 1).replace(/(\d) (€|%)/g, '$1\u00a0$2') + ';\n');
 }
