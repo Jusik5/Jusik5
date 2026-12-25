@@ -129,9 +129,9 @@
           <div class="row"><button class="btn" data-act="backup">${ico('download')}Зберегти копію</button><button class="btn ghost" data-act="restore">${ico('upload')}Відновити з копії</button><button class="btn ghost" data-act="csv">${ico('file-text')}Фінанси в Excel (CSV)</button></div>
           <div class="row" style="margin-top:1rem"><button class="btn danger-ghost" data-act="wipe">${ico('trash-2')}Видалити всі мої дані</button></div></div>
         <div class="card"><h2>Про застосунок</h2><p><b>Опора</b> — безплатний помічник для російськомовних та україномовних пенсіонерів у Німеччині. Версія ${esc(window.APP_VERSION)}.</p>
-          <p><b>Розробник застосунку:</b> Nephrite Group LTD.</p>
+          <p><b>Розробник застосунку:</b> Nephrite Group LTD. <a href="mailto:office@nephritegroup.uk">office@nephritegroup.uk</a></p>
           <div class="row" style="margin-bottom:.7rem"><button class="btn soft" data-act="upd">${ico('download')}Перевірити оновлення</button></div>${App.updateBanner ? App.updateBanner() : ''}
-          <p class="muted small">Працює без інтернету (інтернет потрібен лише для карт, сайтів і живого перекладача). Без реклами й реєстрації. Ваші записи застосунок нікуди не надсилає. У живому перекладачі запис голосу обробляє голосова служба телефона (зазвичай Google). Довідкові відомості зібрано з відкритих офіційних джерел (${esc(window.DIRECTORY.updated)}) і можуть застаріти; застосунок не замінює консультацію лікаря, юриста чи відомства. Іконки: Lucide (ISC).</p></div>`;
+          <p class="muted small">Працює без інтернету (інтернет потрібен лише для розкладів, карт, сайтів і живого перекладача). Без реклами й реєстрації. Ваші записи застосунок нікуди не надсилає. Під час пошуку поїздки служба розкладів Transitous отримує лише адреси «звідки» і «куди» та час. У живому перекладачі запис голосу обробляє голосова служба телефона (зазвичай Google). Довідкові відомості зібрано з відкритих офіційних джерел (${esc(window.DIRECTORY.updated)}) і можуть застаріти; застосунок не замінює консультацію лікаря, юриста чи відомства. Іконки: Lucide (ISC).</p></div>`;
       el.classList.add('stack');
     },
     actions: {

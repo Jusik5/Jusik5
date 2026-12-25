@@ -58,6 +58,8 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
         s.setTextZoom(100);
+        // службы расписаний и карт просят приложение называть себя и давать контакт
+        s.setUserAgentString(s.getUserAgentString() + " Opora/" + BuildConfig.VERSION_NAME + " (+https://github.com/jusik5/jusik5; office@nephritegroup.uk)");
         s.setMediaPlaybackRequiresUserGesture(false);
 
         talk = new Talk(this, web);

@@ -9,6 +9,8 @@ const external = url => /^(https?:|tel:|mailto:)/i.test(url);
 // в собранной программе папка app лежит рядом, при запуске из исходников — уровнем выше
 const appDir = fs.existsSync(path.join(__dirname, 'app')) ? path.join(__dirname, 'app') : path.join(__dirname, '..', 'app');
 let win;
+// службы расписаний и карт просят приложение называть себя и давать контакт
+const AGENT = ` Opora/${app.getVersion()} (+https://github.com/jusik5/jusik5; office@nephritegroup.uk)`;
 
 function createWindow() {
   win = new BrowserWindow({
@@ -18,6 +20,7 @@ function createWindow() {
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });
   Menu.setApplicationMenu(null);
+  win.webContents.setUserAgent(win.webContents.getUserAgent().replace(/ (opora|Electron)\/\S+/gi, '') + AGENT);
   win.loadFile(path.join(appDir, 'index.html'));
   // сайты, карты и телефонные ссылки открываем в программах Windows, а не внутри приложения
   win.webContents.setWindowOpenHandler(({ url }) => { if (external(url)) shell.openExternal(url); return { action: 'deny' }; });
