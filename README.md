@@ -123,6 +123,6 @@ cd android && ./gradlew assembleRelease        # результат: android/app
 
 Код приложения — под лицензией [MIT](LICENSE), © Nephrite Group LTD. Приложение бесплатное и некоммерческое. Связь: office@nephritegroup.uk.
 
-Лицензия MIT не распространяется на чужие материалы, у них свои условия: фотографии с Wikimedia Commons (CC BY-SA и общественное достояние, авторы — в `app/js/img-index.js`), иконки Lucide (ISC), Tesseract (Apache 2.0), голос «Thorsten» (CC0), товарные знаки автомобильных марок.
+Лицензия MIT не распространяется на чужие материалы, у них свои условия: фотографии с Wikimedia Commons (CC BY-SA и общественное достояние, авторы — в `app/js/img-index.js`), иконки Lucide (ISC), Tesseract (Apache 2.0), голос «Thorsten» (CC0), список вокзалов Deutsche Bahn (CC BY 4.0), товарные знаки автомобильных марок.
 
 Маршруты и расписания: [Transitous](https://transitous.org) и [перевозчики](https://transitous.org/sources/), карта © участники [OpenStreetMap](https://www.openstreetmap.org/copyright). Приложение представляется службе в User-Agent: `Opora/<версия> (+https://github.com/jusik5/jusik5; office@nephritegroup.uk)`.

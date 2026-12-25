@@ -104,7 +104,7 @@
   const clean = d => (d.itineraries || []).filter(it => rides(it).length).map(it => trim({
     s: it.startTime, e: it.endTime, n: Math.max(0, rides(it).length - 1), flat: flat(it), km: km(it),
     legs: it.legs.map(l => ({ ls: l.mode === 'WALK' ? undefined : lands(l), w: l.mode === 'WALK' ? 1 : 0, m: l.mode, name: String(l.displayName || l.routeShortName || '').replace(/\s*\(\d+\)$/, ''), no: ((l.displayName || '').match(/\((\d+)\)$/) || [])[1] || '', head: l.headsign || '', ag: l.agencyName || '', s: l.startTime, e: l.endTime, ps: l.scheduledStartTime, pe: l.scheduledEndTime,
-      f: l.from.name, ft: l.from.track || '', t: l.to.name, tt: l.to.track || '', x: l.cancelled ? 1 : 0 })),
+      a: l.mode === 'WALK' ? undefined : [l.from.lat, l.from.lon], b: l.mode === 'WALK' ? undefined : [l.to.lat, l.to.lon], f: l.from.name, ft: l.from.track || '', t: l.to.name, tt: l.to.track || '', x: l.cancelled ? 1 : 0 })),
   }));
   async function find(page, side) {
     if (!st.from || !st.to) { UI.toast('Оберіть, звідки й куди їхати', 'map-pin'); return; }
@@ -195,8 +195,22 @@
       ${priceHtml(it, open)}
       ${open ? legsHtml(it) + `<div class="row"><button class="btn soft" data-act="keep" data-i="${i}">${ico('star')}Зберегти поїздку</button><button class="btn soft" data-act="share" data-i="${i}">${ico('share-2')}Надіслати близьким</button></div>` : ''}</div>`;
   }
-  /* Ссылка на поиск билета у Deutsche Bahn с заполненными полями. */
-  const bahnUrl = it => { const n = p => encodeURIComponent(full(p)); return st.from && st.to ? `https://www.bahn.de/buchung/fahrplan/suche#sts=true&so=${n(st.from)}&zo=${n(st.to)}&kl=2&r=13:16:KLASSENLOS:${who().n}&soid=${encodeURIComponent('O=' + full(st.from))}&zoid=${encodeURIComponent('O=' + full(st.to))}&hd=${it ? ymd(it.s) : st.date}T${it ? hm(it.s) : st.time}:00&hza=${st.arrive && !it ? 'A' : 'D'}&ar=false&s=true&d=false&fm=false&bp=false` : 'https://www.bahn.de'; };
+  // Ссылка на поиск билета у Deutsche Bahn. Её формат DB не описывает: если он изменится, править только здесь
+  let STN;
+  function nearest(lat, lon) {
+    if (!STN) STN = (window.STATIONS || '').split('|').map(x => x.split(';')).map(x => ({ id: '80' + x[0], lat: x[1] / 1e4, lon: x[2] / 1e4, name: x[3] }));
+    let best = null, d = 0.6;
+    STN.forEach(x => { const k = Math.hypot((x.lon - lon) * 71.5, (x.lat - lat) * 111.2); if (k < d) { d = k; best = x; } });
+    return best;
+  }
+  function bahnUrl(it, best) {
+    if (!st.from || !st.to) return 'https://www.bahn.de';
+    const w = who(), rail = it ? it.legs.filter(l => !l.w && P.RAIL.includes(l.m)) : [], A = rail.length ? nearest(...rail[0].a) : nearest(st.from.lat, st.from.lon), B = rail.length ? nearest(...rail[rail.length - 1].b) : nearest(st.to.lat, st.to.lon);
+    const e = encodeURIComponent, when = `${it ? ymd(it.s) : st.date}T${it ? hm(it.s) : st.time}:00`;
+    if (!A || !B || A.id === B.id) return `https://www.bahn.de/buchung/start#?SO=${e(full(st.from))}&ZO=${e(full(st.to))}&HD=${when}&HZA=D`;
+    const sid = x => e(`A=1@O=${x.name}@L=${x.id}@`), disc = w.bc === '25' ? '17:KLASSE_2' : w.bc === '50' ? '23:KLASSE_2' : '16:KLASSENLOS';
+    return `https://www.bahn.de/buchung/fahrplan/suche#sts=true&so=${e(A.name)}&zo=${e(B.name)}&kl=2&r=${w.old ? 12 : 13}:${disc}:${w.n}&soid=${sid(A)}&zoid=${sid(B)}&sot=ST&zot=ST&soei=${A.id}&zoei=${B.id}&hd=${when}&hza=${st.arrive && !it ? 'A' : 'D'}&hz=%5B%5D&ar=false&s=false&d=false&fm=false&bp=${!!best}&dlt=false&nfv=false&dltv=${!!w.dt}`;
+  }
 
   function resultsHtml() {
     if (st.busy && !st.res) return `<div class="card"><p class="muted" style="margin:0">Шукаю поїзди й автобуси… Зазвичай це кілька секунд.</p></div>`;
@@ -214,7 +228,7 @@
       ${l.map((it, i) => itHtml(it, i, best)).join('')}
       <button class="btn ghost trip-more" data-act="next" ${st.busy ? 'disabled' : ''}>Пізніше${ico('arrow-right')}</button>${st.err ? `<p class="muted">${st.err}</p>` : ''}
       <div class="card"><h2>Як заплатити менше</h2>${cheapHtml}${ch && ch !== 'none' ? priceHtml(ch, true) : ''}${landHtml()}${whenHtml()}
-        <div class="row"><a class="btn" href="${esc(bahnUrl())}" target="_blank" rel="noopener">${ico('ticket')}Усі ціни на bahn.de</a><button class="btn ghost" data-go="trip/save">${ico('lightbulb')}Усі способи заощадити</button></div>
+        <div class="row"><a class="btn" href="${esc(bahnUrl(null, st.date > ymd(Date.now())))}" target="_blank" rel="noopener">${ico('piggy-bank')}Найдешевший поїзд дня</a><button class="btn ghost" data-go="trip/save">${ico('lightbulb')}Усі способи заощадити</button></div>
         <p class="small muted" style="margin:.7rem 0 0">«Від» — найнижча ціна, а не ціна цього поїзда. Ціни перевірено 25 грудня 2026, 2-й клас. Якщо поля на bahn.de не заповнилися, впишіть міста самі.</p></div>`;
   }
   /** Земельный билет, если обе точки — города одной земли. */

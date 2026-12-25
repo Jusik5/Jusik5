@@ -62,5 +62,5 @@
     return { kind: 'exact', eur: now.eur, name: name(now), id: now.t.id, city: legs.length > rail.length && now.t.id !== 'nw', near: (it.km || 0) < 190,
       later: later && later.eur < now.eur ? { eur: later.eur, name: name(later) } : null };
   }
-  window.TRIP_PRICE = { price, freeDay, cost, easter, T };
+  window.TRIP_PRICE = { RAIL: RAIL.concat(LONG), price, freeDay, cost, easter, T };
 })();
