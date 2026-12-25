@@ -37,6 +37,9 @@ for (const label of Object.keys(res).filter(l => l.startsWith('city:'))) {
   }
   const rm = new Set(((v && v.remove) || []).map(r => r.index));
   pack.items = pack.items.filter((_, i) => !rm.has(i));
+  // одинаковый вид строк с пределами аренды
+  if (pack.kdu && pack.kdu.rows) pack.kdu.rows = pack.kdu.rows.map(r => 'n' in r ? r : { n: r.persons, qm: r.m2 || r.qm || 0, miete: r.eur, nk: 0, heiz: 0 });
+  pack.items.forEach(it => { for (const f of ['label_ru', 'note_ru']) if (it[f]) it[f] = it[f].replace(/Оберіг/g, 'Оберег'); });
   pack.updated = today;
   fs.writeFileSync(path.join(T, 'cities', id + '.json'), JSON.stringify(pack, null, 1));
   log.push(`${id}: ${pack.items.length} мест, исправлено ${((v && v.fixes) || []).length}, убрано ${rm.size}`);
