@@ -17,6 +17,7 @@
     { id: 'sn-st-th', name: 'Sachsen-Ticket', names: { 15: 'Sachsen-Anhalt-Ticket', 16: 'Thüringen-Ticket' }, lands: ['14', '15', '16'], base: 37, more: 9, nine: 1 },
     { id: 'quer', name: 'Quer-durchs-Land-Ticket', lands: null, base: 53, more: 14, nine: 1 },
   ];
+  const UNTIL = '2027-12-11';
   const RAIL = ['REGIONAL_RAIL', 'REGIONAL_FAST_RAIL', 'SUBURBAN'], LONG = ['HIGHSPEED_RAIL', 'LONG_DISTANCE', 'NIGHT_RAIL'];
   const isFlix = l => /flix/i.test(l.ag) || /^FLX/i.test(l.name);
   const part = (iso, o) => new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Europe/Berlin' }, o)).format(new Date(iso));
@@ -45,6 +46,7 @@
   function price(it, who, flat) {
     const legs = it.legs.filter(l => !l.w), n = Math.min(5, Math.max(1, who.n || 1));
     if (flat && who.dt) return { kind: 'free' };
+    if (!legs.length || ymd(it.s) > UNTIL) return { kind: 'mixed' }; // тариф сменится — старых цен не показываем
     const long = legs.filter(l => LONG.includes(l.m) || isFlix(l)), coach = legs.some(l => l.m === 'COACH'), abroad = legs.some(l => (l.ls || ['?']).includes('?'));
     if (coach || (long.length && long.every(isFlix))) return { kind: 'flix', from: coach ? 0 : 6.99 * n, bus: coach };
     if (long.some(isFlix)) return { kind: 'mixed' };
