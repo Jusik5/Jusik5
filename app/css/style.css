@@ -907,3 +907,10 @@ html[data-font="2"] .trip-tabs button { font-size: clamp(.66rem, 3vw, 1rem); }
 .trip-docs { margin: 0 0 .8rem; padding-left: 1.2rem; display: grid; gap: .3rem; }
 .trip-say { display: grid; gap: .3rem; justify-items: start; margin-top: 1rem; padding: .8rem 1rem; border-radius: .8rem; background: var(--primary-soft); } .trip-say b { font-size: 1.1rem; }
 .trip-rest > .in > details + details { border-top: 1px solid var(--line); }
+.art { position: relative; border-radius: 1rem; overflow: hidden; line-height: 0; } .art svg { width: 100%; height: auto; display: block; }
+.art > b { position: absolute; left: .5rem; top: .5rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--primary-ink); font-size: 1.15rem; line-height: 1; box-shadow: 0 0 0 3px #fff; }
+.art-steps { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
+.art-steps li { min-width: 0; } .art-steps p { margin: .55rem 0 0; }
+.art-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; } .art-head .art { flex: 0 0 min(38%, 9rem); } .art-head h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+details.acc .in ol.art-steps { padding: 0; margin: .5rem 0 1rem; }
+@media (max-width: 479px) { .art-head { flex-direction: column; align-items: stretch; gap: .7rem; } .art-head .art { flex: none; } .art-head .art svg { max-height: 10rem; object-fit: cover; } }
