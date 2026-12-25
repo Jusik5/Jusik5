@@ -22,14 +22,14 @@
    "label_uk": "університетська клініка, приймальне відділення 24 год",
    "addr": "Albert-Schweitzer-Campus 1, 48149 Münster",
    "phone": "0251 83-55555",
-   "phone2": "коммутатор: 0251 83-0",
-   "phone2_uk": "комутатор: 0251 83-0",
+   "phone2": "",
+   "phone2_uk": "",
    "hours_ru": "круглосуточно",
    "hours_uk": "цілодобово",
    "note_ru": "Самая большая больница города. Notaufnahme работает круглосуточно; есть отдельная детская неотложка. При угрозе жизни звоните 112.",
    "note_uk": "Найбільша лікарня міста. Notaufnahme працює цілодобово; є окреме дитяче відділення невідкладної допомоги. Якщо є загроза життю, телефонуйте 112.",
    "web": "https://www.ukm.de/notaufnahme/fuer-hilfesuchende",
-   "src": "https://muensterkompass.de/gesundheit/hilfe-im-notfall/notdienste/notaufnahmen-der-krankenhaeuser"
+   "src": "https://www.ukm.de/notaufnahme/fuer-hilfesuchende"
   },
   {
    "cat": "med",
@@ -44,7 +44,7 @@
    "note_ru": "Notaufnahme прямо у главного входа, ищите красные таблички «Notfall». Здесь же дежурная детская практика (через 116 117).",
    "note_uk": "Notaufnahme одразу біля головного входу, шукайте червоні таблички «Notfall». Тут також чергова дитяча практика (через 116 117).",
    "web": "https://www.clemenshospital.de",
-   "src": "https://muensterkompass.de/gesundheit/hilfe-im-notfall/notdienste/notaufnahmen-der-krankenhaeuser"
+   "src": "https://www.clemenshospital.de/leistungen/abteilungen/zentrale-notaufnahme"
   },
   {
    "cat": "med",
@@ -73,8 +73,8 @@
    "phone": "0251 935-0",
    "hours_ru": "Notaufnahme круглосуточно",
    "hours_uk": "Notaufnahme цілодобово",
-   "note_ru": "Большая Notaufnahme, принимает круглосуточно. Остановка автобуса «Franziskus-Hospital» прямо у больницы.",
-   "note_uk": "Велике відділення невідкладної допомоги, приймає цілодобово. Зупинка автобуса «Franziskus-Hospital» просто біля лікарні.",
+   "note_ru": "Большая Notaufnahme, принимает круглосуточно. Остановка автобуса «St. Franziskus-Hospital» прямо у больницы.",
+   "note_uk": "Велике відділення невідкладної допомоги, приймає цілодобово. Зупинка автобуса «St. Franziskus-Hospital» просто біля лікарні.",
    "web": "https://www.sfh-muenster.de",
    "src": "https://www.sfh-muenster.de/kontakt"
   },
@@ -91,7 +91,7 @@
    "note_ru": "Удобно для жителей юга города (Хильтруп, Амельсбюрен). Центральная Notaufnahme работает 365 дней в году.",
    "note_uk": "Зручно для мешканців півдня міста (Гільтруп, Амельсбюрен). Центральне відділення невідкладної допомоги працює 365 днів на рік.",
    "web": "https://www.hjk-muenster.de",
-   "src": "https://muensterkompass.de/gesundheit/hilfe-im-notfall/notdienste/notaufnahmen-der-krankenhaeuser"
+   "src": "https://www.hjk-muenster.de"
   },
   {
    "cat": "med",
@@ -104,18 +104,7 @@
    "note_ru": "Если врач закрыт (вечер, ночь, выходные), а угрозы жизни нет — звоните 116 117 или идите в эту дежурную практику в Raphaelsklinik. Детская дежурная практика — в Clemenshospital. Часы работы уточните по 116 117.",
    "note_uk": "Якщо лікар зачинений (вечір, ніч, вихідні), а загрози життю немає — телефонуйте 116 117 або йдіть до цієї чергової практики в Raphaelsklinik. Дитяча чергова практика — у Clemenshospital. Години роботи уточніть за номером 116 117.",
    "web": "https://www.116117.de",
-   "src": "https://www.raphaelsklinik.de/"
-  },
-  {
-   "cat": "med",
-   "role": "",
-   "name": "Zahnärztlicher Notdienst Westfalen-Lippe",
-   "label_ru": "дежурный стоматолог",
-   "label_uk": "черговий стоматолог",
-   "note_ru": "Для зубной боли в выходные действует отдельная служба стоматологов (не 116 117). Дежурную практику на сегодня показывает сайт стоматологов Вестфалии-Липпе; номер телефона мы не смогли подтвердить — уточните на сайте или в аптеке.",
-   "note_uk": "Для зубного болю у вихідні діє окрема служба стоматологів (не 116 117). Чергову практику на сьогодні показує сайт стоматологів Вестфалії-Ліппе; номер телефону ми не змогли підтвердити — уточніть на сайті або в аптеці.",
-   "web": "https://www.zahnaerzte-wl.de",
-   "src": "https://www.zahnaerzte-wl.de/"
+   "src": "https://www.raphaelsklinik.de/leistungen/abteilungen/notfallmedizin-/-notaufnahme"
   },
   {
    "cat": "med",
@@ -125,12 +114,12 @@
    "label_uk": "токсикологічна допомога (отруєння) для NRW",
    "addr": "Venusberg-Campus 1, 53127 Bonn",
    "phone": "0228 19240",
-   "hours_ru": "круглосуточно, бесплатно",
-   "hours_uk": "цілодобово, безкоштовно",
+   "hours_ru": "круглосуточно",
+   "hours_uk": "цілодобово",
    "note_ru": "Если проглотили лекарство, химию, грибы или ядовитое растение — звоните сюда. При потере сознания или удушье сразу 112.",
    "note_uk": "Якщо проковтнули ліки, побутову хімію, гриби чи отруйну рослину — телефонуйте сюди. При втраті свідомості або задусі одразу 112.",
    "web": "https://www.gizbonn.de",
-   "src": "https://www.bfr.bund.de/deutsches-produktregister-depro/giftinformationszentren-in-deutschland/"
+   "src": "https://www.gizbonn.de"
   },
   {
    "cat": "rudoc",
@@ -164,8 +153,8 @@
    "lang": [
     "ru"
    ],
-   "note_ru": "Принимает новых пациентов, есть онлайн-запись через Doctolib. Прививки, программы для хронических больных (DMP).",
-   "note_uk": "Приймає нових пацієнтів, є онлайн-запис через Doctolib. Щеплення, програми для хронічних хворих (DMP).",
+   "note_ru": "Есть онлайн-запись через Doctolib. Принимают ли сейчас новых пациентов — уточните по телефону. Прививки, программы для хронических больных (DMP).",
+   "note_uk": "Є онлайн-запис через Doctolib. Чи приймають зараз нових пацієнтів — уточніть телефоном. Щеплення, програми для хронічних хворих (DMP).",
    "src": "https://www.doctolib.de/allgemeinmedizin/muenster/christine-hellwig"
   },
   {
@@ -181,10 +170,12 @@
     "ru",
     "uk"
    ],
-   "note_ru": "Практика без ступенек, доступна для коляски. Часы приёма уточните по телефону.",
-   "note_uk": "Практика без сходинок, доступна для візка. Години прийому уточніть телефоном.",
+   "note_ru": "Практика без ступенек, доступна для коляски. Русский и украинский указаны в справочнике Arzt-Auskunft.",
+   "note_uk": "Практика без сходинок, доступна для візка. Російську та українську вказано в довіднику Arzt-Auskunft.",
    "web": "https://irinahamm.de",
-   "src": "https://www.arzt-auskunft.de/arzt/allgemeinmedizin/muenster/dr-irina-hamm-909689"
+   "src": "https://www.arzt-auskunft.de/arzt/allgemeinmedizin/muenster/dr-irina-hamm-909689",
+   "hours_ru": "Пн–Пт 7:00–11:30; Пн также 14:00–16:30; Вт и Чт после обеда по записи",
+   "hours_uk": "Пн–Пт 7:00–11:30; Пн також 14:00–16:30; Вт і Чт після обіду за записом"
   },
   {
    "cat": "rudoc",
@@ -213,7 +204,7 @@
    "tag": "Hausarzt / Allgemeinmedizin",
    "label_ru": "семейные врачи, в регистратуре говорят по-русски",
    "label_uk": "сімейні лікарі, у реєстратурі говорять російською",
-   "addr": "Windhorststraße 16, 48143 Münster",
+   "addr": "Windthorststraße 16, 48143 Münster",
    "phone": "0251 46881",
    "hours_ru": "Пн–Пт 8–13; Пн, Вт, Чт 15–17 (по записи)",
    "hours_uk": "Пн–Пт 8–13; Пн, Вт, Чт 15–17 (за записом)",
@@ -236,10 +227,10 @@
    "mail": "rocor.muenster@gmail.com",
    "hours_ru": "службы каждую субботу, воскресенье и в праздники",
    "hours_uk": "служби щосуботи, щонеділі та у свята",
-   "note_ru": "Приход Русской православной церкви за границей, новый храм в Хильтрупе (открыт в 2025). Исповедь перед утренней службой. Ближайшая остановка — Loddenweg.",
-   "note_uk": "Парафія Російської православної церкви за кордоном, новий храм у Гільтрупі (відкритий 2025 року). Сповідь перед ранковою службою. Найближча зупинка — Loddenweg.",
+   "note_ru": "Приход Русской православной церкви за границей, храм в Хильтрупе. Исповедь перед утренней службой. Ближайшая остановка — Loddenweg (3 минуты пешком). Телефон — настоятеля, протоиерея Николая Карпенко.",
+   "note_uk": "Парафія Російської православної церкви за кордоном, храм у Гільтрупі. Сповідь перед ранковою службою. Найближча зупинка — Loddenweg (3 хвилини пішки). Телефон — настоятеля, протоієрея Миколая Карпенка.",
    "web": "https://www.rocor-muenster.de",
-   "src": "https://muensterkompass.de/kultur-religion-und-soziales/religionsgemeinschaften/russisch-orthodoxe-kirche-im-ausland"
+   "src": "https://www.rocor-muenster.de/kontakt"
   },
   {
    "cat": "ru",
@@ -269,10 +260,10 @@
    "mail": "jgmmst@t-online.de",
    "hours_ru": "офис: Вт, Чт 14–18; Ср, Пт 9–13",
    "hours_uk": "офіс: Вт, Чт 14–18; Ср, Пт 9–13",
-   "note_ru": "Синагога, религиозная и культурная жизнь, есть программы для пожилых. Есть ли занятия на русском — уточните по телефону.",
-   "note_uk": "Синагога, релігійне та культурне життя, є програми для літніх людей. Чи є заняття російською — уточніть телефоном.",
+   "note_ru": "Синагога, религиозная и культурная жизнь общины. Есть ли занятия на русском и встречи для пожилых — уточните по телефону.",
+   "note_uk": "Синагога, релігійне та культурне життя громади. Чи є заняття російською та зустрічі для літніх людей — уточніть телефоном.",
    "web": "https://www.jgms.de",
-   "src": "https://muensterkompass.de/kultur-religion-und-soziales/religionsgemeinschaften/juedische-gemeinde-muenster"
+   "src": "https://www.jgms.de/kontakt/"
   },
   {
    "cat": "ru",
@@ -355,8 +346,8 @@
    "block": "Stadt Münster\nSozialamt\n48127 Münster",
    "phone": "0251 492-5560",
    "mail": "sozialamt@stadt-muenster.de",
-   "note_ru": "Если у вас нет своей больничной кассы, лечение оплачивает Sozialamt. Обычно Sozialamt оформляет карту через выбранную вами кассу (§ 264 SGB V), но как это сделано в Мюнстере, мы не смогли подтвердить — спросите на горячей линии.",
-   "note_uk": "Якщо у вас немає власної лікарняної каси, лікування оплачує Sozialamt. Зазвичай Sozialamt оформлює картку через обрану вами касу (§ 264 SGB V), але як це влаштовано в Мюнстері, ми не змогли підтвердити — запитайте на гарячій лінії.",
+   "note_ru": "Если у вас нет своей больничной кассы, лечение оплачивает Sozialamt. Город пишет (для беженцев из Украины, получающих помощь от Sozialamt): обычно по поручению Sozialamt электронную карту выдаёт Techniker Krankenkasse, для неё нужна фотография; к врачу можно идти уже с момента подачи заявления. Как это устроено именно для Grundsicherung — спросите на горячей линии.",
+   "note_uk": "Якщо у вас немає власної лікарняної каси, лікування оплачує Sozialamt. Місто пише (для біженців з України, які отримують допомогу від Sozialamt): зазвичай за дорученням Sozialamt електронну картку видає Techniker Krankenkasse, для неї потрібне фото; до лікаря можна йти вже з моменту подання заяви. Як це влаштовано саме для Grundsicherung — запитайте на гарячій лінії.",
    "src": "https://www.stadt-muenster.de/sozialamt/startseite"
   },
   {
@@ -366,13 +357,13 @@
    "label_ru": "ведомство по делам иностранцев",
    "label_uk": "відомство у справах іноземців",
    "addr": "Ludgeriplatz 4, 48151 Münster",
-   "block": "Stadt Münster\nAusländerbehörde\nLudgeriplatz 4\n48151 Münster",
+   "block": "Stadt Münster\nAmt für Migration und Integration\nAusländerbehörde\n48127 Münster",
    "phone": "0251 492-3636",
    "mail": "aufenthaltsrecht@stadt-muenster.de",
-   "hours_ru": "горячая линия: Пн, Вт, Пт 9–12; Чт 15–18. Личный приём только по записи",
-   "hours_uk": "гаряча лінія: Пн, Вт, Пт 9–12; Чт 15–18. Особистий прийом лише за записом",
-   "note_ru": "Stadthaus 2, вход с Südstraße. Вид на жительство, продление, § 24 для украинцев — сначала отправьте запрос на запись (Terminanfrage) на сайте. Город закрыт 24–26.12 и 31.12–1.1; продлевайте документы заранее.",
-   "note_uk": "Stadthaus 2, вхід із Südstraße. Посвідка на проживання, продовження, § 24 для українців — спершу надішліть запит на запис (Terminanfrage) на сайті. Місто зачинене 24–26.12 і 31.12–1.1; продовжуйте документи заздалегідь.",
+   "hours_ru": "личный приём только по записи; часы телефонной линии уточните по телефону",
+   "hours_uk": "особистий прийом лише за записом; години телефонної лінії уточніть телефоном",
+   "note_ru": "Stadthaus 2. Вид на жительство, продление, § 24 для украинцев — сначала отправьте запрос на запись (Terminanfrage) на сайте. Город закрыт 24–26.12.2026 и 31.12.2026–1.1.2027, обычный режим с 4 января 2027; продлевайте документы заранее.",
+   "note_uk": "Stadthaus 2. Посвідка на проживання, продовження, § 24 для українців — спершу надішліть запит на запис (Terminanfrage) на сайті. Місто зачинене 24–26.12.2026 і 31.12.2026–1.1.2027, звичайний режим з 4 січня 2027; продовжуйте документи заздалегідь.",
    "web": "https://www.stadt-muenster.de/aufenthaltsrecht/terminanfrage",
    "src": "https://www.stadt-muenster.de/aufenthaltsrecht"
   },
@@ -428,16 +419,18 @@
   {
    "cat": "amt",
    "role": "",
-   "name": "Deutsche Rentenversicherung Westfalen – Auskunfts- und Beratungsstelle Münster",
-   "label_ru": "пенсионная консультация",
-   "label_uk": "пенсійна консультація",
-   "addr": "Gartenstraße 194, 48147 Münster",
-   "phone": "0800 1000 480 11",
-   "mail": "ab-muenster@drv-westfalen.de",
-   "note_ru": "Вопросы о немецкой пенсии, стаже за границей, Grundrente. Приём обычно только по записи — часы уточните по телефону.",
-   "note_uk": "Питання про німецьку пенсію, стаж за кордоном, Grundrente. Прийом зазвичай лише за записом — години уточніть телефоном.",
-   "web": "https://www.deutsche-rentenversicherung.de/Westfalen/DE/Kontakt-und-Beratung/Beratung-vor-Ort/Beratung_vor_Ort.html",
-   "src": "https://www.deutsche-rentenversicherung.de/Westfalen/DE/Kontakt-und-Beratung/Beratung-vor-Ort/Beratung_vor_Ort.html"
+   "name": "Stadt Münster – Infobüro Rente (Informationsbüro Rentenversicherungsangelegenheiten)",
+   "label_ru": "вопросы о пенсии и приём заявлений на пенсию",
+   "label_uk": "питання про пенсію та приймання заяв на пенсію",
+   "addr": "Klemensstraße 10 (Eingang Heinrich-Brüning-Straße 7), 48143 Münster",
+   "phone": "0251 492-3330",
+   "mail": "rente@stadt-muenster.de",
+   "note_ru": "Городское бюро в Stadthaus 1: бесплатно отвечают на общие вопросы о немецкой пенсии, принимают заявление на пенсию (не раньше чем за 6 месяцев до её начала) и передают его в пенсионный фонд. Саму консультацию по пенсии проводит Deutsche Rentenversicherung — её бесплатный телефон 0800 1000 4800 (в будни).",
+   "note_uk": "Міське бюро в Stadthaus 1: безкоштовно відповідають на загальні питання про німецьку пенсію, приймають заяву на пенсію (не раніше ніж за 6 місяців до її початку) і передають її до пенсійного фонду. Саму консультацію щодо пенсії проводить Deutsche Rentenversicherung — її безкоштовний телефон 0800 1000 4800 (у будні).",
+   "web": "https://www.stadt-muenster.de/buergerservice/infobuero-rente",
+   "src": "https://www.stadt-muenster.de/buergerservice/infobuero-rente",
+   "hours_ru": "только по записи (по телефону или онлайн)",
+   "hours_uk": "лише за записом (телефоном або онлайн)"
   },
   {
    "cat": "help",
@@ -446,12 +439,14 @@
    "label_ru": "консультация для мигрантов",
    "label_uk": "консультація для мігрантів",
    "addr": "Josefstraße 2, 48151 Münster",
-   "phone": "0251 53009-770",
+   "phone": "0251 53009-769",
    "mail": "migrationsdienst@caritas-ms.de",
-   "note_ru": "Бесплатная помощь с документами, письмами из ведомств, курсами немецкого. В других источниках указан адрес Goldstraße 30 — перед визитом уточните по телефону, где сейчас приём и есть ли консультант со знанием русского.",
-   "note_uk": "Безкоштовна допомога з документами, листами від установ, курсами німецької. В інших джерелах вказано адресу Goldstraße 30 — перед візитом уточніть телефоном, де зараз прийом і чи є консультант зі знанням російської чи української.",
+   "note_ru": "Бесплатная помощь с документами, письмами из ведомств, курсами немецкого. Позвоните или напишите на e-mail — вам перезвонят и предложат время; бывает долгое ожидание, поэтому сразу скажите, если у вас срочный срок. Есть ли консультант со знанием русского — уточните по телефону.",
+   "note_uk": "Безкоштовна допомога з документами, листами від установ, курсами німецької. Зателефонуйте або напишіть на e-mail — вам передзвонять і запропонують час; буває довге очікування, тож одразу скажіть, якщо у вас терміновий строк. Чи є консультант зі знанням російської чи української — уточніть телефоном.",
    "web": "https://www.caritas-ms.de/de/einrichtungen-und-angebote/beratung-und-lebenshilfe/migration-und-gefluechtete/",
-   "src": "https://www.caritas-ms.de/de/einrichtungen-und-angebote/beratung-und-lebenshilfe/migration-und-gefluechtete/"
+   "src": "https://www.caritas-ms.de/de/einrichtungen-und-angebote/beratung-und-lebenshilfe/migration-und-gefluechtete/",
+   "hours_ru": "телефон: Пн 10–12, Ср 14–16; приём по записи",
+   "hours_uk": "телефон: Пн 10–12, Ср 14–16; прийом за записом"
   },
   {
    "cat": "help",
@@ -465,7 +460,9 @@
    "note_ru": "Городская бесплатная консультация: Pflegegrad, помощь на дому, амбулаторные службы, переделка квартиры для пожилых. Здесь эту роль выполняет вместо Pflegestützpunkt.",
    "note_uk": "Міська безкоштовна консультація: Pflegegrad, допомога вдома, амбулаторні служби, переобладнання квартири для літніх людей. Тут вона виконує роль Pflegestützpunkt.",
    "web": "https://www.stadt-muenster.de/pflege/pflegeberatung",
-   "src": "https://www.pflegewegweiser-nrw.de/sites/default/files/pdf/3603-pflege-und-wohnberatung-infoburo-pflege-munster.pdf"
+   "src": "https://www.stadt-muenster.de/pflege/pflegeberatung",
+   "hours_ru": "телефон: Вт–Чт 10–12; личная консультация по записи",
+   "hours_uk": "телефон: Вт–Чт 10–12; особиста консультація за записом"
   },
   {
    "cat": "help",
@@ -489,11 +486,14 @@
    "label_ru": "бесплатная помощь при долгах",
    "label_uk": "безкоштовна допомога при боргах",
    "addr": "Aegidiistraße 46, 48143 Münster",
-   "phone": "0251 20865306",
+   "phone": "0251 208653-06",
    "mail": "muenster.sib@verbraucherzentrale.nrw",
-   "note_ru": "Помогают, если накопились долги: составят план, поговорят с кредиторами. Для людей с маленьким доходом бесплатно — уточните по телефону.",
-   "note_uk": "Допомагають, якщо накопичилися борги: складуть план, поговорять із кредиторами. Для людей з малим доходом безкоштовно — уточніть телефоном.",
-   "src": "https://sozialplattform.de/beratungsstellenangebot/8b018bea-ef1a-4e3d-92db-53c9f33bf749"
+   "note_ru": "Помогают, если накопились долги: составят план, поговорят с кредиторами. Консультация бесплатная. На встречу возьмите письма из ведомств, судебные решения и переписку с кредиторами.",
+   "note_uk": "Допомагають, якщо накопичилися борги: складуть план, поговорять із кредиторами. Консультація безкоштовна. На зустріч візьміть листи від установ, судові рішення та листування з кредиторами.",
+   "src": "https://www.verbraucherzentrale.nrw/beratungsstellen/schuldnerberatung-muenster",
+   "hours_ru": "офис: Пн 9–14; Ср 11–13 и 14–18; Чт 14–17; Пт 11–13. Без записи: по телефону Пн 14–16, лично Пн 9:30–12",
+   "hours_uk": "офіс: Пн 9–14; Ср 11–13 і 14–18; Чт 14–17; Пт 11–13. Без запису: телефоном Пн 14–16, особисто Пн 9:30–12",
+   "web": "https://www.verbraucherzentrale.nrw/beratungsstellen/schuldnerberatung-muenster"
   },
   {
    "cat": "help",
@@ -507,7 +507,9 @@
    "note_ru": "Для членов (ежемесячный взнос): юристы проверяют расчёт коммуналки (Nebenkostenabrechnung), повышение аренды, споры с хозяином.",
    "note_uk": "Для членів (щомісячний внесок): юристи перевіряють розрахунок комунальних (Nebenkostenabrechnung), підвищення оренди, суперечки з власником.",
    "web": "https://www.mieterverein-muenster.de",
-   "src": "https://www.stadt-muenster.de/fileadmin/user_upload/stadt-muenster/67_gruen/pics/Beratung_und_Kontakt/pdf/schimmelnetzwerk_adressen_2026.pdf"
+   "src": "https://www.mieterverein-muenster.de",
+   "hours_ru": "телефон: Пн, Чт 9–12 и 14–17:30; Вт, Ср 9–12 и 14–16:30; Пт 9–12",
+   "hours_uk": "телефон: Пн, Чт 9–12 і 14–17:30; Вт, Ср 9–12 і 14–16:30; Пт 9–12"
   },
   {
    "cat": "help",
@@ -530,10 +532,14 @@
    "label_ru": "юридическая помощь по пенсии и инвалидности",
    "label_uk": "юридична допомога щодо пенсії та інвалідності",
    "addr": "Rektoratsweg 36, 48159 Münster",
-   "note_ru": "Для членов союза (небольшой ежемесячный взнос): юристы помогают с возражениями по пенсии, инвалидности, Pflegegrad, Grundsicherung. Телефон и часы приёма уточните на сайте nrw.vdk.de.",
-   "note_uk": "Для членів спілки (невеликий щомісячний внесок): юристи допомагають із запереченнями щодо пенсії, інвалідності, Pflegegrad, Grundsicherung. Телефон і години прийому уточніть на сайті nrw.vdk.de.",
-   "web": "https://nrw.vdk.de",
-   "src": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003457255-S"
+   "note_ru": "Для членов союза (небольшой ежемесячный взнос): юристы помогают с возражениями по пенсии, инвалидности, Pflegegrad, Grundsicherung. На консультацию запишитесь по телефону в часы работы.",
+   "note_uk": "Для членів спілки (невеликий щомісячний внесок): юристи допомагають із запереченнями щодо пенсії, інвалідності, Pflegegrad, Grundsicherung. На консультацію запишіться телефоном у години роботи.",
+   "web": "https://nrw.vdk.de/vor-ort/kv-muenster/",
+   "src": "https://nrw.vdk.de/vor-ort/kv-muenster/",
+   "phone": "0251 45904",
+   "mail": "kv-muenster@vdk.de",
+   "hours_ru": "Пн, Ср, Чт 9–12; Вт и Пт закрыто",
+   "hours_uk": "Пн, Ср, Чт 9–12; Вт і Пт зачинено"
   },
   {
    "cat": "cheap",
@@ -543,11 +549,11 @@
    "label_uk": "продукти для малозабезпечених",
    "addr": "Hiltruper Straße 93 (Halle 1), 48167 Münster",
    "phone": "02506 7099364",
-   "mail": "kontakt@muenster-tafel.de",
+   "mail": "",
    "hours_ru": "запись по телефону Пн–Пт 10–14",
    "hours_uk": "запис телефоном Пн–Пт 10–14",
-   "note_ru": "Позвоните или напишите — вас запишут в один из 21 пунктов выдачи рядом с домом. На первый визит возьмите паспорт и Bescheid о Grundsicherung или пенсии. Просят пожертвование 2 € за визит.",
-   "note_uk": "Зателефонуйте або напишіть — вас запишуть до одного з 21 пункту видачі біля дому. На перший візит візьміть паспорт і Bescheid про Grundsicherung або пенсію. Просять пожертву 2 € за візит.",
+   "note_ru": "Позвоните — вас запишут в один из 21 пункта выдачи рядом с домом. На первый визит возьмите паспорт и Bescheid о Grundsicherung или другом пособии. Просят пожертвование 2 € за визит.",
+   "note_uk": "Зателефонуйте — вас запишуть до одного з 21 пункту видачі біля дому. На перший візит візьміть паспорт і Bescheid про Grundsicherung або іншу допомогу. Просять пожертву 2 € за візит.",
    "web": "https://www.muenster-tafel.de",
    "src": "https://www.muenster-tafel.de/abholer/wie-wird-man-abholer"
   },
@@ -557,12 +563,15 @@
    "name": "Volkshochschule Münster",
    "label_ru": "курсы немецкого и другие курсы",
    "label_uk": "курси німецької та інші курси",
-   "addr": "Aegidiimarkt 3, 48143 Münster",
+   "addr": "Aegidiistraße 70, 48143 Münster",
    "phone": "0251 492-4321",
-   "note_ru": "Курсы немецкого, компьютер, здоровье. С Münster-Pass скидка 50 % на большинство курсов. Номер консультации может отличаться — уточните.",
-   "note_uk": "Курси німецької, комп'ютер, здоров'я. З Münster-Pass знижка 50 % на більшість курсів. Номер консультації може відрізнятися — уточніть.",
+   "note_ru": "Курсы немецкого, компьютер, здоровье. С Münster-Pass скидка 50 % на курсы (кроме тех, что отмечены как исключение). Infotreff — на первом этаже, вход с Aegidiistraße 70.",
+   "note_uk": "Курси німецької, комп'ютер, здоров'я. З Münster-Pass знижка 50 % на курси (крім тих, що позначені як виняток). Infotreff — на першому поверсі, вхід з Aegidiistraße 70.",
    "web": "https://www.stadt-muenster.de/vhs",
-   "src": "https://www.stadt-muenster.de/vhs/anmeldung-und-beratung/anmeldemoeglichkeiten"
+   "src": "https://www.stadt-muenster.de/vhs/anmeldung-und-beratung/anmeldemoeglichkeiten",
+   "mail": "vhs@stadt-muenster.de",
+   "hours_ru": "запись и консультация в vhs-Infotreff: Пн, Ср 10–16; Вт, Пт 10–13; Чт 10–18 (в школьные каникулы до 16)",
+   "hours_uk": "запис і консультація у vhs-Infotreff: Пн, Ср 10–16; Вт, Пт 10–13; Чт 10–18 (у шкільні канікули до 16)"
   },
   {
    "cat": "leisure",
@@ -572,10 +581,12 @@
    "label_uk": "міська бібліотека",
    "addr": "Alter Steinweg 11, 48143 Münster",
    "phone": "0251 492-4242",
-   "note_ru": "Читательский билет на год — 24 €, с Münster-Pass — 12 €. Газеты, книги, интернет, тёплое место посидеть.",
-   "note_uk": "Читацький квиток на рік — 24 €, з Münster-Pass — 12 €. Газети, книжки, інтернет, тепле місце посидіти.",
+   "note_ru": "Читательский билет на год — 24 €, с Münster-Pass — 12 €; при первой записи взрослые платят ещё 5 € один раз. Газеты, книги, интернет, тёплое место посидеть.",
+   "note_uk": "Читацький квиток на рік — 24 €, з Münster-Pass — 12 €; під час першого запису дорослі платять ще 5 € один раз. Газети, книжки, інтернет, тепле місце посидіти.",
    "web": "https://www.stadt-muenster.de/buecherei",
-   "src": "https://www.stadt-muenster.de/en/buecherei/index"
+   "src": "https://www.stadt-muenster.de/buecherei",
+   "hours_ru": "телефон: Пн–Пт 10–16, Сб 10–13",
+   "hours_uk": "телефон: Пн–Пт 10–16, Сб 10–13"
   },
   {
    "cat": "move",
@@ -616,10 +627,10 @@
    "block": "Wohn + Stadtbau GmbH\nSteinfurter Straße 60\n48149 Münster",
    "phone": "0251 7008-0",
    "mail": "service@wohnstadtbau.de",
-   "note_ru": "Городская компания, сдаёт и социальные квартиры. Квартиру можно искать на её сайте. Город советует параллельно подавать заявки и в LEG, Vivawest, Sahle.",
-   "note_uk": "Міська компанія, здає і соціальні квартири. Квартиру можна шукати на її сайті. Місто радить паралельно подавати заявки й до LEG, Vivawest, Sahle.",
+   "note_ru": "Городская жилищная компания, сдаёт и социальные квартиры. Свободные квартиры ищите на её сайте.",
+   "note_uk": "Міська житлова компанія, здає і соціальні квартири. Вільні квартири шукайте на її сайті.",
    "web": "https://www.wohnstadtbau.de",
-   "src": "https://stadt-muenster.de/fileadmin/user_upload/stadt-muenster/50_pflege/Service-Wohnen_2024.pdf"
+   "src": "https://www.wohnstadtbau.de/impressum"
   },
   {
    "cat": "daily",
@@ -642,13 +653,14 @@
    "label_ru": "вывоз мусора, крупный мусор (Sperrmüll)",
    "label_uk": "вивіз сміття, великогабаритне сміття (Sperrmüll)",
    "addr": "Rösnerstraße 10, 48155 Münster",
-   "phone": "0251 605253",
-   "phone2": "сборный пункт Кёрде: 0251 6052560",
-   "phone2_uk": "пункт прийому Кьорде: 0251 6052560",
+   "phone": "0251 60 52 53",
+   "phone2": "",
+   "phone2_uk": "",
    "note_ru": "Вопросы о вывозе мусора и Sperrmüll (старая мебель). Крупный мусор можно самому привезти на сборный пункт (Recyclinghof). Как заказать вывоз — уточните по телефону.",
    "note_uk": "Питання щодо вивозу сміття та Sperrmüll (старі меблі). Великогабаритне сміття можна самому привезти на пункт прийому (Recyclinghof). Як замовити вивіз — уточніть телефоном.",
    "web": "https://awm.stadt-muenster.de",
-   "src": "https://www.stadt-muenster.de/fileadmin/user_upload/stadt-muenster/00_rathaus/pdf/Telefonverzeichnis_Nov.2026.pdf"
+   "src": "https://awm.stadt-muenster.de",
+   "mail": "awm@stadt-muenster.de"
   },
   {
    "cat": "auto",
@@ -662,8 +674,8 @@
    "mail": "kfz-zulassung@stadt-muenster.de",
    "hours_ru": "Пн–Ср 7:30–16, Чт 7:30–18, Пт 7:30–12; телефон Пн–Ср 8–15, Чт 8–17, Пт 8–12",
    "hours_uk": "Пн–Ср 7:30–16, Чт 7:30–18, Пт 7:30–12; телефон Пн–Ср 8–15, Чт 8–17, Пт 8–12",
-   "note_ru": "Для многих дел нужна онлайн-запись (новые термины открываются каждый день около 8 утра). Платить лучше картой. 21.12.2026 до 10 часов приёма нет.",
-   "note_uk": "Для багатьох справ потрібен онлайн-запис (нові терміни відкриваються щодня близько 8 ранку). Платити краще карткою. 21.12.2026 до 10 години прийому немає.",
+   "note_ru": "Для многих дел нужна онлайн-запись (новые термины открываются каждый день около 8 утра). Оплата только картой — наличные не принимают (с 1 декабря 2025).",
+   "note_uk": "Для багатьох справ потрібен онлайн-запис (нові терміни відкриваються щодня близько 8 ранку). Оплата лише карткою — готівку не приймають (з 1 грудня 2025).",
    "web": "https://termine.stadt-muenster.de/select2?md=19",
    "src": "https://www.stadt-muenster.de/kfz/startseite"
   },
@@ -691,12 +703,13 @@
    "label_ru": "техосмотр (HU)",
    "label_uk": "техогляд (HU)",
    "addr": "Rudolf-Diesel-Straße 5-7, 48157 Münster",
-   "hours_ru": "7:30–16:30",
-   "hours_uk": "7:30–16:30",
+   "hours_ru": "Пн–Ср 7:30–16:30, Чт 7:30–19:30, Пт 7:30–13:00; суббота 9–13 только в первую субботу месяца и по записи",
+   "hours_uk": "Пн–Ср 7:30–16:30, Чт 7:30–19:30, Пт 7:30–13:00; субота 9–13 лише першої суботи місяця і за записом",
    "note_ru": "Техосмотр рядом с Zulassungsstelle. Запись онлайн на сайте TÜV NORD.",
    "note_uk": "Техогляд поруч із Zulassungsstelle. Запис онлайн на сайті TÜV NORD.",
    "web": "https://www.tuev-nord.de/de/stationen/muenster/",
-   "src": "https://www.tuev-nord.de/de/stationen/muenster/"
+   "src": "https://www.tuev-nord.de/de/stationen/muenster/",
+   "phone": "0800 80 70 600"
   },
   {
    "cat": "auto",
@@ -707,10 +720,11 @@
    "addr": "Weseler Straße 539, 48163 Münster",
    "hours_ru": "Пн–Пт 9–17, Сб 10–13",
    "hours_uk": "Пн–Пт 9–17, Сб 10–13",
-   "note_ru": "Членство, помощь на дороге, страховки, путешествия. Телефон отделения уточните на сайте ADAC; помощь на дороге — 089 20 20 4000 указана у ADAC на карте члена.",
-   "note_uk": "Членство, допомога на дорозі, страхування, подорожі. Телефон відділення уточніть на сайті ADAC; номер допомоги на дорозі вказано на картці члена ADAC.",
+   "note_ru": "Членство, помощь на дороге, страховки, путешествия. Номер помощи на дороге указан на карте члена ADAC.",
+   "note_uk": "Членство, допомога на дорозі, страхування, подорожі. Номер допомоги на дорозі вказано на картці члена ADAC.",
    "web": "https://www.adac.de/der-adac/regionalclubs/nrw/center-geschaeftsstellen-oeffnungszeiten/",
-   "src": "https://www.adac.de/der-adac/regionalclubs/nrw/center-geschaeftsstellen-oeffnungszeiten/"
+   "src": "https://www.adac.de/der-adac/regionalclubs/nrw/center-geschaeftsstellen-oeffnungszeiten/",
+   "phone": "0251 970 09 65 52"
   }
  ],
  "kdu": {
@@ -769,9 +783,9 @@
  "crisis": {
   "found": true,
   "name": "Psychiatrischer und psychosozialer Krisennotdienst Münster (Wochenende, LWL-Klinik)",
-  "phone": "0251 915550",
-  "hours_ru": "только выходные: с пятницы 20:00 до воскресенья 22:00. В будни — Sozialpsychiatrischer Dienst 0251 492-5360; круглосуточно — Telefonseelsorge 0800 111 0 111",
-  "hours_uk": "лише вихідні: з п'ятниці 20:00 до неділі 22:00. У будні — Sozialpsychiatrischer Dienst 0251 492-5360; цілодобово — Telefonseelsorge 0800 111 0 111",
+  "phone": "0251 91555-0",
+  "hours_ru": "выходные: с пятницы 20:00 до воскресенья 22:00; в праздничные дни 8–22. Внимание: 24.12, 31.12 и с 1 по 3 января 2027 служба не работает. В будни — Sozialpsychiatrischer Dienst 0251 492-5360; круглосуточно — Telefonseelsorge 0800 111 0 111",
+  "hours_uk": "вихідні: з п'ятниці 20:00 до неділі 22:00; у святкові дні 8–22. Увага: 24.12, 31.12 та з 1 по 3 січня 2027 служба не працює. У будні — Sozialpsychiatrischer Dienst 0251 492-5360; цілодобово — Telefonseelsorge 0800 111 0 111",
   "src": "https://www.stadt-muenster.de/gesundheit/psychische-gesundheit/krisennotdienst"
  },
  "ticket": {
@@ -783,9 +797,9 @@
  },
  "umwelt": {
   "zone": true,
-  "ru": "В Мюнстере есть экологическая зона (Umweltzone): для въезда нужна зелёная наклейка (Umweltplakette). Запретов именно для дизелей мы не нашли. Сведения не самые свежие — уточните на сайте города (Umweltamt).",
-  "uk": "У Мюнстері є екологічна зона (Umweltzone): для в'їзду потрібна зелена наліпка (Umweltplakette). Заборон саме для дизелів ми не знайшли. Відомості не найсвіжіші — уточніть на сайті міста (Umweltamt).",
-  "src": "https://www.bezreg-muenster.de/system/files/media/document/file/53_umweltzonen_nrw.pdf"
+  "ru": "В Мюнстере есть экологическая зона (Umweltzone): с 1 января 2015 года въезжать можно только с зелёной наклейкой (Umweltplakette). Наклейку выдают Bürgerbüro и Kfz-Zulassungsstelle или онлайн, стоит 5 €; нужен Fahrzeugschein (свидетельство о регистрации машины).",
+  "uk": "У Мюнстері є екологічна зона (Umweltzone): з 1 січня 2015 року в'їжджати можна лише із зеленою наліпкою (Umweltplakette). Наліпку видають Bürgerbüro і Kfz-Zulassungsstelle або онлайн, коштує 5 €; потрібен Fahrzeugschein (свідоцтво про реєстрацію авто).",
+  "src": "https://www.stadt-muenster.de/buergerservice/weiterer-buergerservice/umweltplakette"
  },
  "gaps": [
   "Firecrawl credits ran out mid-session and WebFetch could not reach stadt-muenster.de, polizei.nrw, deutsche-rentenversicherung.de or stadtwerke-muenster.de (hosts not allowed in this session's network). Later entries (DRV, Polizei, Bürgerbüro, VHS, Bibliothek, Mietervereine, VdK, Infobüro Pflege, Sparkasse, awm, Wohn+Stadtbau, TÜV, ADAC, crisis, Giftnotruf, Umweltzone) rely on search-result summaries of official pages, not on full page reads.",
@@ -808,6 +822,5 @@
   "KdU table gives no maximum flat sizes (qm set to 0); Heizkosten are checked case by case.",
   "Umweltzone status is based on a 2018 Bezirksregierung list and a 2014 Allgemeinverfügung; current status not confirmed."
  ],
- "unverified": true,
- "updated": "2026-12-19"
+ "updated": "25.12.2026"
 }

@@ -21,12 +21,12 @@
    "label_ru": "дежурные врачи, когда закрыты практики",
    "label_uk": "чергові лікарі, коли практики зачинені",
    "phone": "116 117",
-   "hours_ru": "1 окт.–31 марта: Пт 15–21, Сб, Вс, праздники, 24 и 31 декабря 9–21. 1 апр.–30 сент.: Пт 15–20, Сб, Вс, праздники 9–20. Телефон 116 117 — круглосуточно",
-   "hours_uk": "1 жовт.–31 берез.: Пт 15–21, Сб, Нд, свята, 24 і 31 грудня 9–21. 1 квіт.–30 верес.: Пт 15–20, Сб, Нд, свята 9–20. Телефон 116 117 — цілодобово",
-   "note_ru": "Если заболели вечером или в выходные и это не опасно для жизни — идите в дежурную практику (Notdienstpraxis), а не в больницу. Для взрослых: DRK-Kliniken Westend (Spandauer Damm 130), Vivantes Klinikum im Friedrichshain (Landsberger Allee 49), Unfallkrankenhaus Berlin (Warener Str. 7), Jüdisches Krankenhaus (Heinz-Galinski-Str. 1), Vivantes Klinikum Neukölln (Rudower Straße 48), Charité Campus Benjamin Franklin (Hindenburgdamm 30). Возьмите карточку больничной кассы.",
-   "note_uk": "Якщо захворіли ввечері чи у вихідні і це не загрожує життю — ідіть до чергової практики (Notdienstpraxis), а не до лікарні. Для дорослих: DRK-Kliniken Westend (Spandauer Damm 130), Vivantes Klinikum im Friedrichshain (Landsberger Allee 49), Unfallkrankenhaus Berlin (Warener Str. 7), Jüdisches Krankenhaus (Heinz-Galinski-Str. 1), Vivantes Klinikum Neukölln (Rudower Straße 48), Charité Campus Benjamin Franklin (Hindenburgdamm 30). Візьміть картку лікарняної каси.",
+   "hours_ru": "телефон 116 117 — круглосуточно, звонок бесплатный",
+   "hours_uk": "телефон 116 117 — цілодобово, дзвінок безкоштовний",
+   "note_ru": "Если заболели вечером или в выходные и это не опасно для жизни — позвоните по номеру 116 117 (без кода города): там подскажут, куда обратиться. Адреса и часы дежурных практик (Notdienstpraxen) смотрите на сайте KV Berlin или уточните по телефону. Возьмите карточку больничной кассы. При угрозе жизни — 112.",
+   "note_uk": "Якщо захворіли ввечері чи у вихідні і це не загрожує життю — зателефонуйте за номером 116 117 (без коду міста): там підкажуть, куди звернутися. Адреси й години чергових практик (Notdienstpraxen) дивіться на сайті KV Berlin або уточніть телефоном. Візьміть картку лікарняної каси. Якщо є загроза життю — 112.",
    "web": "https://www.kvberlin.de/fuer-patienten/aerztlicher-bereitschaftsdienst-116117/kv-notdienstpraxen",
-   "src": "https://www.kvberlin.de/fuer-patienten/aerztlicher-bereitschaftsdienst-116117/kv-notdienstpraxen"
+   "src": "https://www.116117.de/de/aerztlicher-bereitschaftsdienst.php"
   },
   {
    "cat": "med",
@@ -36,10 +36,10 @@
    "label_uk": "університетська клініка, приймальне відділення",
    "addr": "Hindenburgdamm 30, 12203 Berlin",
    "phone": "030 450 50",
-   "note_ru": "Крупнейшая клиника Берлина (Charité), юго-запад города (Steglitz). Здесь же работает дежурная практика KV для взрослых. В опасных случаях — сразу 112.",
-   "note_uk": "Найбільша клініка Берліна (Charité), південний захід міста (Steglitz). Тут же працює чергова практика KV для дорослих. У небезпечних випадках — одразу 112.",
+   "note_ru": "Корпус университетской клиники Charité на юго-западе города (Steglitz). Общий телефон Charité — 030 450 50, там соединят с нужным отделением. В опасных случаях — сразу 112.",
+   "note_uk": "Корпус університетської клініки Charité на південному заході міста (Steglitz). Загальний телефон Charité — 030 450 50, там з'єднають із потрібним відділенням. У небезпечних випадках — одразу 112.",
    "web": "https://www.charite.de",
-   "src": "https://www.kvberlin.de/fuer-patienten/aerztlicher-bereitschaftsdienst-116117/kv-notdienstpraxen"
+   "src": "https://www.charite.de/die_charite/campi/campus_benjamin_franklin/"
   },
   {
    "cat": "med",
@@ -52,7 +52,7 @@
    "note_ru": "Большой корпус Charité в районе Wedding (Mitte). Общий телефон Charité — 030 450 50, там соединят с нужным отделением.",
    "note_uk": "Великий корпус Charité у районі Wedding (Mitte). Загальний телефон Charité — 030 450 50, там з'єднають із потрібним відділенням.",
    "web": "https://www.charite.de/die_charite/campi/campus_virchow_klinikum/",
-   "src": "https://www.kvberlin.de/fuer-patienten/aerztlicher-bereitschaftsdienst-116117/kv-notdienstpraxen"
+   "src": "https://www.charite.de/die_charite/campi/campus_virchow_klinikum/"
   },
   {
    "cat": "med",
@@ -75,11 +75,12 @@
    "name": "BG Klinikum Unfallkrankenhaus Berlin (ukb)",
    "label_ru": "больница (Marzahn), травмы и неотложка",
    "label_uk": "лікарня (Marzahn), травми й невідкладна допомога",
-   "addr": "Warener Str. 7, 12683 Berlin",
-   "note_ru": "Большая больница на востоке Берлина (Marzahn-Hellersdorf), особенно для травм. Здесь же дежурная практика KV для взрослых. Телефон уточните на сайте больницы.",
-   "note_uk": "Велика лікарня на сході Берліна (Marzahn-Hellersdorf), особливо для травм. Тут же чергова практика KV для дорослих. Телефон уточніть на сайті лікарні.",
+   "addr": "Warener Straße 7, 12683 Berlin",
+   "note_ru": "Большая больница на востоке Берлина (Marzahn-Hellersdorf), особенно для травм; открыта для всех круглосуточно. Телефон приёмного покоя (Rettungsstelle): 030 5681-2323. При угрозе жизни — 112.",
+   "note_uk": "Велика лікарня на сході Берліна (Marzahn-Hellersdorf), особливо для травм; відкрита для всіх цілодобово. Телефон приймального відділення (Rettungsstelle): 030 5681-2323. Якщо є загроза життю — 112.",
    "web": "https://www.bg-kliniken.de/unfallkrankenhaus-berlin/",
-   "src": "https://www.kvberlin.de/fuer-patienten/aerztlicher-bereitschaftsdienst-116117/kv-notdienstpraxen"
+   "src": "https://www.bg-kliniken.de/unfallkrankenhaus-berlin/anfahrt-und-kontakt/",
+   "phone": "030 5681-0"
   },
   {
    "cat": "med",
@@ -107,7 +108,7 @@
    "note_ru": "Если проглотили лишние таблетки, химию, ядовитое растение или гриб — звоните, врачи подскажут, что делать. Если человек без сознания или тяжело дышит — сразу 112.",
    "note_uk": "Якщо проковтнули зайві таблетки, хімію, отруйну рослину чи гриб — телефонуйте, лікарі підкажуть, що робити. Якщо людина непритомна або важко дихає — одразу 112.",
    "web": "https://giftnotruf.charite.de/",
-   "src": "https://www.vivantes.de/gesundheitsnetzwerk/krankenhaeuser/klinikum-neukoelln/fachbereiche/rettungsstelle/"
+   "src": "https://giftnotruf.charite.de/"
   },
   {
    "cat": "ru",
@@ -125,20 +126,6 @@
    "note_uk": "Соціальні працівники говорять російською: допомагають із відомствами, пенсією, житлом, доглядом (Pflegegrad), боргами; є консультація для літніх людей і людей з інвалідністю. Насамперед для членів громади та їхніх рідних.",
    "web": "https://jg-berlin.org/soziales/sozialabteilung/",
    "src": "https://jg-berlin.org/soziales/sozialabteilung/"
-  },
-  {
-   "cat": "ru",
-   "role": "",
-   "name": "Landsmannschaft der Deutschen aus Russland – Landesgruppe Berlin-Brandenburg",
-   "label_ru": "землячество российских немцев",
-   "label_uk": "земляцтво російських німців",
-   "addr": "Auguste-Viktoria-Allee 50 A, 13403 Berlin",
-   "phone": "030 26552334",
-   "mail": "russland.deutsche@berlin.de",
-   "note_ru": "Объединение немцев-переселенцев: встречи, консультации, культурные мероприятия. Часы приёма уточните по телефону.",
-   "note_uk": "Об'єднання німців-переселенців: зустрічі, консультації, культурні заходи. Години прийому уточніть телефоном.",
-   "web": "https://lmdr.de/standort/berlin-brandenburg/",
-   "src": "https://kulturstiftung.org/institutionen/landsmannschaft-der-deutschen-aus-russland-e-v-landesverband-berlin-brandenburg"
   },
   {
    "cat": "ru",
@@ -162,15 +149,16 @@
    "label_ru": "украинская греко-католическая парафия",
    "label_uk": "українська греко-католицька парафія",
    "addr": "Malchower Weg 22-24, 13053 Berlin",
-   "hours_ru": "литургия по воскресеньям в 12:00 (уточните)",
-   "hours_uk": "Літургія щонеділі о 12:00 (уточніть)",
+   "hours_ru": "литургия по воскресеньям в 12:30, по субботам заупокойная служба в 10:00 (уточните на сайте)",
+   "hours_uk": "Служба Божа щонеділі о 12:30, щосуботи заупокійна о 10:00 (уточніть на сайті)",
    "lang": [
     "uk"
    ],
    "note_ru": "Украинская греко-католическая церковь в районе Hohenschönhausen: литургия, исповедь, крещение, посещение больных. Время служб уточните на сайте ugcc.berlin.",
    "note_uk": "Українська греко-католицька церква в районі Hohenschönhausen: Літургія, сповідь, хрещення, відвідування хворих. Час богослужінь уточніть на сайті ugcc.berlin.",
    "web": "https://ugcc.berlin/",
-   "src": "https://www.erzbistumberlin.de/wir-sind/pfarreien/kirchen-und-gottesdienstsuche/detail/a/ukrainische-griechisch-katholische-personalpfarrei-des-hl-nikolaus/"
+   "src": "https://ugcc.berlin/",
+   "phone": "0176 77522381"
   },
   {
    "cat": "ru",
@@ -183,7 +171,9 @@
    "note_ru": "Привычные продукты: гречка, творог, пельмени, сладости, соленья. В Берлине есть и другие магазины этой сети — адреса на сайте.",
    "note_uk": "Звичні продукти: гречка, сир, пельмені, солодощі, соління. У Берліні є й інші магазини цієї мережі — адреси на сайті.",
    "web": "https://www.mixmarkt.eu/de/germany/maerkte/222/",
-   "src": "https://www.mixmarkt.eu/de/germany/maerkte/222/"
+   "src": "https://www.mixmarkt.eu/de/germany/maerkte/222/",
+   "hours_ru": "Пн–Сб 8–20",
+   "hours_uk": "Пн–Сб 8–20"
   },
   {
    "cat": "police",
@@ -235,7 +225,7 @@
    "note_ru": "Вид на жительство, продление, смена статуса. Сначала проверьте, есть ли онлайн-заявление; если нет — пишите через контактную форму своего отдела. Для украинцев с § 24 AufenthG есть отдельная группа «M TF (Taskforce Ukraine)»; граждане Украины без § 24, России и Беларуси — отдел M 3.",
    "note_uk": "Посвідка на проживання, продовження, зміна статусу. Спершу перевірте, чи є онлайн-заява; якщо ні — пишіть через контактну форму свого відділу. Для українців із § 24 AufenthG є окрема група «M TF (Taskforce Ukraine)»; громадяни України без § 24, Росії та Білорусі — відділ M 3.",
    "web": "https://www.berlin.de/einwanderung/ueber-uns/kontakt/artikel.1394180.php",
-   "src": "https://www.berlin.de/einwanderung/ueber-uns/kontakt/artikel.1394180.php"
+   "src": "https://www.berlin.de/einwanderung/ueber-uns/unsere-standorte/"
   },
   {
    "cat": "amt",
@@ -247,7 +237,9 @@
    "note_ru": "По номеру 115 отвечают на вопросы обо всех берлинских ведомствах: какое Bürgeramt рядом, как записаться на приём (прописка, паспорт), куда подавать заявление. Запись в Bürgeramt — на service.berlin.de.",
    "note_uk": "За номером 115 відповідають на питання про всі берлінські відомства: яке Bürgeramt поруч, як записатися на прийом (реєстрація, паспорт), куди подавати заяву. Запис до Bürgeramt — на service.berlin.de.",
    "web": "https://service.berlin.de/",
-   "src": "https://www.berlin.de/polizei/service/so-erreichen-sie-uns/servicetelefon/"
+   "src": "https://www.berlin.de/moderne-verwaltung/sicherheit-technik/ikt-basisdienste-1509918.php",
+   "hours_ru": "Пн–Пт 8–18",
+   "hours_uk": "Пн–Пт 8–18"
   },
   {
    "cat": "amt",
@@ -258,8 +250,8 @@
    "phone": "115",
    "note_ru": "Wohngeld (доплата на квартплату для людей с маленькой пенсией без Grundsicherung) оформляет Wohnungsamt вашего района; заявление можно подать и онлайн. Адрес — по телефону 115. Получать Wohngeld и Grundsicherung одновременно нельзя.",
    "note_uk": "Wohngeld (доплату на квартплату для людей із малою пенсією без Grundsicherung) оформлює Wohnungsamt вашого району; заяву можна подати й онлайн. Адресу — за телефоном 115. Отримувати Wohngeld і Grundsicherung одночасно не можна.",
-   "web": "https://service.berlin.de/standort/324335/",
-   "src": "https://service.berlin.de/standort/324335/"
+   "web": "https://service.berlin.de/dienstleistung/120656/",
+   "src": "https://service.berlin.de/dienstleistung/120656/"
   },
   {
    "cat": "amt",
@@ -272,8 +264,8 @@
    "phone": "115",
    "hours_ru": "видеоприём: Пн, Вт 9–15, Ср 12–14, Чт 10–12, Пт 9–13 (по записи через форму)",
    "hours_uk": "відеоприйом: Пн, Вт 9–15, Ср 12–14, Чт 10–12, Пт 9–13 (за записом через форму)",
-   "note_ru": "Здесь оформляют Schwerbehindertenausweis (удостоверение тяжёлой инвалидности). С отметками G, aG можно получить Wertmarke для бесплатного проезда: обычно 104 € в год, а для получателей Grundsicherung — бесплатно (нужна справка из Sozialamt с печатью).",
-   "note_uk": "Тут оформлюють Schwerbehindertenausweis (посвідчення тяжкої інвалідності). З позначками G, aG можна отримати Wertmarke для безкоштовного проїзду: зазвичай 104 € на рік, а для отримувачів Grundsicherung — безкоштовно (потрібна довідка із Sozialamt з печаткою).",
+   "note_ru": "Здесь оформляют Schwerbehindertenausweis (удостоверение тяжёлой инвалидности). С отметками G, Gl или aG можно получить Wertmarke для бесплатного проезда: с 1 января 2027 — 115 € в год или 59 € за полгода (до этого 104 € и 53 €). Для получателей Grundsicherung и Bürgergeld — бесплатно (нужно подтверждение о пособии). С отметками H, Bl, TBl — бесплатно для всех.",
+   "note_uk": "Тут оформлюють Schwerbehindertenausweis (посвідчення тяжкої інвалідності). З позначками G, Gl або aG можна отримати Wertmarke для безкоштовного проїзду: з 1 січня 2027 — 115 € на рік або 59 € за пів року (до цього 104 € і 53 €). Для отримувачів Grundsicherung і Bürgergeld — безкоштовно (потрібне підтвердження про допомогу). З позначками H, Bl, TBl — безкоштовно для всіх.",
    "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/",
    "src": "https://service.berlin.de/dienstleistung/326794/standort/330724/"
   },
@@ -283,13 +275,13 @@
    "name": "Deutsche Rentenversicherung Berlin-Brandenburg",
    "label_ru": "пенсионная консультация",
    "label_uk": "пенсійна консультація",
-   "addr": "Knobelsdorffstraße 92, 14059 Berlin",
+   "addr": "",
    "phone2": "бесплатная линия 0800 1000 4800",
    "phone2_uk": "безкоштовна лінія 0800 1000 4800",
    "note_ru": "Вопросы о немецкой пенсии, стаже, Grundrente. Личный приём только по записи — запишитесь по бесплатному телефону. Адрес и часы консультационного пункта уточните по телефону.",
    "note_uk": "Питання про німецьку пенсію, стаж, Grundrente. Особистий прийом лише за записом — запишіться за безкоштовним телефоном. Адресу й години консультаційного пункту уточніть телефоном.",
    "web": "https://www.deutsche-rentenversicherung.de",
-   "src": "https://mapy.com/hr/?source=osm&id=1072278143"
+   "src": "https://www.deutsche-rentenversicherung.de/BerlinBrandenburg/DE/Beratung-und-Kontakt/beratung-und-kontakt_node.html"
   },
   {
    "cat": "help",
@@ -304,8 +296,8 @@
     "ru",
     "uk"
    ],
-   "note_ru": "Бесплатная консультация на русском и украинском (Swetlana Scheyermann): ведомства, вид на жительство, соцпомощь, курсы немецкого, жильё. Сначала запишитесь на приём.",
-   "note_uk": "Безкоштовна консультація російською та українською (Swetlana Scheyermann): відомства, посвідка на проживання, соцдопомога, курси німецької, житло. Спершу запишіться на прийом.",
+   "note_ru": "Бесплатная консультация на русском и украинском (Swetlana Scheyermann): ведомства, вид на жительство, соцпомощь, курсы немецкого, жильё. Сначала запишитесь на приём. Вход для посетителей — с Bundesallee 73 (почтовый адрес: Bachestraße 11).",
+   "note_uk": "Безкоштовна консультація російською та українською (Swetlana Scheyermann): відомства, посвідка на проживання, соцдопомога, курси німецької, житло. Спершу запишіться на прийом. Вхід для відвідувачів — з Bundesallee 73 (поштова адреса: Bachestraße 11).",
    "web": "https://www.drk-berlin.de/angebote/migration-und-integration/migrationsberatung-fuer-erwachsene-zugewanderte-mbe.html",
    "src": "https://www.drk-berlin.de/angebote/migration-und-integration/migrationsberatung-fuer-erwachsene-zugewanderte-mbe.html"
   },
@@ -353,7 +345,8 @@
    "note_ru": "Для членов (ежемесячный взнос): юристы проверяют счёт за коммунальные услуги (Nebenkostenabrechnung), повышение аренды, споры с хозяином. Консультация по записи.",
    "note_uk": "Для членів (щомісячний внесок): юристи перевіряють рахунок за комунальні послуги (Nebenkostenabrechnung), підвищення орендної плати, спори з власником. Консультація за записом.",
    "web": "https://www.berliner-mieterverein.de/",
-   "src": "https://www.berliner-mieterverein.de/page/1270?cat=0"
+   "src": "https://www.berliner-mieterverein.de/impressum/",
+   "mail": "bmv@berliner-mieterverein.de"
   },
   {
    "cat": "help",
@@ -362,11 +355,14 @@
    "label_ru": "защита прав потребителей",
    "label_uk": "захист прав споживачів",
    "phone": "030 214 85-0",
-   "mail": "mail@vz-bln.de",
+   "mail": "mail@verbraucherzentrale-berlin.de",
    "note_ru": "Помогают при навязанных договорах, спорах со счетами за свет и газ, телефон, страховками. Консультации частично платные; запись онлайн или по телефону.",
    "note_uk": "Допомагають у разі нав'язаних договорів, спорів щодо рахунків за світло й газ, телефон, страховки. Консультації частково платні; запис онлайн або телефоном.",
    "web": "https://www.verbraucherzentrale-berlin.de/beratung",
-   "src": "https://www.verbraucherzentrale-berlin.de/beratung-be/terminbuchung"
+   "src": "https://www.verbraucherzentrale-berlin.de/beratung-be/terminbuchung",
+   "addr": "Lützowplatz 11-13, 10785 Berlin",
+   "hours_ru": "запись по телефону Пн–Пт 10–16",
+   "hours_uk": "запис телефоном Пн–Пт 10–16"
   },
   {
    "cat": "help",
@@ -380,7 +376,7 @@
    "note_ru": "Для членов союза (небольшой ежемесячный взнос): юристы помогают с возражениями (Widerspruch) по пенсии, инвалидности, Pflegegrad, Grundsicherung и представляют в суде.",
    "note_uk": "Для членів спілки (невеликий щомісячний внесок): юристи допомагають із запереченнями (Widerspruch) щодо пенсії, інвалідності, Pflegegrad, Grundsicherung і представляють у суді.",
    "web": "https://berlin-brandenburg.vdk.de/",
-   "src": "https://berlin-brandenburg.vdk.de/assets/lv-berlin-brandenburg/dokumente/Infomaterial/Flyer/Sozialverband_VdK_Berlin-Brandenburg_Sozialrechtsschutz_gGmbH_Flyer_06_25.pdf"
+   "src": "https://berlin-brandenburg.vdk.de/impressum/"
   },
   {
    "cat": "help",
@@ -393,7 +389,8 @@
    "note_ru": "Как и VdK: для членов — консультации и помощь с возражениями по пенсии, инвалидности, уходу и социальной помощи. Приём по записи.",
    "note_uk": "Як і VdK: для членів — консультації та допомога із запереченнями щодо пенсії, інвалідності, догляду й соціальної допомоги. Прийом за записом.",
    "web": "https://www.sovd-bbg.de/kontakt",
-   "src": "https://www.sovd-bbg.de/kontakt"
+   "src": "https://www.sovd-bbg.de/kontakt",
+   "mail": "kontakt@sovd-bbg.de"
   },
   {
    "cat": "cheap",
@@ -401,11 +398,11 @@
    "name": "Berliner Tafel – LAIB und SEELE",
    "label_ru": "продукты для малоимущих",
    "label_uk": "продукти для малозабезпечених",
-   "addr": "Beusselstr. 44, 10553 Berlin",
+   "addr": "Beusselstr. 44 N-Q, Halle 1, 10553 Berlin",
    "note_ru": "Около 50 пунктов выдачи LAIB und SEELE почти во всех районах, раз в неделю. Найдите ближайший по своему индексу на сайте. Обычно нужно один раз показать Bescheid о пособии или маленькой пенсии. Адрес выше — склад, а не пункт выдачи.",
    "note_uk": "Близько 50 пунктів видачі LAIB und SEELE майже в усіх районах, раз на тиждень. Знайдіть найближчий за своїм поштовим індексом на сайті. Зазвичай потрібно один раз показати Bescheid про допомогу або малу пенсію. Адреса вище — склад, а не пункт видачі.",
    "web": "https://berliner-tafel.de/ausgabestellen",
-   "src": "https://berliner-tafel.de/"
+   "src": "https://berliner-tafel.de/impressum"
   },
   {
    "cat": "leisure",
@@ -413,8 +410,8 @@
    "name": "Öffentliche Bibliotheken Berlin (VÖBB)",
    "label_ru": "городские библиотеки",
    "label_uk": "міські бібліотеки",
-   "note_ru": "Один читательский билет для всех городских библиотек Берлина: обычно 10 € в год. При личной записи в библиотеке с Bescheid о соцпомощи билет может быть дешевле или бесплатным — уточните в своей библиотеке. В библиотеках есть книги и газеты на русском.",
-   "note_uk": "Один читацький квиток для всіх міських бібліотек Берліна: зазвичай 10 € на рік. Під час особистого запису в бібліотеці з Bescheid про соцдопомогу квиток може бути дешевшим або безкоштовним — уточніть у своїй бібліотеці. У бібліотеках є книжки й газети російською.",
+   "note_ru": "Один читательский билет для всех городских библиотек Берлина: 10 € в год. Если записываться лично в библиотеке и показать Bescheid о пособии (Grundsicherung, Bürgergeld и т. п.), билет бесплатный; при записи онлайн скидок нет. Возьмите паспорт и справку о прописке.",
+   "note_uk": "Один читацький квиток для всіх міських бібліотек Берліна: 10 € на рік. Якщо записуватися особисто в бібліотеці й показати Bescheid про допомогу (Grundsicherung, Bürgergeld тощо), квиток безкоштовний; під час запису онлайн знижок немає. Візьміть паспорт і довідку про реєстрацію.",
    "web": "https://www.voebb.de",
    "src": "https://www.berlin.de/stadtbibliothek-mitte/anmeldung-und-ausleihe/bibliotheksausweis/"
   },
@@ -424,8 +421,8 @@
    "name": "BVG – Berliner Verkehrsbetriebe",
    "label_ru": "городской транспорт",
    "label_uk": "міський транспорт",
-   "note_ru": "Метро, автобусы, трамваи. Разовый билет AB — 4,00 €, месячный AB — 113,00 €. Для получателей Grundsicherung — Berlin-Ticket S от 27,50 € в месяц (см. раздел «Транспорт»).",
-   "note_uk": "Метро, автобуси, трамваї. Разовий квиток AB — 4,00 €, місячний AB — 113,00 €. Для отримувачів Grundsicherung — Berlin-Ticket S від 27,50 € на місяць (див. розділ «Транспорт»).",
+   "note_ru": "Метро, автобусы, трамваи. Разовый билет AB — 4,00 €, месячный AB — 117,20 € (с 1 января 2027; до этого 113,00 €). Для получателей Grundsicherung — Berlin-Ticket S за 27,50 € в месяц (см. раздел «Транспорт»).",
+   "note_uk": "Метро, автобуси, трамваї. Разовий квиток AB — 4,00 €, місячний AB — 117,20 € (з 1 січня 2027; до цього 113,00 €). Для отримувачів Grundsicherung — Berlin-Ticket S за 27,50 € на місяць (див. розділ «Транспорт»).",
    "web": "https://www.bvg.de",
    "src": "https://www.bvg.de/en/subscriptions-and-tickets/all-tickets"
   },
@@ -464,8 +461,8 @@
    "name": "HOWOGE Wohnungsbaugesellschaft mbH",
    "label_ru": "городская жилищная компания (восток)",
    "label_uk": "міська житлова компанія (схід)",
-   "addr": "Ferdinand-Schultze-Str. 71, 13055 Berlin",
-   "block": "HOWOGE Wohnungsbaugesellschaft mbH\nFerdinand-Schultze-Str. 71\n13055 Berlin",
+   "addr": "Stefan-Heym-Platz 1, 10365 Berlin",
+   "block": "HOWOGE Wohnungsbaugesellschaft mbH\nPostfach 100319\n57003 Siegen",
    "phone": "030 5464-0",
    "note_ru": "Много квартир в восточных районах (Lichtenberg, Hohenschönhausen). Свободные квартиры — на сайте.",
    "note_uk": "Багато квартир у східних районах (Lichtenberg, Hohenschönhausen). Вільні квартири — на сайті.",
@@ -539,7 +536,9 @@
    "note_ru": "Постановка машины на учёт, снятие с учёта, смена адреса в документах. Приём по записи; многое можно сделать онлайн.",
    "note_uk": "Реєстрація машини, зняття з обліку, зміна адреси в документах. Прийом за записом; багато що можна зробити онлайн.",
    "web": "https://www.berlin.de/labo/mobilitaet/kfz-zulassung/",
-   "src": "https://service.berlin.de/standort/121362/"
+   "src": "https://service.berlin.de/standort/121362/",
+   "hours_ru": "только по записи: Пн, Ср, Чт 7:30–15, Вт 10–18, Пт 7:30–13:30",
+   "hours_uk": "лише за записом: Пн, Ср, Чт 7:30–15, Вт 10–18, Пт 7:30–13:30"
   },
   {
    "cat": "auto",
@@ -550,10 +549,12 @@
    "addr": "Puttkamerstr. 16-18, 10969 Berlin",
    "block": "Landesamt für Bürger- und Ordnungsangelegenheiten\nFahrerlaubnisbehörde\nPuttkamerstr. 16-18\n10969 Berlin",
    "phone": "030 90269-2300",
-   "note_ru": "Обмен украинских или других иностранных прав на немецкие, замена старых прав. Часы приёма уточните по телефону.",
-   "note_uk": "Обмін українського чи іншого іноземного посвідчення водія на німецьке, заміна старого посвідчення. Години прийому уточніть телефоном.",
+   "note_ru": "Обмен украинских или других иностранных прав на немецкие, замена старых прав. Прийти можно только по записи — запишитесь по телефону, онлайн или через контактную форму.",
+   "note_uk": "Обмін українського чи іншого іноземного посвідчення водія на німецьке, заміна старого посвідчення. Прийти можна лише за записом — запишіться телефоном, онлайн або через контактну форму.",
    "web": "https://service.berlin.de/standort/121646/",
-   "src": "https://service.berlin.de/standort/121646/"
+   "src": "https://service.berlin.de/standort/121646/",
+   "hours_ru": "только по записи: Пн–Чт 7–14, Пт 7–12",
+   "hours_uk": "лише за записом: Пн–Чт 7–14, Пт 7–12"
   },
   {
    "cat": "auto",
@@ -573,7 +574,7 @@
  ],
  "kdu": {
   "found": true,
-  "since": "01.10.2023 (подтверждено Сенатом 9.12.2025)",
+  "since": "01.10.2023 (подтверждено Сенатом 9.12.2025, AV-Wohnen в силе с 01.01.2026)",
   "kind": "bruttokalt",
   "rows": [
    {
@@ -635,9 +636,9 @@
  "ticket": {
   "company": "BVG (Berliner Verkehrsbetriebe) / S-Bahn Berlin, тариф VBB",
   "web": "https://www.bvg.de/en/subscriptions-and-tickets/all-tickets",
-  "ru": "Разовый билет Berlin AB — 4,00 €, месячный AB — 113,00 €. Получатели Grundsicherung, Sozialhilfe, Bürgergeld и Wohngeld могут купить льготный месячный Berlin-Ticket S за 27,50 € (зона Berlin AB, именной). До 30 апреля 2027 к нему достаточно Bescheid о пособии и паспорта; с 1 мая 2027 нужен Fairgnügen-Pass. С инвалидностью (G, aG) — Wertmarke от Versorgungsamt, для получателей Grundsicherung бесплатно.",
-  "uk": "Разовий квиток Berlin AB — 4,00 €, місячний AB — 113,00 €. Отримувачі Grundsicherung, Sozialhilfe, Bürgergeld і Wohngeld можуть купити пільговий місячний Berlin-Ticket S за 27,50 € (зона Berlin AB, іменний). До 30 квітня 2027 до нього достатньо Bescheid про допомогу й паспорта; з 1 травня 2027 потрібен Fairgnügen-Pass. З інвалідністю (G, aG) — Wertmarke від Versorgungsamt, для отримувачів Grundsicherung безкоштовно.",
-  "src": "https://www.bvg.de/en/subscriptions-and-tickets/all-tickets"
+  "ru": "Разовый билет Berlin AB — 4,00 €, месячный AB — 117,20 € (с 1 января 2027; до этого 113,00 €). Получатели Grundsicherung, Sozialhilfe, Bürgergeld и Wohngeld могут купить льготный месячный Berlin-Ticket S за 27,50 € (зона Berlin AB, именной). До 30 апреля 2027 к нему достаточно Bescheid о пособии и паспорта; с 1 мая 2027 нужен Fairgnügen-Pass. С инвалидностью (G, Gl, aG) — Wertmarke от Versorgungsamt, для получателей Grundsicherung бесплатно.",
+  "uk": "Разовий квиток Berlin AB — 4,00 €, місячний AB — 117,20 € (з 1 січня 2027; до цього 113,00 €). Отримувачі Grundsicherung, Sozialhilfe, Bürgergeld і Wohngeld можуть купити пільговий місячний Berlin-Ticket S за 27,50 € (зона Berlin AB, іменний). До 30 квітня 2027 до нього достатньо Bescheid про допомогу й паспорта; з 1 травня 2027 потрібен Fairgnügen-Pass. З інвалідністю (G, Gl, aG) — Wertmarke від Versorgungsamt, для отримувачів Grundsicherung безкоштовно.",
+  "src": "https://www.bvg.de/dam/jcr:222a1091-b48d-4efe-abdc-f86b21bcff43/preise-2027.pdf"
  },
  "umwelt": {
   "zone": true,
@@ -657,6 +658,5 @@
   "VÖBB library card: discount rules differ between library pages, reader is told to ask",
   "WebFetch to www.berlin.de and www.dekra.de is blocked in this session's network; Firecrawl daily credits ran out (refresh in about 8 h)"
  ],
- "unverified": true,
- "updated": "2026-12-19"
+ "updated": "25.12.2026"
 }

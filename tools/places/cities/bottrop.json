@@ -24,9 +24,9 @@
    "phone": "02041 106-0",
    "phone2": "детская экстренная помощь: 02041 106-1550",
    "phone2_uk": "дитяча невідкладна допомога: 02041 106-1550",
-   "note_ru": "Крупная больница в центре. При угрозе жизни звоните 112. Здесь же находится дежурная врачебная практика (Notdienstpraxis).",
-   "note_uk": "Велика лікарня в центрі. Якщо є загроза життю — дзвоніть 112. Тут же працює чергова лікарська практика (Notdienstpraxis).",
-   "src": "https://www.praktischarzt.de/kliniken/marienhospital-bottrop-ggmbh/"
+   "note_ru": "Крупная больница в центре, приёмный покой (Zentrale Notaufnahme) работает круглосуточно. При угрозе жизни звоните 112. Внимание: дежурная врачебная практика (Bereitschaftspraxis KVWL) с 03.11.2026 переехала отсюда в Knappschaft Kliniken Bottrop, Osterfelder Straße 157.",
+   "note_uk": "Велика лікарня в центрі, приймальне відділення (Zentrale Notaufnahme) працює цілодобово. Якщо є загроза життю — дзвоніть 112. Увага: чергова лікарська практика (Bereitschaftspraxis KVWL) з 03.11.2026 переїхала звідси до Knappschaft Kliniken Bottrop, Osterfelder Straße 157.",
+   "src": "https://www.knappschaft-kliniken.de/marienhospital-bottrop/"
   },
   {
    "cat": "med",
@@ -36,23 +36,23 @@
    "label_uk": "лікарня з приймальним відділенням",
    "addr": "Osterfelder Straße 157, 46242 Bottrop",
    "phone": "02041 15-0",
-   "note_ru": "Zentrale Notaufnahme (приёмный покой) — в цокольном этаже главного здания, работает и ночью, и в выходные. Есть кардиология.",
-   "note_uk": "Zentrale Notaufnahme (приймальне відділення) — у цокольному поверсі головного корпусу, працює і вночі, і у вихідні. Є кардіологія.",
-   "src": "https://www.praktischarzt.de/kliniken/knappschaftskrankenhausbottrop/"
+   "note_ru": "Zentrale Notaufnahme (приёмный покой) — на этаже U1 (1. Untergeschoss): от главного входа у справочной направо и на лифте вниз. Прямой телефон приёмного покоя: 02041 15-1008. С 03.11.2026 здесь же работает дежурная врачебная практика KVWL (вход через главный вход). Есть кардиология.",
+   "note_uk": "Zentrale Notaufnahme (приймальне відділення) — на поверсі U1 (1. Untergeschoss): від головного входу біля довідкової праворуч і ліфтом униз. Прямий телефон приймального відділення: 02041 15-1008. З 03.11.2026 тут же працює чергова лікарська практика KVWL (вхід через головний вхід). Є кардіологія.",
+   "src": "https://www.knappschaft-kliniken.de/bottrop/"
   },
   {
    "cat": "med",
    "role": "",
-   "name": "Allgemeine Notfalldienstpraxis am Marienhospital",
+   "name": "KVWL-Bereitschaftspraxis (Notfalldienst) in den Knappschaft Kliniken Bottrop",
    "label_ru": "дежурный врач вечером и в выходные",
    "label_uk": "черговий лікар увечері та у вихідні",
-   "addr": "Josef-Albers-Straße 70, 46236 Bottrop",
+   "addr": "Osterfelder Straße 157, 46242 Bottrop",
    "phone": "116 117",
-   "hours_ru": "по данным KVWL: Сб, Вс, праздники 8–22; Пн, Вт, Чт 19–22; Ср, Пт 15–20 — уточните по 116 117",
-   "hours_uk": "за даними KVWL: Сб, Нд, свята 8–22; Пн, Вт, Чт 19–22; Ср, Пт 15–20 — уточніть за 116 117",
-   "note_ru": "Если врач закрыт, а до понедельника ждать нельзя — идите сюда без записи, возьмите карточку больничной кассы. Номер 116 117 бесплатный, там скажут, куда обратиться.",
-   "note_uk": "Якщо ваш лікар зачинений, а чекати до понеділка не можна — ідіть сюди без запису, візьміть картку лікарняної каси. Номер 116 117 безкоштовний, там підкажуть, куди звернутися.",
-   "src": "https://www.kvwl.de/fileadmin/user_upload/pdf/Pressemitteilungen/2021_10_25_bottrop.pdf"
+   "hours_ru": "",
+   "hours_uk": "",
+   "note_ru": "С 03.11.2026 дежурная практика находится в Knappschaft Kliniken Bottrop — заходите через главный вход и идите по указателям. Работает вечером и в выходные, когда обычные врачи закрыты; часы уточните по телефону 116 117 (бесплатно). Возьмите карточку больничной кассы.",
+   "note_uk": "З 03.11.2026 чергова практика розташована в Knappschaft Kliniken Bottrop — заходьте через головний вхід і йдіть за вказівниками. Працює ввечері та у вихідні, коли звичайні лікарі зачинені; години уточніть за телефоном 116 117 (безкоштовно). Візьміть картку лікарняної каси.",
+   "src": "https://www.knappschaft-kliniken.de/marienhospital-bottrop/zentrale-notfallambulanz.php"
   },
   {
    "cat": "police",
@@ -61,22 +61,10 @@
    "label_ru": "полицейский участок",
    "label_uk": "поліцейська дільниця",
    "addr": "Gladbecker Straße 44, 46236 Bottrop",
-   "phone": "02361 55-0",
-   "note_ru": "Экстренный вызов — 110. Телефон 02361 55-0 — общий номер Polizeipräsidium Recklinghausen, вас соединят с Ботропом. Для участка планируется новое здание — адрес может измениться.",
-   "note_uk": "Екстрений виклик — 110. Телефон 02361 55-0 — загальний номер Polizeipräsidium Recklinghausen, вас з'єднають з Ботропом. Для дільниці планують нову будівлю — адреса може змінитися.",
-   "src": "https://recklinghausen.polizei.nrw/sites/default/files/2022-03/Ukraine Geflüchtete_ PP Recklinghausen (deutsche Version)_.pdf"
-  },
-  {
-   "cat": "police",
-   "role": "",
-   "name": "Polizeipräsidium Recklinghausen",
-   "label_ru": "управление полиции (для Ботропа)",
-   "label_uk": "управління поліції (для Ботропа)",
-   "addr": "Westerholter Weg 27, 45657 Recklinghausen",
-   "phone": "02361 55-0",
-   "note_ru": "Главное управление полиции, которому подчиняется Ботроп. Для заявлений проще прийти в участок в Ботропе.",
-   "note_uk": "Головне управління поліції, якому підпорядковується Ботроп. Для заяв простіше прийти до дільниці в Ботропі.",
-   "src": "https://recklinghausen.polizei.nrw/sites/default/files/2022-03/Ukraine Geflüchtete_ PP Recklinghausen (deutsche Version)_.pdf"
+   "phone": "02041 695-2131",
+   "note_ru": "Экстренный вызов — 110. Участок относится к Polizeipräsidium Recklinghausen. Для участка ищут место под новое здание — адрес в будущем может измениться.",
+   "note_uk": "Екстрений виклик — 110. Дільниця належить до Polizeipräsidium Recklinghausen. Для дільниці шукають місце під нову будівлю — адреса в майбутньому може змінитися.",
+   "src": "https://www.bottrop.de/soziales/aktuelles/beratung-und-hilfe-bei-gewalt.php"
   },
   {
    "cat": "amt",
@@ -88,9 +76,11 @@
    "phone": "02041 70-4545",
    "mail": "grundsicherung@bottrop.de",
    "block": "Stadt Bottrop\nSozialamt – Grundsicherung\nBerliner Platz 7\n46236 Bottrop",
-   "note_ru": "Здесь подают заявление на Grundsicherung — доплату к маленькой пенсии. Приём только по записи — сначала позвоните. Заявление можно отправить и по почте или e-mail.",
-   "note_uk": "Тут подають заяву на Grundsicherung — доплату до маленької пенсії. Прийом лише за записом — спочатку зателефонуйте. Заяву можна надіслати й поштою чи e-mail.",
-   "src": "https://Bottrop.de/vv/downloads/dezernat5/Flyer_-Grundsicherung.pdf"
+   "note_ru": "Здесь подают заявление на Grundsicherung — доплату к маленькой пенсии. В часы приёма подойдите к стойке информации (Infotheke) на 3-м этаже: там принимают документы и при необходимости назначают встречу с сотрудником. Всё можно решить и по телефону, почте или e-mail; у входа есть красный почтовый ящик.",
+   "note_uk": "Тут подають заяву на Grundsicherung — доплату до маленької пенсії. У години прийому підійдіть до стійки інформації (Infotheke) на 3-му поверсі: там приймають документи і за потреби призначають зустріч із працівником. Усе можна вирішити й телефоном, поштою чи e-mail; біля входу є червона поштова скринька.",
+   "src": "https://www.bottrop.de/vv/oe/dezernat5/50/50_2_Grundsicherung_und_Sozialhilfe.php",
+   "hours_ru": "лично: Пн, Ср, Пт 8:30–12:30; по телефону: Пн–Пт 8:30–12:30",
+   "hours_uk": "особисто: Пн, Ср, Пт 8:30–12:30; телефоном: Пн–Пт 8:30–12:30"
   },
   {
    "cat": "amt",
@@ -103,7 +93,7 @@
    "block": "Stadt Bottrop\nSozialamt\nBerliner Platz 7\n46236 Bottrop",
    "note_ru": "Если вы получаете Grundsicherung и у вас нет своей больничной кассы, лечение оплачивает Sozialamt. Как именно (карточка через больничную кассу или Behandlungsschein — направление на лечение), уточните у своего сотрудника в Sozialamt.",
    "note_uk": "Якщо ви отримуєте Grundsicherung і не маєте своєї лікарняної каси, лікування оплачує Sozialamt. Як саме (картка через лікарняну касу чи Behandlungsschein — направлення на лікування), уточніть у свого працівника в Sozialamt.",
-   "src": "https://Bottrop.de/vv/downloads/dezernat5/Flyer_-Grundsicherung.pdf"
+   "src": "https://www.bottrop.de/vv/oe/dezernat5/50/50_2_Grundsicherung_und_Sozialhilfe.php"
   },
   {
    "cat": "amt",
@@ -112,14 +102,14 @@
    "label_ru": "ведомство по делам иностранцев",
    "label_uk": "відомство у справах іноземців",
    "addr": "Kirchhellener Straße 21, 46236 Bottrop",
-   "phone": "02041 70-4266",
-   "mail": "auslaenderbehoerde@bottrop.de",
+   "phone": "02041 70-4410",
+   "mail": "abh@bottrop.de",
    "block": "Stadt Bottrop\nAusländerbehörde\nKirchhellener Straße 21\n46236 Bottrop",
-   "hours_ru": "Пн, Ср, Пт 8:30–12:30, Чт 14–18, Вт закрыто — только по записи",
-   "hours_uk": "Пн, Ср, Пт 8:30–12:30, Чт 14–18, Вт зачинено — лише за записом",
-   "note_ru": "Вид на жительство, продление документов, в том числе для украинцев (§ 24). Без записи не принимают — запишитесь по телефону или онлайн.",
-   "note_uk": "Посвідка на проживання, продовження документів, зокрема для українців (§ 24). Без запису не приймають — запишіться телефоном або онлайн.",
-   "src": "https://www.bottrop.de/downloads/gesundheit/integration/Flyer_Aufenthaltserlaubnis_Deutsch.pdf"
+   "hours_ru": "Пн, Ср, Пт 8:30–12:30, Чт 14–18 (для работающих), Вт закрыто — только по записи; телефон отвечает Вт и Пт 8:30–12:30",
+   "hours_uk": "Пн, Ср, Пт 8:30–12:30, Чт 14–18 (для тих, хто працює), Вт зачинено — лише за записом; телефон відповідає Вт і Пт 8:30–12:30",
+   "note_ru": "Вид на жительство, продление документов, в том числе для украинцев (§ 24). Записаться на приём можно только по e-mail — по телефону и онлайн не записывают. В срочном случае можно прийти без записи в Eingangszone: Пн 8:30–12:30 или Чт 14–18.",
+   "note_uk": "Посвідка на проживання, продовження документів, зокрема для українців (§ 24). Записатися на прийом можна лише через e-mail — телефоном і онлайн не записують. У терміновому випадку можна прийти без запису до Eingangszone: Пн 8:30–12:30 або Чт 14–18.",
+   "src": "https://www.bottrop.de/vv/oe/dezernat3/30/30-4/Auslaenderwesen-und-Staatsangehoerigkeiten.php"
   },
   {
    "cat": "amt",
@@ -129,22 +119,25 @@
    "label_uk": "бюро для громадян: реєстрація, паспорт",
    "addr": "Ernst-Wilczok-Platz 1, 46236 Bottrop",
    "phone": "02041 70-30",
-   "note_ru": "Прописка (Anmeldung), удостоверение личности, справки. Для многих услуг нужна запись — онлайн на сайте города или по телефону. Часы работы уточните по телефону.",
-   "note_uk": "Реєстрація (Anmeldung), посвідчення особи, довідки. Для багатьох послуг потрібен запис — онлайн на сайті міста або телефоном. Години роботи уточніть телефоном.",
-   "src": "https://www.buergerservice.info/bottrop/buergerbuero/"
+   "note_ru": "Прописка (Anmeldung), удостоверение личности, справки, заявление на Wohngeld. Прийти можно только по записи — онлайн на сайте города. Для срочных дел каждое утро с 7:30 онлайн появляются записи на тот же день. Есть второе бюро в Kirchhellen (Kirchhellener Ring 84-86, тел. 02041 70-4011).",
+   "note_uk": "Реєстрація (Anmeldung), посвідчення особи, довідки, заява на Wohngeld. Прийти можна лише за записом — онлайн на сайті міста. Для термінових справ щоранку з 7:30 онлайн з'являються записи на той самий день. Є друге бюро в Kirchhellen (Kirchhellener Ring 84-86, тел. 02041 70-4011).",
+   "src": "https://www.bottrop.de/rathaus/Online_Service/buergerbuero/index.php",
+   "hours_ru": "Пн, Вт 8–16, Ср 8–13, Чт 8–18, Пт 8–13 — только по записи",
+   "hours_uk": "Пн, Вт 8–16, Ср 8–13, Чт 8–18, Пт 8–13 — лише за записом",
+   "mail": "buergerbuero@bottrop.de"
   },
   {
    "cat": "amt",
    "role": "",
-   "name": "Deutsche Rentenversicherung Knappschaft-Bahn-See – Beratungsstelle Bottrop",
+   "name": "Deutsche Rentenversicherung – Auskunfts- und Beratungsstelle Bottrop",
    "label_ru": "пенсионная консультация",
    "label_uk": "пенсійна консультація",
    "addr": "Hochstraße 24, 46236 Bottrop",
-   "phone": "0800 300 700 1",
-   "mail": "rentenversicherung@kbs.de",
-   "note_ru": "Консультируют только тех, кто застрахован в DRV Knappschaft-Bahn-See (например, бывшие горняки). Запись по бесплатному номеру. Если ваша пенсия от другой DRV — спросите по тому же номеру, куда идти.",
-   "note_uk": "Консультують лише тих, хто застрахований у DRV Knappschaft-Bahn-See (наприклад, колишні гірники). Запис за безкоштовним номером. Якщо ваша пенсія від іншої DRV — запитайте за тим самим номером, куди звертатися.",
-   "src": "https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Beratung-und-Kontakt/AuB_Stellen.html"
+   "phone": "0251 238 46 46",
+   "mail": "",
+   "note_ru": "Консультация по пенсии и помощь с заявлением. Запишитесь по телефону; часы работы уточните по телефону. Городская пенсионная служба (Rentenstelle) в Bürgerbüro закрыта навсегда с 13.08.2025 — город направляет сюда или в Service-Zentrum в Эссене (Hindenburgstr. 88, тел. 0201 1898-01).",
+   "note_uk": "Консультація щодо пенсії та допомога із заявою. Запишіться телефоном; години роботи уточніть телефоном. Міська пенсійна служба (Rentenstelle) у Bürgerbüro назавжди зачинена з 13.08.2025 — місто скеровує сюди або до Service-Zentrum в Ессені (Hindenburgstr. 88, тел. 0201 1898-01).",
+   "src": "https://www.bottrop.de/vv/produkte/dezernat3/33/Rentenangelegenheiten.php"
   },
   {
    "cat": "help",
@@ -156,19 +149,21 @@
    "mail": "KIM@bottrop.de",
    "note_ru": "Городская служба помогает мигрантам разобраться с ведомствами и документами. Есть информация на украинском языке.",
    "note_uk": "Міська служба допомагає мігрантам розібратися з установами та документами. Є інформація українською мовою.",
-   "src": "https://www.bottrop.de/downloads/gesundheit/integration/26_06_17_Flyer-KIM_Casemanagement.pdf"
+   "src": "https://www.bottrop.de/soziales/zuwanderung/kim.php",
+   "addr": "Paßstraße 6, 46236 Bottrop"
   },
   {
    "cat": "help",
    "role": "",
-   "name": "Caritasverband für die Stadt Bottrop e.V.",
-   "label_ru": "Каритас: социальные консультации",
-   "label_uk": "Карітас: соціальні консультації",
+   "name": "Caritasverband Bottrop – Fachdienst für Integration und Migration (MBE)",
+   "label_ru": "Каритас: консультации для мигрантов",
+   "label_uk": "Карітас: консультації для мігрантів",
    "addr": "Hochstraße 17, 46236 Bottrop",
-   "phone": "02041 13207-0",
-   "note_ru": "Католическая благотворительная организация: разные бесплатные консультации. Спросите о Migrationsberatung (консультация для взрослых мигрантов) — уточните по телефону.",
-   "note_uk": "Католицька благодійна організація: різні безкоштовні консультації. Запитайте про Migrationsberatung (консультація для дорослих мігрантів) — уточніть телефоном.",
-   "src": "https://www.caritas.de/adressen/caritasverband-fuer-die-stadt-bottrop-e.v/geschaeftsstelle/46236-bottrop/106294"
+   "phone": "02041 13207-10",
+   "note_ru": "Католическая благотворительная организация. Здесь работает Migrationsberatung für erwachsene Zugewanderte (MBE) — бесплатная консультация для взрослых мигрантов, а также общая социальная консультация. Часы приёма уточните по телефону.",
+   "note_uk": "Католицька благодійна організація. Тут працює Migrationsberatung für erwachsene Zugewanderte (MBE) — безкоштовна консультація для дорослих мігрантів, а також загальна соціальна консультація. Години прийому уточніть телефоном.",
+   "src": "https://www.caritas-bottrop.de/hilfe-und-beratung/migranten/beratung/mbe/fachdienst-fuer-integration-und-migration",
+   "mail": "fim@caritas-bottrop.de"
   },
   {
    "cat": "help",
@@ -176,11 +171,11 @@
    "name": "Senioren- und Pflegeberatung der Stadt Bottrop",
    "label_ru": "консультация для пожилых и по уходу",
    "label_uk": "консультація для літніх і щодо догляду",
-   "addr": "Horster Straße 6-8, 46236 Bottrop",
+   "addr": "Horster Straße 6/8, 46236 Bottrop",
    "phone": "02041 70-4391",
-   "note_ru": "Бесплатно подскажут про Pflegegrad (степень ухода), помощь на дому, дом престарелых, переоборудование квартиры. Есть также пункт в районе Kirchhellen (Kirchhellener Ring 84-86).",
-   "note_uk": "Безкоштовно підкажуть щодо Pflegegrad (ступеня догляду), допомоги вдома, будинку для літніх, переобладнання квартири. Є також пункт у районі Kirchhellen (Kirchhellener Ring 84-86).",
-   "src": "https://pflegewegweiser-nrw.de/sites/default/files/pdf/3289-senioren-und-pflegeberatung-bottrop.pdf"
+   "note_ru": "Бесплатно и независимо подскажут про Pflegegrad (степень ухода), помощь на дому, дом престарелых, переоборудование квартиры. При необходимости приходят на дом.",
+   "note_uk": "Безкоштовно й незалежно підкажуть щодо Pflegegrad (ступеня догляду), допомоги вдома, будинку для літніх, переобладнання квартири. За потреби приходять додому.",
+   "src": "https://www.bottrop.de/senioren/anlaufstellen-beratungsstellen/pflegeberatung.php"
   },
   {
    "cat": "help",
@@ -191,10 +186,12 @@
    "addr": "An der Martinskirche 1, 46236 Bottrop",
    "phone": "02041 317040",
    "mail": "schuldnerberatung@ev-kirche-bottrop.de",
-   "web": "https://www.schuldnerberatung-bottrop.de",
-   "note_ru": "Помогают, если накопились долги: разбирают письма, договариваются с кредиторами. Стоимость уточните по телефону.",
-   "note_uk": "Допомагають, якщо накопичилися борги: розбирають листи, домовляються з кредиторами. Вартість уточніть телефоном.",
-   "src": "https://sozialplattform.de/en/advisory-service-offer/0f42e840-619e-4e8a-8062-58cf716f7e3b"
+   "web": "https://www.ev-kirche-bottrop.de/beratung-und-begleitung/schuldner--und-insolvenzberatung",
+   "note_ru": "Помогают, если накопились долги: разбирают письма, договариваются с кредиторами, готовят личное банкротство, выдают справку для P-Konto. Бесплатно. Первый раз обращаться можно только по телефону и только в понедельник с 14 до 17.",
+   "note_uk": "Допомагають, якщо накопичилися борги: розбирають листи, домовляються з кредиторами, готують особисте банкрутство, видають довідку для P-Konto. Безкоштовно. Уперше звертатися можна лише телефоном і лише в понеділок з 14 до 17.",
+   "src": "https://www.ev-kirche-bottrop.de/beratung-und-begleitung/schuldner--und-insolvenzberatung",
+   "hours_ru": "секретариат: Пн 10:30–12:30 и 14–17, Вт–Пт 9–12:30",
+   "hours_uk": "секретаріат: Пн 10:30–12:30 і 14–17, Вт–Пт 9–12:30"
   },
   {
    "cat": "help",
@@ -205,9 +202,11 @@
    "addr": "Kirchhellener Straße 62A, 46236 Bottrop",
    "phone": "02041 31 70 55",
    "mail": "esb@ev-kirche-bottrop.de",
-   "note_ru": "Помощь с письмами из ведомств, заявлениями и трудными жизненными ситуациями. Бесплатно.",
-   "note_uk": "Допомога з листами від установ, заявами та складними життєвими ситуаціями. Безкоштовно.",
-   "src": "https://sozialplattform.de/en/advisory-service-offer/0f42e840-619e-4e8a-8062-58cf716f7e3b"
+   "note_ru": "Консультация для людей в трудном положении, в том числе тех, кто потерял или может потерять жильё: помощь с заявлениями на пособия и письмами из ведомств. Бесплатно, независимо от вероисповедания. Сначала запишитесь по телефону или e-mail.",
+   "note_uk": "Консультація для людей у скрутному становищі, зокрема тих, хто втратив або може втратити житло: допомога із заявами на виплати та листами від установ. Безкоштовно, незалежно від віросповідання. Спочатку запишіться телефоном або через e-mail.",
+   "src": "https://www.ev-kirche-bottrop.de/beratung-und-begleitung/sozialberatung-bottrop",
+   "hours_ru": "Пн, Ср, Пт 9–12:30; после обеда — по договорённости",
+   "hours_uk": "Пн, Ср, Пт 9–12:30; після обіду — за домовленістю"
   },
   {
    "cat": "help",
@@ -216,12 +215,14 @@
    "label_ru": "защита прав потребителей",
    "label_uk": "захист прав споживачів",
    "addr": "Horster Straße 6, 46236 Bottrop",
-   "phone": "02041 56716-01",
-   "phone2": "линия по всей NRW: 0211 54 22 22 11",
-   "phone2_uk": "лінія по всій NRW: 0211 54 22 22 11",
+   "phone": "0211 54 22 22 11",
+   "phone2": "",
+   "phone2_uk": "",
    "note_ru": "Помогут с договорами (телефон, электричество), навязанными подписками, счетами за энергию. Консультация обычно платная, но недорогая; лучше записаться заранее.",
    "note_uk": "Допоможуть з договорами (телефон, електрика), нав'язаними підписками, рахунками за енергію. Консультація зазвичай платна, але недорога; краще записатися заздалегідь.",
-   "src": "https://www.verbraucherzentrale.nrw/beratungsstellen/bottrop"
+   "src": "https://www.verbraucherzentrale.nrw/beratungsstellen/bottrop",
+   "hours_ru": "Пн, Чт 11–13 и 14–17; Ср, Пт 9–12; Вт закрыто. Телефон: Пн–Пт 9–17",
+   "hours_uk": "Пн, Чт 11–13 і 14–17; Ср, Пт 9–12; Вт зачинено. Телефон: Пн–Пт 9–17"
   },
   {
    "cat": "help",
@@ -230,10 +231,12 @@
    "label_ru": "союз защиты квартиросъёмщиков",
    "label_uk": "спілка захисту орендарів",
    "addr": "Horster Straße 15, 46236 Bottrop",
-   "phone": "02041 774717",
-   "note_ru": "Для членов (ежегодный взнос): проверяют повышение аренды, счёт за Nebenkosten (коммунальные), помогают при выселении. Данные взяты из справочника — уточните по телефону.",
-   "note_uk": "Для членів (річний внесок): перевіряють підвищення оренди, рахунок за Nebenkosten (комунальні), допомагають при виселенні. Дані взято з довідника — уточніть телефоном.",
-   "src": "https://www.oeffnungszeitenbuch.de/filiale/Bottrop-Mieterschutzbund%2520e.V.-1708394G.html"
+   "phone": "02361 406470",
+   "note_ru": "Для членов (ежегодный взнос): проверяют повышение аренды, счёт за Nebenkosten (коммунальные), помогают при выселении. Размер взноса уточните по телефону.",
+   "note_uk": "Для членів (річний внесок): перевіряють підвищення оренди, рахунок за Nebenkosten (комунальні), допомагають при виселенні. Розмір внеску уточніть телефоном.",
+   "src": "https://www.mieterschutzbund.de/ueber-uns/kontakt/",
+   "hours_ru": "Пн, Ср, Пт 9–13; Пн и Ср также 14–17",
+   "hours_uk": "Пн, Ср, Пт 9–13; Пн і Ср також 14–17"
   },
   {
    "cat": "cheap",
@@ -243,9 +246,13 @@
    "label_uk": "продукти для малозабезпечених",
    "addr": "Gladbecker Straße 108-110, 46236 Bottrop",
    "web": "https://www.bottropertafel.de",
-   "note_ru": "Раздача бесплатных или почти бесплатных продуктов (около 800 человек в неделю). Возьмите с собой Bescheid о пенсии или Grundsicherung. Дни раздачи и порядок регистрации уточните на месте или на сайте.",
-   "note_uk": "Видача безкоштовних або майже безкоштовних продуктів (близько 800 людей на тиждень). Візьміть із собою Bescheid про пенсію чи Grundsicherung. Дні видачі та порядок реєстрації уточніть на місці або на сайті.",
-   "src": "https://www.guterstart.nrw.de/fhiangebot/exportpdf/id/106770"
+   "note_ru": "Продукты для жителей Ботропа, которые получают Bürgergeld, Grundsicherung или Wohngeld. Сначала один раз зарегистрируйтесь: возьмите паспорт (Personalausweis) и Bescheid о пособии, а также удостоверение инвалида, если есть. Есть пункты выдачи в Ebel и Kirchhellen (Вт 11–12) и в Boy/Batenbrock (Чт 11–12; с 07.01.2027 — Im Blankenfeld 7A).",
+   "note_uk": "Продукти для мешканців Ботропа, які отримують Bürgergeld, Grundsicherung або Wohngeld. Спочатку один раз зареєструйтеся: візьміть паспорт (Personalausweis) і Bescheid про виплату, а також посвідчення особи з інвалідністю, якщо є. Є пункти видачі в Ebel і Kirchhellen (Вт 11–12) та в Boy/Batenbrock (Чт 11–12; з 07.01.2027 — Im Blankenfeld 7A).",
+   "src": "https://bottropertafel.de/",
+   "phone": "02041 3767112",
+   "mail": "info@bottropertafel.de",
+   "hours_ru": "выдача: Пн, Ср, Пт 13:00–14:30; регистрация: Пн, Ср, Пт 10–12",
+   "hours_uk": "видача: Пн, Ср, Пт 13:00–14:30; реєстрація: Пн, Ср, Пт 10–12"
   },
   {
    "cat": "leisure",
@@ -256,9 +263,9 @@
    "addr": "Böckenhoffstraße 30, 46236 Bottrop",
    "phone": "02041 70-3310",
    "mail": "vhs@bottrop.de",
-   "note_ru": "Курсы немецкого языка, компьютера, здоровья. Спросите о скидке для получателей Grundsicherung.",
-   "note_uk": "Курси німецької мови, комп'ютера, здоров'я. Запитайте про знижку для отримувачів Grundsicherung.",
-   "src": "https://www.bottrop.de/microsites/Kulturzentrum_August_Everding/kulturwerkstatt/KW_Programm_1-2026.pdf"
+   "note_ru": "Курсы немецкого языка, компьютера, здоровья. Скидка 50 % есть для людей с инвалидностью от 50 % и для получателей Bürgergeld или Hilfe zum Lebensunterhalt; подходит ли ваш Bescheid о Grundsicherung — спросите при записи. Документ на скидку нужно показать сразу при записи.",
+   "note_uk": "Курси німецької мови, комп'ютера, здоров'я. Знижка 50 % є для людей з інвалідністю від 50 % і для отримувачів Bürgergeld або Hilfe zum Lebensunterhalt; чи підходить ваш Bescheid про Grundsicherung — запитайте під час запису. Документ на знижку треба показати одразу під час запису.",
+   "src": "https://www.vhs-bottrop.de/info/"
   },
   {
    "cat": "leisure",
@@ -267,9 +274,11 @@
    "label_ru": "городская библиотека",
    "label_uk": "міська бібліотека",
    "addr": "Böckenhoffstraße 30, 46236 Bottrop",
-   "note_ru": "Более 70 000 книг и дисков, читальное кафе, бесплатный Wi-Fi. Можно просто посидеть и почитать газеты. Стоимость читательского билета уточните на месте.",
-   "note_uk": "Понад 70 000 книжок і дисків, читацьке кафе, безкоштовний Wi-Fi. Можна просто посидіти й почитати газети. Вартість читацького квитка уточніть на місці.",
-   "src": "https://www.kindaling.de/bibliotheken/lebendige-bibliothek-bottrop/bottrop"
+   "note_ru": "Около 75 000 книг и других носителей, есть электронные книги (Onleihe). Можно просто посидеть и почитать. Филиал есть в Kirchhellen (Auf der Bredde 4). Стоимость читательского билета уточните на месте.",
+   "note_uk": "Близько 75 000 книжок та інших носіїв, є електронні книжки (Onleihe). Можна просто посидіти й почитати. Філія є в Kirchhellen (Auf der Bredde 4). Вартість читацького квитка уточніть на місці.",
+   "src": "https://www.bottrop.de/microsites/Kulturzentrum_August_Everding/kulturzentrum/lebendige-bibliothek/Standorte-und-Oeffnungszeiten.php",
+   "hours_ru": "Вт–Пт 10–18, Сб 10–14, Пн закрыто; в каникулы и праздники часы меняются",
+   "hours_uk": "Вт–Пт 10–18, Сб 10–14, Пн зачинено; у канікули та свята години змінюються"
   },
   {
    "cat": "move",
@@ -278,10 +287,12 @@
    "label_ru": "касса и справки по автобусам",
    "label_uk": "каса та довідки щодо автобусів",
    "addr": "Berliner Platz 12, 46236 Bottrop",
-   "phone": "02366 186-500",
-   "note_ru": "Прямо у автовокзала (ZOB). Здесь оформляют SozialTicket и Deutschlandticket Sozial. Телефон — для вопросов по абонементу. Часы работы — на vestische.de/service.",
-   "note_uk": "Просто біля автовокзалу (ZOB). Тут оформлюють SozialTicket і Deutschlandticket Sozial. Телефон — для питань щодо абонемента. Години роботи — на vestische.de/service.",
-   "src": "https://vestische.de/files/medien/tickets/abo-zeittickets/sozialticket/V_SozialTicket_2026_100x200_BOT_Web.pdf"
+   "phone": "0800 6 50 40 30",
+   "note_ru": "Прямо у автовокзала (ZOB). Здесь продают SozialTicket и оформляют Deutschlandticket Sozial на чип-карте. Телефон бесплатный и работает круглосуточно.",
+   "note_uk": "Просто біля автовокзалу (ZOB). Тут продають SozialTicket і оформлюють Deutschlandticket Sozial на чип-картці. Телефон безкоштовний і працює цілодобово.",
+   "src": "https://www.vestische.de/kundencenter",
+   "hours_ru": "Пн–Пт 8:30–16:15, Сб 8:30–14:00",
+   "hours_uk": "Пн–Пт 8:30–16:15, Сб 8:30–14:00"
   },
   {
    "cat": "auto",
@@ -293,9 +304,11 @@
    "phone": "02041 70-4100",
    "mail": "kfz-zulassungsstelle@bottrop.de",
    "block": "Stadt Bottrop\nKfz-Zulassungsstelle\nHändelstraße 9\n46236 Bottrop",
-   "note_ru": "Постановка на учёт, снятие с учёта, смена адреса в документах. Запись обычно онлайн — без записи придётся долго ждать.",
-   "note_uk": "Реєстрація, зняття з обліку, зміна адреси в документах. Запис зазвичай онлайн — без запису доведеться довго чекати.",
-   "src": "https://www.bottrop.de/vv/downloads/KFZ-Zulassung-_Vorgaenge-und-Unterlagen.pdf"
+   "note_ru": "Постановка на учёт, снятие с учёта, смена адреса в документах. Без записи не пускают — запишитесь онлайн на сайте города; каждый день с 7:30 до 8:00 добавляют записи на тот же день. В этом же здании находится Führerscheinstelle (водительские права, fuehrerscheinstelle@bottrop.de).",
+   "note_uk": "Реєстрація, зняття з обліку, зміна адреси в документах. Без запису не пускають — запишіться онлайн на сайті міста; щодня з 7:30 до 8:00 додають записи на той самий день. У цій самій будівлі розташована Führerscheinstelle (посвідчення водія, fuehrerscheinstelle@bottrop.de).",
+   "src": "https://www.bottrop.de/vv/oe/dezernat3/36/Fuehrerschein-und-KFZ-Zulassungsstelle.php",
+   "hours_ru": "Пн–Пт 7:30–12:00, Пн и Вт до 16:00, Чт до 17:30 — только по записи",
+   "hours_uk": "Пн–Пт 7:30–12:00, Пн і Вт до 16:00, Чт до 17:30 — лише за записом"
   },
   {
    "cat": "auto",
@@ -304,10 +317,13 @@
    "label_ru": "штрафы за нарушения ПДД",
    "label_uk": "штрафи за порушення ПДР",
    "addr": "Am Eickholtshof 24, 46236 Bottrop",
-   "phone": "02041 70-4900",
-   "note_ru": "Сюда обращаться, если пришло письмо о штрафе (превышение скорости, парковка) и есть вопросы.",
-   "note_uk": "Сюди звертатися, якщо прийшов лист про штраф (перевищення швидкості, паркування) і є питання.",
-   "src": "https://www.bussgeldkatalog.org/bussgeldstelle/bottrop/"
+   "phone": "",
+   "note_ru": "Сюда обращаться, если пришло письмо о штрафе (превышение скорости, парковка) и есть вопросы. Напишите на e-mail или позвоните в мэрию: 02041 70-30 — вас соединят.",
+   "note_uk": "Сюди звертатися, якщо прийшов лист про штраф (перевищення швидкості, паркування) і є питання. Напишіть на e-mail або зателефонуйте до мерії: 02041 70-30 — вас з'єднають.",
+   "src": "https://www.bottrop.de/vv/oe/dezernat3/36/Verkehrsordnungswidrigkeiten.php",
+   "mail": "bussgeldstelle@bottrop.de",
+   "hours_ru": "Пн–Пт 8:30–12:30, Вт и Чт также 14–16",
+   "hours_uk": "Пн–Пт 8:30–12:30, Вт і Чт також 14–16"
   }
  ],
  "kdu": {
@@ -315,9 +331,9 @@
   "since": "",
   "kind": "bruttokalt",
   "rows": [],
-  "note_ru": "В Ботропе действуют предельные значения Bruttokaltmiete (аренда + холодные коммунальные) для Grundsicherung и Jobcenter (Leistungsrichtlinie Anlage A, отопление — отдельно, Anlage B). Актуальную таблицу проверить не удалось — спросите в Sozialamt, прежде чем снимать квартиру.",
-  "note_uk": "У Ботропі діють граничні значення Bruttokaltmiete (оренда + холодні комунальні) для Grundsicherung і Jobcenter (Leistungsrichtlinie Anlage A, опалення — окремо, Anlage B). Актуальну таблицю перевірити не вдалося — запитайте в Sozialamt, перш ніж винаймати квартиру.",
-  "src": "https://www.bottrop.de:443/downloads/downloads/rathaus/ortsrecht/Leistungsrichtlinie_Anlage-A-ab-01.03.21.pdf"
+  "note_ru": "В Ботропе действуют предельные значения Bruttokaltmiete (аренда + холодные коммунальные) для Grundsicherung и Jobcenter; отопление считается отдельно. На сайтах города и Jobcenter опубликована только таблица от 01.03.2021 (например, 1 человек — до 385,50 €, 2 человека — до 488,15 €). Город готовит новый расчёт, цифры могли измениться — перед подписанием договора аренды обязательно спросите в Sozialamt.",
+  "note_uk": "У Ботропі діють граничні значення Bruttokaltmiete (оренда + холодні комунальні) для Grundsicherung і Jobcenter; опалення рахують окремо. На сайтах міста і Jobcenter опублікована лише таблиця від 01.03.2021 (наприклад, 1 особа — до 385,50 €, 2 особи — до 488,15 €). Місто готує новий розрахунок, цифри могли змінитися — перед підписанням договору оренди обов'язково запитайте в Sozialamt.",
+  "src": "https://www.bottrop.de/downloads/downloads/rathaus/ortsrecht/Leistungsrichtlinie_Anlage-A-ab-01.03.21.pdf"
  },
  "pass": {
   "found": false,
@@ -328,25 +344,25 @@
   "src": ""
  },
  "crisis": {
-  "found": false,
-  "name": "",
-  "phone": "",
-  "hours_ru": "",
-  "hours_uk": "",
-  "src": ""
+  "found": true,
+  "name": "Sozialpsychiatrischer Dienst – Gesundheitsamt Bottrop",
+  "phone": "02041 70-3773",
+  "hours_ru": "часы уточните по телефону; при угрозе жизни — 112",
+  "hours_uk": "години уточніть телефоном; якщо є загроза життю — 112",
+  "src": "https://www.bottrop.de/gesundheitsamt/sozialpsychatrischer-dienst/seelische-not.php"
  },
  "ticket": {
   "company": "Vestische Straßenbahnen GmbH (VRR)",
   "web": "https://www.vestische.de/sozialticket",
-  "ru": "Для получателей Grundsicherung есть SozialTicket — месячный проездной по Ботропу (в 2025 году 47,60 € для Preisstufe A; цену на 2026 год уточните в KundenCenter). Есть также Deutschlandticket Sozial — по данным Vestische 53 € в месяц, действует по всей Германии на автобусах и региональных поездах, но не на ICE/IC. Нужен Bescheid о Grundsicherung; оформить можно в KundenCenter на Berliner Platz 12.",
-  "uk": "Для отримувачів Grundsicherung є SozialTicket — місячний проїзний по Ботропу (у 2025 році 47,60 € для Preisstufe A; ціну на 2026 рік уточніть у KundenCenter). Є також Deutschlandticket Sozial — за даними Vestische 53 € на місяць, діє по всій Німеччині в автобусах і регіональних потягах, але не в ICE/IC. Потрібен Bescheid про Grundsicherung; оформити можна в KundenCenter на Berliner Platz 12.",
-  "src": "https://www.vestische.de/deutschlandticket-sozial?pdf=2296"
+  "ru": "Для получателей Grundsicherung, Wohngeld и других пособий есть SozialTicket — проездной по Ботропу и Гладбеку (Preisstufe A, тарифная зона 25): 49,90 € в месяц как Monatskarte или 43,80 € в месяц по абонементу на чип-карте. Есть также Deutschlandticket Sozial — 56,80 € в месяц, действует по всей Германии на автобусах и региональных поездах, но не на ICE/IC. Сначала получите в Sozialamt подтверждение права (Berechtigungsnachweis, Trägerkarte), потом идите с ним и паспортом в KundenCenter на Berliner Platz 12. С 1 января 2027 года в VRR новые цены — уточните в KundenCenter.",
+  "uk": "Для отримувачів Grundsicherung, Wohngeld та інших виплат є SozialTicket — проїзний по Ботропу і Гладбеку (Preisstufe A, тарифна зона 25): 49,90 € на місяць як Monatskarte або 43,80 € на місяць за абонементом на чип-картці. Є також Deutschlandticket Sozial — 56,80 € на місяць, діє по всій Німеччині в автобусах і регіональних потягах, але не в ICE/IC. Спочатку отримайте в Sozialamt підтвердження права (Berechtigungsnachweis, Trägerkarte), потім ідіть із ним і паспортом до KundenCenter на Berliner Platz 12. З 1 січня 2027 року у VRR нові ціни — уточніть у KundenCenter.",
+  "src": "https://www.vestische.de/sozialticket"
  },
  "umwelt": {
   "zone": true,
-  "ru": "Ботроп входит в большую экологическую зону Рурской области (Umweltzone Ruhrgebiet): для въезда нужна зелёная наклейка (grüne Plakette). В этом поиске проверить актуальные правила не удалось — уточните в Zulassungsstelle или на сайте города.",
-  "uk": "Ботроп входить до великої екологічної зони Рурської області (Umweltzone Ruhrgebiet): для в'їзду потрібна зелена наліпка (grüne Plakette). У цьому пошуку перевірити актуальні правила не вдалося — уточніть у Zulassungsstelle або на сайті міста.",
-  "src": ""
+  "ru": "В Ботропе действует экологическая зона (Umweltzone, часть зоны Рурской области): въезжать можно только с зелёной наклейкой (grüne Plakette). Зона охватывает город от автобана A2 на севере до границы с Эссеном на юге; Kirchhellen севернее A2 в неё не входит.",
+  "uk": "У Ботропі діє екологічна зона (Umweltzone, частина зони Рурської області): в'їжджати можна лише із зеленою наліпкою (grüne Plakette). Зона охоплює місто від автобану A2 на півночі до межі з Ессеном на півдні; Kirchhellen північніше від A2 до неї не входить.",
+  "src": "https://www.bottrop.de/wohnen-stadtquartier-verkehr/verkehr/verkehr-und-immissionsschutz/umweltzone/140715_Allgemeines.php"
  },
  "gaps": [
   "bottrop.de, vestische.de и большинство других сайтов недоступны в сети этой сессии (WebFetch: ENOTFOUND), Firecrawl без кредитов, лимит WebSearch исчерпан — данные взяты из выдержек поисковой выдачи; домены надо разрешить в сетевых настройках сессии и перепроверить",
@@ -371,6 +387,5 @@
   "Notdienstpraxis: часы работы из пресс-релиза KVWL 2021 года",
   "Telefon des Sozialamts: Flyer nennt 02041 70 45 45, andere Quelle 02041 70-30"
  ],
- "unverified": true,
- "updated": "2026-12-19"
+ "updated": "25.12.2026"
 }

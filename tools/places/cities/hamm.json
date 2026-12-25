@@ -53,20 +53,21 @@
    "phone": "02381 589-0",
    "note_ru": "Крупная больница, раньше называлась Evangelisches Krankenhaus (EVK). Здесь же детская дежурная практика по вечерам и выходным.",
    "note_uk": "Велика лікарня, раніше називалася Evangelisches Krankenhaus (EVK). Тут же дитяча чергова практика вечорами та у вихідні.",
-   "src": "https://www.hamm.de/familienrathaus/gesund-aufwachsen/krankenhaeuser/notdienste"
+   "src": "https://www.hamm.de/familienrathaus/gesund-aufwachsen/krankenhaeuser/notdienste",
+   "web": "https://www.johanniter.de/johanniter-kliniken/johanniter-kliniken-hamm/"
   },
   {
    "cat": "med",
    "role": "",
-   "name": "St. Marien-Hospital Hamm – Klinik Nassauerstraße",
+   "name": "Johanniter-Kliniken Hamm – Standort Nassauerstraße (früher St. Marien-Hospital)",
    "label_ru": "больница в центре",
    "label_uk": "лікарня в центрі",
    "addr": "Nassauerstraße 13-19, 59065 Hamm",
    "phone": "02381 18-0",
-   "note_ru": "Больница в центре города. Второй корпус — Knappenstraße 19, 59071 Hamm (тел. 02381 18-1205).",
-   "note_uk": "Лікарня в центрі міста. Другий корпус — Knappenstraße 19, 59071 Hamm (тел. 02381 18-1205).",
+   "note_ru": "Больница в центре города, раньше называлась St. Marien-Hospital, теперь входит в Johanniter-Kliniken Hamm. Есть приёмный покой (Notaufnahme). Ещё один корпус — Knappenstraße 19, 59071 Hamm (тел. 02381 18-1205).",
+   "note_uk": "Лікарня в центрі міста, раніше називалася St. Marien-Hospital, тепер належить до Johanniter-Kliniken Hamm. Є приймальне відділення (Notaufnahme). Ще один корпус — Knappenstraße 19, 59071 Hamm (тел. 02381 18-1205).",
    "src": "https://www.hamm.de/familienrathaus/gesund-aufwachsen/krankenhaeuser/notdienste",
-   "web": "https://www.marienhospital-hamm.de/"
+   "web": "https://www.johanniter.de/johanniter-kliniken/johanniter-kliniken-hamm/"
   },
   {
    "cat": "med",
@@ -90,8 +91,8 @@
    "addr": "Franziskanerstraße 3, 59065 Hamm",
    "phone": "02381 144-211",
    "mail": "ukrainehilfe@caritas-hamm.de",
-   "note_ru": "Caritas координирует помощь украинцам и волонтёров. В том же здании — консультационный центр Caritas (общий тел. 02381 144-0).",
-   "note_uk": "Caritas координує допомогу українцям і волонтерів. У тій самій будівлі — консультаційний центр Caritas (загальний тел. 02381 144-0).",
+   "note_ru": "Caritas координирует волонтёрскую помощь украинцам в Хамме. Позвоните или напишите — подскажут, куда обратиться.",
+   "note_uk": "Caritas координує волонтерську допомогу українцям у Гаммі. Зателефонуйте або напишіть — підкажуть, куди звернутися.",
    "src": "https://www.hamm.de/ukrainehilfe"
   },
   {
@@ -106,7 +107,8 @@
    "note_ru": "Гречка, творог, пельмени, сладости — привычные продукты.",
    "note_uk": "Гречка, сир, пельмені, солодощі — звичні продукти.",
    "src": "https://www.mixmarkt.eu/de/germany/maerkte/67/",
-   "web": "https://www.mixmarkt.eu/de/germany/maerkte/67/"
+   "web": "https://www.mixmarkt.eu/de/germany/maerkte/67/",
+   "phone": "02381 4825141"
   },
   {
    "cat": "police",
@@ -177,13 +179,13 @@
    "label_ru": "бюро граждан (прописка, паспорт)",
    "label_uk": "бюро громадян (реєстрація, паспорт)",
    "addr": "Theodor-Heuss-Platz 16, 59065 Hamm",
-   "phone": "02381 17-9199",
+   "phone": "02381 17-7777",
    "mail": "ba-mitte@stadt.hamm.de",
-   "hours_ru": "Пн 7:30–16, Вт 7–16, Ср 9–18, Чт 7:30–16; пятницу уточните",
-   "hours_uk": "Пн 7:30–16, Вт 7–16, Ср 9–18, Чт 7:30–16; п'ятницю уточніть",
-   "note_ru": "Прописка (Anmeldung), паспорт, удостоверение, справки. Такие же Bürgerämter есть в каждом районе Хамма. Общий телефон города 02381 17-7777 (Пн–Пт 7:30–18).",
-   "note_uk": "Реєстрація місця проживання (Anmeldung), паспорт, посвідчення, довідки. Такі ж Bürgerämter є в кожному районі Гамма. Загальний телефон міста 02381 17-7777 (Пн–Пт 7:30–18).",
-   "src": "https://serviceportal.hamm.de/detail/-/vr-bis-detail/dienstleistung/1829/show"
+   "hours_ru": "",
+   "hours_uk": "",
+   "note_ru": "Прописка (Anmeldung), паспорт, удостоверение, справки. Такие же Bürgerämter есть в каждом районе Хамма. Часы работы уточните по телефону: это общий сервис-телефон города, отвечают Пн–Пт 7:30–18.",
+   "note_uk": "Реєстрація місця проживання (Anmeldung), паспорт, посвідчення, довідки. Такі ж Bürgerämter є в кожному районі Гамма. Години роботи уточніть телефоном: це загальний сервісний телефон міста, відповідають Пн–Пт 7:30–18.",
+   "src": "https://www.hamm.de/fileadmin/user_upload/Medienarchiv_neu/Dokumente/Familienbuero/Familienadressbuch.pdf"
   },
   {
    "cat": "amt",
@@ -197,7 +199,9 @@
    "mail": "wohngeld@stadt.hamm.de",
    "note_ru": "Wohngeld — доплата к аренде для тех, у кого небольшая пенсия, но нет Grundsicherung. Подача бесплатная; заявление с документами можно прислать на wohngeld@stadt.hamm.de.",
    "note_uk": "Wohngeld — доплата до оренди для тих, у кого невелика пенсія, але немає Grundsicherung. Подача безкоштовна; заяву з документами можна надіслати на wohngeld@stadt.hamm.de.",
-   "src": "https://www.hamm.de/wohngeld/lastenzuschuss"
+   "src": "https://www.hamm.de/wohngeld/lastenzuschuss",
+   "hours_ru": "Пн и Пт 8:30–12, Ср 8:30–12 и 14–15:30",
+   "hours_uk": "Пн і Пт 8:30–12, Ср 8:30–12 та 14–15:30"
   },
   {
    "cat": "amt",
@@ -207,26 +211,28 @@
    "label_uk": "посвідчення особи з інвалідністю",
    "addr": "Kamener Straße 177, 59077 Hamm",
    "phone": "02381 17-9494",
-   "mail": "versorgung@stadt.hamm.de",
+   "mail": "",
    "note_ru": "Здесь оформляют Schwerbehindertenausweis (удостоверение инвалида) и Merkzeichen. Бланк заявления есть в любом Bürgeramt Хамма.",
    "note_uk": "Тут оформлюють Schwerbehindertenausweis (посвідчення особи з інвалідністю) і Merkzeichen. Бланк заяви є в будь-якому Bürgeramt Гамма.",
-   "src": "https://serviceportal.hamm.de/detail/-/vr-bis-detail/dienstleistung/2105/show"
+   "src": "https://www.hamm.de/schwerbehindertenrecht",
+   "hours_ru": "Пн 7:30–16, Вт 7–16, Ср 9–18, Чт 7:30–16, Пт 7:30–13",
+   "hours_uk": "Пн 7:30–16, Вт 7–16, Ср 9–18, Чт 7:30–16, Пт 7:30–13"
   },
   {
    "cat": "amt",
    "role": "",
-   "name": "Deutsche Rentenversicherung Westfalen – Beratung in Hamm (im Hause der Knappschaft-Bahn-See)",
+   "name": "Stadt Hamm – Renten- und Versicherungsangelegenheiten (Versicherungsamt)",
    "label_ru": "пенсионная консультация",
    "label_uk": "пенсійна консультація",
-   "addr": "Sedanstraße 3, 59065 Hamm",
-   "phone": "0800 1000 480 11",
-   "phone2": "Knappschaft (для шахтёров и железнодорожников): 0800 300 700 1",
-   "phone2_uk": "Knappschaft (для шахтарів і залізничників): 0800 300 700 1",
-   "hours_ru": "DRV Westfalen: Вт 8:30–16, только по записи; Knappschaft: Чт 8:30–16",
-   "hours_uk": "DRV Westfalen: Вт 8:30–16, лише за записом; Knappschaft: Чт 8:30–16",
-   "note_ru": "Вопросы о немецкой пенсии, Grundrente, перерасчёте. Запись по бесплатному номеру. Здесь же можно сдать заявление на Grundsicherung.",
-   "note_uk": "Питання про німецьку пенсію, Grundrente, перерахунок. Запис за безкоштовним номером. Тут же можна подати заяву на Grundsicherung.",
-   "src": "https://www.deutsche-rentenversicherung.de/KnappschaftBahnSee/DE/Beratung-und-Kontakt/AuB_Stellen.html"
+   "addr": "Südring 4-6, 59065 Hamm",
+   "phone": "02381 17-6020",
+   "phone2": "бесплатный телефон Deutsche Rentenversicherung: 0800 1000 4800",
+   "phone2_uk": "безкоштовний телефон Deutsche Rentenversicherung: 0800 1000 4800",
+   "hours_ru": "Пн–Пт только по записи",
+   "hours_uk": "Пн–Пт лише за записом",
+   "note_ru": "Городской отдел по пенсионным делам: бесплатно отвечают на вопросы о немецкой пенсии, помогают заполнить заявление на пенсию и проверить страховой стаж (Kontenklärung). Сначала позвоните и запишитесь.",
+   "note_uk": "Міський відділ пенсійних справ: безкоштовно відповідають на питання про німецьку пенсію, допомагають заповнити заяву на пенсію та перевірити страховий стаж (Kontenklärung). Спершу зателефонуйте й запишіться.",
+   "src": "https://www.hamm.de/rente/wir-ueber-uns"
   },
   {
    "cat": "help",
@@ -251,11 +257,11 @@
    "label_uk": "консультація для мігрантів",
    "addr": "Pferdekamp 11, 59075 Hamm",
    "phone": "02381 9737028",
-   "phone2": "второй номер 02381 9737029",
-   "phone2_uk": "другий номер 02381 9737029",
+   "phone2": "второй номер 02381 9205029",
+   "phone2_uk": "другий номер 02381 9205029",
    "note_ru": "Бесплатная помощь взрослым мигрантам: документы, ведомства, интеграция. Звоните и договаривайтесь о встрече.",
    "note_uk": "Безкоштовна допомога дорослим мігрантам: документи, установи, інтеграція. Телефонуйте й домовляйтеся про зустріч.",
-   "src": "https://www.hamm.de/fileadmin/user_upload/Medienarchiv_neu/Dokumente/Amt_fuer_schulische_Bildung/Kommunales_Integrationszentrum/Merkblatt_Anerkennung_auslaendischer_Abschluesse_02.pdf"
+   "src": "https://drk-hamm.de/migration"
   },
   {
    "cat": "help",
@@ -297,7 +303,9 @@
    "mail": "hamm.sib@verbraucherzentrale.nrw",
    "note_ru": "Если накопились долги или угрожают отключить свет. Личная консультация только по предварительной записи.",
    "note_uk": "Якщо накопичилися борги або погрожують відключити світло. Особиста консультація лише за попереднім записом.",
-   "src": "https://www.verbraucherzentrale.nrw/beratungsstellen/schuldnerberatung-hamm"
+   "src": "https://www.verbraucherzentrale.nrw/beratungsstellen/schuldnerberatung-hamm",
+   "hours_ru": "По телефону: Пн 14–16, Чт 10–13. Без записи только по счёту P-Konto: Ср 14–15, Пт 9–10",
+   "hours_uk": "Телефоном: Пн 14–16, Чт 10–13. Без запису лише щодо рахунку P-Konto: Ср 14–15, Пт 9–10"
   },
   {
    "cat": "help",
@@ -310,7 +318,9 @@
    "note_ru": "Помогают, если навязали договор, пришёл большой счёт за энергию, проблемы с покупкой. Консультации частично платные — спросите цену заранее.",
    "note_uk": "Допомагають, якщо нав'язали договір, прийшов великий рахунок за енергію, проблеми з покупкою. Консультації частково платні — спитайте ціну заздалегідь.",
    "src": "https://www.verbraucherzentrale.nrw/beratungsstellen/hamm",
-   "web": "https://www.verbraucherzentrale.nrw/beratungsstellen/hamm"
+   "web": "https://www.verbraucherzentrale.nrw/beratungsstellen/hamm",
+   "hours_ru": "Пн 9–15, Ср 13–16, Чт 13–17, Пт 9–12; Вт закрыто",
+   "hours_uk": "Пн 9–15, Ср 13–16, Чт 13–17, Пт 9–12; Вт зачинено"
   },
   {
    "cat": "help",
@@ -334,12 +344,13 @@
    "label_uk": "спілка захисту орендарів",
    "phone": "02381 20056",
    "mail": "mieterverein-hamm@t-online.de",
-   "hours_ru": "Пн 9–12, Вт 10–12 и 15–17; другие дни уточните",
-   "hours_uk": "Пн 9–12, Вт 10–12 та 15–17; інші дні уточніть",
-   "note_ru": "Помощь при споре с арендодателем: повышение аренды, Nebenkostenabrechnung, ремонт. Для членов, есть взнос. Адрес уточните по телефону.",
-   "note_uk": "Допомога у спорі з орендодавцем: підвищення оренди, Nebenkostenabrechnung, ремонт. Для членів, є внесок. Адресу уточніть телефоном.",
-   "src": "https://www.dmb-hamm.de/aktuelles/thermenwartung",
-   "web": "https://www.dmb-hamm.de"
+   "hours_ru": "Пн 9–12, Вт 10–12 и 15–17, Чт 9–12, Пт 10–12 и 13–15; Ср закрыто",
+   "hours_uk": "Пн 9–12, Вт 10–12 та 15–17, Чт 9–12, Пт 10–12 та 13–15; Ср зачинено",
+   "note_ru": "Помощь при споре с арендодателем: повышение аренды, Nebenkostenabrechnung, ремонт. Для членов, есть взнос.",
+   "note_uk": "Допомога у спорі з орендодавцем: підвищення оренди, Nebenkostenabrechnung, ремонт. Для членів, є внесок.",
+   "src": "https://www.dmb-hamm.de/",
+   "web": "https://www.dmb-hamm.de",
+   "addr": "Gutenbergstraße 2, 59065 Hamm"
   },
   {
    "cat": "cheap",
@@ -347,11 +358,13 @@
    "name": "Hammer Tafel e.V.",
    "label_ru": "продукты для малоимущих",
    "label_uk": "продукти для малозабезпечених",
-   "addr": "Friedrichstraße 11, 59065 Hamm",
-   "note_ru": "Продукты за символическую плату. Нужен Tafelausweis: принесите Bescheid о Grundsicherung, Wohngeld или пенсии. Дни выдачи и запись — уточните на месте или на сайте hammer-tafel.de.",
-   "note_uk": "Продукти за символічну плату. Потрібен Tafelausweis: принесіть Bescheid про Grundsicherung, Wohngeld або пенсію. Дні видачі та запис — уточніть на місці або на сайті hammer-tafel.de.",
-   "src": "https://www.hamm.de/familienrathaus/newsdetail-familienrathaus/alle-unter-einem-dach",
-   "web": "https://www.hammer-tafel.de"
+   "addr": "Friedrichstraße 11a, 59065 Hamm",
+   "note_ru": "Продукты за символическую плату. Нужен Tafelausweis: принесите Bescheid о Grundsicherung, Wohngeld или пенсии. Дни выдачи и запись уточните по телефону. Город планировал перевести Tafel в новое здание — перед первым визитом спросите адрес по телефону.",
+   "note_uk": "Продукти за символічну плату. Потрібен Tafelausweis: принесіть Bescheid про Grundsicherung, Wohngeld або пенсію. Дні видачі та запис уточніть телефоном. Місто планувало перевести Tafel до нової будівлі — перед першим візитом спитайте адресу телефоном.",
+   "src": "https://www.tafel.de/ueber-uns/die-tafeln/tafel-suche",
+   "web": "https://www.hammer-tafel.de",
+   "phone": "02381 3717031",
+   "mail": "hammer.tafel@hamcom.biz"
   },
   {
    "cat": "leisure",
@@ -359,14 +372,14 @@
    "name": "Volkshochschule Hamm (vhs)",
    "label_ru": "народный университет, курсы немецкого",
    "label_uk": "народний університет, курси німецької",
-   "addr": "Heinrich-von-Kleist-Forum, 59065 Hamm",
+   "addr": "Platz der Deutschen Einheit 1, 59065 Hamm (Heinrich-von-Kleist-Forum)",
    "phone": "02381 17-5600",
    "mail": "vhs@stadt.hamm.de",
    "hours_ru": "Сервис-бюро: Пн–Пт 8:30–12:30, Пн–Чт 13:30–15:30",
    "hours_uk": "Сервіс-бюро: Пн–Пт 8:30–12:30, Пн–Чт 13:30–15:30",
    "note_ru": "Курсы немецкого, компьютер для начинающих, гимнастика. На многие курсы записываются только лично в сервис-бюро, с документом.",
    "note_uk": "Курси німецької, комп'ютер для початківців, гімнастика. На багато курсів записуються лише особисто в сервіс-бюро, з документом.",
-   "src": "https://www.vhshamm.de/kurse/kategorie/0?knr=2614176&orderby=ort&orderbyasc=1&browse=forward",
+   "src": "https://www.vhshamm.de/service/servicezeiten",
    "web": "https://www.vhshamm.de"
   },
   {
@@ -379,9 +392,9 @@
    "phone": "02381 274-2477",
    "phone2": "общий номер Stadtwerke 02381 274-0",
    "phone2_uk": "загальний номер Stadtwerke 02381 274-0",
-   "note_ru": "Абонементы и проездные. Чип-карту Deutschlandticket выдают только лично в клиентском центре «insel»; мобильный билет — через онлайн-портал.",
-   "note_uk": "Абонементи та проїзні. Чип-картку Deutschlandticket видають лише особисто в клієнтському центрі «insel»; мобільний квиток — через онлайн-портал.",
-   "src": "https://www.stadtwerke-hamm.de/privatkunden/verkehr/tickets-und-preise/deutschlandticket-/-hammticket",
+   "note_ru": "Абонементы и проездные; по телефону отвечает Abo-Center. Чип-карту Deutschlandticket выдают только лично в клиентском центре «insel» на Willy-Brandt-Platz перед вокзалом (Пн–Пт 10–18, Сб 9–14); мобильный билет — через онлайн-портал.",
+   "note_uk": "Абонементи та проїзні; телефоном відповідає Abo-Center. Чип-картку Deutschlandticket видають лише особисто в клієнтському центрі «insel» на Willy-Brandt-Platz перед вокзалом (Пн–Пт 10–18, Сб 9–14); мобільний квиток — через онлайн-портал.",
+   "src": "https://www.stadtwerke-hamm.de/privatkunden/verkehr",
    "web": "https://www.stadtwerke-hamm.de"
   },
   {
@@ -393,11 +406,13 @@
    "addr": "Widumstraße 33, 59065 Hamm",
    "block": "Hammer Gemeinnützige Baugesellschaft mbH\nWidumstraße 33\n59065 Hamm",
    "phone": "02381 9338-0",
-   "mail": "hgb@hgb-hamm.de",
+   "mail": "",
    "note_ru": "Крупнейший арендодатель Хамма, много недорогих квартир. Подайте заявку на квартиру; если есть Wohnberechtigungsschein (WBS) — приложите копию.",
    "note_uk": "Найбільший орендодавець Гамма, багато недорогих квартир. Подайте заявку на квартиру; якщо є Wohnberechtigungsschein (WBS) — додайте копію.",
    "src": "https://www.hgb-hamm.de/kontakt/",
-   "web": "https://www.hgb-hamm.de"
+   "web": "https://www.hgb-hamm.de",
+   "hours_ru": "По телефону: Пн–Чт 8–13 и 14–16, Пт 8–12:30; в офис — по записи",
+   "hours_uk": "Телефоном: Пн–Чт 8–13 та 14–16, Пт 8–12:30; до офісу — за записом"
   },
   {
    "cat": "wohnen",
@@ -449,10 +464,14 @@
    "label_ru": "вывоз мусора, Sperrmüll",
    "label_uk": "вивіз сміття, Sperrmüll",
    "phone": "02381 17-8282",
-   "note_ru": "Вывоз крупного мусора (мебель — Sperrmüll), календарь вывоза, вопросы по бакам. Адрес уточните по телефону или на hamm.de/ash.",
-   "note_uk": "Вивіз великогабаритного сміття (меблі — Sperrmüll), календар вивезення, питання щодо баків. Адресу уточніть телефоном або на hamm.de/ash.",
-   "src": "https://www.hamm.de/stadtbuecherei/news/alternativen-zur-papier-und-wertstoffentsorgung",
-   "web": "https://www.hamm.de/ash"
+   "note_ru": "Вывоз крупного мусора (мебель — Sperrmüll), календарь вывоза, вопросы по бакам. Sperrmüll можно заказать и онлайн на hamm.de/ash.",
+   "note_uk": "Вивіз великогабаритного сміття (меблі — Sperrmüll), календар вивезення, питання щодо баків. Sperrmüll можна замовити й онлайн на hamm.de/ash.",
+   "src": "https://www.hamm.de/ash",
+   "web": "https://www.hamm.de/ash",
+   "addr": "Gustav-Heinemann-Straße 10, 59065 Hamm",
+   "mail": "ash@stadt.hamm.de",
+   "hours_ru": "Телефон: Пн, Ср, Чт 7:30–16; Вт 7:30–12 и 13–16; Пт 7:30–14",
+   "hours_uk": "Телефон: Пн, Ср, Чт 7:30–16; Вт 7:30–12 та 13–16; Пт 7:30–14"
   },
   {
    "cat": "auto",
@@ -462,27 +481,11 @@
    "label_uk": "реєстрація авто",
    "addr": "Theodor-Heuss-Platz 16, 59065 Hamm",
    "block": "Stadt Hamm\nBürgeramt Mitte – Kfz-Zulassung\nTheodor-Heuss-Platz 16\n59065 Hamm",
-   "phone": "02381 17-9199",
+   "phone": "02381 17-7777",
    "mail": "ba-mitte@stadt.hamm.de",
-   "note_ru": "В Хамме машину перерегистрируют в любом Bürgeramt. Новые машины — в Bürgeramt Rhynern (Unnaer Straße 10-12), Pelkum (Kamener Straße 177) или Herringen (Dortmunder Straße 245). Перерегистрация онлайн от 14,90 €, на месте от 26,80 €.",
-   "note_uk": "У Гаммі авто перереєструють у будь-якому Bürgeramt. Нові авто — у Bürgeramt Rhynern (Unnaer Straße 10-12), Pelkum (Kamener Straße 177) або Herringen (Dortmunder Straße 245). Перереєстрація онлайн від 14,90 €, на місці від 26,80 €.",
-   "src": "https://serviceportal.hamm.de/detail/-/vr-bis-detail/dienstleistung/1829/show"
-  },
-  {
-   "cat": "auto",
-   "role": "fs",
-   "name": "Stadt Hamm – Führerscheinstelle",
-   "label_ru": "водительские права",
-   "label_uk": "водійські права",
-   "addr": "Theodor-Heuss-Platz 16, 59065 Hamm",
-   "block": "Stadt Hamm\nFührerscheinstelle\nTheodor-Heuss-Platz 16\n59065 Hamm",
-   "phone": "02381 17-2243",
-   "mail": "fuehrerscheinstelle@stadt.hamm.de",
-   "hours_ru": "Пн–Пт 8–12:30, Пн также 14–17:30. Закрыто с 24.12.2026 по 03.01.2027",
-   "hours_uk": "Пн–Пт 8–12:30, Пн також 14–17:30. Зачинено з 24.12.2026 до 03.01.2027",
-   "note_ru": "Ратуша, 3-й этаж, комнаты 352–355. Обмен старых прав на карточку — без записи. Признание иностранных (украинских, российских) прав — только по записи (hamm.termine-reservieren.online). По телефону дозвониться трудно — лучше пишите на e-mail.",
-   "note_uk": "Ратуша, 3-й поверх, кімнати 352–355. Обмін старих прав на картку — без запису. Визнання іноземних (українських) прав — лише за записом (hamm.termine-reservieren.online). Телефоном додзвонитися важко — краще пишіть на e-mail.",
-   "src": "https://serviceportal.hamm.de/detail/-/vr-bis-detail/einrichtung/689/show"
+   "note_ru": "В Хамме машину регистрируют в Bürgeramt (там же Zulassungsstelle). Какие услуги есть в каком районе, какие нужны документы и сколько это стоит — уточните по телефону или на serviceportal.hamm.de.",
+   "note_uk": "У Гаммі авто реєструють у Bürgeramt (там же Zulassungsstelle). Які послуги є в якому районі, які потрібні документи і скільки це коштує — уточніть телефоном або на serviceportal.hamm.de.",
+   "src": "https://www.hamm.de/fileadmin/user_upload/Medienarchiv_neu/Dokumente/Familienbuero/Familienadressbuch.pdf"
   },
   {
    "cat": "auto",
@@ -491,12 +494,13 @@
    "label_ru": "техосмотр (HU/TÜV)",
    "label_uk": "техогляд (HU/TÜV)",
    "addr": "Richard-Wagner-Straße 76, 59063 Hamm",
-   "hours_ru": "обычно 8–16, точное время уточните на сайте",
-   "hours_uk": "зазвичай 8–16, точний час уточніть на сайті",
+   "hours_ru": "Пн–Пт 8–16 (перерыв 12:30–13), Сб 8–13",
+   "hours_uk": "Пн–Пт 8–16 (перерва 12:30–13), Сб 8–13",
    "note_ru": "Техосмотр (Hauptuntersuchung) раз в 2 года. Возьмите Zulassungsbescheinigung Teil I.",
    "note_uk": "Техогляд (Hauptuntersuchung) раз на 2 роки. Візьміть Zulassungsbescheinigung Teil I.",
    "src": "https://www.tuev-nord.de/de/privatkunden/tuev-stationen/hamm",
-   "web": "https://www.tuev-nord.de/de/privatkunden/tuev-stationen/hamm"
+   "web": "https://www.tuev-nord.de/de/privatkunden/tuev-stationen/hamm",
+   "phone": "0800 80 70 600"
   },
   {
    "cat": "auto",
@@ -509,12 +513,13 @@
    "hours_uk": "Пн–Пт 9–17, Сб 9–12",
    "note_ru": "Членство в автоклубе (помощь на дороге), международные права, карты. Поломка на дороге — 089 20 20 4000 (для членов ADAC).",
    "note_uk": "Членство в автоклубі (допомога на дорозі), міжнародні права, карти. Поломка на дорозі — 089 20 20 4000 (для членів ADAC).",
-   "src": "https://www.adac.de/der-adac/regionalclubs/nrw/center-geschaeftsstellen-oeffnungszeiten/"
+   "src": "https://www.adac.de/der-adac/regionalclubs/nrw/center-geschaeftsstellen-oeffnungszeiten/",
+   "phone": "02381 90855182"
   }
  ],
  "kdu": {
   "found": true,
-  "since": "01.01.2026",
+  "since": "01.01.2027",
   "kind": "bruttokalt",
   "rows": [
    {
@@ -553,9 +558,9 @@
     "heiz": 0
    }
   ],
-  "note_ru": "Это предельная «тёплая без отопления» аренда (Bruttokaltmiete = холодная аренда + коммунальные без отопления) по рабочей инструкции Kommunales Jobcenter Hamm на 01.01.2026. Отопление проверяют отдельно. Для Grundsicherung (Sozialamt) обычно применяются те же значения — уточните у своего сотрудника. Цифры для 3–5 человек взяты из пересказа документа — сверяйте с оригиналом.",
-  "note_uk": "Це гранична оренда без опалення (Bruttokaltmiete = холодна оренда + комунальні без опалення) за робочою інструкцією Kommunales Jobcenter Hamm на 01.01.2026. Опалення перевіряють окремо. Для Grundsicherung (Sozialamt) зазвичай діють ті самі значення — уточніть у свого працівника. Цифри для 3–5 осіб узято з переказу документа — звіряйте з оригіналом.",
-  "src": "https://www.jobcenter-hamm.de/fileadmin/user_upload/Oertliche_Hinweise/Arbeitshilfe_KdU_Stand_01.01.2026-Internetversion.pdf"
+  "note_ru": "Это предельная аренда без отопления (Bruttokaltmiete = холодная аренда + коммунальные без отопления) по рабочей инструкции Kommunales Jobcenter Hamm, редакция на 01.01.2027 (суммы те же, что в 2026 году). На каждого следующего человека — ещё 15 м² и 109,20 €. Отопление проверяют отдельно. Инструкция написана для Jobcenter (SGB II); для Grundsicherung (Sozialamt) обычно действуют те же значения — уточните у своего сотрудника.",
+  "note_uk": "Це гранична оренда без опалення (Bruttokaltmiete = холодна оренда + комунальні без опалення) за робочою інструкцією Kommunales Jobcenter Hamm, редакція на 01.01.2027 (суми ті самі, що й у 2026 році). На кожну наступну особу — ще 15 м² і 109,20 €. Опалення перевіряють окремо. Інструкцію написано для Jobcenter (SGB II); для Grundsicherung (Sozialamt) зазвичай діють ті самі значення — уточніть у свого працівника.",
+  "src": "https://www.jobcenter-hamm.de/fileadmin/user_upload/Oertliche_Hinweise/Arbeitshilfe_KdU_Stand_01.01.2027-Internetversion.pdf"
  },
  "pass": {
   "found": false,
@@ -569,8 +574,8 @@
   "found": true,
   "name": "Sozialpsychiatrischer Dienst der Stadt Hamm (Gesundheitsamt)",
   "phone": "02381 17-6461",
-  "hours_ru": "в рабочее время; ночью и в выходные — Telefonseelsorge 0800 111 0 111 или 112",
-  "hours_uk": "у робочий час; вночі та у вихідні — Telefonseelsorge 0800 111 0 111 або 112",
+  "hours_ru": "Пн–Чт 8:30–15:30, Пт 8:30–12:30; без записи Вт 9–10:30 и Чт 14–15:30 (Heinrich-Reinköster-Straße 8). Ночью и в выходные — Telefonseelsorge 0800 111 0 111 или 112",
+  "hours_uk": "Пн–Чт 8:30–15:30, Пт 8:30–12:30; без запису Вт 9–10:30 та Чт 14–15:30 (Heinrich-Reinköster-Straße 8). Вночі та у вихідні — Telefonseelsorge 0800 111 0 111 або 112",
   "src": "https://www.hamm.de/gesellschaft-soziales-gesundheit/gesundheitsamt/hilfe-und-beratung-fuer-psychisch-und-abhaengigkeitskranke"
  },
  "ticket": {
@@ -582,9 +587,9 @@
  },
  "umwelt": {
   "zone": false,
-  "ru": "Официальной Umweltzone (экологической зоны) в Хамме в этой проверке не найдено; Хамма нет в известных списках зон NRW. Запретов для дизелей тоже не найдено. Если поедете в Дортмунд, Эссен или Кёльн — там нужна зелёная наклейка (Umweltplakette).",
-  "uk": "Офіційної Umweltzone (екологічної зони) у Гаммі в цій перевірці не знайдено; Гамма немає у відомих списках зон NRW. Заборон для дизелів теж не знайдено. Якщо поїдете до Дортмунда, Ессена чи Кельна — там потрібна зелена наліпка (Umweltplakette).",
-  "src": "https://www.umweltbundesamt.de/umweltzonen/"
+  "ru": "Экологической зоны (Umweltzone) в Хамме нет: в официальном списке Umweltbundesamt Хамм не значится, для города есть только план по чистоте воздуха. Если поедете в Дортмунд, Эссен, Мюнстер или Кёльн — там нужна зелёная наклейка (Umweltplakette).",
+  "uk": "Екологічної зони (Umweltzone) у Гаммі немає: в офіційному списку Umweltbundesamt Гамм не значиться, для міста є лише план щодо чистоти повітря. Якщо поїдете до Дортмунда, Ессена, Мюнстера чи Кельна — там потрібна зелена наліпка (Umweltplakette).",
+  "src": "http://gis.uba.de/website/umweltzonen/index.php"
  },
  "gaps": [
   "rudoc: no Russian/Ukrainian-speaking doctors confirmed from primary sources (KV Arztsuche not reachable in this session)",
@@ -604,6 +609,5 @@
   "Umweltzone: no official confirmation either way; set to false because Hamm is not on the NRW zone lists found",
   "WebFetch could not reach hamm.de / deutsche-rentenversicherung.de (host not allowed); Firecrawl credits ran out mid-session"
  ],
- "unverified": true,
- "updated": "2026-12-19"
+ "updated": "25.12.2026"
 }

@@ -34,16 +34,16 @@
   {
    "cat": "med",
    "role": "",
-   "name": "Ärztlicher Bereitschaftsdienst (KV) am Klinikum Wolfsburg",
+   "name": "Ärztlicher Bereitschaftsdienst (KV) – 116 117",
    "label_ru": "дежурный врач вечером и в выходные",
    "label_uk": "черговий лікар увечері та у вихідні",
-   "addr": "Sauerbruchstraße 7, 38440 Wolfsburg",
+   "addr": "",
    "phone": "116 117",
-   "hours_ru": "по данным города: Ср и Пт 15–20, Сб и Вс 10–18 — часы могут меняться, уточните по 116 117",
-   "hours_uk": "за даними міста: Ср і Пт 15–20, Сб і Нд 10–18 — години можуть змінюватися, уточніть за 116 117",
-   "note_ru": "Если ваш домашний врач закрыт, а болезнь не опасна для жизни, идите сюда. Номер 116 117 бесплатный и работает круглосуточно — там подскажут, куда обратиться.",
-   "note_uk": "Якщо ваш сімейний лікар зачинений, а хвороба не загрожує життю, йдіть сюди. Номер 116 117 безкоштовний і працює цілодобово — там підкажуть, куди звернутися.",
-   "src": "https://www.wolfsburg.de/-/media/wolfsburg/statistik_daten_fakten/ukraine/anlaufstellen-und-erste-schritte_web_de-(1).pdf"
+   "hours_ru": "часы приёма уточните по телефону 116 117 (номер работает круглосуточно)",
+   "hours_uk": "години прийому уточніть за телефоном 116 117 (номер працює цілодобово)",
+   "note_ru": "Если ваш домашний врач закрыт, а болезнь не опасна для жизни, позвоните 116 117. Номер бесплатный и работает круглосуточно — там скажут, где и когда сегодня принимает дежурный врач.",
+   "note_uk": "Якщо ваш сімейний лікар зачинений, а хвороба не загрожує життю, зателефонуйте 116 117. Номер безкоштовний і працює цілодобово — там скажуть, де і коли сьогодні приймає черговий лікар.",
+   "src": "https://www.klinikum.wolfsburg.de/notfall"
   },
   {
    "cat": "med",
@@ -56,35 +56,21 @@
    "hours_uk": "цілодобово",
    "note_ru": "Отравились лекарствами, грибами, бытовой химией? Звоните сюда — подскажут, что делать. Если человек без сознания — сразу 112.",
    "note_uk": "Отруїлися ліками, грибами, побутовою хімією? Телефонуйте сюди — підкажуть, що робити. Якщо людина непритомна — одразу 112.",
-   "src": "https://www.kinderarztpraxis-wolfsburg.de/notdienst"
+   "src": "https://www.giz-nord.de/"
   },
   {
-   "cat": "ru",
+   "cat": "help",
    "role": "",
-   "name": "IntegrationsReferat der Stadt Wolfsburg",
-   "label_ru": "городской отдел интеграции, консультации на русском",
-   "label_uk": "міський відділ інтеграції, консультації російською",
-   "addr": "Porschestraße 49 (Rathaus B), 38440 Wolfsburg",
+   "name": "Integrationsreferat der Stadt Wolfsburg – Interkulturelle Beratung",
+   "label_ru": "городской отдел интеграции, многоязычная консультация",
+   "label_uk": "міський відділ інтеграції, багатомовна консультація",
+   "addr": "Alessandro-Volta-Straße 11 (Zimmer C009), 38440 Wolfsburg",
    "phone": "05361 28-2992",
-   "note_ru": "Город указывал консультации на русском языке по вопросам приезда и первых шагов. Информация из листовки 2022 года — уточните по телефону, кто сейчас консультирует.",
-   "note_uk": "Місто вказувало консультації російською мовою щодо приїзду та перших кроків. Інформація з листівки 2022 року — уточніть телефоном, хто зараз консультує.",
-   "lang": [
-    "ru"
-   ],
-   "src": "https://www.wolfsburg.de/-/media/wolfsburg/statistik_daten_fakten/ukraine/anlaufstellen-und-erste-schritte_web_de-(1).pdf"
-  },
-  {
-   "cat": "ru",
-   "role": "",
-   "name": "Orthodoxe Jüdische Gemeinde zu Wolfsburg e.V.",
-   "label_ru": "еврейская община",
-   "label_uk": "єврейська громада",
-   "addr": "Stellfelder Straße 9, 38442 Wolfsburg",
-   "phone": "05361 5513014",
-   "mail": "info@ojgw.com",
-   "note_ru": "Еврейская община Вольфсбурга, многие члены — выходцы из бывшего СССР. Данные из справочника — уточните по телефону про встречи для пожилых.",
-   "note_uk": "Єврейська громада Вольфсбурга, багато членів — вихідці з колишнього СРСР. Дані з довідника — уточніть телефоном про зустрічі для літніх.",
-   "src": "https://www.ortsdienst.de/synagoge/"
+   "note_ru": "Городские консультанты помогают приезжим в общении с ведомствами и другими учреждениями, консультируют на разных языках. Приём по записи: позвоните 05361 28-2992 и спросите, есть ли консультация на русском (в 2022 году город её указывал).",
+   "note_uk": "Міські консультанти допомагають приїжджим у спілкуванні з установами, консультують різними мовами. Прийом за записом: зателефонуйте 05361 28-2992 і спитайте, чи є консультація російською (у 2022 році місто її зазначало).",
+   "lang": [],
+   "src": "https://www.wolfsburg.de/rathaus/stadtverwaltung/51-integrationsreferat-1/interkulturelle-beratung",
+   "mail": "beratungsteam.integrationsreferat@stadt.wolfsburg.de"
   },
   {
    "cat": "amt",
@@ -172,21 +158,23 @@
    "note_ru": "В Нижней Саксонии степень инвалидности (GdB) и удостоверение оформляет земельное ведомство, не город. Для жителей Вольфсбурга ближайшее отделение — в Брауншвейге. Заявление можно подать онлайн или по почте.",
    "note_uk": "У Нижній Саксонії ступінь інвалідності (GdB) і посвідчення оформлює земельне відомство, а не місто. Для жителів Вольфсбурга найближче відділення — у Брауншвейгу. Заяву можна подати онлайн або поштою.",
    "src": "https://soziales.niedersachsen.de/startseite/das_landesamt/standorte/braunschweig/unsere-aussenstelle-in-braunschweig-182506.html",
-   "web": "https://soziales.niedersachsen.de"
+   "web": "https://soziales.niedersachsen.de",
+   "phone2": "горячая линия по инвалидности (Schwerbehindertenrecht): 05121 304-100",
+   "phone2_uk": "гаряча лінія з питань інвалідності (Schwerbehindertenrecht): 05121 304-100"
   },
   {
    "cat": "amt",
    "role": "",
-   "name": "Deutsche Rentenversicherung – Auskunfts- und Beratungsstelle Wolfsburg",
+   "name": "Deutsche Rentenversicherung – kostenloses Servicetelefon",
    "label_ru": "пенсионная консультация",
    "label_uk": "пенсійна консультація",
-   "phone": "05361 8143-0",
-   "phone2": "бесплатная линия 0800 1000 480 10",
-   "phone2_uk": "безкоштовна лінія 0800 1000 480 10",
-   "mail": "beratung.in.wolfsburg@drv-bsh.de",
-   "note_ru": "Вопросы о немецкой пенсии, пенсии из-за границы, Grundrente. Приём только по записи — сначала позвоните, вам назовут адрес и время.",
-   "note_uk": "Питання про німецьку пенсію, пенсію з-за кордону, Grundrente. Прийом лише за записом — спершу зателефонуйте, вам назвуть адресу і час.",
-   "src": "https://www.deutsche-rentenversicherung.de/BraunschweigHannover/DE/Beratung-und-Kontakt/AuB-Stellen/AuB-Niedersachsen"
+   "phone": "0800 1000 4800",
+   "phone2": "",
+   "phone2_uk": "",
+   "mail": "",
+   "note_ru": "Бесплатный телефон пенсионного страхования: вопросы о немецкой пенсии, пенсии из-за границы, Grundrente. В выходные и праздники не работает. Адрес и телефон консультационного пункта в Вольфсбурге проверить не удалось — спросите по этому номеру. С заявлением на месте помогает городской Versicherungsamt (05361 28-2370).",
+   "note_uk": "Безкоштовний телефон пенсійного страхування: питання про німецьку пенсію, пенсію з-за кордону, Grundrente. У вихідні та свята не працює. Адресу й телефон консультаційного пункту у Вольфсбурзі перевірити не вдалося — спитайте за цим номером. Із заявою на місці допомагає міський Versicherungsamt (05361 28-2370).",
+   "src": "https://www.deutsche-rentenversicherung.de/"
   },
   {
    "cat": "amt",
@@ -194,11 +182,13 @@
    "name": "Stadt Wolfsburg – Versicherungsamt",
    "label_ru": "городская помощь с заявлением на пенсию",
    "label_uk": "міська допомога із заявою на пенсію",
-   "addr": "Porschestraße 49, 38440 Wolfsburg",
+   "addr": "Porschestraße 49 (Rathaus B, Zimmer B 114, 1-й этаж над землёй), 38440 Wolfsburg",
    "phone": "05361 28-2370",
-   "note_ru": "Бесплатно помогают заполнить заявление на пенсию и другие формы социального страхования и передают их куда нужно.",
-   "note_uk": "Безкоштовно допомагають заповнити заяву на пенсію та інші форми соціального страхування і передають їх куди треба.",
-   "src": "https://www.deutsche-rentenversicherung.de/BraunschweigHannover/DE/Beratung-und-Kontakt/Versicherungsaemter/versicherungsamt_node.html"
+   "note_ru": "Бесплатно отвечают на вопросы о пенсии и социальном страховании, принимают заявление на вдовью пенсию (Witwenrente) и передают его в пенсионную кассу. Заявление на пенсию по возрасту обычно подают онлайн на сайте Deutsche Rentenversicherung. Запись по телефону.",
+   "note_uk": "Безкоштовно відповідають на питання про пенсію та соціальне страхування, приймають заяву на вдовину пенсію (Witwenrente) і передають її до пенсійної каси. Заяву на пенсію за віком зазвичай подають онлайн на сайті Deutsche Rentenversicherung. Запис телефоном.",
+   "src": "https://www.wolfsburg.de/soziales/rentenberatung",
+   "hours_ru": "по телефону: Пн, Ср, Пт 8:30–12; Вт 8:30–16:30; Чт 8:30–17:30; приём по записи",
+   "hours_uk": "телефоном: Пн, Ср, Пт 8:30–12; Вт 8:30–16:30; Чт 8:30–17:30; прийом за записом"
   },
   {
    "cat": "help",
@@ -218,15 +208,17 @@
   {
    "cat": "help",
    "role": "",
-   "name": "Caritasverband Wolfsburg – Migrationsberatung",
+   "name": "Caritasverband Wolfsburg – Migrationsberatung für erwachsene Zugewanderte",
    "label_ru": "консультация для мигрантов",
    "label_uk": "консультація для мігрантів",
-   "addr": "Antonius-Holling-Weg 8, 38440 Wolfsburg",
-   "phone": "05361 8900912",
-   "mail": "fluechtlingsberatung@caritas-wolfsburg.de",
+   "addr": "Goethestraße 56, 38440 Wolfsburg",
+   "phone": "05361 89009-17",
+   "mail": "migrationserstberatung@caritas-wolfsburg.de",
    "note_ru": "Бесплатная помощь приезжим: письма из ведомств, заявления, вид на жительство, интеграционные курсы.",
    "note_uk": "Безкоштовна допомога приїжджим: листи з установ, заяви, посвідка на проживання, інтеграційні курси.",
-   "src": "https://soziales.niedersachsen.de/download/220207/Kontaktliste_Migrationsberatung_08.2025.pdf"
+   "src": "https://www.caritas-wolfsburg.de",
+   "phone2": "для беженцев (Flüchtlingssozialberatung KARIBU): 05361 89009-12, Пн, Вт, Чт 9–12",
+   "phone2_uk": "для біженців (Flüchtlingssozialberatung KARIBU): 05361 89009-12, Пн, Вт, Чт 9–12"
   },
   {
    "cat": "help",
@@ -234,12 +226,15 @@
    "name": "Caritasverband Wolfsburg – Schuldnerberatung",
    "label_ru": "бесплатная помощь при долгах",
    "label_uk": "безкоштовна допомога при боргах",
-   "addr": "Antonius-Holling-Weg 8, 38440 Wolfsburg",
+   "addr": "Goethestraße 56, 38440 Wolfsburg",
    "mail": "schuldnerberatung@caritas-wolfsburg.de",
    "note_ru": "Помогают разобраться с долгами и письмами от коллекторов. Бесплатно, но может быть очередь — напишите или позвоните в Caritas.",
    "note_uk": "Допомагають розібратися з боргами та листами від колекторів. Безкоштовно, але може бути черга — напишіть або зателефонуйте до Caritas.",
-   "src": "https://www.wolfsburg.de/-/media/wolfsburg/statistik_daten_fakten/51_integration_neu/pdf/beratung/beratung_kurdisch.pdf",
-   "web": "https://www.caritas-wolfsburg.de"
+   "src": "https://www.caritas-wolfsburg.de",
+   "web": "https://www.caritas-wolfsburg.de",
+   "phone": "05361 89009-18",
+   "hours_ru": "Пн–Чт 9–12, Вт и Чт также 14–17",
+   "hours_uk": "Пн–Чт 9–12, Вт і Чт також 14–17"
   },
   {
    "cat": "help",
@@ -249,22 +244,24 @@
    "label_uk": "захист прав споживачів",
    "addr": "Lessingstraße 72, 38440 Wolfsburg",
    "phone": "05361 24692",
-   "note_ru": "Помогают с договорами, счетами за свет и газ, навязанными подписками, телефонными мошенниками. Консультации в основном платные, но недорогие.",
-   "note_uk": "Допомагають з договорами, рахунками за світло і газ, нав'язаними підписками, телефонними шахраями. Консультації переважно платні, але недорогі.",
+   "note_ru": "Помогают с договорами, счетами за свет и газ, навязанными подписками, телефонными мошенниками. На личный приём нужна запись. Есть бесплатная консультация по телефону без записи: 0511 911960. Консультируют только на немецком — если плохо говорите, возьмите переводчика.",
+   "note_uk": "Допомагають з договорами, рахунками за світло і газ, нав'язаними підписками, телефонними шахраями. На особистий прийом потрібен запис. Є безкоштовна консультація телефоном без запису: 0511 911960. Консультують лише німецькою — якщо говорите погано, візьміть перекладача.",
    "src": "https://www.verbraucherzentrale-niedersachsen.de/beratungsstellen/beratungsstelle-wolfsburg-121461"
   },
   {
    "cat": "help",
    "role": "",
-   "name": "Mieterverein Wolfsburg und Umgebung e.V.",
+   "name": "Mieterverein Braunschweig und Umgebung e.V. – Beratungsstelle Wolfsburg",
    "label_ru": "союз квартиросъёмщиков",
    "label_uk": "спілка орендарів",
    "addr": "Goethestraße 53, 38440 Wolfsburg",
    "phone": "05361 16709",
-   "mail": "info@mieterverein-wolfsburg.de",
-   "note_ru": "Юристы для членов союза (небольшой взнос): повышение аренды, перерасчёт Nebenkosten, ремонт, выселение. Данные из справочника — уточните по телефону.",
-   "note_uk": "Юристи для членів спілки (невеликий внесок): підвищення оренди, перерахунок Nebenkosten, ремонт, виселення. Дані з довідника — уточніть телефоном.",
-   "src": "https://www.ortsdienst.de/niedersachsen/helmstedt/mieterverein/"
+   "mail": "kontakt@mieterverein-braunschweig.de",
+   "note_ru": "Юристы для членов союза (платный членский взнос): повышение аренды, перерасчёт Nebenkosten, ремонт, выселение. До 31.12.2026 новых членов не принимают, с 1 января 2027 года вступить снова можно. Приём по записи.",
+   "note_uk": "Юристи для членів спілки (платний членський внесок): підвищення оренди, перерахунок Nebenkosten, ремонт, виселення. До 31.12.2026 нових членів не приймають, з 1 січня 2027 року вступити знову можна. Прийом за записом.",
+   "src": "https://www.mieterverein-wolfsburg.de/verein/beratungsstellen",
+   "phone2": "запись на приём (центральный офис): 0531 288 534-0",
+   "phone2_uk": "запис на прийом (центральний офіс): 0531 288 534-0"
   },
   {
    "cat": "help",
@@ -289,37 +286,13 @@
    "label_uk": "продукти для малозабезпечених",
    "addr": "Kleiststraße 35, 38440 Wolfsburg",
    "phone": "05361 21912",
-   "mail": "kasse@wolfsburger-tafel.de",
+   "mail": "info@wolfsburger-tafel.de",
    "hours_ru": "выдача: Пн, Ср, Пт 12:30–14:30; офис: Пн и Пт 9–13",
    "hours_uk": "видача: Пн, Ср, Пт 12:30–14:30; офіс: Пн і Пт 9–13",
    "note_ru": "Продукты за небольшой взнос. Новые клиенты пишут на kasse@wolfsburger-tafel.de и встают в лист ожидания; потом вас пригласят и проверят Bescheid о пенсии или пособии.",
    "note_uk": "Продукти за невеликий внесок. Нові клієнти пишуть на kasse@wolfsburger-tafel.de і стають у список очікування; потім вас запросять і перевірять Bescheid про пенсію чи допомогу.",
    "src": "https://wolfsburger-tafel.de/kontakt",
    "web": "https://wolfsburger-tafel.de"
-  },
-  {
-   "cat": "cheap",
-   "role": "",
-   "name": "Caritas Kleiderkammer Wolfsburg",
-   "label_ru": "бесплатная одежда",
-   "label_uk": "безкоштовний одяг",
-   "addr": "Antonius-Holling-Weg 8, 38440 Wolfsburg",
-   "phone": "05361 89009-0",
-   "note_ru": "Бесплатная одежда для нуждающихся. Часы взяты из листовки 2022 года (Пн–Чт утром) — уточните по телефону.",
-   "note_uk": "Безкоштовний одяг для тих, хто потребує. Години взяті з листівки 2022 року (Пн–Чт зранку) — уточніть телефоном.",
-   "src": "https://www.wolfsburg.de/-/media/wolfsburg/statistik_daten_fakten/ukraine/anlaufstellen-und-erste-schritte_web_de-(1).pdf"
-  },
-  {
-   "cat": "cheap",
-   "role": "",
-   "name": "DRK Kleiderkammer Wolfsburg",
-   "label_ru": "бесплатная одежда Красного Креста",
-   "label_uk": "безкоштовний одяг Червоного Хреста",
-   "addr": "Walter-Flex-Weg 12, 38440 Wolfsburg",
-   "phone": "05361 51010",
-   "note_ru": "Одежда бесплатно. Данные из листовки 2022 года — перед визитом уточните часы по телефону.",
-   "note_uk": "Одяг безкоштовно. Дані з листівки 2022 року — перед візитом уточніть години телефоном.",
-   "src": "https://www.wolfsburg.de/-/media/wolfsburg/statistik_daten_fakten/ukraine/anlaufstellen-und-erste-schritte_web_de-(1).pdf"
   },
   {
    "cat": "leisure",
@@ -332,7 +305,7 @@
    "mail": "info@bildungshaus-wolfsburg.de",
    "note_ru": "Курсы немецкого (в том числе днём), компьютерные курсы, лекции. С Wolfsburg-Card — скидка.",
    "note_uk": "Курси німецької (зокрема вдень), комп'ютерні курси, лекції. З Wolfsburg-Card — знижка.",
-   "src": "https://www.bildungshaus-wolfsburg.de/programm/kw/deutsch-als-fremdsprache/deutsch-als-fremdsprache-a1-a-am-nachmittag/262404010/",
+   "src": "https://www.bildungshaus-wolfsburg.de/impressum",
    "web": "https://www.bildungshaus-wolfsburg.de"
   },
   {
@@ -348,18 +321,6 @@
    "note_ru": "Книги, газеты, бесплатные материалы для изучения немецкого. Читательский билет для получателей социальной помощи с удостоверением (Sozialausweis, Wolfsburg-Card) — бесплатный. Нужен паспорт.",
    "note_uk": "Книжки, газети, безкоштовні матеріали для вивчення німецької. Читацький квиток для отримувачів соціальної допомоги з посвідченням (Sozialausweis, Wolfsburg-Card) — безкоштовний. Потрібен паспорт.",
    "src": "https://www.wolfsburg.de/kultur/bibliotheken/stadtbibliothek"
-  },
-  {
-   "cat": "leisure",
-   "role": "",
-   "name": "Seniorenring Wolfsburg e.V.",
-   "label_ru": "объединение пенсионеров",
-   "label_uk": "об'єднання пенсіонерів",
-   "addr": "Friedrich-Ebert-Straße 42, 38440 Wolfsburg",
-   "phone": "05361 24924",
-   "note_ru": "Встречи, кружки и мероприятия для пожилых. Список других встреч для пенсионеров есть в Senioren- und Pflegestützpunkt (05361 28-2848).",
-   "note_uk": "Зустрічі, гуртки та заходи для літніх. Перелік інших зустрічей для пенсіонерів є в Senioren- und Pflegestützpunkt (05361 28-2848).",
-   "src": "https://www.wolfsburg.de/-/media/wolfsburg/statistik_daten_fakten/03_soziales/senioren/voller_tatendrang_gesamt_neu.pdf"
   },
   {
    "cat": "police",
@@ -378,17 +339,20 @@
   {
    "cat": "move",
    "role": "",
-   "name": "VB Verkehrsbetriebe Bachstein – Niederlassung Wolfsburg",
+   "name": "WVG – Wolfsburger Verkehrs-GmbH",
    "label_ru": "городские автобусы",
    "label_uk": "міські автобуси",
-   "phone": "05363 98989-0",
-   "mail": "info@vb-bachstein.de",
-   "hours_ru": "по телефону: Пн–Чт 7–17, Пт 7–15",
-   "hours_uk": "телефоном: Пн–Чт 7–17, Пт 7–15",
-   "note_ru": "Расписание, билеты, потерянные вещи. На сайте есть версия на русском языке.",
-   "note_uk": "Розклад, квитки, загублені речі. На сайті є версія російською мовою.",
-   "src": "https://vb-bachstein.de/wolfsburg/",
-   "web": "https://vb-bachstein.de/wolfsburg/ru/"
+   "phone": "05361 189 8888",
+   "mail": "info@wvg.de",
+   "hours_ru": "касса: Пн 8–18, Вт–Чт 8–17, Пт 7–13; по телефону Пн–Пт 7–16",
+   "hours_uk": "каса: Пн 8–18, Вт–Чт 8–17, Пт 7–13; телефоном Пн–Пт 7–16",
+   "note_ru": "Городские автобусы Вольфсбурга: расписание, билеты, абонементы, бюро находок. Пригородные линии обслуживает VB Bachstein (Пн–Чт 7–17, Пт 7–15) — у них есть сайт на русском: vb-bachstein.de/wolfsburg/ru/.",
+   "note_uk": "Міські автобуси Вольфсбурга: розклад, квитки, абонементи, бюро знахідок. Приміські лінії обслуговує VB Bachstein (Пн–Чт 7–17, Пт 7–15) — у них є сайт російською: vb-bachstein.de/wolfsburg/ru/.",
+   "src": "https://www.wvg.de/kontakt",
+   "web": "https://www.wvg.de/",
+   "addr": "Heßlinger Straße 1–5 (Kundenzentrum im Nordkopf Tower), 38440 Wolfsburg",
+   "phone2": "пригородные автобусы VB Bachstein: 05363 98989-0",
+   "phone2_uk": "приміські автобуси VB Bachstein: 05363 98989-0"
   },
   {
    "cat": "wohnen",
@@ -414,10 +378,12 @@
    "block": "Volkswagen Immobilien GmbH\nPoststraße 28\n38440 Wolfsburg",
    "phone": "05361 264-0",
    "mail": "mail@vwimmobilien.de",
-   "note_ru": "Более 9 000 съёмных квартир в Вольфсбурге. Свободные квартиры публикуются на сайте.",
-   "note_uk": "Понад 9 000 орендних квартир у Вольфсбурзі. Вільні квартири публікуються на сайті.",
-   "src": "https://vwimmobilien.de/en/living/rent",
-   "web": "https://vwimmobilien.de"
+   "note_ru": "Крупный арендодатель в Вольфсбурге. Чтобы искать квартиру, сначала нужно зарегистрироваться на сайте. Аварийный номер для жильцов вне рабочего времени: 05361 264 222.",
+   "note_uk": "Великий орендодавець у Вольфсбурзі. Щоб шукати квартиру, спершу треба зареєструватися на сайті. Аварійний номер для мешканців у неробочий час: 05361 264 222.",
+   "src": "https://vwimmobilien.de/kontakt",
+   "web": "https://vwimmobilien.de",
+   "hours_ru": "по телефону Пн–Чт 8–16, Пт 8–12; офис Пн, Вт, Чт, Пт 9–12, Ср 9–16; личный приём только по договорённости",
+   "hours_uk": "телефоном Пн–Чт 8–16, Пт 8–12; офіс Пн, Вт, Чт, Пт 9–12, Ср 9–16; особистий прийом лише за домовленістю"
   },
   {
    "cat": "wohnen",
@@ -429,9 +395,12 @@
    "block": "Allertal Immobilien eG\nRosenweg 8\n38446 Wolfsburg",
    "phone": "05361 85070",
    "mail": "zuhause@allertal.wolfsburg.de",
-   "note_ru": "Кооператив: чтобы снять квартиру, нужно вступить и купить паи (вернут при выезде). Данные из справочника — уточните по телефону.",
-   "note_uk": "Кооператив: щоб орендувати квартиру, треба вступити й купити паї (повернуть при виїзді). Дані з довідника — уточніть телефоном.",
-   "src": "https://www.werkenntdenbesten.de/e/27375864/grundstuecksverwaltung/wolfsburg/allertal-immobilien-eg-bewertungen.html"
+   "note_ru": "Кооператив: чтобы снять квартиру, обычно нужно вступить и купить паи (их возвращают при выезде). Свободные квартиры — в разделе «Wohnungsbörse» на сайте. Условия уточните по телефону.",
+   "note_uk": "Кооператив: щоб орендувати квартиру, зазвичай треба вступити й купити паї (їх повертають при виїзді). Вільні квартири — у розділі «Wohnungsbörse» на сайті. Умови уточніть телефоном.",
+   "src": "https://www.allertal.wolfsburg.de/",
+   "hours_ru": "Пн 9–12 и 14–16; Вт и Чт 9–12 и 14–18; Ср только по телефону; Пт 9–12",
+   "hours_uk": "Пн 9–12 і 14–16; Вт і Чт 9–12 і 14–18; Ср лише телефоном; Пт 9–12",
+   "web": "https://www.allertal.wolfsburg.de/"
   },
   {
    "cat": "wohnen",
@@ -439,23 +408,29 @@
    "name": "Stadt Wolfsburg – Wohnraumförderstelle (WBS)",
    "label_ru": "справка на социальное жильё (WBS)",
    "label_uk": "довідка на соціальне житло (WBS)",
-   "addr": "Porschestraße 49 (Rathaus A, Zimmer 42–44), 38440 Wolfsburg",
+   "addr": "Porschestraße 49 (Rathaus A, Zimmer 041–043), 38440 Wolfsburg",
    "mail": "wfs@stadt.wolfsburg.de",
-   "note_ru": "Wohnberechtigungsschein (WBS) — справка, без которой не дают дешёвые социальные квартиры. Действует 1 год во всей Нижней Саксонии. Пошлина небольшая (по листку 2023 г. — 18 €).",
-   "note_uk": "Wohnberechtigungsschein (WBS) — довідка, без якої не дають дешеві соціальні квартири. Діє 1 рік по всій Нижній Саксонії. Мито невелике (за листком 2023 р. — 18 €).",
-   "src": "https://www.wolfsburg.de/-/media/wolfsburg/statistik_daten_fakten/11_grundstuecks_-und-gebaeudemanagement/infoblatt_wbs_stand_juni2023.pdf"
+   "note_ru": "Wohnberechtigungsschein (WBS) — справка, без которой не дают дешёвые социальные квартиры. Действует 1 год во всей Нижней Саксонии. Пошлина 18 € или 9 €.",
+   "note_uk": "Wohnberechtigungsschein (WBS) — довідка, без якої не дають дешеві соціальні квартири. Діє 1 рік по всій Нижній Саксонії. Мито 18 € або 9 €.",
+   "src": "https://www.wolfsburg.de/-/media/wolfsburg/statistik_daten_fakten/11_grundstuecks_-und-gebaeudemanagement/infoblatt_wbs.pdf",
+   "phone": "05361 28-2460",
+   "phone2": "второй номер: 05361 28-2396",
+   "phone2_uk": "другий номер: 05361 28-2396"
   },
   {
    "cat": "daily",
    "role": "",
-   "name": "Sparkasse Celle-Gifhorn-Wolfsburg – Filiale WOB Porschestraße",
+   "name": "Sparkasse Celle-Gifhorn-Wolfsburg – Voll-Service Filiale WOB Porschestraße",
    "label_ru": "сберкасса, центральное отделение",
    "label_uk": "ощадкаса, центральне відділення",
    "addr": "Porschestraße 70, 38440 Wolfsburg",
-   "phone": "05371 81 49 99 99",
+   "phone": "05371 814-99999",
    "note_ru": "Главное отделение в центре города. Здесь можно открыть базовый счёт (Basiskonto) — на него имеет право каждый.",
    "note_uk": "Головне відділення в центрі міста. Тут можна відкрити базовий рахунок (Basiskonto) — на нього має право кожен.",
-   "src": "https://www.sparkasse.de/standorte/filialen/niedersachsen/wolfsburg"
+   "src": "https://www.sparkasse.de/standorte/filialen/sparkasse-celle-gifhorn-wolfsburg-voll-service-filiale-wob-porschestrasse-4180",
+   "mail": "info@sparkasse-cgw.de",
+   "hours_ru": "Пн–Чт 9–18, Пт 9–16",
+   "hours_uk": "Пн–Чт 9–18, Пт 9–16"
   },
   {
    "cat": "daily",
@@ -484,8 +459,8 @@
    "phone": "05361 28-3333",
    "hours_ru": "запись по телефону Пн–Пт 7–18",
    "hours_uk": "запис телефоном Пн–Пт 7–18",
-   "note_ru": "Sperrmüll (мебель, матрасы) забирают бесплатно до 4 раз в год, до 5 м³; ждать 4–6 недель. Крупную технику (холодильник, стиральную машину) заказывают отдельно. После смерти родственника — быстрый бесплатный вывоз по свидетельству о смерти.",
-   "note_uk": "Sperrmüll (меблі, матраци) забирають безкоштовно до 4 разів на рік, до 5 м³; чекати 4–6 тижнів. Велику техніку (холодильник, пральну машину) замовляють окремо. Після смерті родича — швидкий безкоштовний вивіз за свідоцтвом про смерть.",
+   "note_ru": "Sperrmüll (мебель, матрасы) забирают бесплатно до 4 раз в год, до 5 м³ за раз (каждый лишний м³ — 30 €); ждать 4–6 недель. Крупную электротехнику (холодильник, стиральную машину) заказывают отдельно. После смерти родственника — быстрый бесплатный вывоз по свидетельству о смерти, если прошло не больше 3 месяцев.",
+   "note_uk": "Sperrmüll (меблі, матраци) забирають безкоштовно до 4 разів на рік, до 5 м³ за раз (кожен зайвий м³ — 30 €); чекати 4–6 тижнів. Велику електротехніку (холодильник, пральну машину) замовляють окремо. Після смерті родича — швидкий безкоштовний вивіз за свідоцтвом про смерть, якщо минуло не більше 3 місяців.",
    "src": "https://was-wolfsburg.de/abfaelle/sperrmuell/",
    "web": "https://sperrmuell.waswob.de/"
   },
@@ -518,8 +493,8 @@
    "phone2": "второй номер: 05361 28-2424",
    "phone2_uk": "другий номер: 05361 28-2424",
    "mail": "servicecenter@stadt.wolfsburg.de",
-   "note_ru": "Только по записи. С 18.08.2026 украинские права категории B можно обменять без экзаменов (§ 31 FeV): нужны оригинал прав, паспорт и фото, пошлина около 45 €. Обмен старых бумажных прав на пластиковые — 25,30 €.",
-   "note_uk": "Лише за записом. З 18.08.2026 українські права категорії B можна обміняти без іспитів (§ 31 FeV): потрібні оригінал прав, паспорт і фото, мито близько 45 €. Обмін старих паперових прав на пластикові — 25,30 €.",
+   "note_ru": "Только по записи (termin.stadt.wolfsburg.de или 05361 28-1234). С 18.08.2026 украинские права можно обменять без экзаменов (§ 31 FeV): нужен оригинал прав; для категорий A1, A, B, BE справки о зрении и курсы первой помощи не нужны. Пошлина 45,10–45,90 €. Обмен старых бумажных прав на пластиковые — 25,30 €.",
+   "note_uk": "Лише за записом (termin.stadt.wolfsburg.de або 05361 28-1234). З 18.08.2026 українські права можна обміняти без іспитів (§ 31 FeV): потрібен оригінал прав; для категорій A1, A, B, BE довідки про зір і курси першої допомоги не потрібні. Мито 45,10–45,90 €. Обмін старих паперових прав на пластикові — 25,30 €.",
    "src": "https://www.wolfsburg.de/rathaus/stadtverwaltung/01-buergerdienste/fuehrerscheinstelle"
   },
   {
@@ -529,10 +504,12 @@
    "label_ru": "техосмотр (TÜV)",
    "label_uk": "техогляд (TÜV)",
    "addr": "Borsigstraße 1a, 38446 Wolfsburg",
-   "phone": "0800 8070600",
-   "note_ru": "Техосмотр (HU) раз в 2 года. Лучше записаться заранее. Часы работы уточните на сайте или по телефону.",
-   "note_uk": "Техогляд (HU) раз на 2 роки. Краще записатися заздалегідь. Години роботи уточніть на сайті або телефоном.",
-   "src": "https://www.tuev-nord.de/de/privatkunden/tuev-stationen/wolfsburg/"
+   "phone": "0800 80 70 600",
+   "note_ru": "Техосмотр (HU) раз в 2 года. Нужна запись — онлайн или по бесплатному телефону.",
+   "note_uk": "Техогляд (HU) раз на 2 роки. Потрібен запис — онлайн або за безкоштовним телефоном.",
+   "src": "https://www.tuev-nord.de/de/privatkunden/tuev-stationen/wolfsburg/",
+   "hours_ru": "Пн–Ср и Пт 8:30–16, Чт 8:30–17 (перерыв 12–12:30); Сб 8:30–12:30 только в первую субботу месяца; по записи",
+   "hours_uk": "Пн–Ср і Пт 8:30–16, Чт 8:30–17 (перерва 12–12:30); Сб 8:30–12:30 лише першої суботи місяця; за записом"
   },
   {
    "cat": "auto",
@@ -544,21 +521,9 @@
    "phone": "05361 60190",
    "hours_ru": "Пн–Пт 10–18",
    "hours_uk": "Пн–Пт 10–18",
-   "note_ru": "Членство, помощь на дороге, консультации по покупке машины и штрафам. Помощь на дороге — 089 20 20 4000.",
-   "note_uk": "Членство, допомога на дорозі, консультації щодо купівлі авто та штрафів. Допомога на дорозі — 089 20 20 4000.",
+   "note_ru": "Членство, страховки, поездки, консультации для членов клуба. Справочная ADAC: 089 558 95 96 97 (Пн–Сб 8–20).",
+   "note_uk": "Членство, страхування, подорожі, консультації для членів клубу. Довідкова ADAC: 089 558 95 96 97 (Пн–Сб 8–20).",
    "src": "https://www.adac.de/der-adac/regionalclubs/niedersachsen-sachsen-anhalt/adac-wolfsburg/"
-  },
-  {
-   "cat": "auto",
-   "role": "",
-   "name": "A.T.U Wolfsburg-Fallersleben",
-   "label_ru": "сетевая автомастерская",
-   "label_uk": "мережева автомайстерня",
-   "addr": "Westerlinge 8, 38442 Wolfsburg",
-   "phone": "05362 666539",
-   "note_ru": "Шины, масло, тормоза, мелкий ремонт любых марок. Обычно дешевле дилера. Данные из справочника — уточните по телефону.",
-   "note_uk": "Шини, масло, гальма, дрібний ремонт будь-яких марок. Зазвичай дешевше за дилера. Дані з довідника — уточніть телефоном.",
-   "src": "https://www.dasoertliche.de/Themen/Auto-Werkstatt/Wolfsburg.html"
   }
  ],
  "kdu": {
@@ -587,17 +552,17 @@
   "src": "https://www.wolfsburg.de/gesundheit/angebote/krisendienst"
  },
  "ticket": {
-  "company": "VB Verkehrsbetriebe Bachstein (Niederlassung Wolfsburg), тарифы Verkehrsverbund Region Braunschweig (VRB)",
-  "web": "https://vb-bachstein.de/wolfsburg/",
-  "ru": "Городские автобусы обслуживает VB; тарифы — общие для региона Брауншвейга (VRB). Deutschlandticket стоит 63 € в месяц и действует на всех автобусах и региональных поездах Германии. Для владельцев Wolfsburg-Card город выпускал льготный «Wolfsburg-Mobilitätsticket» — его нынешнюю цену уточните в Sozialamt или у VB (05363 98989-0).",
-  "uk": "Міські автобуси обслуговує VB; тарифи — спільні для регіону Брауншвейга (VRB). Deutschlandticket коштує 63 € на місяць і діє на всіх автобусах і регіональних потягах Німеччини. Для власників Wolfsburg-Card місто випускало пільговий «Wolfsburg-Mobilitätsticket» — його нинішню ціну уточніть у Sozialamt або у VB (05363 98989-0).",
-  "src": "https://www.vrb-online.de/de/tickets/ticketuebersicht"
+  "company": "WVG – Wolfsburger Verkehrs-GmbH (городские автобусы), тарифы Verkehrsverbund Region Braunschweig (VRB)",
+  "web": "https://www.wvg.de/tickets-preise/tickets-im-ueberblick",
+  "ru": "Городские автобусы обслуживает WVG; тарифы — общие для региона Брауншвейга (VRB). Разовый билет по городу — 3,60 € (90 минут), короткая поездка до 3 остановок — 2,00 €, дневной билет — от 7,20 €. Deutschlandticket стоит 63 € в месяц и действует на всех автобусах и региональных поездах Германии. Для людей от 65 лет есть Senioren-Abo-Karte (от 63,10 € в месяц, договор на год) и Seniorenkarte (от 76,30 € в месяц) — Deutschlandticket обычно выгоднее. Отдельный социальный проездной для Вольфсбурга на сайтах WVG и VRB не найден. Справки: WVG 05361 189 8888.",
+  "uk": "Міські автобуси обслуговує WVG; тарифи — спільні для регіону Брауншвейга (VRB). Разовий квиток містом — 3,60 € (90 хвилин), коротка поїздка до 3 зупинок — 2,00 €, денний квиток — від 7,20 €. Deutschlandticket коштує 63 € на місяць і діє на всіх автобусах і регіональних потягах Німеччини. Для людей від 65 років є Senioren-Abo-Karte (від 63,10 € на місяць, договір на рік) і Seniorenkarte (від 76,30 € на місяць) — Deutschlandticket зазвичай вигідніший. Окремого соціального проїзного для Вольфсбурга на сайтах WVG і VRB не знайдено. Довідки: WVG 05361 189 8888.",
+  "src": "https://www.wvg.de/tickets-preise/tickets-im-ueberblick"
  },
  "umwelt": {
   "zone": false,
-  "ru": "Действующую экологическую зону (Umweltzone) и запреты для дизелей в Вольфсбурге на официальных сайтах подтвердить не удалось. Если увидите знак «Umweltzone», нужна зелёная наклейка (Feinstaubplakette) — её выдают в Zulassungsstelle или на TÜV/DEKRA.",
-  "uk": "Чинну екологічну зону (Umweltzone) та заборони для дизелів у Вольфсбурзі на офіційних сайтах підтвердити не вдалося. Якщо побачите знак «Umweltzone», потрібна зелена наліпка (Feinstaubplakette) — її видають у Zulassungsstelle або на TÜV/DEKRA.",
-  "src": "https://www.wolfsburg.de/en-us/dienstleistungsbeschreibungen/feinstaubplakette"
+  "ru": "Действующую экологическую зону (Umweltzone) в Вольфсбурге на официальных сайтах подтвердить не удалось. Если увидите знак «Umweltzone» в другом городе, нужна наклейка (Feinstaubplakette): в Вольфсбурге её выдают в Bürgerdienste, Rathaus B, комната 015, за 6 € — нужен техпаспорт машины (Zulassungsbescheinigung Teil I).",
+  "uk": "Чинну екологічну зону (Umweltzone) у Вольфсбурзі на офіційних сайтах підтвердити не вдалося. Якщо побачите знак «Umweltzone» в іншому місті, потрібна наліпка (Feinstaubplakette): у Вольфсбурзі її видають у Bürgerdienste, Rathaus B, кімната 015, за 6 € — потрібен техпаспорт авто (Zulassungsbescheinigung Teil I).",
+  "src": "https://www.wolfsburg.de/dienstleistungsbeschreibungen/feinstaubplakette"
  },
  "gaps": [
   "KdU/Mietobergrenzen: current Wolfsburg table not found (only a 2022 Jobcenter table on harald-thome.de: 1P 50 m² 540,10 € … 5P 95 m² 1.038,40 € Bruttokalt) – not used as outdated",
@@ -612,6 +577,5 @@
   "Only one hospital (Klinikum Wolfsburg) found in the city; DEKRA, Bosch Car Service, Sozialkaufhaus and free hot meals not confirmed",
   "Hosts www.wolfsburg.de, tuev-nord.de and verbraucherzentrale-niedersachsen.de were not reachable via WebFetch; Firecrawl credits ran out mid-session (daily MCP credits refresh in about 8 h)"
  ],
- "unverified": true,
- "updated": "2026-12-19"
+ "updated": "25.12.2026"
 }

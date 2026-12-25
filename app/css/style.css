@@ -858,3 +858,6 @@ body[data-route="talk"] #top .font-btn { margin-left: auto; }
 .btn-pair > .btn { padding-left: .7rem; padding-right: .7rem; }
 /* очень длинные немецкие слова в заметках не вылезают за край */
 .note > div, .note b { min-width: 0; overflow-wrap: anywhere; }
+details.acc summary > :not(.chev):not(.badge-ico):not(.ico) { min-width: 0; }
+details.acc summary .chev { flex: none; }
+details.acc summary { overflow-wrap: anywhere; }

@@ -24,7 +24,7 @@
    "phone": "0821 400-01",
    "note_ru": "Самая большая больница города, неотложка работает круглосуточно. При угрозе жизни звоните 112.",
    "note_uk": "Найбільша лікарня міста, невідкладна допомога цілодобово. Якщо є загроза життю — дзвоніть 112.",
-   "src": "https://integreat.app/lkaugsburg/de/gesundheit/informationen/krankenh%C3%A4user",
+   "src": "https://www.uk-augsburg.de/kontakt",
    "web": "https://www.uk-augsburg.de"
   },
   {
@@ -35,10 +35,10 @@
    "label_uk": "черговий лікар увечері та у вихідні",
    "addr": "Stenglinstraße 2, 86156 Augsburg",
    "phone": "116 117",
-   "hours_ru": "Пн, Вт, Чт 18–22; Ср, Пт 13–22; выходные и праздники — уточните по 116 117",
-   "hours_uk": "Пн, Вт, Чт 18–22; Ср, Пт 13–22; вихідні та свята — уточніть за 116 117",
-   "note_ru": "Когда ваш врач закрыт, а ждать до утра нельзя. В клинике идите по зелёной стрелке в холле. Возьмите карточку больничной кассы.",
-   "note_uk": "Коли ваш лікар зачинений, а чекати до ранку не можна. У клініці йдіть за зеленою стрілкою в холі. Візьміть картку лікарняної каси.",
+   "hours_ru": "Пн, Вт, Чт 18–22; Ср, Пт 13–22; Сб, Вс и праздники 8–22",
+   "hours_uk": "Пн, Вт, Чт 18–22; Ср, Пт 13–22; Сб, Нд і свята 8–22",
+   "note_ru": "Когда ваш врач закрыт, а ждать до утра нельзя. Практика находится в университетской клинике. Возьмите карточку больничной кассы. Если не можете прийти сами — звоните 116 117.",
+   "note_uk": "Коли ваш лікар зачинений, а чекати до ранку не можна. Практика розташована в університетській клініці. Візьміть картку лікарняної каси. Якщо не можете прийти самі — телефонуйте 116 117.",
    "src": "https://www.uk-augsburg.de/notaufnahme/notfallsituation",
    "web": "https://www.116117.de"
   },
@@ -48,10 +48,11 @@
    "name": "Zahnärztlicher Notdienst Bayern",
    "label_ru": "дежурный зубной врач",
    "label_uk": "черговий стоматолог",
-   "note_ru": "В Баварии дежурные зубные врачи работают в выходные, праздники и «мостики» между ними. Ближайшую практику ищите на сайте notdienst-zahn.de или спросите по 116 117.",
-   "note_uk": "У Баварії чергові стоматологи працюють у вихідні, свята та «містки» між ними. Найближчу практику шукайте на сайті notdienst-zahn.de або запитайте за 116 117.",
-   "src": "https://www.blzk.de/blzk/Site.nsf/gfx/73DACC4C6771BC93C12587E20039302C/$file/im_blzk_tipps_gegen_zahnschmerzen.pdf",
-   "web": "https://www.notdienst-zahn.de"
+   "note_ru": "В Баварии дежурные зубные врачи работают в субботу, воскресенье, праздники и «мостики» между ними. Ближайшую практику ищите на сайте notdienst-zahn.de по почтовому индексу. Без интернета — платная горячая линия 0180 5 90 80 08 (14 центов в минуту с городского телефона).",
+   "note_uk": "У Баварії чергові стоматологи працюють у суботу, неділю, свята та «містки» між ними. Найближчу практику шукайте на сайті notdienst-zahn.de за поштовим індексом. Без інтернету — платна гаряча лінія 0180 5 90 80 08 (14 центів за хвилину зі стаціонарного телефону).",
+   "src": "https://www.notdienst-zahn.de/",
+   "web": "https://www.notdienst-zahn.de",
+   "phone": "0180 5 90 80 08"
   },
   {
    "cat": "med",
@@ -64,7 +65,7 @@
    "hours_uk": "цілодобово",
    "note_ru": "Отравились лекарствами, грибами, химией? Звоните сюда — подскажут, что делать. Если человек без сознания — сразу 112.",
    "note_uk": "Отруєння ліками, грибами, побутовою хімією? Телефонуйте сюди — порадять, що робити. Якщо людина непритомна — одразу 112.",
-   "src": "https://www.pharmazeutische-zeitung.de/service/giftinfo/"
+   "src": "https://www.toxinfo.med.tum.de/"
   },
   {
    "cat": "med",
@@ -113,11 +114,13 @@
    "label_ru": "еврейская община и синагога",
    "label_uk": "єврейська громада і синагога",
    "addr": "Halderstraße 6-8, 86150 Augsburg",
-   "phone": "0821 509930",
+   "phone": "0821 50993-13",
    "mail": "synagoge-augsburg@t-online.de",
-   "note_ru": "Еврейская община Аугсбурга, многие члены — из бывшего СССР. Есть ли сейчас кружки для пожилых на русском — уточните по телефону.",
-   "note_uk": "Єврейська громада Аугсбурга, багато членів — з колишнього СРСР. Чи є зараз гуртки для літніх людей російською — уточніть телефоном.",
-   "src": "https://www.ortsdienst.de/bayern/oberallgaeu/haldenwang/synagoge/"
+   "note_ru": "Еврейская община Аугсбурга. Социальный отдел помогает членам общины и их семьям с ведомствами, переводит официальные письма, есть информация на русском. Есть клуб ветеранов и группа для пожилых. Если вы не член общины — на службы и мероприятия нужно записаться письменно за неделю (с копией паспорта) на sekretariat@ikg-augsburg.com.",
+   "note_uk": "Єврейська громада Аугсбурга. Соціальний відділ допомагає членам громади та їхнім родинам з установами, перекладає офіційні листи, є інформація російською. Є клуб ветеранів і група для літніх. Якщо ви не член громади — на служби й заходи треба записатися письмово за тиждень (з копією паспорта) на sekretariat@ikg-augsburg.com.",
+   "src": "https://www.ikg-augsburg.com/impressum-3/",
+   "phone2": "социальный отдел (Пн–Чт 10–17): 0821 50993-11",
+   "phone2_uk": "соціальний відділ (Пн–Чт 10–17): 0821 50993-11"
   },
   {
    "cat": "ru",
@@ -127,11 +130,11 @@
    "label_uk": "магазин східноєвропейських продуктів",
    "addr": "Johann-Georg-Halske-Straße 20, 86159 Augsburg",
    "phone": "0821 60998618",
-   "hours_ru": "Пн–Сб 8–19 (уточните)",
-   "hours_uk": "Пн–Сб 8–19 (уточніть)",
+   "hours_ru": "Пн–Сб 8–19",
+   "hours_uk": "Пн–Сб 8–19",
    "note_ru": "Гречка, творог, пельмени, рыба, колбаса — привычные продукты. Есть рыбный и мясной прилавок.",
    "note_uk": "Гречка, сир, пельмені, риба, ковбаса — звичні продукти. Є рибний і м'ясний прилавок.",
-   "src": "https://www.supermarktcheck.de/supermarkt/71810-mix-markt-augsburg-johann-georg-halske-strasse"
+   "src": "https://www.mixmarkt.eu/de/germany/maerkte/118/"
   },
   {
    "cat": "ru",
@@ -140,9 +143,12 @@
    "label_ru": "магазин восточноевропейских продуктов",
    "label_uk": "магазин східноєвропейських продуктів",
    "addr": "Steinerne Furt 34a, 86167 Augsburg",
-   "note_ru": "Второй MIX Markt — в районе Лехгаузен. Часы работы уточните на месте.",
-   "note_uk": "Другий MIX Markt — у районі Лехгаузен. Години роботи уточніть на місці.",
-   "src": "https://www.marktguru.de/rl/mixmarkt/augsburg"
+   "note_ru": "Второй MIX Markt — в районе Лехгаузен. Третий магазин — Alter Postweg 97b, 86159 Augsburg (тел. 0821 5998481, Пн–Сб 9–20).",
+   "note_uk": "Другий MIX Markt — у районі Лехгаузен. Третій магазин — Alter Postweg 97b, 86159 Augsburg (тел. 0821 5998481, Пн–Сб 9–20).",
+   "src": "https://www.mixmarkt.eu/de/germany/maerkte/81/",
+   "phone": "0821 74766155",
+   "hours_ru": "Пн–Сб 9–20",
+   "hours_uk": "Пн–Сб 9–20"
   },
   {
    "cat": "police",
@@ -243,8 +249,8 @@
    "block": "Stadt Augsburg\nAmt für Soziale Leistungen, Senioren und Menschen mit Behinderung\nWohngeld\nZugspitzstraße 181\n86165 Augsburg",
    "hours_ru": "Пн, Ср, Чт 8:30–12:30; Чт 14–17:30 — по записи по телефону",
    "hours_uk": "Пн, Ср, Чт 8:30–12:30; Чт 14–17:30 — за записом телефоном",
-   "note_ru": "Для пенсионеров с небольшой пенсией, которые не получают Grundsicherung. Приложите договор аренды, квитанцию об оплате, Rentenbescheid и выписки. Можно подать онлайн через BayernPortal.",
-   "note_uk": "Для пенсіонерів з невеликою пенсією, які не отримують Grundsicherung. Додайте договір оренди, квитанцію про оплату, Rentenbescheid і виписки. Можна подати онлайн через BayernPortal.",
+   "note_ru": "Для пенсионеров с небольшой пенсией, которые не получают Grundsicherung. Приложите договор аренды, квитанцию об оплате, Rentenbescheid и выписки. Можно подать онлайн на сайте города (Online-Wohngeldantrag). Телефон сотрудника зависит от первой буквы фамилии — список на странице города.",
+   "note_uk": "Для пенсіонерів з невеликою пенсією, які не отримують Grundsicherung. Додайте договір оренди, квитанцію про оплату, Rentenbescheid і виписки. Можна подати онлайн на сайті міста (Online-Wohngeldantrag). Телефон працівника залежить від першої літери прізвища — список на сторінці міста.",
    "src": "https://www.augsburg.de/buergerservice-rathaus/buergerservice/dienste-a-z/aemterweise/leistungen-amt-fuer-soziale-leistungen-senioren-und-menschen-mit-behinderung/wohngeld"
   },
   {
@@ -256,25 +262,28 @@
    "addr": "Morellstraße 30, 86159 Augsburg",
    "block": "Zentrum Bayern Familie und Soziales\nRegion Schwaben\n86135 Augsburg",
    "mail": "poststelle.schw@zbfs.bayern.de",
-   "note_ru": "Здесь оформляют степень инвалидности (GdB) и Schwerbehindertenausweis. Для писем — короткий адрес «86135 Augsburg» без улицы. Телефон уточните на сайте zbfs.bayern.de.",
-   "note_uk": "Тут оформлюють ступінь інвалідності (GdB) і Schwerbehindertenausweis. Для листів — коротка адреса «86135 Augsburg» без вулиці. Телефон уточніть на сайті zbfs.bayern.de.",
+   "note_ru": "Здесь оформляют степень инвалидности (GdB) и Schwerbehindertenausweis. Для писем — короткий адрес «86135 Augsburg» без улицы. На сайте можно записаться на телефонную консультацию.",
+   "note_uk": "Тут оформлюють ступінь інвалідності (GdB) і Schwerbehindertenausweis. Для листів — коротка адреса «86135 Augsburg» без вулиці. На сайті можна записатися на телефонну консультацію.",
    "src": "https://www.bayernportal.de/dokumente/behoerde/30109617322",
-   "web": "https://www.zbfs.bayern.de"
+   "web": "https://www.zbfs.bayern.de",
+   "phone": "0821 5709-01",
+   "hours_ru": "Пн, Вт, Чт, Пт 8:30–12; Ср 7–14:30",
+   "hours_uk": "Пн, Вт, Чт, Пт 8:30–12; Ср 7–14:30"
   },
   {
    "cat": "amt",
    "role": "",
-   "name": "Deutsche Rentenversicherung Schwaben – Auskunfts- und Beratungsstelle Augsburg",
+   "name": "Deutsche Rentenversicherung – Servicetelefon",
    "label_ru": "пенсионная консультация",
    "label_uk": "пенсійна консультація",
-   "addr": "Dieselstraße 9, 86154 Augsburg",
-   "phone": "0821 500-0",
-   "phone2": "запись бесплатно: 0800 1000 48021",
-   "phone2_uk": "запис безкоштовно: 0800 1000 48021",
-   "hours_ru": "Пн–Ср 8–16, Чт 8–17 — личный приём по записи",
-   "hours_uk": "Пн–Ср 8–16, Чт 8–17 — особистий прийом за записом",
-   "note_ru": "Вопросы о немецкой пенсии, стаже, Grundrente, пенсии по инвалидности. Бесплатно. Можно и видеоконсультацию.",
-   "note_uk": "Питання про німецьку пенсію, стаж, Grundrente, пенсію через інвалідність. Безкоштовно. Можна й відеоконсультацію.",
+   "addr": "",
+   "phone": "0800 1000 4800",
+   "phone2": "",
+   "phone2_uk": "",
+   "hours_ru": "",
+   "hours_uk": "",
+   "note_ru": "Вопросы о немецкой пенсии, стаже, Grundrente, пенсии по инвалидности. Звонок бесплатный, в выходные и праздники не работает. Адрес и часы консультационного пункта в Аугсбурге уточните по телефону.",
+   "note_uk": "Питання про німецьку пенсію, стаж, Grundrente, пенсію через інвалідність. Дзвінок безкоштовний, у вихідні та свята не працює. Адресу й години консультаційного пункту в Аугсбурзі уточніть телефоном.",
    "src": "https://www.deutsche-rentenversicherung.de/Schwaben/DE/Beratung-und-Kontakt/Kontakt-Hauptverwaltung/So-erreichen-Sie-uns/Auskunfts-und-Beratungsstelle/Augsburg"
   },
   {
@@ -342,7 +351,9 @@
    "hours_uk": "Пн–Чт 8–16, Пт 8–12",
    "note_ru": "Для членов союза (небольшой ежемесячный взнос): юристы помогают с возражениями по пенсии, инвалидности, Pflegegrad, Grundsicherung.",
    "note_uk": "Для членів спілки (невеликий щомісячний внесок): юристи допомагають із запереченнями щодо пенсії, інвалідності, Pflegegrad, Grundsicherung.",
-   "src": "https://bayern.vdk.de/vor-ort/ov-derching/beratungsangebote/"
+   "src": "https://bayern.vdk.de/vor-ort/kv-augsburg/",
+   "phone": "0821 34385-0",
+   "mail": "kv-augsburg@by.vdk.de"
   },
   {
    "cat": "help",
@@ -359,13 +370,18 @@
   {
    "cat": "help",
    "role": "",
-   "name": "Mieterverein Augsburg",
+   "name": "Mieterverein Augsburg und Umgebung e.V.",
    "label_ru": "союз квартиросъёмщиков",
    "label_uk": "спілка орендарів",
-   "note_ru": "Юристы помогают при повышении квартплаты, проверке счёта за Nebenkosten, проблемах с хозяином. Только для членов, взнос от 96 € в год. Адрес и телефон — на сайте.",
-   "note_uk": "Юристи допомагають при підвищенні орендної плати, перевірці рахунку за Nebenkosten, проблемах з власником. Лише для членів, внесок від 96 € на рік. Адреса й телефон — на сайті.",
-   "src": "https://www.mieterverein-augsburg.de/",
-   "web": "https://www.mieterverein-augsburg.de/kontakt/"
+   "note_ru": "Юристы помогают при повышении квартплаты, проверке счёта за Nebenkosten, проблемах с хозяином. Только для членов, взнос от 96 € в год.",
+   "note_uk": "Юристи допомагають при підвищенні орендної плати, перевірці рахунку за Nebenkosten, проблемах з власником. Лише для членів, внесок від 96 € на рік.",
+   "src": "https://www.mieterverein-augsburg.de/kontakt/",
+   "web": "https://www.mieterverein-augsburg.de/kontakt/",
+   "addr": "Hallstraße 11, 86150 Augsburg",
+   "phone": "0821 151055",
+   "mail": "info@mieterverein-augsburg.de",
+   "hours_ru": "Пн–Пт 9–12; Пн–Ср также 14–17. Юрист — по записи по телефону",
+   "hours_uk": "Пн–Пт 9–12; Пн–Ср також 14–17. Юрист — за записом телефоном"
   },
   {
    "cat": "help",
@@ -389,7 +405,9 @@
    "mail": "kontakt@zib-augsburg.de",
    "note_ru": "Помогают мигрантам разобраться с письмами, ведомствами и документами. Есть ли сотрудник с русским или украинским — уточните по телефону.",
    "note_uk": "Допомагають мігрантам розібратися з листами, установами та документами. Чи є працівник з російською чи українською — уточніть телефоном.",
-   "src": "https://tuerantuer.de/wp-content/uploads/2024/03/zib_Angebote_2024_neu.pdf"
+   "src": "https://zib-augsburg.de/",
+   "hours_ru": "Без записи: Пн, Вт 14–16; Чт 9–12:30 и 14–16. Ср и Пт — только по записи",
+   "hours_uk": "Без запису: Пн, Вт 14–16; Чт 9–12:30 і 14–16. Ср і Пт — лише за записом"
   },
   {
    "cat": "help",
@@ -429,8 +447,8 @@
    "addr": "Hirtenmahdweg 8, 86154 Augsburg",
    "phone": "0821 455403-41",
    "mail": "aktuelles@tafel-augsburg.de",
-   "hours_ru": "Выдача: Вт 12:30–16:30, Ср 9–11 и 13–17 (по назначенным дням)",
-   "hours_uk": "Видача: Вт 12:30–16:30, Ср 9–11 і 13–17 (у призначені дні)",
+   "hours_ru": "Выдача на Hirtenmahdweg 8: Вт 12:30–16:30; Ср 9–11 и 13–17; Чт 13–17; Пт 12–16 (в назначенный вам день). С 21.12.2026 по 08.01.2027 закрыто",
+   "hours_uk": "Видача на Hirtenmahdweg 8: Вт 12:30–16:30; Ср 9–11 і 13–17; Чт 13–17; Пт 12–16 (у призначений вам день). З 21.12.2026 до 08.01.2027 зачинено",
    "note_ru": "Заявление на Tafelausweis — только по e-mail aktuelles@tafel-augsburg.de: приложите полный Bescheid о Grundsicherung или Wohngeld, либо Rentenbescheid и выписки за 2 месяца. Затем вам пришлют номер и день, когда забрать удостоверение.",
    "note_uk": "Заява на Tafelausweis — лише e-mail на aktuelles@tafel-augsburg.de: додайте повний Bescheid про Grundsicherung або Wohngeld, або Rentenbescheid і виписки за 2 місяці. Потім вам надішлють номер і день, коли забрати посвідчення.",
    "src": "https://tafel-augsburg.de/wer-kann-zur-tafel-gehen/",
@@ -487,8 +505,12 @@
    "addr": "Willy-Brandt-Platz 3a, 86153 Augsburg",
    "note_ru": "Курсы немецкого языка, компьютера, гимнастики. Спросите о скидке для получателей Grundsicherung.",
    "note_uk": "Курси німецької мови, комп'ютера, гімнастики. Запитайте про знижку для отримувачів Grundsicherung.",
-   "src": "https://www.vhs-Augsburg.de/fileadmin/vhs-augsburg/Programm/vhs_Sommersemester_2024.pdf",
-   "web": "https://www.vhs-augsburg.de"
+   "src": "https://www.vhs-augsburg.de/",
+   "web": "https://www.vhs-augsburg.de",
+   "phone": "0821 50265-55",
+   "mail": "verwaltung@vhs-augsburg.de",
+   "hours_ru": "Бюро: Пн, Вт, Чт 9:30–13 и 14–17; Пт 9:30–13; Ср закрыто",
+   "hours_uk": "Бюро: Пн, Вт, Чт 9:30–13 і 14–17; Пт 9:30–13; Ср зачинено"
   },
   {
    "cat": "leisure",
@@ -499,9 +521,11 @@
    "addr": "Ernst-Reuter-Platz 1, 86150 Augsburg",
    "phone": "0821 324-2701",
    "mail": "stadtbuecherei@augsburg.de",
-   "note_ru": "Читательский билет 20 € в год, со скидкой 10 €. Газеты, книги, аудиокниги; есть и книги на русском. Актуальную цену уточните.",
-   "note_uk": "Читацький квиток 20 € на рік, зі знижкою 10 €. Газети, книжки, аудіокниги. Актуальну ціну уточніть.",
-   "src": "https://www.augsburg.de/bildung-wirtschaft/bildung/bibliotheken-und-archive/stadtbuecherei/so-gehts"
+   "note_ru": "Читательский билет 20 € в год, со скидкой (например, для получателей Grundsicherung) — 10 €. Газеты, книги, аудиокниги.",
+   "note_uk": "Читацький квиток 20 € на рік, зі знижкою (наприклад, для отримувачів Grundsicherung) — 10 €. Газети, книжки, аудіокниги.",
+   "src": "https://www.augsburg.de/bildung-wirtschaft/bildung/bibliotheken-und-archive/stadtbuecherei/so-gehts",
+   "hours_ru": "Пн–Пт 10–19, Сб 10–15",
+   "hours_uk": "Пн–Пт 10–19, Сб 10–15"
   },
   {
    "cat": "leisure",
@@ -535,10 +559,13 @@
    "label_ru": "касса и справки по автобусам и трамваям",
    "label_uk": "каса й довідки щодо автобусів і трамваїв",
    "addr": "Königsplatz, 86150 Augsburg",
-   "note_ru": "Здесь оформляют абонемент на Deutschlandticket, в том числе социальный. Часы работы уточните на сайте sw-augsburg.de.",
-   "note_uk": "Тут оформлюють абонемент на Deutschlandticket, зокрема соціальний. Години роботи уточніть на сайті sw-augsburg.de.",
-   "src": "https://www.sw-augsburg.de/fileadmin/content/6_pdf_Downloadcenter/7_Engagement/Magazin/swaMag_Sommer2024.pdf",
-   "web": "https://www.sw-augsburg.de"
+   "note_ru": "Здесь оформляют абонемент на Deutschlandticket. Для социального билета сначала подайте заявление в город — вам пришлют бланк заказа (Bestellschein) для swa.",
+   "note_uk": "Тут оформлюють абонемент на Deutschlandticket. Для соціального квитка спершу подайте заяву до міста — вам надішлють бланк замовлення (Bestellschein) для swa.",
+   "src": "https://www.avv-augsburg.de/kontakt/ansprechpartner/partner-kundencenter",
+   "web": "https://www.sw-augsburg.de",
+   "phone": "0821 6500-5888",
+   "hours_ru": "Пн–Пт 8–17, в субботу закрыто",
+   "hours_uk": "Пн–Пт 8–17, у суботу зачинено"
   },
   {
    "cat": "wohnen",
@@ -550,8 +577,8 @@
    "block": "Wohnbaugruppe Augsburg\nBürgermeister-Ackermann-Straße 20\n86156 Augsburg",
    "phone": "0821 5044-64700",
    "mail": "info@wohnbaugruppe.de",
-   "note_ru": "Крупнейший арендодатель города, недорогие квартиры, можно и без WBS. Зарегистрируйтесь через онлайн-анкету и обновляйте её каждые 12 месяцев.",
-   "note_uk": "Найбільший орендодавець міста, недорогі квартири, можна й без WBS. Зареєструйтеся через онлайн-анкету й оновлюйте її кожні 12 місяців.",
+   "note_ru": "Крупнейший арендодатель города, недорогие квартиры. Зарегистрируйтесь через онлайн-анкету (Interessentenformular) на сайте.",
+   "note_uk": "Найбільший орендодавець міста, недорогі квартири. Зареєструйтеся через онлайн-анкету (Interessentenformular) на сайті.",
    "src": "https://www.wohnbaugruppe.de/leben/immobilien",
    "web": "https://www.wohnbaugruppe.de/leben/immobilien/interessentenformular"
   },
@@ -563,12 +590,14 @@
    "label_uk": "житлова компанія, квартири для літніх",
    "addr": "Jesuitengasse 21, 86152 Augsburg",
    "block": "St. Ulrichswerk der Diözese Augsburg GmbH\nJesuitengasse 21\n86152 Augsburg",
-   "phone": "0821 347550",
+   "phone": "0821 34755-0",
    "mail": "info@st-ulrichswerk.de",
-   "note_ru": "Около 1400 квартир, в первую очередь для семей и пожилых. Свободные квартиры — на сайте, можно встать в очередь.",
-   "note_uk": "Близько 1400 квартир, насамперед для сімей і літніх людей. Вільні квартири — на сайті, можна стати в чергу.",
-   "src": "https://wohnprojekt-augsburg.de/wp-content/uploads/2023/06/Uebersicht_Wohnbaugesellschaften_2023.pdf",
-   "web": "https://www.st-ulrichswerk.de/wohnungssuche/"
+   "note_ru": "Сдаёт квартиры по всей епархии Аугсбург, среди них много недорогих. Заявку принимают только через онлайн-формуляр на сайте — когда появится подходящая квартира, с вами свяжутся.",
+   "note_uk": "Здає квартири по всій єпархії Аугсбург, серед них багато недорогих. Заявку приймають лише через онлайн-формуляр на сайті — коли з'явиться відповідна квартира, з вами зв'яжуться.",
+   "src": "https://www.st-ulrichswerk.de/kontakt/",
+   "web": "https://www.st-ulrichswerk.de/wohnungssuche/",
+   "hours_ru": "Пн–Чт 8:30–12 и 13:30–15:30; Пт 8:30–12",
+   "hours_uk": "Пн–Чт 8:30–12 і 13:30–15:30; Пт 8:30–12"
   },
   {
    "cat": "wohnen",
@@ -576,13 +605,16 @@
    "name": "Wohnungs- und Siedlungsbau Bayern (WSB)",
    "label_ru": "жилищная компания",
    "label_uk": "житлова компанія",
-   "addr": "Provinostraße 2, 86156 Augsburg",
-   "block": "Wohnungs- und Siedlungsbau Bayern GmbH & Co. OHG\nProvinostraße 2\n86156 Augsburg",
-   "phone": "0821 560040",
-   "note_ru": "Более 3000 квартир в Аугсбурге. Очереди нет — все свободные квартиры выкладывают на сайте, смотрите регулярно.",
-   "note_uk": "Понад 3000 квартир в Аугсбурзі. Черги немає — усі вільні квартири викладають на сайті, перевіряйте регулярно.",
-   "src": "https://wohnprojekt-augsburg.de/wp-content/uploads/2023/06/Uebersicht_Wohnbaugesellschaften_2023.pdf",
-   "web": "https://wsb-bayern.de"
+   "addr": "",
+   "block": "Wohnungs- und Siedlungsbau Bayern GmbH & Co. OHG\nWeimarer Straße 9\n80807 München",
+   "phone": "089 6799-0",
+   "note_ru": "У компании есть квартиры и в Аугсбурге, но главный офис — в Мюнхене. Свободные квартиры выкладывают на сайте в разделе Mietangebote, смотрите регулярно.",
+   "note_uk": "Компанія має квартири і в Аугсбурзі, але головний офіс — у Мюнхені. Вільні квартири викладають на сайті в розділі Mietangebote, перевіряйте регулярно.",
+   "src": "https://wsb-bayern.de/kontakt",
+   "web": "https://wsb-bayern.de",
+   "mail": "info@wsb-bayern.de",
+   "hours_ru": "По телефону: Пн–Чт 8–12 и 13–17, Пт 8–12",
+   "hours_uk": "Телефоном: Пн–Чт 8–12 і 13–17, Пт 8–12"
   },
   {
    "cat": "wohnen",
@@ -592,11 +624,11 @@
    "label_uk": "житловий кооператив",
    "addr": "Hubertusplatz 11, 86169 Augsburg",
    "block": "Siedlungsgenossenschaft Augsburg-Firnhaberau eG\nHubertusplatz 11\n86169 Augsburg",
-   "phone": "0821 708816",
+   "phone": "0821 99973300",
    "mail": "info@sgf-firnhaberau.de",
-   "note_ru": "Около 900 квартир, часть с социальной поддержкой. Нужно стать членом кооператива — паи при Grundsicherung может оплатить Sozialamt, если одобрит переезд.",
-   "note_uk": "Близько 900 квартир, частина з соціальною підтримкою. Треба стати членом кооперативу — паї при Grundsicherung може оплатити Sozialamt, якщо схвалить переїзд.",
-   "src": "https://wohnprojekt-augsburg.de/wp-content/uploads/2023/06/Uebersicht_Wohnbaugesellschaften_2023.pdf",
+   "note_ru": "Жилищный кооператив в районе Firnhaberau. Чтобы получить квартиру, нужно стать членом: один пай стоит 160 €, вступительный взнос 75 €. При Grundsicherung спросите в Sozialamt, оплатят ли паи.",
+   "note_uk": "Житловий кооператив у районі Firnhaberau. Щоб отримати квартиру, треба стати членом: один пай коштує 160 €, вступний внесок 75 €. При Grundsicherung запитайте в Sozialamt, чи оплатять паї.",
+   "src": "https://www.sgf-firnhaberau.de/",
    "web": "https://www.sgf-firnhaberau.de"
   },
   {
@@ -608,7 +640,8 @@
    "addr": "Mittlerer Lech 5, 86150 Augsburg",
    "note_ru": "Здесь выдают Wohnberechtigungsschein. Сейчас обработка долгая — сразу прикладывайте все документы и не звоните с вопросом «как дела».",
    "note_uk": "Тут видають Wohnberechtigungsschein. Зараз обробка довга — одразу додавайте всі документи й не телефонуйте з питанням «як справи».",
-   "src": "https://www.augsburg.de/umwelt-soziales/soziales/wohnraum/wohnberechtigungsschein/stadtwohnschein"
+   "src": "https://www.augsburg.de/umwelt-soziales/soziales/wohnraum/wohnberechtigungsschein/stadtwohnschein",
+   "mail": "wohnen@augsburg.de"
   },
   {
    "cat": "wohnen",
@@ -630,18 +663,6 @@
   {
    "cat": "daily",
    "role": "",
-   "name": "Stadtwerke Augsburg (swa)",
-   "label_ru": "свет, газ, вода",
-   "label_uk": "світло, газ, вода",
-   "phone": "0821 6500-6500",
-   "note_ru": "Вопросы по счетам за свет, газ и воду. Номер аварийной службы указан на вашем счёте и на сайте sw-augsburg.de.",
-   "note_uk": "Питання щодо рахунків за світло, газ і воду. Номер аварійної служби вказаний на вашому рахунку та на сайті sw-augsburg.de.",
-   "src": "https://www.sw-augsburg.de/fileadmin/content/6_pdf_Downloadcenter/7_Engagement/Magazin/swaMag_Sommer2024.pdf",
-   "web": "https://www.sw-augsburg.de"
-  },
-  {
-   "cat": "daily",
-   "role": "",
    "name": "Abfallwirtschafts- und Stadtreinigungsbetrieb Augsburg (AWS)",
    "label_ru": "вывоз крупного мусора",
    "label_uk": "вивезення великогабаритного сміття",
@@ -649,7 +670,7 @@
    "mail": "kundenservice.aws@augsburg.de",
    "note_ru": "Sperrmüll (старая мебель) вывозят бесплатно — закажите по телефону, онлайн или в приложении AWS.",
    "note_uk": "Sperrmüll (старі меблі) вивозять безкоштовно — замовте телефоном, онлайн або в застосунку AWS.",
-   "src": "https://aws.augsburg.de/fileadmin/user_upload/Infoblaetter/Kundeninformation_2026.pdf",
+   "src": "https://aws.augsburg.de/abfallentsorgung-wertstoffsammlung/sperrmuell/sperrmuell",
    "web": "https://aws.augsburg.de"
   },
   {
@@ -685,13 +706,16 @@
   {
    "cat": "auto",
    "role": "",
-   "name": "DEKRA Prüfstelle Augsburg",
+   "name": "DEKRA Automobil – Niederlassung Augsburg",
    "label_ru": "техосмотр (HU)",
    "label_uk": "техогляд (HU)",
    "addr": "Am Mittleren Moos 45, 86167 Augsburg",
-   "note_ru": "Техосмотр автомобиля (HU/AU). Время и цену уточните на сайте dekra.de или по телефону.",
-   "note_uk": "Техогляд автомобіля (HU/AU). Час і ціну уточніть на сайті dekra.de або телефоном.",
-   "src": "https://www.repareo.de/hu-bei-dekra-gtue-kues-oder-tuev-augsburg"
+   "note_ru": "Техосмотр автомобиля (HU/AU). Здесь же можно получить экологическую наклейку (Feinstaubplakette). Цену уточните по телефону.",
+   "note_uk": "Техогляд автомобіля (HU/AU). Тут же можна отримати екологічну наліпку (Feinstaubplakette). Ціну уточніть телефоном.",
+   "src": "https://www.dekra.de/de/augsburg/",
+   "phone": "0821 74892-0",
+   "hours_ru": "Пн–Пт 8–18, Сб 8:30–12 (приём заканчивается за 30 минут до закрытия)",
+   "hours_uk": "Пн–Пт 8–18, Сб 8:30–12 (приймають до 30 хвилин перед закриттям)"
   }
  ],
  "kdu": {
@@ -733,6 +757,13 @@
     "miete": 1144,
     "nk": 0,
     "heiz": 0
+   },
+   {
+    "n": 6,
+    "qm": 120,
+    "miete": 1280,
+    "nk": 0,
+    "heiz": 0
    }
   ],
   "note_ru": "Предел — для «тёплой без отопления» аренды (Bruttokaltmiete = холодная аренда + Nebenkosten без отопления). Отопление оплачивают отдельно по фактическим счетам, если сумма разумная. Лимиты действуют для новых договоров аренды (Jobcenter и Sozialamt).",
@@ -742,10 +773,10 @@
  "pass": {
   "found": true,
   "name": "Kultursozialticket",
-  "ru": "Отдельного городского «Sozialpass» в Аугсбурге нет, но есть Kultursozialticket — скидки на культуру для получателей Grundsicherung, Bürgergeld и AsylbLG. Заявление подаётся тем же онлайн-формуляром, что и Sozialticket, в Amt für Soziale Leistungen (Mittlerer Lech 5). Какие именно скидки — уточните на сайте города.",
-  "uk": "Окремого міського «Sozialpass» в Аугсбурзі немає, але є Kultursozialticket — знижки на культуру для отримувачів Grundsicherung, Bürgergeld та AsylbLG. Заяву подають тим самим онлайн-формуляром, що й Sozialticket, до Amt für Soziale Leistungen (Mittlerer Lech 5). Які саме знижки — уточніть на сайті міста.",
+  "ru": "Отдельного городского «Sozialpass» в Аугсбурге нет, но есть Kultursozialticket: вход за 1 € в городские музеи, театр, планетарий, Stadtbücherei и на другие культурные мероприятия (кроме премьер; билет дают за 20 минут до начала, бронировать нельзя). Удостоверение Tafel (Tafelausweis) уже само является таким билетом. Получатели Grundsicherung, Bürgergeld, AsylbLG, Wohngeld или Kinderzuschlag получают его в Amt für Soziale Leistungen (Metzgplatz 1) — заявление онлайн или на бланке.",
+  "uk": "Окремого міського «Sozialpass» в Аугсбурзі немає, але є Kultursozialticket: вхід за 1 € до міських музеїв, театру, планетарію, Stadtbücherei та на інші культурні заходи (крім прем'єр; квиток дають за 20 хвилин до початку, бронювати не можна). Посвідчення Tafel (Tafelausweis) уже саме є таким квитком. Отримувачі Grundsicherung, Bürgergeld, AsylbLG, Wohngeld або Kinderzuschlag отримують його в Amt für Soziale Leistungen (Metzgplatz 1) — заява онлайн або на бланку.",
   "web": "https://www.augsburg.de/umwelt-soziales/soziales/kultursozialticket",
-  "src": "https://www.augsburg.de/umwelt-soziales/soziales/sozialticket-oepnv"
+  "src": "https://www.augsburg.de/umwelt-soziales/soziales/kultursozialticket"
  },
  "crisis": {
   "found": true,
@@ -764,8 +795,8 @@
  },
  "umwelt": {
   "zone": true,
-  "ru": "В Аугсбурге есть экологическая зона (Umweltzone): с 1 июня 2016 года въезжать можно только с зелёной наклейкой. Мотоциклы и машины некоторых людей с инвалидностью освобождены. Наклейку продают в Kfz-Zulassungsstelle (Bürgerbüro) и на станциях техосмотра.",
-  "uk": "В Аугсбурзі є екологічна зона (Umweltzone): з 1 червня 2016 року в'їжджати можна лише із зеленою наліпкою. Мотоцикли й авто деяких людей з інвалідністю звільнені. Наліпку продають у Kfz-Zulassungsstelle (Bürgerbüro) та на станціях техогляду.",
+  "ru": "В Аугсбурге есть экологическая зона (Umweltzone): с 1 июня 2016 года въезжать можно только с зелёной наклейкой. Мотоциклы и машины людей с отметками aG, H или Bl в удостоверении инвалидности освобождены. Наклейку продают во всех Bürgerbüro города (5 €), на станциях техосмотра (TÜV, DEKRA, GTÜ) и в автомастерских.",
+  "uk": "В Аугсбурзі є екологічна зона (Umweltzone): з 1 червня 2016 року в'їжджати можна лише із зеленою наліпкою. Мотоцикли й авто людей з позначками aG, H або Bl у посвідченні інвалідності звільнені. Наліпку продають у всіх Bürgerbüro міста (5 €), на станціях техогляду (TÜV, DEKRA, GTÜ) та в автомайстернях.",
   "src": "https://www.augsburg.de/fileadmin/user_upload/umwelt_soziales/umwelt/umweltschutz/umweltzonen/download/umweltzoneaugsburg-faq.pdf"
  },
  "gaps": [
@@ -782,6 +813,5 @@
   "Sozialkaufhaus/Kleiderkammer, Stadtsparkasse main branch, TÜV vehicle-inspection station, ADAC office, ATU/Bosch/Pitstop workshops, taxi number, swa fault hotline: not confirmed",
   "Kultursozialticket details (what discounts) not read"
  ],
- "unverified": true,
- "updated": "2026-12-19"
+ "updated": "25.12.2026"
 }

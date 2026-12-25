@@ -10,8 +10,8 @@
   "kreisfrei": false,
   "kreis_de": "Landkreis Göttingen",
   "soz_by": "city",
-  "intro_ru": "Гёттинген формально входит в район Landkreis Göttingen, но по особому закону сам ведёт почти все дела жителей: Grundsicherung, Wohngeld, иностранцы, регистрация машин и прав — всё в городской администрации (Neues Rathaus, Hiroshimaplatz 1-4). Почти везде приём только по записи — сначала позвоните.",
-  "intro_uk": "Геттінген формально належить до району Landkreis Göttingen, але за окремим законом сам веде майже всі справи мешканців: Grundsicherung, Wohngeld, іноземці, реєстрація авто й посвідчень — усе в міській адміністрації (Neues Rathaus, Hiroshimaplatz 1-4). Майже скрізь прийом лише за записом — спершу зателефонуйте."
+  "intro_ru": "Гёттинген формально входит в район Landkreis Göttingen, но по особому закону сам ведёт почти все дела жителей: Grundsicherung, иностранцы, регистрация машин и прав — всё в городской администрации (Neues Rathaus, Hiroshimaplatz 1-4). Только отдел Wohngeld сидит отдельно, на Philipp-Reis-Straße 2A. Почти везде приём только по записи — сначала позвоните.",
+  "intro_uk": "Геттінген формально належить до району Landkreis Göttingen, але за окремим законом сам веде майже всі справи мешканців: Grundsicherung, іноземці, реєстрація авто й посвідчень — усе в міській адміністрації (Neues Rathaus, Hiroshimaplatz 1-4). Лише відділ Wohngeld розташований окремо, на Philipp-Reis-Straße 2A. Майже скрізь прийом лише за записом — спершу зателефонуйте."
  },
  "items": [
   {
@@ -21,14 +21,14 @@
    "label_ru": "университетская клиника, приёмный покой",
    "label_uk": "університетська клініка, приймальне відділення",
    "addr": "Robert-Koch-Straße 40, 37075 Göttingen",
-   "phone": "0551 39-8605",
-   "phone2": "психиатрическая клиника: 0551 39-66610",
-   "phone2_uk": "психіатрична клініка: 0551 39-66610",
+   "phone": "0551 39-68601",
+   "phone2": "психиатрическая клиника (срочно): 0551 39-62007",
+   "phone2_uk": "психіатрична клініка (терміново): 0551 39-62007",
    "hours_ru": "круглосуточно",
    "hours_uk": "цілодобово",
    "note_ru": "Самая большая больница города, неотложная помощь круглые сутки. При угрозе жизни звоните 112.",
    "note_uk": "Найбільша лікарня міста, невідкладна допомога цілодобово. Якщо є загроза життю — дзвоніть 112.",
-   "src": "https://www.goettingen.de/leben/gesundheit/notruf-hilfen/",
+   "src": "https://www.umg.eu/patienten-besucher/notfall/",
    "web": "https://www.umg.eu"
   },
   {
@@ -93,14 +93,14 @@
   {
    "cat": "police",
    "role": "",
-   "name": "Polizeidirektion Göttingen",
+   "name": "Polizeiinspektion Göttingen",
    "label_ru": "полиция (не экстренно)",
    "label_uk": "поліція (не екстрено)",
-   "addr": "Groner Landstraße 51, 37081 Göttingen",
+   "addr": "Otto-Hahn-Straße 2, 37077 Göttingen",
    "phone": "0551 491-0",
    "note_ru": "Для вопросов и заявлений, когда нет опасности. В экстренном случае — 110.",
    "note_uk": "Для питань і заяв, коли немає небезпеки. У надзвичайному випадку — 110.",
-   "src": "https://www.uni-goettingen.de/de/medizinische+versorgung+und+notrufnummern/104961.html"
+   "src": "https://www.pd-goe.polizei-nds.de/dienststellen/pi_goettingen/"
   },
   {
    "cat": "amt",
@@ -191,22 +191,26 @@
    "note_ru": "В Нижней Саксонии инвалидность и Schwerbehindertenausweis оформляет земельное ведомство, не город. Заявление можно подать онлайн или по почте. Что ваша служба — Хильдесхайм, проверьте по карте на сайте ведомства или по телефону.",
    "note_uk": "У Нижній Саксонії інвалідність і Schwerbehindertenausweis оформлює земельне відомство, а не місто. Заяву можна подати онлайн або поштою. Що ваша служба — Гільдесгайм, перевірте за картою на сайті відомства або телефоном.",
    "src": "https://soziales.niedersachsen.de/startseite/service_kontakt/kontakt/",
-   "web": "https://soziales.niedersachsen.de"
+   "web": "https://soziales.niedersachsen.de",
+   "phone2": "горячая линия по инвалидности: 05121 304-100 (Пн–Чт 9–12, Вт также 13–15:30)",
+   "phone2_uk": "гаряча лінія щодо інвалідності: 05121 304-100 (Пн–Чт 9–12, Вт також 13–15:30)"
   },
   {
    "cat": "amt",
    "role": "",
-   "name": "Deutsche Rentenversicherung Braunschweig-Hannover – Regionalzentrum Göttingen",
-   "label_ru": "пенсионная консультация",
-   "label_uk": "пенсійна консультація",
-   "addr": "Robert-Gernhardt-Platz 1, 37073 Göttingen",
-   "phone": "0551 70705-0",
-   "mail": "beratung.in.goettingen@drv-bsh.de",
-   "hours_ru": "по записи",
-   "hours_uk": "за записом",
-   "note_ru": "Вопросы о немецкой пенсии, стаже из-за границы, Grundrente. Запишитесь по телефону. Находится в «Quartier am Leinebogen».",
-   "note_uk": "Питання щодо німецької пенсії, стажу з-за кордону, Grundrente. Запишіться телефоном. Розташовано в «Quartier am Leinebogen».",
-   "src": "https://www.deutsche-rentenversicherung.de/SharedDocs/Standorte/AB-Stellen/Traeger/BraunschweigHannover/Regionalzentrum-Goettingen"
+   "name": "Stadt Göttingen – Versicherungsamt (Renten-, Sozialversicherung)",
+   "label_ru": "пенсионная консультация, помощь с заявлением",
+   "label_uk": "пенсійна консультація, допомога із заявою",
+   "addr": "Hiroshimaplatz 1-4 (Neues Rathaus, 3. OG, Raum 304), 37083 Göttingen",
+   "phone": "0551 400-2232",
+   "mail": "",
+   "hours_ru": "Телефон: Пн, Вт, Пт 8:30–12; Чт 8:30–12 и 14–17. Приём только по записи",
+   "hours_uk": "Телефон: Пн, Вт, Пт 8:30–12; Чт 8:30–12 і 14–17. Прийом лише за записом",
+   "note_ru": "Городская служба бесплатно консультирует по немецкой пенсии, выдаёт бланки и помогает заполнить заявление. Саму пенсию считает и назначает Deutsche Rentenversicherung. Адрес и телефон её консультационного центра в Гёттингене мы проверить не смогли — уточните на deutsche-rentenversicherung.de.",
+   "note_uk": "Міська служба безкоштовно консультує щодо німецької пенсії, видає бланки й допомагає заповнити заяву. Саму пенсію обчислює і призначає Deutsche Rentenversicherung. Адресу й телефон її консультаційного центру в Геттінгені ми перевірити не змогли — уточніть на deutsche-rentenversicherung.de.",
+   "src": "https://www.goettingen.de/buergerservice/dienstleistungen/renten-sozialversicherung-900000464-0.html?myMedium=1",
+   "phone2": "второй номер: 0551 400-2233",
+   "phone2_uk": "другий номер: 0551 400-2233"
   },
   {
    "cat": "help",
@@ -250,17 +254,17 @@
    "name": "Migrationszentrum für Stadt und Landkreis Göttingen (Diakonieverband)",
    "label_ru": "центр для мигрантов, есть русский",
    "label_uk": "центр для мігрантів, є російська",
-   "addr": "Weender Straße 42, 37073 Göttingen",
-   "phone": "0551 55766",
-   "mail": "info@migrationszentrum-goettingen.de",
-   "hours_ru": "Пн 9:30–13 и 14–16; Вт, Чт 9:30–13",
-   "hours_uk": "Пн 9:30–13 і 14–16; Вт, Чт 9:30–13",
+   "addr": "Neustadt 18, 37073 Göttingen",
+   "phone": "0551 38905-150",
+   "mail": "migrationszentrum.goettingen@evlka.de",
+   "hours_ru": "Пн, Вт, Чт, Пт 9–13; Пн и Чт также 14–16. Консультация только по записи",
+   "hours_uk": "Пн, Вт, Чт, Пт 9–13; Пн і Чт також 14–16. Консультація лише за записом",
    "lang": [
     "ru"
    ],
-   "note_ru": "Консультации по виду на жительство, социальным вопросам, медицине; курсы немецкого. По справочнику консультируют и на русском.",
-   "note_uk": "Консультації щодо посвідки на проживання, соціальних питань, медицини; курси німецької. За довідником консультують і російською.",
-   "src": "https://adressen.asyl.net/apiclient_v2/index.php?lang=de&mode=single&id=2355",
+   "note_ru": "Консультации по виду на жительство, социальным вопросам, здоровью и уходу; курсы немецкого. В команде говорят по-русски. Запишитесь по телефону или по e-mail (письмо лучше на немецком или английском). На сайте есть страница на русском для беженцев из Украины.",
+   "note_uk": "Консультації щодо посвідки на проживання, соціальних питань, здоров'я та догляду; курси німецької. У команді розмовляють російською. Запишіться телефоном або через e-mail (лист краще німецькою чи англійською). На сайті є сторінка російською для біженців з України.",
+   "src": "https://migrationszentrum-goettingen.wir-e.de/kontakt",
    "web": "https://migrationszentrum-goettingen.wir-e.de"
   },
   {
@@ -304,7 +308,7 @@
    "phone": "0551 4952-0",
    "note_ru": "Курсы немецкого (в том числе интеграционные), компьютер, здоровье. С SozialCard города бывают скидки — спросите при записи.",
    "note_uk": "Курси німецької (зокрема інтеграційні), комп'ютер, здоров'я. З SozialCard міста бувають знижки — запитайте під час запису.",
-   "src": "https://vhs-goettingen.de/fileadmin/eigene/Integration/Dokumente/VHS_German_courses_2-2026_seite2_print.pdf",
+   "src": "https://vhs-goettingen.de/",
    "web": "https://vhs-goettingen.de"
   },
   {
@@ -330,9 +334,14 @@
    "label_uk": "міська житлова компанія",
    "addr": "Reinhäuser Landstraße 66, 37083 Göttingen",
    "block": "Städtische Wohnungsbau GmbH\nReinhäuser Landstraße 66\n37083 Göttingen",
-   "note_ru": "Городская компания с недорогими квартирами. Телефон мы не смогли проверить — уточните его в справочной или в Wohnraumagentur города. С WBS шансы выше.",
-   "note_uk": "Міська компанія з недорогими квартирами. Телефон ми не змогли перевірити — уточніть у довідковій або в Wohnraumagentur міста. З WBS шанси вищі.",
-   "src": "https://www.goettingen.de/downloads/datei/NTFmOWMxZmQwNTRjODkwN0xJMWVrczd6R0c1UDRGQUEwcGhqVTJ1dU5nbmF0VS9uam5vdGxzS1dFQTNPSStQeUpxcGc4TW9EOUNyMjRrckxSVU5EMEZiS0RITnpRejFGTXR2NDB0STNreVpIT1N5OG0vY0Zyd2Jiem8yM0kwQ2pXWG9yeHpaaDQ0dTd6SEdzUGhIYXNoa0dxdkFreEl5RWdQQy8wRklBRkxLM1VRYXZRR29Qbk9pQUl3STkva0JEWC9YT2g3enh0Y2Fha1A0ag"
+   "note_ru": "Городская компания, около 4700 квартир. Чтобы встать на учёт, заполните на сайте анкету для ищущих квартиру (Wohnungsinteressentenbogen) или придите в офис. С WBS шансы выше.",
+   "note_uk": "Міська компанія, близько 4700 квартир. Щоб стати на облік, заповніть на сайті анкету для тих, хто шукає житло (Wohnungsinteressentenbogen), або прийдіть до офісу. З WBS шанси вищі.",
+   "src": "https://www.swb-goettingen.de/deutsch/kontakt/geschaeftsstellen/index.html",
+   "phone": "0551 4967-0",
+   "mail": "info@swb-goettingen.de",
+   "hours_ru": "Приём: Пн 14:30–16:30, Вт 9–12:30, Чт 14:30–17:30, Пт 9–12:30. Телефон: Пн–Чт 9–12:30 и после обеда, Пт 9–13",
+   "hours_uk": "Прийом: Пн 14:30–16:30, Вт 9–12:30, Чт 14:30–17:30, Пт 9–12:30. Телефон: Пн–Чт 9–12:30 і після обіду, Пт 9–13",
+   "web": "https://www.swb-goettingen.de"
   },
   {
    "cat": "wohnen",
@@ -342,9 +351,14 @@
    "label_uk": "житловий кооператив",
    "addr": "Oesterleystraße 4, 37083 Göttingen",
    "block": "Wohnungsgenossenschaft eG Göttingen\nOesterleystraße 4\n37083 Göttingen",
-   "note_ru": "Кооператив: чтобы получить квартиру, нужно стать членом и внести пай (иногда это может оплатить Sozialamt — спросите). Телефон уточните по справочной.",
-   "note_uk": "Кооператив: щоб отримати квартиру, треба стати членом і внести пай (інколи це може оплатити Sozialamt — запитайте). Телефон уточніть у довідковій.",
-   "src": "https://www.goettingen.de/downloads/datei/NzIzMGEwNzNkNzkyNmZlM1hPYmZBQ0l1ZzJPWElRZEVOek15ekpZeUp3VDdNcWpoK1hnMXdZWDI0REd3cWtrZDFCZklOWWlldjU5L0hXVTh0NkRjNEFyNmpHdXZ1OTVpSjhEdk15YUJpVjlnWmVOSUJhWHhuK0lNQTdoVjV1ckxJY0VSSW1EeTF4RGQxMUhxaGszSTd4Q2NhUHR0cENReWdsNlBveFR3VWR4NW85N3FjdG9nS3BneE5JRHBncnpEenMzQnYzTEx6bGtTZ2dFTQ"
+   "note_ru": "Кооператив: чтобы получить квартиру, нужно стать членом и внести пай (иногда это может оплатить Sozialamt — спросите). Заявку на квартиру можно отправить через сайт (Wohnungsanfrage).",
+   "note_uk": "Кооператив: щоб отримати квартиру, треба стати членом і внести пай (інколи це може оплатити Sozialamt — запитайте). Заявку на квартиру можна надіслати через сайт (Wohnungsanfrage).",
+   "src": "https://wg-goe.de/kontakt/",
+   "phone": "0551 50765-0",
+   "mail": "info@wg-goe.de",
+   "hours_ru": "Приём: Пн, Ср, Пт 9–12:30; Вт 14–16; Чт 14–17. Телефон: Пн–Пт 8–12:30, Пн и Вт также 14–16, Чт 14–17",
+   "hours_uk": "Прийом: Пн, Ср, Пт 9–12:30; Вт 14–16; Чт 14–17. Телефон: Пн–Пт 8–12:30, Пн і Вт також 14–16, Чт 14–17",
+   "web": "https://wg-goe.de"
   },
   {
    "cat": "daily",
@@ -398,8 +412,8 @@
    "block": "Stadt Göttingen\nFachdienst Straßenverkehr – Fahrerlaubnis\nHiroshimaplatz 1-4\n37083 Göttingen",
    "phone": "0551 400-613210",
    "mail": "fahrerlaubnis@goettingen.de",
-   "hours_ru": "Пн–Чт 8–12, Чт также 14–17. Телефон: Пн–Пт 9–12, Чт 14–16",
-   "hours_uk": "Пн–Чт 8–12, Чт також 14–17. Телефон: Пн–Пт 9–12, Чт 14–16",
+   "hours_ru": "Пн–Пт 8–12, Чт также 14–17. Телефон: Пн–Пт 9–12, Чт также 14–16",
+   "hours_uk": "Пн–Пт 8–12, Чт також 14–17. Телефон: Пн–Пт 9–12, Чт також 14–16",
    "note_ru": "Обмен иностранных прав на немецкие, замена старых прав на пластиковые, дубликат при потере. Запись онлайн.",
    "note_uk": "Обмін іноземного посвідчення на німецьке, заміна старих прав на пластикові, дублікат у разі втрати. Запис онлайн.",
    "src": "https://www.goettingen.de/buergerservice/dienstleistungen/fuehrerschein-fahrerlaubnis-900000151-0.html?myMedium=1"
@@ -462,22 +476,22 @@
   "found": true,
   "name": "Sozialpsychiatrischer Dienst Göttingen",
   "phone": "0551 400-4862",
-  "hours_ru": "в рабочее время; ночью и в выходные — психиатрическая клиника UMG 0551 39-66610, Telefonseelsorge 0800 111 0 111 (круглосуточно, бесплатно) или 112",
-  "hours_uk": "у робочий час; уночі та у вихідні — психіатрична клініка UMG 0551 39-66610, Telefonseelsorge 0800 111 0 111 (цілодобово, безкоштовно) або 112",
-  "src": "https://www.hawk.de/sites/default/files/2025-08/notfallnummern_goettingen.pdf"
+  "hours_ru": "в рабочее время; ночью и в выходные — психиатрическая клиника UMG 0551 39-62007, Telefonseelsorge 0800 111 0 111 (круглосуточно, бесплатно) или 112",
+  "hours_uk": "у робочий час; уночі та у вихідні — психіатрична клініка UMG 0551 39-62007, Telefonseelsorge 0800 111 0 111 (цілодобово, безкоштовно) або 112",
+  "src": "https://www.goettingen.de/leben/gesundheit/gesundheitsamt/sozialpsychiatrischer-dienst/"
  },
  "ticket": {
   "company": "Göttinger Verkehrsbetriebe GmbH (GöVB)",
   "web": "https://www.goevb.de",
-  "ru": "BusCard E — льготный месячный проездной на 30 дней подряд: 28,50 €, с 1 января 2027 — 31,50 €. Действует только в черте города Гёттингена, в автобусах GöVB и региональных автобусах. Право имеют получатели Grundsicherung/Sozialhilfe, Wohngeld, SGB II и некоторых других пособий. Как оформить: возьмите SozialCard, удостоверение личности и фото, идите в Kundenzentrum GöVB — там сделают клиентскую карту и сразу продадут проездной. Для поездок по всей Германии есть обычный Deutschlandticket.",
-  "uk": "BusCard E — пільговий місячний проїзний на 30 днів поспіль: 28,50 €, з 1 січня 2027 — 31,50 €. Діє лише в межах міста Геттінгена, в автобусах GöVB і регіональних автобусах. Право мають отримувачі Grundsicherung/Sozialhilfe, Wohngeld, SGB II та деяких інших допомог. Як оформити: візьміть SozialCard, посвідчення особи й фото, йдіть до Kundenzentrum GöVB — там зроблять клієнтську картку й одразу продадуть проїзний. Для поїздок усією Німеччиною є звичайний Deutschlandticket.",
+  "ru": "BusCard E — льготный месячный проездной на 30 дней подряд: 28,50 €, с 1 января 2027 — 31,50 €. Действует только в черте города Гёттингена, в автобусах GöVB и региональных автобусах. Право имеют получатели Grundsicherung/Sozialhilfe, Wohngeld, SGB II и некоторых других пособий. Как оформить: возьмите SozialCard, удостоверение личности и фото, идите в Kundenzentrum GöVB (Groner Straße 40, Пн–Пт 9–18, Сб 9:30–14, тел. 0551 38444-444) — там сделают клиентскую карту и сразу продадут проездной. Для поездок по всей Германии есть обычный Deutschlandticket.",
+  "uk": "BusCard E — пільговий місячний проїзний на 30 днів поспіль: 28,50 €, з 1 січня 2027 — 31,50 €. Діє лише в межах міста Геттінгена, в автобусах GöVB і регіональних автобусах. Право мають отримувачі Grundsicherung/Sozialhilfe, Wohngeld, SGB II та деяких інших допомог. Як оформити: візьміть SozialCard, посвідчення особи й фото, йдіть до Kundenzentrum GöVB (Groner Straße 40, Пн–Пт 9–18, Сб 9:30–14, тел. 0551 38444-444) — там зроблять клієнтську картку й одразу продадуть проїзний. Для поїздок усією Німеччиною є звичайний Deutschlandticket.",
   "src": "https://www.goettingen.de/portal/seiten/buscard-e-900000428-25480.html?rubrik=900000003"
  },
  "umwelt": {
   "zone": false,
-  "ru": "Мы не смогли проверить, есть ли в Гёттингене экологическая зона (Umweltzone). На сайте города есть услуга «Feinstaubplakette» и план чистоты воздуха (Luftreinhalteplan). Запретов для дизельных машин мы не нашли. Перед поездкой лучше уточнить на сайте города.",
-  "uk": "Ми не змогли перевірити, чи є в Геттінгені екологічна зона (Umweltzone). На сайті міста є послуга «Feinstaubplakette» і план чистоти повітря (Luftreinhalteplan). Заборон для дизельних авто ми не знайшли. Перед поїздкою краще уточнити на сайті міста.",
-  "src": "https://www.goettingen.de/rathaus/services-fuer-buerger-innen/lebenslagen/fahrzeug-fuehrerschein/"
+  "ru": "В Гёттингене нет экологической зоны (Umweltzone): зелёная наклейка для въезда в город не нужна, запретов для дизельных машин нет. У города есть только план чистоты воздуха (Luftreinhalteplan). Наклейка понадобится для поездок в города с такой зоной, например в Оснабрюк.",
+  "uk": "У Геттінгені немає екологічної зони (Umweltzone): зелена наліпка для в'їзду до міста не потрібна, заборон для дизельних авто немає. Місто має лише план чистоти повітря (Luftreinhalteplan). Наліпка знадобиться для поїздок до міст із такою зоною, наприклад до Оснабрюка.",
+  "src": "https://gis.uba.de/website/umweltzonen/index.php"
  },
  "gaps": [
   "Firecrawl credits ran out midway; goettingen.de, goevb.de, polizei-nds.de, uni-goettingen.de and hawk.de are blocked for WebFetch/curl in this session, so many categories could not be verified",
@@ -498,6 +512,5 @@
   "kdu: the values come from the Jobcenter SGB II guideline (valid from 01.08.2025, PDF dated 01.07.2026); not confirmed that the Sozialamt uses the same values for SGB XII; no Heizkosten limits extracted",
   "Bereitschaftsdienstpraxis hours differ between the practice website (until 21:00) and the city page (until 22:00/23:00)"
  ],
- "unverified": true,
- "updated": "2026-12-19"
+ "updated": "25.12.2026"
 }
