@@ -900,3 +900,7 @@ details.acc summary { overflow-wrap: anywhere; }
 @media (max-width: 359px) { .trip-tabs { grid-template-columns: 1fr 1fr; } .trip-tabs button { flex-direction: row; gap: .4rem; font-size: 1rem; } }
 html[data-font="2"] .trip-tabs button { font-size: clamp(.66rem, 3vw, 1rem); }
 @media (max-width: 359px) { html[data-font="2"] .trip-tabs button { font-size: .9rem; } }
+.trip-price { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.tp-sum { flex: 1 1 11rem; min-width: 0; display: flex; flex-direction: column; } .tp-sum b { font-size: 1.35rem; line-height: 1.25; } .tp-sum.good b { color: var(--primary); } .tp-sum small { color: var(--muted); overflow-wrap: anywhere; }
+.trip-price .btn { flex: 0 1 auto; } @media (max-width: 420px) { .trip-price .btn { flex: 1 1 100%; } }
+.trip-who { margin: .3rem 0 .8rem; } .trip-who select { width: 100%; }

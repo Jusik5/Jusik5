@@ -97,9 +97,13 @@
     if (L.length > 1 && small(L[L.length - 1])) { L.pop(); it.e = L[L.length - 1].e; }
     return it;
   }
+  /** Земля остановки — две первые цифры её номера; «?» — не Германия или номера нет. */
+  const landOf = p => (String(p.stopId || '').match(/(?:^|_)de:(\d\d)/) || [])[1] || '?';
+  const lands = l => [...new Set([l.from].concat(l.intermediateStops || [], [l.to]).map(landOf))];
+  function km(it) { const R = rides(it), a = R[0].from, b = R[R.length - 1].to, x = (a.lon - b.lon) * 71.5, y = (a.lat - b.lat) * 111.2; return Math.round(Math.hypot(x, y)); }
   const clean = d => (d.itineraries || []).filter(it => rides(it).length).map(it => trim({
-    s: it.startTime, e: it.endTime, n: Math.max(0, rides(it).length - 1), flat: flat(it),
-    legs: it.legs.map(l => ({ w: l.mode === 'WALK' ? 1 : 0, m: l.mode, name: String(l.displayName || l.routeShortName || '').replace(/\s*\(\d+\)$/, ''), no: ((l.displayName || '').match(/\((\d+)\)$/) || [])[1] || '', head: l.headsign || '', ag: l.agencyName || '', s: l.startTime, e: l.endTime, ps: l.scheduledStartTime, pe: l.scheduledEndTime,
+    s: it.startTime, e: it.endTime, n: Math.max(0, rides(it).length - 1), flat: flat(it), km: km(it),
+    legs: it.legs.map(l => ({ ls: l.mode === 'WALK' ? undefined : lands(l), w: l.mode === 'WALK' ? 1 : 0, m: l.mode, name: String(l.displayName || l.routeShortName || '').replace(/\s*\(\d+\)$/, ''), no: ((l.displayName || '').match(/\((\d+)\)$/) || [])[1] || '', head: l.headsign || '', ag: l.agencyName || '', s: l.startTime, e: l.endTime, ps: l.scheduledStartTime, pe: l.scheduledEndTime,
       f: l.from.name, ft: l.from.track || '', t: l.to.name, tt: l.to.track || '', x: l.cancelled ? 1 : 0 })),
   }));
   async function find(page, side) {
@@ -152,6 +156,31 @@
     });
     return `<ul class="t-legs">${h}</ul>`;
   }
+  const P = window.TRIP_PRICE, who = () => (Store.s.tripWho = Store.s.tripWho || { n: 1, old: false, bc: '', dt: false });
+  const eur = v => v.toLocaleString(uk ? 'uk-UA' : 'uk-UA', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+  const people = n => n === 1 ? 'за одного' : n === 2 ? 'за двох' : n === 3 ? 'за трьох' : n === 4 ? 'за чотирьох' : 'за п’ятьох';
+  const ticketWeb = id => { const T = window.TRAVEL || {}, x = (T.laender || []).concat(T.fares || []).find(x => x.id === (id === 'quer' ? 'quer_durchs_land' : id)); return x && x.web; };
+  /** Цена поездки: главная строка, пояснение и куда вести по кнопке «Купить». */
+  function priceOf(it) {
+    const w = who(), p = P.price(it, w, it.flat), n = w.n, buy = { web: bahnUrl(it), site: 'bahn.de' }, day = id => ({ web: ticketWeb(id) || buy.web, site: ticketWeb(id) ? new URL(ticketWeb(id)).hostname.replace('www.', '') : 'bahn.de' });
+    if (p.kind === 'free') return { main: '0 €', sub: 'за Deutschlandticket, доплати немає', good: 1 };
+    if (p.kind === 'exact') return Object.assign({ main: eur(p.eur), sub: `${people(n)}: ${p.name}, на весь день`, good: 1,
+      more: ['Тверда ціна в інтернеті та автоматі, у касі буває дорожче. Якщо у квитку є рядок для імен, впишіть усіх, хто їде.', p.near ? 'На коротку відстань звичайний квиток може коштувати менше: порівняйте на bahn.de.' : '', p.city ? 'Цей квиток — для поїздів. За міський автобус або трамвай може знадобитися окремий квиток.' : '', p.later ? `Якщо виїхати о 9:00 або пізніше, вистачить ${p.later.name}: ${eur(p.later.eur)}.` : ''] }, day(p.id));
+    if (p.kind === 'later') return Object.assign({ main: 'після 9:00 — ' + eur(p.eur), sub: `${people(n)}: ${p.name}`, more: ['У будні денний квиток діє лише з 9-ї ранку. Оберіть пізнішу поїздку або подивіться ціну звичайного квитка на bahn.de.'] }, buy);
+    if (p.kind === 'from') return Object.assign({ main: `${p.about ? 'приблизно від' : 'від'} ${eur(Math.round(p.from * 100) / 100)}`, sub: `${people(n)}: найнижча ціна DB${w.old ? ' для 65+' : ''}, точну покаже bahn.de`, more: ['На поїзди ICE та IC ціна змінюється щодня й залежить від вільних місць. Ближче до поїздки вона зазвичай вища за найнижчу.'] }, buy);
+    if (p.kind === 'flix') return { main: p.from ? 'від ' + eur(p.from) : 'ціна на сайті', sub: p.bus ? 'автобус: квиток продає перевізник' : `${people(n)}: найнижча ціна FlixTrain`, web: p.bus ? 'https://www.flixbus.de' : 'https://www.flixtrain.de', site: p.bus ? 'flixbus.de' : 'flixtrain.de', more: ['Ціна залежить від дня й попиту. Точну побачите на сайті.'] };
+    if (p.kind === 'city') { const c = CITIES.find(c => c.id === (st.from || {}).city) || CITIES.find(c => c.id === window.PLACE_ID); return { main: 'місцевий квиток', sub: 'ціну покаже сайт або автомат перевізника', web: c && c.tr && c.tr[1] || buy.web, site: c && c.tr && c.tr[1] ? c.tr[0] : 'bahn.de' }; }
+    return Object.assign({ main: 'ціна на сайті', sub: 'у цій поїздці можуть знадобитися різні квитки' }, buy);
+  }
+  const priceHtml = (it, open) => { const p = priceOf(it); return `<div class="trip-price"><span class="tp-sum ${p.good ? 'good' : ''}"><b>${p.main}</b><small>${esc(p.sub)}</small></span>${p.web ? `<a class="btn" href="${esc(p.web)}" target="_blank" rel="noopener">${ico('ticket')}Купити</a>` : ''}</div>${open ? (p.more || []).filter(Boolean).map(x => `<p class="small muted" style="margin:.4rem 0 0">${esc(x)}</p>`).join('') + (p.web ? `<p class="small muted" style="margin:.4rem 0 0">Кнопка «Купити» відкриє ${esc(p.site)}. Оплата проходить там, застосунок не бачить даних картки.</p>` : '') : ''}`; };
+  function whoHtml() {
+    const w = who(), sum = [people(w.n)].concat(w.old ? '65+' : [], w.bc ? 'BahnCard ' + w.bc : [], w.dt ? 'Deutschlandticket' : []).join(' · ');
+    return `<details class="acc trip-who" ${st.who ? 'open' : ''}><summary><span class="badge-ico">${ico('users')}</span><span>Хто їде та знижки<br><small class="muted">${sum}</small></span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">
+      <div class="trip-when"><label class="field"><span>Скільки людей</span><select data-t="n">${[1, 2, 3, 4, 5].map(n => `<option ${w.n === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="field"><span>BahnCard</span><select data-t="bc">${[['', 'немає'], ['25', 'BahnCard 25'], ['50', 'BahnCard 50']].map(o => `<option value="${o[0]}" ${w.bc === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label></div>
+      <label class="trip-calm"><input type="checkbox" data-t="old" ${w.old ? 'checked' : ''}><span>Усім, хто їде, 65 років або більше</span></label>
+      <label class="trip-calm"><input type="checkbox" data-t="dt" ${w.dt ? 'checked' : ''}><span>Усі мають Deutschlandticket</span></label></div></details>`;
+  }
   function itHtml(it, i, best) {
     const open = st.open === i, tags = [];
     if (it.legs.some(l => l.x)) tags.push('<span class="chip bad">є скасування</span>');
@@ -163,10 +192,11 @@
       <span class="trip-sub"><i>${dayText(it.s)}${nextDay ? ' → ' + dayText(it.e) : ''}</i><i>${dur(mins(it))}</i><i>${changes(it.n)}</i></span></button>
       <div class="trip-lines">${it.legs.filter(l => !l.w).map(l => `<span class="t-line">${esc(l.name || 'поїзд')}</span>`).join('<i>›</i>')}</div>
       ${tags.length ? `<div class="row trip-tags">${tags.join('')}</div>` : ''}
-      ${open ? legsHtml(it) + `<div class="row"><button class="btn" data-act="keep" data-i="${i}">${ico('star')}Зберегти поїздку</button><button class="btn soft" data-act="share" data-i="${i}">${ico('share-2')}Надіслати близьким</button></div>` : ''}</div>`;
+      ${priceHtml(it, open)}
+      ${open ? legsHtml(it) + `<div class="row"><button class="btn soft" data-act="keep" data-i="${i}">${ico('star')}Зберегти поїздку</button><button class="btn soft" data-act="share" data-i="${i}">${ico('share-2')}Надіслати близьким</button></div>` : ''}</div>`;
   }
   /* Ссылка на поиск билета у Deutsche Bahn с заполненными полями. */
-  const bahnUrl = () => { const n = p => encodeURIComponent(full(p)); return st.from && st.to ? `https://www.bahn.de/buchung/fahrplan/suche#sts=true&so=${n(st.from)}&zo=${n(st.to)}&kl=2&r=13:16:KLASSENLOS:1&soid=${encodeURIComponent('O=' + full(st.from))}&zoid=${encodeURIComponent('O=' + full(st.to))}&hd=${st.date}T${st.time}:00&hza=${st.arrive ? 'A' : 'D'}&ar=false&s=true&d=false&fm=false&bp=false` : 'https://www.bahn.de'; };
+  const bahnUrl = it => { const n = p => encodeURIComponent(full(p)); return st.from && st.to ? `https://www.bahn.de/buchung/fahrplan/suche#sts=true&so=${n(st.from)}&zo=${n(st.to)}&kl=2&r=13:16:KLASSENLOS:${who().n}&soid=${encodeURIComponent('O=' + full(st.from))}&zoid=${encodeURIComponent('O=' + full(st.to))}&hd=${it ? ymd(it.s) : st.date}T${it ? hm(it.s) : st.time}:00&hza=${st.arrive && !it ? 'A' : 'D'}&ar=false&s=true&d=false&fm=false&bp=false` : 'https://www.bahn.de'; };
 
   function resultsHtml() {
     if (st.busy && !st.res) return `<div class="card"><p class="muted" style="margin:0">Шукаю поїзди й автобуси… Зазвичай це кілька секунд.</p></div>`;
@@ -183,9 +213,9 @@
     return `<button class="btn ghost trip-more" data-act="prev" ${st.busy ? 'disabled' : ''}>${ico('arrow-left')}Раніше</button>
       ${l.map((it, i) => itHtml(it, i, best)).join('')}
       <button class="btn ghost trip-more" data-act="next" ${st.busy ? 'disabled' : ''}>Пізніше${ico('arrow-right')}</button>${st.err ? `<p class="muted">${st.err}</p>` : ''}
-      <div class="card"><h2>Як заплатити менше</h2>${cheapHtml}${landHtml()}${whenHtml()}
-        <div class="row"><a class="btn" href="${esc(bahnUrl())}" target="_blank" rel="noopener">${ico('ticket')}Ціна і квиток на bahn.de</a><button class="btn ghost" data-go="trip/save">${ico('lightbulb')}Усі способи заощадити</button></div>
-        <p class="small muted" style="margin:.7rem 0 0">Цін на квитки в застосунку немає: вони постійно змінюються. Якщо поля на bahn.de не заповнилися, впишіть міста самі.</p></div>`;
+      <div class="card"><h2>Як заплатити менше</h2>${cheapHtml}${ch && ch !== 'none' ? priceHtml(ch, true) : ''}${landHtml()}${whenHtml()}
+        <div class="row"><a class="btn" href="${esc(bahnUrl())}" target="_blank" rel="noopener">${ico('ticket')}Усі ціни на bahn.de</a><button class="btn ghost" data-go="trip/save">${ico('lightbulb')}Усі способи заощадити</button></div>
+        <p class="small muted" style="margin:.7rem 0 0">«Від» — найнижча ціна, а не ціна цього поїзда. Ціни перевірено 25 грудня 2026, 2-й клас. Якщо поля на bahn.de не заповнилися, впишіть міста самі.</p></div>`;
   }
   /** Земельный билет, если обе точки — города одной земли. */
   function landHtml() {
@@ -219,6 +249,7 @@
         <div class="trip-when"><label class="field"><span>День</span><input type="date" data-t="date" value="${st.date}" min="${ymd(Date.now())}"></label><label class="field"><span>Час</span><input type="time" data-t="time" value="${st.time}"></label></div>
         ${seg('kind', [['all', 'Усі поїзди'], ['local', 'З Deutschlandticket'], ['bus', 'І далекі автобуси']])}
         <label class="trip-calm"><input type="checkbox" data-t="calm" ${st.calm ? 'checked' : ''}><span>Спокійні пересадки: щонайменше 15 хвилин</span></label>
+        ${whoHtml()}
         <button class="btn trip-go" data-act="find" ${st.busy ? 'disabled' : ''}>${ico('search')}${st.busy ? 'Шукаю…' : 'Знайти'}</button></div>
       <div id="trip-res" class="stack">${resultsHtml()}</div>${savedHtml()}`;
   }
@@ -280,6 +311,7 @@
     leave() { box = null; ask++; st.busy = false; },
     onInput(e) {
       const k = e.target.dataset.t; if (!k) return;
+      if (['n', 'bc', 'old', 'dt'].includes(k)) { who()[k] = k === 'n' ? Number(e.target.value) : k === 'bc' ? e.target.value : e.target.checked; Store.save(); st.who = true; draw(); return; }
       if (k === 'calm') st.calm = e.target.checked; else if (e.target.value) st[k] = e.target.value;
     },
     actions: {
