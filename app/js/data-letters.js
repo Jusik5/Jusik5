@@ -100,11 +100,12 @@ window.LETTER_RULES = {
   },
   {
    "id": "jobcenter",
-   "n": "Jobcenter, Agentur für Arbeit",
+   "n": "Jobcenter, Agentur für Arbeit (Grundsicherungsgeld, раньше Bürgergeld)",
    "re": [
     "job\\s*-?\\s*center",
     "agentur\\s+f[uü]r\\s+arbeit|arbeitsagentur|bundesagentur",
-    "b[uü]rgergeld"
+    "b[uü]rgergeld",
+    "grundsicherungsgeld|grundsicherung\\s+f[uü]r\\s+arbeits?\\s*suchende"
    ],
    "group": "soz"
   },
@@ -342,7 +343,7 @@ window.LETTER_RULES = {
     "pf[aä]ndung\\s+(?:ihres|des|ihrer)\\s+(?:girokontos?|kontos?|guthabens|rente)"
    ],
    "what": "Похоже, на ваш счёт или доход наложен арест за долг (Pfändung).",
-   "todo": "Сразу попросите свой банк перевести счёт в P-Konto — так защитите деньги на жизнь. Затем идите к бесплатному консультанту Caritas, Diakonie или Verrus D; сроки пропускать нельзя.",
+   "todo": "Сразу попросите свой банк перевести счёт в P-Konto — так защитите деньги на жизнь: на P-Konto банк сам оставляет вам 1 590 € в месяц (сумма действует с 1 июля 2026 до 30 июня 2027). Затем идите к бесплатному консультанту Caritas, Diakonie или Verrus D; сроки пропускать нельзя.",
    "template": "",
    "event": false
   },
@@ -620,7 +621,7 @@ window.LETTER_RULES = {
     "abholung\\s+(?:ihres|des)\\s+(?:elektronischen\\s+)?aufenthalt"
    ],
    "what": "Похоже, письмо о вашем виде на жительство: продление, приём или готовая карточка.",
-   "todo": "Посмотрите, до какого числа действует документ и назначен ли приём. Запишите дату и возьмите всё, что перечислено в письме.",
+   "todo": "Посмотрите, до какого числа действует документ и назначен ли приём. Запишите дату и возьмите всё, что перечислено в письме. Для беженцев из Украины (§ 24): защита в ЕС продлена до 4 марта 2028; будет ли карточка, действующая до 4 марта 2027, продлена сама, без похода в ведомство, — решение ещё утверждают, уточните в Ausländerbehörde.",
    "template": "verl",
    "event": true
   },

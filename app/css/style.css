@@ -856,3 +856,5 @@ body[data-route="talk"] #top .font-btn { margin-left: auto; }
 .plans td { display: block; border: 0; padding: 0; } .plans td:first-child { flex: 1 0 100%; font-size: 1.05rem; }
 .plans td + td + td::before { content: "·"; margin-right: .9rem; color: var(--muted); }
 .btn-pair > .btn { padding-left: .7rem; padding-right: .7rem; }
+/* очень длинные немецкие слова в заметках не вылезают за край */
+.note > div, .note b { min-width: 0; overflow-wrap: anywhere; }

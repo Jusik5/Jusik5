@@ -100,11 +100,12 @@ window.LETTER_RULES = {
   },
   {
    "id": "jobcenter",
-   "n": "Jobcenter, Agentur für Arbeit",
+   "n": "Jobcenter, Agentur für Arbeit (Grundsicherungsgeld, раніше Bürgergeld)",
    "re": [
     "job\\s*-?\\s*center",
     "agentur\\s+f[uü]r\\s+arbeit|arbeitsagentur|bundesagentur",
-    "b[uü]rgergeld"
+    "b[uü]rgergeld",
+    "grundsicherungsgeld|grundsicherung\\s+f[uü]r\\s+arbeits?\\s*suchende"
    ],
    "group": "soz"
   },
@@ -342,7 +343,7 @@ window.LETTER_RULES = {
     "pf[aä]ndung\\s+(?:ihres|des|ihrer)\\s+(?:girokontos?|kontos?|guthabens|rente)"
    ],
    "what": "Схоже, на ваш рахунок або дохід накладено арешт за борг (Pfändung).",
-   "todo": "Одразу попросіть свій банк перевести рахунок у P-Konto — так захистите гроші на життя. Потім ідіть до безплатного консультанта Caritas, Diakonie або Verrus D; строки пропускати не можна.",
+   "todo": "Одразу попросіть свій банк перевести рахунок у P-Konto — так захистите гроші на життя: на P-Konto банк сам залишає вам 1 590 € на місяць (сума чинна з 1 липня 2026 до 30 червня 2027). Потім ідіть до безплатного консультанта Caritas, Diakonie або Verrus D; строки пропускати не можна.",
    "template": "",
    "event": false
   },
@@ -620,7 +621,7 @@ window.LETTER_RULES = {
     "abholung\\s+(?:ihres|des)\\s+(?:elektronischen\\s+)?aufenthalt"
    ],
    "what": "Схоже, лист про ваш дозвіл на перебування: продовження, прийом або готова картка.",
-   "todo": "Подивіться, до якого числа чинний документ і чи призначено прийом. Запишіть дату і візьміть усе, що перелічено в листі.",
+   "todo": "Подивіться, до якого числа чинний документ і чи призначено прийом. Запишіть дату і візьміть усе, що перелічено в листі. Для біженців з України (§ 24): захист у ЄС продовжено до 4 березня 2028; чи подовжать картку, чинну до 4 березня 2027, автоматично, без візиту до відомства, — рішення ще затверджують, уточніть в Ausländerbehörde.",
    "template": "verl",
    "event": true
   },
