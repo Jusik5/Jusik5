@@ -315,8 +315,9 @@
     bahncard: ['Ich möchte eine Senioren-BahnCard 25 kaufen.', 'Я хочу купить BahnCard 25 для пожилых.'],
     disability: ['Ich möchte einen Schwerbehindertenausweis beantragen.', 'Я хочу подать заявление на удостоверение об инвалидности.'],
   };
-  const card = x => `<details class="acc" data-card="${esc(x.id)}"><summary><span class="badge-ico green">${ico('circle-check')}</span><span>${esc(x.t)}${x.p ? `<br><small class="muted">${esc(x.p)}</small>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">
-      ${x.who ? `<h3>Кому подходит</h3><p>${esc(x.who)}</p>` : ''}${x.docs && x.docs.length ? `<h3>Что взять с собой</h3><ul class="trip-docs">${x.docs.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+  const short = s => String(s || '').split(/\. (?=[A-Z0-9\u0400-\u042F\u0490\u00AB])/)[0].replace(/\.$/, '');
+  const card = x => `<details class="acc" data-card="${esc(x.id)}"><summary><span class="badge-ico green">${ico('circle-check')}</span><span>${esc(x.t)}${x.p ? `<br><small class="muted">${esc(short(x.p))}</small>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">
+      ${x.p && short(x.p).length + 2 < x.p.length ? `<h3>Сколько стоит</h3><p>${esc(x.p)}</p>` : ''}${x.who ? `<h3>Кому подходит</h3><p>${esc(x.who)}</p>` : ''}${x.docs && x.docs.length ? `<h3>Что взять с собой</h3><ul class="trip-docs">${x.docs.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
       ${x.steps && x.steps.length ? `<h3>Как оформить</h3><ol class="art-steps">${x.steps.map((d, i) => `<li><div class="art">${window.TRIP_ART((x.art || [])[i] || 'form')}<b>${i + 1}</b></div><p>${esc(d)}</p></li>`).join('')}</ol>` : ''}${x.end ? `<h3>Как отменить</h3><p>${esc(x.end)}</p>` : ''}
       <div class="row">${UI.contactButtons({ phone: x.tel, web: x.web }, true)}</div></div></details>`;
   function cardsHtml() {
