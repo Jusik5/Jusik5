@@ -98,7 +98,7 @@ window.CARDS = {
     "docs",
     "phone",
     "check",
-    "lost",
+    "call",
     "fake"
    ],
    "warn": "Не можете показать билет? Штраф обычно 60 €. Распечатка и снимок экрана не подходят.",
@@ -260,7 +260,7 @@ window.CARDS = {
     "online",
     "proof",
     "save",
-    "ask"
+    "call"
    ],
    "say": [
     "Wie bekomme ich den Sozialrabatt für das Deutschlandticket?",
@@ -629,7 +629,7 @@ window.CARDS = {
    ],
    "art": [
     "arrive",
-    "ask",
+    "call",
     "form",
     "send",
     "ride"
@@ -1390,8 +1390,8 @@ window.CARDS = {
     "Ждите письмо с решением. В Берлине это около 130 дней."
    ],
    "art": [
-    "phone",
-    "ask",
+    "call",
+    "talk",
     "doctor",
     "form",
     "wait"
@@ -1429,8 +1429,8 @@ window.CARDS = {
     "В дорогу берите удостоверение и лист с маркой (Beiblatt)."
    ],
    "art": [
-    "phone",
-    "ask",
+    "call",
+    "talk",
     "pay",
     "stamp",
     "pass"
@@ -1469,7 +1469,7 @@ window.CARDS = {
     "В дорогу берите удостоверение и лист с маркой (Beiblatt)."
    ],
    "art": [
-    "ask",
+    "talk",
     "amt",
     "send",
     "stamp",
@@ -1508,8 +1508,8 @@ window.CARDS = {
    ],
    "art": [
     "together",
-    "phone",
-    "ask",
+    "call",
+    "talk",
     "pay"
    ],
    "say": [
@@ -1563,3 +1563,4 @@ window.CARDS = {
   }
  ]
 };
+window.CARD_PHOTOS = {};

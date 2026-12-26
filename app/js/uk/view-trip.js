@@ -311,7 +311,7 @@
   /* ---------- как оформить карты и проездные ---------- */
   const CG = [['dticket', 'Проїзний по всій Німеччині', 'Deutschlandticket: автобус, трамвай, метро й місцеві поїзди', 'chip'], ['social', 'У мене допомога або малий дохід', 'проїзний дешевше з Grundsicherung та іншими виплатами', 'save'], ['senior', 'Мені більше 60 або 65 років', 'проїзні для літніх у вашій землі та місті', 'ride'], ['bahncard', 'Я їжджу далекими поїздами', 'BahnCard: знижка 25 або 50 % на квитки', 'station'], ['disability', 'У мене інвалідність', 'посвідчення й безплатний проїзд', 'pass']];
   /* настоящее фото карты; автор и лицензия — под снимком */
-  const photoHtml = id => { const f = (window.CARD_PHOTOS || {})[id]; return f ? `<figure class="card-ph"><img src="img/cards/${esc(id)}.jpg" alt="${esc(f[uk ? 1 : 0])}" loading="lazy"><figcaption><b>${esc(f[uk ? 1 : 0])}</b><small>Фото: ${esc(f[2])}, ${esc(f[3])}</small></figcaption></figure>` : ''; };
+  const photoHtml = id => { const f = (window.CARD_PHOTOS || {})[id]; return f ? `<figure class="card-ph"><img src="img/cards/${esc(id)}.jpg" alt="${esc(f[uk ? 1 : 0])}" loading="lazy"><figcaption><b>${esc(f[uk ? 1 : 0])}</b><small>Фото: <a href="${esc(f[4])}" target="_blank" rel="noopener">${esc(f[2])}, ${esc(f[3])}</a></small></figcaption></figure>` : ''; };
   const list = l => `<ul class="trip-docs">${l.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`;
   const card = x => `<details class="acc" data-card="${esc(x.id)}"><summary><span>${esc(x.t)}${x.p ? `<br><b class="card-price">${esc(x.p)}</b>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">
       ${x.who ? `<p>${esc(x.who)}</p>` : ''}${x.p2 ? `<p><b>${esc(x.p2)}</b></p>` : ''}${photoHtml(x.ph)}

@@ -943,3 +943,4 @@ details.acc .in ol.art-steps { padding: 0; margin: .5rem 0 1rem; }
 details[data-card] > .in > p { font-size: 1.05rem; line-height: 1.5; } details[data-card] .note { margin-top: 1rem; } details[data-card] .art-steps p { font-size: 1.05rem; }
 .card-more { margin: 1rem 0; border: 0; } .card-more > summary { cursor: pointer; display: flex; align-items: center; gap: .4rem; min-height: 3rem; font-weight: 700; color: var(--primary); list-style: none; } .card-more > summary::-webkit-details-marker { display: none; } .card-more[open] > summary .ico { transform: rotate(180deg); }
 @media (max-width: 379px) { .card-pick { flex-wrap: wrap; } .card-pick .art { flex: 0 0 5rem; } }
+details[data-card] .note + h3 { margin-top: 1.1rem; }

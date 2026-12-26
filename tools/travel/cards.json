@@ -172,7 +172,7 @@
     "docs",
     "phone",
     "check",
-    "lost",
+    "call",
     "fake"
    ],
    "say_de": "",
@@ -443,7 +443,7 @@
     "online",
     "proof",
     "save",
-    "ask"
+    "call"
    ],
    "say_de": "Wie bekomme ich den Sozialrabatt für das Deutschlandticket?",
    "say_ru": "Как мне получить социальную скидку на Deutschlandticket?",
@@ -1032,7 +1032,7 @@
    ],
    "art": [
     "arrive",
-    "ask",
+    "call",
     "form",
     "send",
     "ride"
@@ -2264,8 +2264,8 @@
     "Чекайте лист із рішенням. У Берліні це близько 130 днів."
    ],
    "art": [
-    "phone",
-    "ask",
+    "call",
+    "talk",
     "doctor",
     "form",
     "wait"
@@ -2331,8 +2331,8 @@
     "У дорогу беріть посвідчення й аркуш із маркою (Beiblatt)."
    ],
    "art": [
-    "phone",
-    "ask",
+    "call",
+    "talk",
     "pay",
     "stamp",
     "pass"
@@ -2398,7 +2398,7 @@
     "У дорогу беріть посвідчення й аркуш із маркою (Beiblatt)."
    ],
    "art": [
-    "ask",
+    "talk",
     "amt",
     "send",
     "stamp",
@@ -2462,8 +2462,8 @@
    ],
    "art": [
     "together",
-    "phone",
-    "ask",
+    "call",
+    "talk",
     "pay"
    ],
    "say_de": "Ich habe Merkzeichen B. Ich brauche zwei kostenlose Sitzplätze.",
