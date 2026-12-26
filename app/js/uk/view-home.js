@@ -36,21 +36,6 @@
   });
   const evActions = { 'add-event': () => eventForm(), 'edit-event': el => eventForm(Store.s.events.find(x => x.id === el.dataset.id)) };
 
-  /** Блок «Что нужно сделать» на главной. */
-  function remindBlock(max) {
-    if (!App.remindReady()) return `<button class="tile" data-go="remind/setup" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico amber">${ico('bell')}</span><span style="flex:1"><b>Налаштуйте нагадування</b><br><span>Дайте відповідь на кілька простих запитань — застосунок підкаже, який лист і коли подати.</span></span>${ico('chevron-right')}</button>`;
-    const list = App.reminders().filter(r => r.lvl === 'over' || r.lvl === 'now' || r.lvl === 'soon');
-    if (!list.length) return `<button class="tile" data-go="remind" style="flex-direction:row;align-items:center;min-height:0"><span class="badge-ico green">${ico('circle-check')}</span><span style="flex:1"><b>Термінових справ немає</b><br><span>Усі строки під контролем. Натисніть, щоб переглянути нагадування.</span></span>${ico('chevron-right')}</button>`;
-    return `<div class="sec-title" style="margin:0"><h2>Що потрібно зробити</h2><a class="btn ghost sm" href="#remind">Усі нагадування</a></div><div class="grid g2">${list.slice(0, max || 4).map(r => App.remindCard(r, !!max)).join('')}</div>`;
-  }
-
-  /** Кнопка «Позвонить близкому» — номер берётся из «Моей карточки». */
-  function callBar() {
-    const p = Store.s.profile;
-    if (!p.contactPhone) return `<button class="call-bar off" data-go="card">${ico('phone')}<span style="flex:1"><b>Зателефонувати близькій людині</b><span>Впишіть номер сина, доньки або друга — натисніть сюди</span></span>${ico('chevron-right')}</button>`;
-    return `<a class="call-bar" href="${UI.telHref(p.contactPhone)}">${ico('phone')}<span style="flex:1"><b>Зателефонувати: ${esc(p.contactName || 'близькій людині')}</b><span class="num">${esc(p.contactPhone)}</span></span></a>`;
-  }
-
   /** «Первые шаги»: короткий список, пока человек не настроил главное. */
   function firstSteps() {
     const p = Store.s.profile, steps = [
@@ -65,16 +50,6 @@
       <div class="list">${steps.map(x => `<button class="item ${x[0] ? 'done' : ''}" data-go="${x[2]}"><span class="check ${x[0] ? 'on' : ''}">${ico('check')}</span><span class="body"><b>${x[1]}</b><span>${x[3]}</span></span>${x[0] ? '' : ico('chevron-right')}</button>`).join('')}</div></div>`;
   }
 
-  /** Ближайшие дела одной строкой каждое. */
-  function todoBlock() {
-    if (!App.remindReady()) return '';
-    const list = App.reminders().filter(r => r.lvl === 'over' || r.lvl === 'now' || r.lvl === 'soon');
-    if (!list.length) return `<button class="todo-ok" data-go="remind">${ico('circle-check')}<span style="flex:1">Термінових справ немає — усі строки під контролем</span>${ico('chevron-right')}</button>`;
-    return `<div class="card todo"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">Що потрібно зробити</h2><span class="pill red">${list.length}</span></div>
-      <div class="list">${list.slice(0, 3).map(r => `<button class="item" data-go="${r.tpl ? 'docs/' + r.tpl : r.go || 'remind'}"><span class="dot ${r.lvl === 'soon' ? 'amber' : 'red'}"></span><span class="body"><b>${esc(r.title)}</b><span>${r.due ? 'до ' + fmtDate(r.due) : 'зробити зараз'}${r.tpl ? ' · готовий лист' : ''}</span></span>${ico('chevron-right')}</button>`).join('')}</div>
-      <button class="btn soft sm block" data-go="remind" style="margin-top:.5rem">Усі нагадування</button></div>`;
-  }
-
   /** Письмо начато, но не распечатано и не отправлено — предложить продолжить (две недели). */
   function draftBlock() {
     const d = Store.s.docs || {}, l = d._last, t = l && (window.TEMPLATES || []).find(x => x.id === l.id);
@@ -84,56 +59,76 @@
       <div class="row" style="margin-top:.7rem"><button class="btn" data-go="docs/${t.id}">${ico('pencil')}Продовжити лист</button><button class="btn ghost" data-act="drop-draft">Прибрати</button></div></div>`;
   }
 
-  /** Простой вид главной: только самое нужное, крупно. */
-  function simpleHome(el) {
-    const now = new Date(), h = now.getHours(), p = Store.s.profile, name = (p.name || '').trim().split(/\s+/)[0];
-    const hello = h < 5 ? 'Доброї ночі' : h < 12 ? 'Доброго ранку' : h < 18 ? 'Добрий день' : 'Добрий вечір';
-    const s = App.monthSummary(Store.ym(now)), hasMoney = Store.s.tx.length || Store.s.recurring.length;
-    const often = [
-      ['talk', 'mic', 'green', 'Перекладач: говорити'],
-      ['brief', 'scan-text', 'red', 'Надійшов лист'],
-      ['docs', 'notebook-pen', 'amber', 'Написати лист'],
-      ['scan', 'camera', '', 'Чек: записати покупку'],
-      ['guides/termin', 'calendar', 'green', 'Запис до лікаря'],
-      ['trip', 'train-front', '', 'Поїзд, автобус: маршрут'],
-      ['pharm', 'pill', 'red', 'Що турбує?'],
-      ['events', 'calendar', '', 'Мої зустрічі'],
-      ['after', 'flag', 'amber', 'Після 2028 року'],
-    ];
-    el.innerHTML = `
-      <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
-        <button class="btn ghost font-btn" data-fontbtn aria-label="Розмір літер">A+</button><button class="btn ghost icon" data-go="settings" aria-label="Налаштування">${ico('settings')}</button></div>
-      <div class="quick">
-        <a class="quick-btn sos" href="#sos"><span class="pulse">${ico('siren')}</span><b>Екстрена допомога</b><span>112 · 110 · лікар</span></a>
-        ${p.contactPhone ? `<a class="quick-btn call" href="${UI.telHref(p.contactPhone)}"><span class="pulse">${ico('phone')}</span><b>Зателефонувати</b><span>${esc(p.contactName || p.contactPhone)}</span></a>`
-          : `<button class="quick-btn call off" data-go="card"><span class="pulse">${ico('phone')}</span><b>Зателефонувати близькій людині</b><span>впишіть номер</span></button>`}
-      </div>
-      ${App.updateBanner ? App.updateBanner() : ''}
-      <button class="search fake" data-go="search">${ico('search')}<span>Знайти лікаря, лист, слово</span></button>
-      ${draftBlock()}
-      ${firstSteps()}
-      ${todoBlock()}
-      <div class="sec-title"><h2>Розділи</h2></div>
-      <div class="sections stagger">${App.SECTIONS.map(x => `<button class="section-tile" data-go="cat/${x[0]}"><span class="badge-ico ${x[3]}">${ico(x[2])}</span><span class="body"><b>${x[1]}</b><span>${x[4]}</span></span>${x[0] === 'money' && hasMoney ? `<span class="num ${s.free < 0 ? 'neg' : 'pos'}" style="font-weight:800">${UI.eur0(s.free)}</span>` : ico('chevron-right')}</button>`).join('')}</div>
-      <div class="sec-title"><h2>Часто потрібно</h2></div>
-      <div class="launcher">${often.map(t => `<button class="launch" data-go="${t[0]}"><span class="badge-ico ${t[2]}">${ico(t[1])}</span><b>${t[3]}</b></button>`).join('')}</div>
-      <div class="row" style="justify-content:center"><button class="btn soft" data-go="more" style="min-height:3.2rem">${ico('menu')}Усі розділи списком</button></div>
-      <p class="dev-line">Розробник застосунку: Nephrite Group LTD</p>`;
-    el.classList.add('stack');
+  /* ---------- отрывной календарь ---------- */
+  let day = 0;
+  const addD = n => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12); };
+  const fmt = (d, o) => d.toLocaleDateString('uk-UA', o);
+  const inDays = n => n <= 0 ? 'сьогодні' : n === 1 ? 'завтра' : 'через ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? 'дні' : 'днів');
+  const urgent = () => App.remindReady() ? App.reminders().filter(r => r.lvl === 'over' || r.lvl === 'now' || r.lvl === 'soon') : [];
+  /** Что сказать о дне: праздник, воскресенье, короткий день. */
+  function dayNote(d) {
+    const h = window.HOLIDAY(d, window.PLACE.land);
+    if (h) return `<b>${esc(h.n)}.</b> ${h.some ? 'У багатьох місцях свято, магазини зачинені.' : 'Магазини зачинені.'}`;
+    if (d.getDay() === 0) return '<b>Неділя.</b> Майже всі магазини зачинені.';
+    if (d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 31)) return '<b>Короткий день.</b> Магазини зачиняться раніше.';
+    return window.HOLIDAY(addD(day + 1), window.PLACE.land) ? '<b>Завтра свято.</b> Купіть продукти сьогодні.' : '';
+  }
+  /** Листок календаря: число, что за день, встречи и срочные дела. */
+  function sheet() {
+    const d = addD(day), iso = Store.ymd(d), red = window.HOLIDAY(d, window.PLACE.land) || d.getDay() % 6 === 0, today = Store.today();
+    const ev = e => `<button class="next" data-act="edit-event" data-id="${e.id}"><span><b>${day || e.date === today ? esc(e.time || '') + (e.time ? ' ' : '') + esc(e.title) : UI.cap(fmt(new Date(e.date + 'T12:00'), { weekday: 'long' })) + (e.time ? ', ' + esc(e.time) : '')}</b>${day || e.date === today ? esc(e.place || '') : esc(e.title)}</span>${day ? '' : `<i>${inDays(Math.round((new Date(e.date + 'T12:00') - addD(0)) / 864e5))}</i>`}</button>`;
+    const rem = r => `<button class="next" data-go="${r.tpl ? 'docs/' + r.tpl : r.go || 'remind'}"><span><b>${esc(r.title)}</b>${r.due ? 'до ' + fmtDate(r.due) : 'зробити зараз'}</span>${r.lvl === 'soon' ? '' : '<i class="hot">терміново</i>'}</button>`;
+    const evs = day ? Store.s.events.filter(e => e.date === iso).sort((a, b) => (a.time || '').localeCompare(b.time || '')) : upcoming().slice(0, 2);
+    const list = urgent(), rems = day ? App.remindReady() ? App.reminders().filter(r => r.due === iso) : [] : list.slice(0, 2), note = dayNote(d);
+    const parts = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' }).formatToParts(d);
+    return `<div class="date ${red ? 'red' : ''}"><b class="big-n">${d.getDate()}</b><p><span class="mon">${(parts.find(x => x.type === 'month') || {}).value}</span><span class="wd">${fmt(d, { weekday: 'long' })}</span></p></div>
+      ${note ? `<p class="day-note">${note}</p>` : ''}${evs.map(ev).join('')}${rems.map(rem).join('')}
+      ${!day && list.length > 2 ? `<button class="next more" data-go="remind"><span><b>Усі термінові справи: ${list.length}</b></span></button>` : ''}
+      ${!evs.length && !rems.length ? `<p class="day-note">Зустрічей і термінових справ немає.</p>` : ''}
+      <div class="flip">${day ? `<button data-act="day" data-n="${day - 1}">${day === 1 ? 'Сьогодні' : 'Назад'}</button>` : '<button data-act="add-event">Записати зустріч</button>'}<button class="fwd" data-act="day" data-n="${day + 1}">${day ? 'Далі' : 'Завтра'}</button></div>`;
+  }
+  /** Месяц целиком — только на широком экране. */
+  function month() {
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth(), n = new Date(y, m + 1, 0).getDate(), first = (new Date(y, m, 1).getDay() + 6) % 7, has = new Set(Store.s.events.map(e => e.date));
+    let s = ''; for (let i = 0; i < 7; i++) s += `<i>${fmt(new Date(2024, 0, 1 + i), { weekday: 'short' })}</i>`;
+    s += '<span></span>'.repeat(first);
+    for (let i = 1; i <= n; i++) { const d = new Date(y, m, i, 12); s += `<button data-act="day" data-n="${i - now.getDate()}" class="${d.getDay() % 6 === 0 || window.HOLIDAY(d, window.PLACE.land) ? 'h' : ''} ${i === now.getDate() ? 'now' : ''} ${has.has(Store.ymd(d)) ? 'ev' : ''}" ${i < now.getDate() ? 'disabled' : ''}>${i}</button>`; }
+    return `<div class="month">${s}</div>`;
+  }
+  /** Перелистнуть: старый листок отрывается, под ним — новый. */
+  function flip(n) {
+    const p = document.getElementById('day-page'); if (!p) return; const old = p.cloneNode(true), fwd = n > day; day = Math.max(0, n); p.innerHTML = sheet();
+    if (!fwd || !Store.s.settings.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    old.removeAttribute('id'); old.className = 'page torn'; old.setAttribute('aria-hidden', 'true'); old.inert = true; p.parentNode.appendChild(old); setTimeout(() => old.remove(), 450);
+  }
+
+  /** Главная: сегодняшний листок календаря и доска с рисунками. */
+  function calendarHome(el) {
+    const p = Store.s.profile, tile = (r, k, g, t) => `<button class="tile-pic" data-go="${r}">${ART.pic(k, g)}<b>${t}</b></button>`; day = 0;
+    const often = [['brief', 'glass', 's', 'Надійшов лист'], ['guides/termin', 'clock', 'y', 'Запис до лікаря'], ['pharm', 'pills', 't', 'Що турбує?'], ['scan', 'receipt', 'n', 'Записати чек'], ['trip', 'ticket', 'y', 'Поїзд і автобус'], ['events', 'week', 's', 'Мої зустрічі']];
+    const extra = [App.updateBanner ? App.updateBanner() : '', draftBlock(), firstSteps()].filter(Boolean).join('');
+    el.innerHTML = `<div class="home"><section class="cal" aria-label="Сьогодні"><div class="bind"><span class="mark"><svg viewBox="0 0 120 90" aria-hidden="true">${ART.A.porta}</svg>Опора</span>${App.fontButton()}</div><div class="page" id="day-page">${sheet()}</div>${month()}</section>
+      <nav class="board" aria-label="Головне">
+        ${p.contactPhone ? `<a class="tile-pic wide" href="${UI.telHref(p.contactPhone)}">${ART.pic('phone', 'y')}<b>Зателефонувати: ${esc(p.contactName || p.contactPhone)}</b></a>` : `<button class="tile-pic wide" data-go="card">${ART.pic('phone', 'y')}<span><b>Зателефонувати близькій людині</b><small>впишіть номер один раз</small></span></button>`}
+        ${tile('talk', 'talk', 's', 'Переклад')}${tile('cat/papers', 'letters', 'n', 'Листи')}${tile('cat/health', 'health', 't', 'Здоров’я')}${tile('cat/money', 'money', 'y', 'Гроші')}${tile('cat/town', 'tram', 's', 'Місто')}${tile('chat', 'tea', 'n', 'Чат')}
+        <button class="tile-pic wide" data-go="after">${ART.pic('sheet', 'y')}<b>Що буде після 2028 року</b></button></nav></div>
+      <div class="home-rest stack">${App.chatCard ? App.chatCard() : ''}${extra}
+        <div class="sec-title"><h2>Часто потрібно</h2></div>
+        <div class="bands">${often.map(t => `<button class="band" data-go="${t[0]}">${ART.pic(t[1], t[2])}<span><b>${t[3]}</b></span></button>`).join('')}</div>
+        <p class="dev-line">Розробник застосунку: Nephrite Group LTD</p></div>`;
   }
 
   App.views.home = {
-    title: 'Головна',
+    title: 'Сьогодні',
     render(el) {
       // Главная одна для обоих видов; в полном виде ниже добавляются деньги, встречи, платежи, фраза и совет дня.
-      simpleHome(el);
-      if (App.chatCard && App.chatCard()) el.insertAdjacentHTML('afterbegin', App.chatCard());
+      calendarHome(el);
       if (Store.s.settings.simple !== false) return;
       const now = new Date(), m = Store.ym(now), s = App.monthSummary(m);
       const all = window.PHRASES.flatMap(c => c.list), ph = all[Math.floor(now / 864e5) % all.length];
       const tip = window.TIPS[Math.floor(now / 864e5) % window.TIPS.length];
       const pays = Store.recurringFor(m).filter(r => !r.paid && r.type !== 'inc').slice(0, 3), evs = upcoming().slice(0, 3);
-      el.insertAdjacentHTML('beforeend', `
+      el.querySelector('.home-rest .dev-line').insertAdjacentHTML('beforebegin', `
         <div class="sec-title"><h2>Сьогодні</h2></div>
         <div class="kpis">
           <div class="kpi"><small>Вільно до кінця місяця</small><b class="num ${s.free < 0 ? 'neg' : 'pos'}">${eur(s.free)}</b></div>
@@ -157,7 +152,7 @@
           <div class="card"><div class="small muted" style="font-weight:700;margin-bottom:.3rem">ПОРАДА ДНЯ</div><div>${tip}</div></div>
         </div>`);
     },
-    actions: Object.assign({ 'drop-draft': () => { if (Store.s.docs) { delete Store.s.docs._last; Store.save(); } App.refresh(); }, add: () => App.addTx(), 'rem-done': el => App.remindDone(el), 'hide-steps': () => { Store.s.settings.stepsHidden = true; Store.save(); App.refresh(); } }, evActions),
+    actions: Object.assign({ day: b => flip(+b.dataset.n), 'drop-draft': () => { if (Store.s.docs) { delete Store.s.docs._last; Store.save(); } App.refresh(); }, add: () => App.addTx(), 'hide-steps': () => { Store.s.settings.stepsHidden = true; Store.save(); App.refresh(); } }, evActions),
   };
 
   App.views.events = {

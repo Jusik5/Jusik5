@@ -26,7 +26,7 @@
     try { localStorage.setItem('opora.place', id); localStorage.setItem('opora.town', town || ''); localStorage.setItem('opora.placePack', c && c.pack ? '1' : ''); } catch (e) { }
     location.reload();
   };
-  var shared = ['icons', 'audio-index', 'img-index', 'translit', 'pdf', 'pictures', 'places/index', 'places/cars', 'chat-config', 'trip-config', 'trip-price', 'trip-art', 'stations'];
+  var shared = ['icons', 'art', 'holidays', 'audio-index', 'img-index', 'translit', 'pdf', 'pictures', 'places/index', 'places/cars', 'chat-config', 'trip-config', 'trip-price', 'trip-art', 'stations'];
   /* данные города грузим, только если они есть (отмечается при выборе города) */
   var hasPack = ''; try { hasPack = localStorage.getItem('opora.placePack'); } catch (e) { }
   if (window.PLACE_ID !== 'trier') { shared.push('places/lands'); if (hasPack) shared.push('places/' + window.PLACE_ID); }

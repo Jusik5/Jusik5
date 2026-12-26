@@ -1,78 +1,55 @@
 /* Навигация и запуск приложения. Экраны регистрируются в App.views. */
 (function () {
   const { ico, esc } = UI;
-  const NAV = [
-    ['home', 'Главная', 'house'],
-    ['remind', 'Напоминания', 'bell'],
-    ['money', 'Финансы', 'wallet'],
-    ['dir', 'Справочник', 'map-pin'],
-    ['sos', 'Экстренная помощь', 'siren'],
-    ['german', 'Немецкий язык', 'languages'],
-    ['guides', 'Как поступить', 'file-text'],
-    ['docs', 'Письма и анкеты', 'notebook-pen'],
-    ['housing', 'Жильё', 'house'],
-    ['save', 'Как экономить', 'piggy-bank'],
-    ['auto', 'Автомобилисту', 'car'],
-    ['trip', 'Поездка: маршрут и расписание', 'train-front'],
-    ['city', 'Город и досуг', 'sparkles'],
-    ['lux', 'Люксембург', 'globe'],
-    ['telecom', 'Связь и интернет', 'wifi'],
-    ['benefits', 'Пособия и льготы', 'badge-euro'],
-    ['p24', '§ 24: статус и права', 'flag'],
-    ['kur', 'Санатории', 'heart-pulse'],
-    ['card', 'Моя карточка', 'id-card'],
-    ['settings', 'Настройки', 'settings'],
-  ];
-  /* В простом виде слева показываются только главные разделы, остальные — в «Все разделы». */
-  const MAIN = ['home', 'remind', 'money', 'dir', 'sos', 'german', 'docs'];
-  const TABS = [['home', 'Главная', 'house'], ['docs', 'Письма', 'notebook-pen'], ['talk', 'Перевод', 'mic'], ['dir', 'Справочник', 'map-pin'], ['more', 'Ещё', 'menu']];
+  /* Строка внизу экрана (на компьютере — сверху): [маршрут, название, значок]. Последняя кнопка — 112. */
+  const TABS = [['home', 'Сегодня', 'day'], ['search', 'Найти', 'find'], ['more', 'Меню', 'all']];
 
-  /* Шесть больших разделов: [id, название, значок, цвет, подпись, пункты [маршрут, название, значок, подпись]]. */
+  /* Шесть больших разделов: [id, название, рисунок, поле рисунка, подпись, пункты [маршрут, название, рисунок, подпись]]. */
   const SECTIONS = [
-    ['health', 'Здоровье', 'heart-pulse', 'red', 'врачи, аптека, лекарства', [
-      ['dir/med', 'Врачи и больницы', 'stethoscope', 'по специальностям, с адресами и телефонами'],
-      ['guides/termin', 'Запись к врачу', 'calendar', 'по шагам, с готовыми фразами'],
-      ['pharm', 'Аптека и лекарства', 'pill', 'что беспокоит — что принять'],
-      ['card', 'Моя карточка', 'id-card', 'данные для скорой и врача'],
-      ['guides/schein', 'Лечение по талону Sozialamt', 'file-text', 'если нет карты кассы'],
-      ['kur', 'Санатории', 'heart-pulse', 'какие бывают и как попасть'],
-      ['sos', 'Экстренная помощь', 'siren', '112, дежурный врач, что говорить']]],
-    ['papers', 'Письма и ведомства', 'notebook-pen', 'amber', 'готовые письма, сроки, права', [
-      ['brief', 'Пришло письмо — понять', 'scan-text', 'сфотографировать: от кого, срочно ли, до какого числа'],
-      ['docs', 'Написать письмо', 'notebook-pen', 'готовые письма на немецком — вписать данные и отправить'],
+    ['health', 'Здоровье', 'health', 't', 'врачи, аптека, лекарства', [
+      ['dir/med', 'Врачи и больницы', 'stetho', 'по специальностям, с адресами и телефонами'],
+      ['guides/termin', 'Запись к врачу', 'clock', 'по шагам, с готовыми фразами'],
+      ['pharm', 'Аптека и лекарства', 'pills', 'что беспокоит — что принять'],
+      ['card', 'Моя карточка', 'card', 'данные для скорой и врача'],
+      ['guides/schein', 'Лечение по талону Sozialamt', 'docs', 'если нет карты кассы'],
+      ['kur', 'Санатории', 'spa', 'какие бывают и как попасть'],
+      ['sos', 'Экстренная помощь', 'ambulance', '112, дежурный врач, что говорить']]],
+    ['papers', 'Письма и ведомства', 'letters', 'n', 'готовые письма, сроки, права', [
+      ['brief', 'Пришло письмо — понять', 'glass', 'сфотографировать: от кого, срочно ли, до какого числа'],
+      ['docs', 'Написать письмо', 'pen', 'готовые письма на немецком — вписать данные и отправить'],
       ['remind', 'Напоминания о сроках', 'bell', 'какое письмо и когда подать'],
-      ['guides', 'Что делать, если…', 'file-text', 'простые инструкции'],
-      ['pics', 'В картинках', 'image', 'главные действия по шагам'],
-      ['benefits', 'Пособия и льготы', 'badge-euro', 'что вам положено'],
-      ['p24', '§ 24: статус и права', 'flag', 'карточка, продление, поездки'],
-      ['after', 'Что будет после 2028 года', 'calendar', 'чего ждать украинцам в Германии, что решено'],
-      ['news', 'Что меняется в 2027 году', 'sparkles', 'цены, пособие, сроки']]],
-    ['money', 'Деньги', 'wallet', '', 'расходы, чеки, экономия', [
-      ['money', 'Мои деньги', 'wallet', 'сколько осталось до конца месяца'],
-      ['scan', 'Чек: сфотографировать', 'camera', 'приложение само найдёт сумму'],
-      ['save', 'Как экономить', 'piggy-bank', 'скидки, бесплатное, советы'],
+      ['guides', 'Что делать, если…', 'signpost', 'простые инструкции'],
+      ['pics', 'В картинках', 'frame', 'главные действия по шагам'],
+      ['benefits', 'Пособия и льготы', 'gift', 'что вам положено'],
+      ['p24', '§ 24: статус и права', 'amt', 'карточка, продление, поездки'],
+      ['after', 'Что будет после 2028 года', 'sheet', 'чего ждать украинцам в Германии, что решено'],
+      ['news', 'Что меняется в 2027 году', 'paper', 'цены, пособие, сроки']]],
+    ['money', 'Деньги', 'money', 'y', 'расходы, чеки, экономия', [
+      ['money', 'Мои деньги', 'money', 'сколько осталось до конца месяца'],
+      ['scan', 'Чек: сфотографировать', 'receipt', 'приложение само найдёт сумму'],
+      ['save', 'Как экономить', 'piggy', 'скидки, бесплатное, советы'],
       ['trip/cards', 'Скидки на проезд: как оформить', 'ticket', 'Deutschlandticket, BahnCard, льготы'],
-      ['jobs', 'Подработка', 'briefcase', 'варианты и правила']]],
-    ['living', 'Жильё и быт', 'house', 'amber', 'квартира, связь, посылки, машина', [
-      ['housing', 'Найти жильё', 'house', 'что оплатит Sozialamt, письма фирмам'],
-      ['telecom', 'Связь и интернет', 'wifi', 'тарифы и как не переплатить'],
-      ['post', 'Посылки в Украину', 'package', 'службы, цены, таможня'],
+      ['jobs', 'Подработка', 'work', 'варианты и правила']]],
+    ['living', 'Жильё и быт', 'house', 's', 'квартира, связь, посылки, машина', [
+      ['housing', 'Найти жильё', 'key', 'что оплатит Sozialamt, письма фирмам'],
+      ['telecom', 'Связь и интернет', 'router', 'тарифы и как не переплатить'],
+      ['post', 'Посылки в Украину', 'parcel', 'службы, цены, таможня'],
       ['car', 'Моя машина', 'car', 'марка, техосмотр, сервис рядом'],
-      ['auto', 'Автомобилисту', 'car', 'права, штрафы, авария'],
+      ['auto', 'Автомобилисту', 'wheel', 'права, штрафы, авария'],
       ['dir/sto', 'Автосервисы (СТО)', 'wrench', 'ремонт, шины, мастерские Трира']]],
-    ['town', 'Город и люди', 'map-pin', 'green', 'адреса, поездки, досуг', [
-      ['dir', 'Справочник адресов', 'map-pin', 'ведомства, магазины, помощь'],
-      ['trip', 'Поездка на поезде и автобусе', 'train-front', 'маршрут, расписание, как дешевле'],
-      ['city', 'Город и досуг', 'sparkles', 'церкви, события, транспорт'],
-      ['chat', 'Чат', 'message-circle', 'общение: город, земля, здоровье, барахолка'],
-      ['clubs', 'Клубы и сообщества', 'users', 'общества, хобби, группы'],
-      ['events', 'Встречи и приёмы', 'calendar', 'мой календарь'],
-      ['lux', 'Люксембург', 'globe', 'что рядом за границей']]],
-    ['lang', 'Немецкий язык', 'languages', 'amber', 'переводчик, фразы с голосом', [
-      ['talk', 'Живой переводчик', 'mic', 'вы говорите на своём языке — телефон говорит по-немецки, и наоборот'],
-      ['german', 'Разговорник', 'languages', 'нажмите на фразу — она прозвучит'],
-      ['german/words', 'Слова из писем', 'file-text', 'что значит слово в письме ведомства'],
-      ['german/numbers', 'Числа', 'calculator', 'как произносятся']]],
+    ['town', 'Город и люди', 'tram', 's', 'адреса, поездки, досуг', [
+      ['dir', 'Справочник адресов', 'porta', 'ведомства, магазины, помощь'],
+      ['trip', 'Поездка на поезде и автобусе', 'tram', 'маршрут, расписание, как дешевле'],
+      ['city', 'Город и досуг', 'tree', 'церкви, события, транспорт'],
+      ['chat', 'Чат', 'tea', 'общение: город, земля, здоровье, барахолка'],
+      ['clubs', 'Клубы и сообщества', 'people', 'общества, хобби, группы'],
+      ['events', 'Встречи и приёмы', 'week', 'мой календарь'],
+      ['lux', 'Люксембург', 'land', 'что рядом за границей']]],
+    ['lang', 'Немецкий язык', 'book', 'y', 'переводчик, фразы с голосом', [
+      ['talk', 'Живой переводчик', 'talk', 'вы говорите на своём языке — телефон говорит по-немецки, и наоборот'],
+      ['german', 'Разговорник', 'book', 'нажмите на фразу — она прозвучит'],
+      ['german/words', 'Слова из писем', 'abc', 'что значит слово в письме ведомства'],
+      ['german/numbers', 'Числа', 'numbers', 'как произносятся']]],
   ];
   /* Разделы, которых нет в выбранном городе (Люксембург, путеводитель по Триру), убираем. */
   const HIDE = window.PLACE.hide || [];
@@ -84,29 +61,28 @@
   const sectionOf = route => route.startsWith('cat/') ? route.slice(4) : HOME_OF[route] || HOME_OF[route.split('/')[0]] || '';
 
   const App = window.App;
-  App.NAV = NAV; App.SECTIONS = SECTIONS;
+  App.SECTIONS = SECTIONS;
   let current = null;
 
   function applySettings() {
     const s = Store.s.settings, h = document.documentElement;
-    h.dataset.font = s.font; h.dataset.theme = s.theme; h.dataset.motion = s.motion ? 'on' : 'off';
+    h.dataset.font = s.font; h.dataset.theme = s.theme; h.dataset.motion = s.motion ? 'on' : 'off'; fit();
   }
   App.applySettings = applySettings;
   /** Кнопка «A+»: обычные → крупные → очень крупные буквы и снова по кругу. */
   App.nextFont = () => { const s = Store.s.settings; s.font = ((Number(s.font) || 0) + 1) % 3; Store.save(); applySettings(); UI.toast(['Буквы: обычные', 'Буквы: крупные', 'Буквы: очень крупные'][s.font], 'check'); if (current === App.views.settings) App.refresh(); };
 
   function drawNav(route) {
-    const root = route.split('/')[0];
-    const inMore = !TABS.some(t => t[0] === root);
-    const simple = Store.s.settings.simple !== false;
-    const sec = sectionOf(route);
-    const side = [['home', 'Главная', 'house'], ...SECTIONS.map(s => ['cat/' + s[0], s[1], s[2]]), ['sos', 'Экстренная помощь', 'siren'], ['search', 'Поиск', 'search'], ['settings', 'Настройки', 'settings']];
-    document.getElementById('side').innerHTML =
-      `<div class="brand"><img src="img/icon.svg" alt=""><div><b>Опора</b><span>помощник ${esc(window.PLACE.town ? '· ' + window.PLACE.town : window.PLACE.in)}</span></div></div>` +
-      side.map(n => `<button class="nav-btn ${n[0] === 'sos' ? 'sos' : ''} ${(n[0] === 'cat/' + sec && root !== 'sos') || n[0] === root ? 'on' : ''}" data-go="${n[0]}">${ico(n[2])}${n[1]}</button>`).join('') + `<div class="nav-dev">Разработчик: Nephrite Group LTD</div>`;
-    document.getElementById('tabs').innerHTML =
-      TABS.map(t => `<button class="tab ${t[0] === 'talk' ? 'main' : ''} ${(root === t[0] || (t[0] === 'more' && inMore)) ? 'on' : ''}" data-go="${t[0]}">${ico(t[2])}${t[1]}</button>`).join('');
+    const root = route.split('/')[0], on = TABS.some(t => t[0] === root) || root === 'sos' ? root : 'more';
+    document.getElementById('tabs').innerHTML = TABS.map(t => `<button class="tab ${on === t[0] ? 'on' : ''}" data-go="${t[0]}" ${on === t[0] ? 'aria-current="page"' : ''}>${ART.st(t[2])}<span>${t[1]}</span></button>`).join('') +
+      `<button class="tab help ${on === 'sos' ? 'on' : ''}" data-go="sos" ${on === 'sos' ? 'aria-current="page"' : ''}><b>112</b><span>Помощь</span></button>`;
   }
+  /* Ширина в «буквах», а не в точках: при крупных буквах экран считается узким. */
+  function fit() {
+    const w = innerWidth / parseFloat(getComputedStyle(document.documentElement).fontSize);
+    document.body.classList.toggle('tight', w < 19); document.body.classList.toggle('desk', innerWidth > 860 && w >= 40);
+  }
+  App.fontButton = c => `<button class="abc ${c || ''}" data-fontbtn aria-label="Размер букв"><b aria-hidden="true">Аа</b><span>Крупнее</span></button>`;
 
   /* Путь пользователя по экранам: «Назад» всегда возвращает на предыдущий экран. */
   const trail = [];
@@ -146,9 +122,8 @@
     const title = typeof view.title === 'function' ? view.title(param) : view.title;
     const inner = name !== 'home';
     document.getElementById('top').innerHTML =
-      (inner ? `<button class="btn soft back" data-back aria-label="Назад">${ico('arrow-left')}<span>Назад</span></button>` : '') +
-      `<h1 ${name === 'home' ? 'hidden' : ''}>${esc(title)}</h1><span id="top-extra" class="row"></span>` +
-      (inner ? `<button class="btn ghost font-btn" data-fontbtn aria-label="Размер букв">A+</button><button class="btn ghost home-btn" data-go="home" aria-label="На главную">${ico('house')}<span>Домой</span></button>` : '');
+      (inner ? `<button class="back" data-back>${ART.st('back')}<span>Назад</span></button>${App.fontButton()}` : '') +
+      `<h1 ${name === 'home' ? 'hidden' : ''}>${esc(title)}</h1><span id="top-extra" class="row"></span>`;
     document.title = title + ' — Опора';
     drawNav(route); document.body.dataset.route = name;
     el.innerHTML = '<div class="wrap enter"></div>';
@@ -183,7 +158,7 @@
     if (cp) UI.copy(cp.dataset.copy);
   });
   document.addEventListener('input', e => { if (current && current.onInput) current.onInput(e); });
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', render); window.addEventListener('resize', fit);
   // открыта клавиатура телефона — нижние вкладки прячем, чтобы поле и кнопки были видны
   let fullH = window.innerHeight, fullW = window.innerWidth;
   const keyboard = () => {
@@ -203,27 +178,32 @@
   });
   document.addEventListener('mouseup', e => { if (e.button === 3) { e.preventDefault(); window.__back(); } });
 
-  /* Экран одного большого раздела: крупные строки с пояснением. */
-  const secRow = i => `<button class="item big ${i[0] === 'sos' ? 'sos' : ''}" data-go="${i[0]}"><span class="badge-ico ${i[0] === 'sos' ? 'red' : ''}">${ico(i[2])}</span><span class="body"><b>${i[1]}</b><span>${i[3]}</span></span>${ico('chevron-right')}</button>`;
+  /* Строка меню с рисунком. Поля чередуются, чтобы соседние строки не сливались. */
+  const FIELDS = ['s', 'y', 't', 'n'];
+  const secRow = (i, k) => `<button class="band ${i[0] === 'sos' ? 'sos' : ''}" data-go="${i[0]}">${ART.pic(i[2], FIELDS[k % 4])}<span><b>${i[1]}</b><small>${i[3]}</small></span></button>`;
+  /* Экран одного большого раздела */
   App.views.cat = {
     title: p => (SECTIONS.find(s => s[0] === p) || [0, 'Разделы'])[1],
-    back: 'home',
+    back: 'more',
     render(el, p) {
       const s = SECTIONS.find(x => x[0] === p) || SECTIONS[0];
-      el.innerHTML = `<div class="card"><div class="list">${s[5].map(secRow).join('')}</div></div>`;
-      el.classList.add('stack');
+      el.innerHTML = `<div class="bands">${s[5].map(secRow).join('')}</div>`;
     },
   };
-  /* «Все разделы»: то же самое одним списком — для телефона и для тех, кто ищет глазами. */
+  /* «Меню»: шесть разделов раскрываются на месте. */
   App.views.more = {
     title: 'Все разделы',
     back: 'home',
-    render(el) {
-      el.innerHTML = `<button class="search fake" data-go="search">${ico('search')}<span>Найти врача, письмо, слово</span></button>` +
-        SECTIONS.map(s => `<div class="card"><div class="row" style="flex-wrap:nowrap;margin-bottom:.4rem"><span class="badge-ico ${s[3]}">${ico(s[2])}</span><h2 style="margin:0;flex:1">${s[1]}</h2></div><div class="list">${s[5].map(secRow).join('')}</div></div>`).join('') +
-        `<div class="card"><div class="list">${secRow(['settings', 'Настройки', 'settings', 'язык, размер букв, перенос на другое устройство'])}</div></div><p class="dev-line">Разработчик приложения: Nephrite Group LTD</p>`;
-      el.classList.add('stack');
+    render(el, open) {
+      const dark = Store.s.settings.theme === 'dark';
+      el.innerHTML = `<div class="bands">${SECTIONS.map(s => `<details name="menu" ${open === s[0] ? 'open' : ''}><summary>${ART.pic(s[2], s[3])}<span><b>${s[1]}</b><small>${s[4]}</small></span><i class="pm" aria-hidden="true"></i></summary>
+          <ul>${s[5].map(i => `<li><button data-go="${i[0]}">${i[1]}</button></li>`).join('')}</ul></details>`).join('')}
+        <button class="band" data-go="after">${ART.pic('sheet', 'n')}<span><b>После 2028 года</b><small>что ждёт украинцев в Германии</small></span></button>
+        <button class="band" data-go="settings">${ART.pic('gears', 't')}<span><b>Настройки</b><small>язык, город, перенос на другое устройство</small></span></button></div>
+        <div class="set">${App.fontButton()}<button data-act="theme"><b class="half" aria-hidden="true"></b><span>${dark ? 'Светлый вид' : 'Тёмный вид'}</span></button></div>
+        <p class="dev-line">Разработчик приложения: Nephrite Group LTD</p>`;
     },
+    actions: { theme() { const s = Store.s.settings; s.theme = s.theme === 'dark' ? 'light' : 'dark'; Store.save(); applySettings(); App.refresh(); } },
   };
 
   /** Выбор языка: при первом запуске и из настроек. Текст окна — сразу на двух языках. */

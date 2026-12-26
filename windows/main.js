@@ -15,7 +15,7 @@ const AGENT = ` Opora/${app.getVersion()} (+https://github.com/jusik5/jusik5; of
 function createWindow() {
   win = new BrowserWindow({
     width: 1240, height: 860, minWidth: 380, minHeight: 560,
-    backgroundColor: '#f6f1e7', title: 'Опора', autoHideMenuBar: true,
+    backgroundColor: '#17264f', title: 'Опора', autoHideMenuBar: true,
     icon: path.join(__dirname, 'icon.png'),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });

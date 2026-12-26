@@ -7,7 +7,7 @@
 
   function build() {
     const out = [], add = (kind, icon, title, sub, go, text) => out.push({ kind, icon, title, sub, go, hay: (title + ' ' + (sub || '') + ' ' + (text || '')).toLowerCase() });
-    (App.NAV || []).forEach(n => add('Розділи', n[2], n[1], '', n[0], ''));
+    (App.SECTIONS || []).forEach(x => x[5].forEach(n => add('Розділи', 'menu', n[1], n[3], n[0], x[1] + ' ' + x[4]))); add('Розділи', 'settings', 'Налаштування', 'мова, місто, розмір літер', 'settings', '');
     (window.TEMPLATES || []).forEach(t => add('Готові листи', 'notebook-pen', t.n, t.subj, 'docs/' + t.id, t.ru + ' ' + ((window.DOC_MORE || {})[t.id] || {}).what));
     (window.GUIDES || []).forEach(s => s.items.forEach(g => add('Інструкції', g.ic || 'file-text', g.n, s.n, g.id ? 'guides/' + g.id : 'guides', strip(g.html) + ' ' + (g.steps || []).map(x => strip(x.t) + ' ' + (x.say || '')).join(' '))));
     (window.PROCEDURES || []).forEach(g => add('Інструкції', g.ic, g.n, '', 'sos', (g.steps || []).map(x => strip(x.t)).join(' ')));

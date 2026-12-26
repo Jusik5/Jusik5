@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://api.github.com https://api.transitous.org data:; script-src 'self' 'wasm-unsafe-eval'">
-<meta name="theme-color" content="#0f5e5a">
+<meta name="theme-color" content="#17264f">
 <meta name="author" content="Nephrite Group LTD">
 <title>Опора — помощник пенсионера</title>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/commissioner-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
 <div id="splash" aria-hidden="true">
@@ -19,7 +21,6 @@
 </div>
 
 <div id="app">
-  <nav id="side" aria-label="Разделы"></nav>
   <main id="main">
     <header id="top"></header>
     <section id="view" tabindex="-1"></section>
