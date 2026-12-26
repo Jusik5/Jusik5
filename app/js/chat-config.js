@@ -1,3 +1,3 @@
-/* Подключение чата к серверу Firebase. Пока поля пустые — чат показывает «скоро заработает».
-   Как получить значения — docs/CHAT-SETUP.md. Ключ apiKey Firebase не секретный: доступ защищают правила firestore.rules. */
-window.CHAT_CONFIG = { apiKey: '', projectId: '' };
+/* Адрес сервера чата (папка server/). Пока пусто — чат показывает «скоро заработает».
+   Задаётся командой: node tools/set-chat.js https://chat.example.org — она же разрешает адрес в app/index.html. */
+window.CHAT_CONFIG = { url: '' };

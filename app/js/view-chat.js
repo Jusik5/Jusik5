@@ -1,58 +1,40 @@
-// Чат пользователей «Опоры»: комнаты своего города, своей земли и тем.
-// Черновик для проверки на эмуляторе Firebase; будет переведён на собственный сервер (docs/PLAN-3-NEDELI.md).
-// Новые сообщения подгружаются каждые 15 секунд, пока комната открыта.
+// Чат пользователей «Опоры» на своём сервере (папка server/): комнаты города, земли и тем.
+// Новые сообщения приходят сразу: приложение держит открытым запрос к серверу, пока комната на экране.
 (function () {
   const { ico, esc } = UI;
-  const C = () => window.CHAT_CONFIG || {};
-  const on = () => !!(C().apiKey && C().projectId);
+  const url = () => ((window.CHAT_CONFIG || {}).url || '').replace(/\/$/, ''), on = () => !!url(), MAIL = 'office@nephritegroup.uk';
   const KEY = 'opora.chat';
-  let me = {}; try { me = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { }
+  let me = {}; try { me = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) { } };
-  let token = '', tokenUntil = 0, timer = null, room = '', msgs = [], last = '', admin = null, busy = false, err = '';
+  const joined = () => !!(me.token && me.agreed);
+  let info = null, unread = {}, room = '', msgs = [], rev = 0, more = false, loop = null, net = true, photo = '', reply = null, ready = false;
+  const drafts = {}, photos = new Map();
 
-  /* --- адреса сервера (для проверки можно указать эмулятор: CHAT_CONFIG.emu = 'http://127.0.0.1') --- */
-  const authUrl = p => (C().emu ? C().emu + ':9099/' : 'https://') + p + '?key=' + encodeURIComponent(C().apiKey);
-  const DOCS = () => `projects/${C().projectId}/databases/(default)/documents`;
-  const fsUrl = p => (C().emu ? C().emu + ':8080' : 'https://firestore.googleapis.com') + '/v1/' + p;
+  async function api(method, path, body, signal) {
+    let r; const ctl = new AbortController(), stop = () => ctl.abort(), t = setTimeout(stop, 40000); if (signal) { if (signal.aborted) stop(); signal.addEventListener('abort', stop); }
+    try {
+      r = await fetch(url() + path, { method, signal: ctl.signal, cache: 'no-store', headers: me.token ? { Authorization: 'Bearer ' + me.token } : {}, body: body ? JSON.stringify(body) : undefined });
+      if (r.ok) return /jpeg/.test(r.headers.get('content-type')) ? await r.blob() : await r.json();
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401 && me.token) { me.token = ''; keep(); info = null; }
+      throw Object.assign(new Error(j.error || 'server'), { code: j.error || 'server', data: j });
+    } finally { clearTimeout(t); if (signal) signal.removeEventListener('abort', stop); }
+  }
 
-  async function signIn() {
-    if (token && Date.now() < tokenUntil) return token;
-    let r;
-    if (me.refresh) {
-      r = await fetch(authUrl('securetoken.googleapis.com/v1/token'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(me.refresh) });
-      if (r.ok) { const j = await r.json(); token = j.id_token; me.refresh = j.refresh_token; me.uid = j.user_id; tokenUntil = Date.now() + (Number(j.expires_in) - 120) * 1000; keep(); return token; }
-    }
-    r = await fetch(authUrl('identitytoolkit.googleapis.com/v1/accounts:signUp'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true }) });
-    if (!r.ok) throw new Error('auth ' + r.status);
-    const j = await r.json(); token = j.idToken; me.refresh = j.refreshToken; me.uid = j.localId; tokenUntil = Date.now() + (Number(j.expiresIn) - 120) * 1000; keep();
-    return token;
+  const WHY = { rude: 'грубость или оскорбление', fraud: 'обман, просят деньги', ads: 'реклама', private: 'чужие личные данные', illegal: 'запрещено законом', other: 'другое нарушение правил' };
+  const ERR = {
+    slow: 'Подождите немного: между сообщениями нужно 10 секунд', day: 'На сегодня хватит: вы отправили очень много сообщений. Продолжите завтра', same: 'Вы уже отправили это сообщение',
+    link: 'Ссылки и почтовые адреса в чате запрещены: так защищаем от мошенников. Уберите ссылку и отправьте снова', bank: 'Похоже на номер счёта или карты. Никогда не пишите его в чате', many: 'Слишком много попыток. Подождите немного',
+    name: 'Такое имя нельзя: выберите другое', short: 'Впишите имя — хотя бы 2 буквы', photo: 'Это фото не подошло. Попробуйте другое', gone: 'Этого сообщения уже нет', auth: 'Войдите в чат ещё раз', code: 'Код не подошёл', own: 'Это ваше сообщение',
+  };
+  const day = s => new Date(s).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  const far = s => new Date(s) - Date.now() > 2000 * 864e5;
+  function fail(e) {
+    if (e.name === 'AbortError' || !e.code) { UI.toast('Не получилось: нет связи с сервером', 'wifi'); return; }
+    if (e.code === 'blocked') { UI.modal({ title: 'Вы пока не можете писать', body: blockedHtml(e.data) }); return; }
+    UI.toast(ERR[e.code] || 'Не получилось. Попробуйте позже', 'info'); if (e.code === 'auth') App.refresh();
   }
-  async function api(path, opt = {}) {
-    const t = await signIn();
-    const r = await fetch(fsUrl(path), Object.assign({}, opt, { headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t } }));
-    if (!r.ok) { const e = new Error('fs ' + r.status); e.status = r.status; throw e; }
-    return r.status === 204 ? null : r.json();
-  }
-  /* поля документа Firestore → обычный объект */
-  const plain = d => { const o = { id: d.name.split('/').pop() }; for (const [k, v] of Object.entries(d.fields || {})) o[k] = v.stringValue != null ? v.stringValue : v.timestampValue || v.integerValue || ''; return o; };
-
-  async function load() {
-    const q = { structuredQuery: { from: [{ collectionId: 'msgs' }], orderBy: [{ field: { fieldPath: 'at' }, direction: 'DESCENDING' }], limit: 60 } };
-    if (last) q.structuredQuery.where = { fieldFilter: { field: { fieldPath: 'at' }, op: 'GREATER_THAN', value: { timestampValue: last } } };
-    const res = await api(`${DOCS()}/rooms/${room}:runQuery`, { method: 'POST', body: JSON.stringify(q) });
-    const fresh = (res || []).filter(x => x.document).map(x => plain(x.document)).reverse();
-    if (fresh.length) { msgs = msgs.concat(fresh.filter(m => !msgs.some(o => o.id === m.id))).slice(-200); last = msgs[msgs.length - 1].at; return true; }
-    return false;
-  }
-  async function send(text, photo) {
-    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), D = DOCS(), P = window.PLACE;
-    const f = { uid: { stringValue: me.uid }, name: { stringValue: me.name }, text: { stringValue: text }, place: { stringValue: (P.town || P.de).slice(0, 40) } };
-    if (photo) f.photo = { stringValue: photo };
-    await api(`${D}:commit`, { method: 'POST', body: JSON.stringify({ writes: [
-      { update: { name: `${D}/users/${me.uid}`, fields: {} }, updateMask: { fieldPaths: [] }, updateTransforms: [{ fieldPath: 'last', setToServerValue: 'REQUEST_TIME' }] },
-      { update: { name: `${D}/rooms/${room}/msgs/${id}`, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }] }) });
-  }
-  const isAdmin = async () => { if (admin != null) return admin; try { await api(`${DOCS()}/admins/${me.uid}`); admin = true; } catch (e) { admin = false; } return admin; };
+  const blockedHtml = b => `<p>Модератор закрыл вам отправку сообщений. Читать чат можно.</p>${b.reason ? `<p>Причина: <b>${esc(WHY[b.reason] || WHY.other)}</b></p>` : ''}${b.until && !far(b.until) ? `<p>До: <b>${esc(day(b.until))}</b></p>` : ''}<p>Не согласны? Напишите нам: <b>${MAIL}</b>. Укажите код участника: <b>${esc(me.code || '')}</b></p>`;
 
   /* --- комнаты --- */
   const P = () => window.PLACE;
@@ -66,124 +48,200 @@
       ['Темы для всей Германии', TOPICS.map(t => [`topic_${t[0]}`, t[1], t[2], t[3]])],
     ];
   }
-  const roomName = id => { for (const g of rooms()) for (const r of g[1]) if (r[0] === id) return r[1]; return 'Чат'; };
-  const photoRoom = id => /^(flea|free)_/.test(id);
-  const hidden = () => me.hide || [];
+  const roomName = id => {
+    for (const g of rooms()) for (const r of g[1]) if (r[0] === id) return r[1];
+    const [k, v] = String(id).split('_'), L = (window.PLACES || {}).lands || {}, c = ((window.PLACES || {}).cities || []).find(x => x.id === v), n = L[v] ? L[v][window.LANG] || L[v].ru : c ? c[window.LANG] || c.ru || c.de : v;
+    return { city: 'Город: ', land: 'Земля: ', flea: 'Барахолка: ', free: 'Вещи даром: ' }[k] ? { city: 'Город: ', land: 'Земля: ', flea: 'Барахолка: ', free: 'Вещи даром: ' }[k] + n : 'Чат';
+  };
+  const photoRoom = id => /^(flea|free)_/.test(id), hidden = () => me.hide || [], place = () => String(P().town || P().de || '').slice(0, 40);
 
+  /* --- сообщения --- */
   const timeOf = iso => { const d = new Date(iso); if (isNaN(d)) return ''; const t = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) + ', ' + t; };
-  const msgHtml = m => `<div class="msg ${m.uid === me.uid ? 'mine' : ''}" data-id="${esc(m.id)}">
-      <div class="msg-h"><b>${esc(m.name || '?')}</b>${m.place ? ` <span class="muted">· ${esc(m.place)}</span>` : ''}<span class="muted small" style="margin-left:auto">${timeOf(m.at)}</span></div>
-      ${m.photo && /^data:image\/jpeg;base64,/.test(m.photo) ? `<img class="msg-img" src="${m.photo}" alt="Фото">` : ''}${m.text ? `<div class="msg-t">${esc(m.text)}</div>` : ''}
-      <div class="msg-a">${m.uid === me.uid || admin ? `<button class="btn ghost sm" data-act="del" data-id="${esc(m.id)}">${ico('trash-2')}Удалить</button>` : `<button class="btn ghost sm" data-act="report" data-id="${esc(m.id)}">${ico('flag')}Пожаловаться</button><button class="btn ghost sm" data-act="hide" data-uid="${esc(m.uid)}">${ico('ban')}Не показывать</button>`}</div></div>`;
-  const listHtml = () => { const v = msgs.filter(m => !hidden().includes(m.uid)); return v.length ? v.map(msgHtml).join('') : `<div class="empty">${ico('message-circle')}<div>Сообщений пока нет. Напишите первым!</div></div>`; };
-  function paint(scroll) {
+  const quote = r => `<div class="msg-q">${r.name ? `<b>${esc(r.name)}</b> ${esc(r.text) || ico('image')}` : 'Сообщение удалено'}</div>`;
+  const moder = () => !!(info && info.moder);
+  const msgHtml = m => `<div class="msg ${m.mine ? 'mine' : ''}" data-id="${m.id}">
+      <div class="msg-h"><b>${esc(m.name || '?')}</b>${m.mod ? '<span class="pill">модератор</span>' : ''}${m.place ? `<span class="muted">${esc(m.place)}</span>` : ''}<span class="muted small msg-time">${timeOf(m.at)}</span></div>
+      ${m.reply ? quote(m.reply) : ''}${m.photo ? `<button class="msg-ph" data-act="photo" data-id="${m.id}" aria-label="Открыть фото"><img class="msg-img" data-ph="${m.id}" alt="Фото"></button>` : ''}${m.text ? `<div class="msg-t">${esc(m.text)}</div>` : ''}
+      <div class="msg-a">${m.mine ? `<button class="btn ghost sm" data-act="menu" data-id="${m.id}">${ico('trash-2')}Удалить</button>` : `<button class="btn ghost sm" data-act="reply" data-id="${m.id}">${ico('message-circle')}Ответить</button><button class="btn ghost sm" data-act="menu" data-id="${m.id}">${ico('flag')}Жалоба</button>`}</div></div>`;
+  const listHtml = () => { const v = msgs.filter(m => !hidden().includes(m.code) || !m.code); return (more ? `<button class="btn ghost" data-act="older">${ico('clock')}Показать более старые</button>` : '') + (v.length ? v.map(msgHtml).join('') : `<div class="empty">${ico('message-circle')}<div>${ready ? 'Сообщений пока нет. Напишите первым!' : 'Загружаю сообщения…'}</div></div>`); };
+  const viewOf = b => new Promise((ok, bad) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = bad; f.readAsDataURL(b); });
+  function loadPhotos(box) {
+    box.querySelectorAll('img[data-ph]').forEach(async i => {
+      const id = i.dataset.ph, set = src => { const l = document.getElementById('chat-list'), low = l && l.scrollHeight - l.scrollTop - l.clientHeight < 80; i.onload = () => { if (low) l.scrollTop = l.scrollHeight; }; i.src = src; };
+      if (!photos.has(id)) photos.set(id, api('GET', '/v1/photo/' + id).then(viewOf)); if (photos.size > 60) photos.delete(photos.keys().next().value);
+      try { set(await photos.get(id)); } catch (e) { photos.delete(id); }
+    });
+  }
+  function paint(down) {
     const box = document.getElementById('chat-list'); if (!box) return;
-    const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-    box.innerHTML = listHtml();
-    if (scroll || near) box.scrollTop = box.scrollHeight;
-    const e = document.getElementById('chat-err'); if (e) { e.hidden = !err; e.innerHTML = err ? `${ico('wifi')}<div>${err}</div>` : ''; }
+    const low = box.scrollHeight - box.scrollTop - box.clientHeight < 80, top = box.scrollTop;
+    box.innerHTML = listHtml(); box.scrollTop = down || low ? box.scrollHeight : top; loadPhotos(box);
+    if (low || down) seen(); const e = document.getElementById('chat-err'); if (e) e.hidden = net;
   }
-  async function poll(first) {
-    if (busy || document.hidden) return; busy = true;
-    try { const ch = await load(); err = ''; if (ch || first) paint(first); }
-    catch (e) { err = e.status === 403 ? 'Нет доступа к этой комнате.' : 'Нет связи с сервером. Проверьте интернет — сообщения появятся, когда связь вернётся.'; paint(false); }
-    busy = false;
+  const seen = () => { const l = msgs[msgs.length - 1]; if (!l || !room) return; me.last = me.last || {}; if ((me.last[room] || 0) < l.id) { me.last[room] = l.id; keep(); } delete unread[room]; };
+  function merge(list) { for (const m of list) { const i = msgs.findIndex(x => x.id === m.id); if (m.gone) { if (i >= 0) msgs.splice(i, 1); msgs.forEach(x => { if (x.reply && x.reply.id === m.id) x.reply = { id: m.id, name: '', text: '' }; }); } else if (i >= 0) msgs[i] = m; else msgs.push(m); } msgs.sort((a, b) => a.id - b.id); }
+  const stop = () => { if (loop) loop.abort(); loop = null; };
+  const sleep = (ms, sig) => new Promise(ok => { const t = setTimeout(ok, ms); sig.addEventListener('abort', () => { clearTimeout(t); ok(); }); });
+  async function run(id) {
+    stop(); const ctl = loop = new AbortController(), sig = ctl.signal; let n = 0;
+    while (!sig.aborted) {
+      if (document.hidden) { await sleep(1000, sig); continue; }
+      try {
+        const first = !ready, r = await api('GET', `/v1/rooms/${id}${first ? '' : `?after=${rev}&wait=1`}`, null, sig); if (sig.aborted) return;
+        if (first) { msgs = r.msgs; more = r.more; ready = true; } else merge(r.msgs);
+        rev = r.rev; const was = net; net = true; n = 0; if (first || r.msgs.length || !was) paint(first);
+      } catch (e) {
+        if (sig.aborted) return; if (e.code === 'auth') { App.refresh(); return; }
+        net = false; paint(false); await sleep(Math.min(30000, 2000 * 2 ** n++), sig);
+      }
+    }
   }
-  const stop = () => { if (timer) clearInterval(timer); timer = null; };
 
-  /* фото: уменьшаем до 900 точек и сжимаем, чтобы влезло в сообщение */
+  /* --- решения модератора и число новых --- */
+  async function check() {
+    if (!on() || !joined()) return; const i = await api('GET', '/v1/me'); info = i; me.code = i.code; keep();
+    const want = Object.entries(me.last || {}).slice(-40).map(([r, l]) => r + ':' + l); unread = want.length ? await api('GET', '/v1/unread?rooms=' + want.join(',')) : {};
+    return i;
+  }
+  const NOTE = { deleted: 'Модератор удалил ваше сообщение', hidden: 'Ваше сообщение скрыто: на него пожаловались. Модератор проверит его', restored: 'Модератор проверил ваше сообщение и вернул его в чат', blocked: 'Модератор закрыл вам отправку сообщений', unblocked: 'Вы снова можете писать в чат', report_ok: 'Вы пожаловались на сообщение. Модератор согласился и удалил его', report_no: 'Вы пожаловались на сообщение. Модератор проверил: правила не нарушены' };
+  function notices() {
+    const l = (info && info.notices) || []; if (!l.length || document.querySelector('.overlay:not(.out)')) return; info.notices = [];
+    UI.modal({ title: 'Сообщение от модератора', body: l.map(n => `<div class="note"><div><b>${esc(NOTE[n.kind] || '')}</b>${n.snippet ? `<div class="msg-q">${esc(n.snippet)}</div>` : ''}${n.reason ? `<div>Причина: ${esc(WHY[n.reason] || WHY.other)}</div>` : ''}${n.until && !far(n.until) ? `<div>До: ${esc(day(n.until))}</div>` : ''}</div></div>`).join('') + `<p class="small muted">Не согласны? Напишите нам: <b>${MAIL}</b>. Укажите код участника: <b>${esc(me.code || '')}</b></p>`, footer: '<button class="btn" data-close>Понятно</button>' });
+    api('POST', '/v1/me/seen', { id: l[l.length - 1].id }).catch(() => { });
+  }
+
+  /* фото: уменьшаем до 1000 точек и сжимаем; сведения о месте съёмки при этом пропадают */
   const shrink = file => new Promise((ok, bad) => {
-    const fr = new FileReader(); fr.onerror = bad;
-    fr.onload = () => { const img = new Image(); img.onerror = bad; img.onload = () => {
-      const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      let q = 0.7, u = c.toDataURL('image/jpeg', q); while (u.length > 380000 && q > 0.25) { q -= 0.15; u = c.toDataURL('image/jpeg', q); }
-      u.length > 380000 ? bad(new Error('big')) : ok(u); }; img.src = fr.result; };
-    fr.readAsDataURL(file);
+    const src = URL.createObjectURL(file), img = new Image(), fr = new FileReader(); URL.revokeObjectURL(src); fr.onerror = img.onerror = bad;
+    img.onload = () => {
+      const k = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      let q = 0.75, u = c.toDataURL('image/jpeg', q); while (u.length > 380000 && q > 0.3) { q -= 0.15; u = c.toDataURL('image/jpeg', q); }
+      u.length > 380000 ? bad(new Error('big')) : ok(u);
+    };
+    fr.onload = () => { img.src = fr.result; }; fr.readAsDataURL(file);
   });
-  let photo = '';
+  const attach = () => { const b = document.getElementById('chat-att'); if (!b) return; b.innerHTML = (reply ? `<div class="chat-att"><span class="grow">${ico('message-circle')} Ответ для: <b>${esc(reply.name)}</b></span><button class="btn ghost sm" data-act="noreply" aria-label="Не отвечать">${ico('x')}</button></div>` : '') + (photo ? `<div class="chat-att"><img src="${photo}" alt="Фото"><span class="grow">Фото готово к отправке</span><button class="btn ghost sm" data-act="nophoto" aria-label="Убрать фото">${ico('x')}</button></div>` : ''); };
+
+  /* выбор причины: для жалобы и для решения модератора */
+  function pickReason(title, ok, okText, extra) {
+    UI.modal({ title, body: `<div class="list">${Object.entries(WHY).map(([k, t], i) => `<label class="item pick"><input type="radio" name="why" value="${k}" ${i ? '' : 'checked'}><span class="body"><b>${esc(UI.cap(t))}</b></span></label>`).join('')}</div>${extra || ''}`,
+      footer: `<button class="btn ghost" data-close>Отмена</button><span class="spacer"></span><button class="btn danger" data-ok>${esc(okText)}</button>`,
+      onMount(ov, close) { ov.querySelector('[data-ok]').onclick = () => { const v = ov.querySelector('[name=why]:checked').value, g = s => { const x = ov.querySelector(s); return x ? x.type === 'checkbox' ? x.checked : x.value : undefined; }; const o = { reason: v, comment: g('[data-comment]'), days: g('[data-days]'), wipe: g('[data-wipe]') }; close(); ok(o); }; } });
+  }
+  const DAYS = `<label class="field"><span>На сколько закрыть отправку</span><select data-days><option value="1">1 день</option><option value="7" selected>7 дней</option><option value="30">30 дней</option><option value="3650">Навсегда</option></select></label><label class="row chat-ok"><input type="checkbox" data-wipe><span>Удалить все его сообщения</span></label>`;
 
   const RULES = `<ul><li>Пишите вежливо. Оскорбления, угрозы, политическая агитация и реклама запрещены — такие сообщения удаляются, а автора блокируют.</li>
     <li>Не пишите в общий чат номер телефона, адрес, номер счёта, данные паспорта или карты — их увидят все.</li>
+    <li><b>Никому из чата не переводите деньги и не сообщайте коды из СМС.</b> Модератор никогда об этом не просит.</li>
     <li>Сообщения видят все пользователи приложения. Свои сообщения вы можете удалить в любой момент.</li>
     <li>Чат — не замена врачу, юристу или ведомству. В экстренном случае звоните <b>112</b>.</li>
     <li>На плохое сообщение нажмите «Пожаловаться» — его проверит модератор.</li></ul>`;
+  const KEEPS = `<ul><li>Сервер хранит ваше имя в чате, город, сообщения и фото. Телефон, почту и пароль чат не спрашивает.</li><li>Сообщения удаляются сами через 180 дней, объявления барахолки — через 60 дней.</li><li>Всё своё можно скачать или удалить: внизу списка комнат.</li></ul>`;
+
+  function joinHtml() {
+    return `<div class="card"><h2>${ico('message-circle')} Правила чата</h2>${RULES}<h3>Что хранится</h3>${KEEPS}
+      <label class="field"><span>Как вас называть в чате (имя или псевдоним)</span><input id="chat-name" maxlength="30" autocomplete="off" value="${esc(me.name || '')}" placeholder="например, Галина из Кёльна"></label>
+      <label class="row chat-ok"><input type="checkbox" id="chat-ok"><span>Я согласен(на) с правилами. Мои сообщения, имя в чате и город хранятся на сервере чата в Германии и видны другим пользователям.</span></label>
+      <button class="btn" data-act="join" style="margin-top:.8rem">${ico('check')}Войти в чат</button></div>`;
+  }
+  const roomBtn = r => `<button class="item big" data-go="chat/${r[0]}"><span class="badge-ico">${ico(r[2])}</span><span class="body"><b>${esc(r[1])}</b><span>${esc(r[3])}</span></span>${unread[r[0]] ? `<span class="pill red">${unread[r[0]] > 99 ? '99+' : unread[r[0]]}</span>` : ''}${ico('chevron-right')}</button>`;
+  function homeHtml() {
+    const known = rooms().flatMap(g => g[1].map(r => r[0])), others = Object.keys(unread).filter(r => unread[r] && !known.includes(r));
+    return `<div id="chat-err" class="note warn" ${net ? 'hidden' : ''}>${ico('wifi')}<div>Нет связи с сервером. Проверьте интернет — сообщения появятся, когда связь вернётся.</div></div>` + (info && info.blocked ? `<div class="note warn"><div>${blockedHtml(info.blocked)}</div></div>` : '') +
+      (moder() ? `<div class="card"><h2>${ico('shield')} Модератор</h2><button class="item big" data-go="chat/mod"><span class="badge-ico amber">${ico('flag')}</span><span class="body"><b>Жалобы</b><span>проверить сообщения</span></span>${info.reports ? `<span class="pill red">${info.reports}</span>` : ''}${ico('chevron-right')}</button></div>` : '') +
+      rooms().concat(others.length ? [['Другие комнаты', others.map(r => [r, roomName(r), 'message-circle', 'есть новые сообщения'])]] : []).map(g => `<div class="card"><h2>${esc(g[0])}</h2><div class="list">${g[1].map(roomBtn).join('')}</div></div>`).join('') +
+      `<div class="card"><h2>Мои данные в чате</h2><p>Ваше имя в чате: <b>${esc(me.name)}</b></p>
+        <div class="row"><button class="btn soft" data-act="rename">${ico('pencil')}Изменить имя</button>${hidden().length ? `<button class="btn ghost" data-act="unhide">${ico('eye')}Показать скрытых людей</button>` : ''}<button class="btn ghost" data-act="mine">${ico('download')}Скачать мои данные</button><button class="btn ghost" data-act="leave">${ico('trash-2')}Удалить меня из чата</button></div>
+        <details class="acc"><summary><span class="badge-ico">${ico('info')}</span>Правила чата<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${RULES}${KEEPS}</div></details>
+        <p class="small muted">Код участника (для модератора): <b>${esc(me.code || '—')}</b></p><button class="btn ghost sm" data-act="${moder() ? 'modout' : 'modin'}">${moder() ? 'Выйти из режима модератора' : 'Вход для модератора'}</button></div>`;
+  }
+  async function modPage(el) {
+    el.innerHTML = `<div class="card"><p class="muted">Загружаю…</p></div>`;
+    try {
+      const [a, b] = await Promise.all([api('GET', '/v1/mod/reports'), api('GET', '/v1/mod/blocked')]); if (location.hash !== '#chat/mod') return;
+      el.innerHTML = `<div class="card"><h2>${ico('flag')} Жалобы</h2>${a.reports.length ? a.reports.map(r => `<div class="msg mod"><div class="msg-h"><b>${esc(r.name)}</b><span class="muted">${esc(roomName(r.room))}</span><span class="muted small msg-time">${timeOf(r.at)}</span></div>
+          ${r.photo ? `<img class="msg-img" data-mph="${r.id}" alt="Фото">` : ''}<div class="msg-t">${esc(r.text)}</div>
+          <p class="small">Жалоб: <b>${r.n}</b> · ${r.reasons.map(x => esc(WHY[x] || x)).join(', ')}${r.before ? ` · <b>раньше удаляли: ${r.before}</b>` : ''}</p>${r.comments.map(c => `<p class="small muted">«${esc(c)}»</p>`).join('')}${r.gone ? `<p class="small"><span class="pill amber">${r.gone === 'auto' ? 'скрыто до вашего решения' : 'уже удалено'}</span></p>` : ''}
+          <div class="row"><button class="btn soft" data-act="modkeep" data-id="${r.id}">${ico('check')}Оставить</button><button class="btn danger" data-act="moddel" data-id="${r.id}">${ico('trash-2')}Удалить</button>${r.code ? `<button class="btn ghost" data-act="modblock" data-id="${r.id}">${ico('ban')}Удалить и закрыть отправку</button>` : ''}</div></div>`).join('') : `<div class="empty">${ico('circle-check')}<div>Жалоб нет</div></div>`}</div>
+        <div class="card"><h2>${ico('ban')} Кому закрыта отправка</h2>${b.users.length ? `<div class="list">${b.users.map(u => `<div class="item"><span class="body"><b>${esc(u.name)}</b><span>${esc(WHY[u.reason] || '')}${far(u.until) ? '' : ' · ' + esc(day(u.until))}</span></span><button class="btn ghost sm" data-act="modfree" data-code="${esc(u.code)}">Открыть</button></div>`).join('')}</div>` : '<p class="muted">Никому</p>'}</div>`;
+      el.querySelectorAll('img[data-mph]').forEach(async i => { try { i.src = await viewOf(await api('GET', '/v1/mod/photo/' + i.dataset.mph)); } catch (e) { i.remove(); } });
+    } catch (e) { el.innerHTML = `<div class="card"><p>Не удалось загрузить жалобы.</p><button class="btn" data-act="again">Попробовать ещё раз</button></div>`; }
+  }
+  const act = f => async btn => { if (btn && btn.disabled) return; if (btn) btn.disabled = true; try { await f(btn); } catch (e) { fail(e); } if (btn) btn.disabled = false; };
+  const find = el => msgs.find(x => x.id === Number(el.dataset.id));
 
   App.views.chat = {
-    title: p => p ? roomName(p) : 'Чат',
+    title: p => p === 'mod' ? 'Жалобы' : p ? roomName(p) : 'Чат',
     back: p => p ? 'chat' : null,
-    leave() { stop(); room = ''; },
+    leave() { const t = document.getElementById('chat-text'); if (t && room) drafts[room] = t.value; stop(); room = ''; },
     render(el, p) {
-      stop(); el.classList.add('stack');
+      const t0 = document.getElementById('chat-text'); if (t0 && room) drafts[room] = t0.value; stop(); el.classList.add('stack');
       if (!on()) {
         el.innerHTML = `<div class="card"><h2>${ico('message-circle')} Чат скоро заработает</h2><p>Здесь можно будет общаться с другими пользователями «Опоры»: в комнате своего города, своей земли и по темам — здоровье, досуг, авто, барахолка, вещи даром.</p><p class="muted">Сервер для чата ещё подключается. Как только он заработает, чат появится после обновления приложения.</p></div>`;
         return;
       }
-      if (!me.agreed || !me.name) {
-        el.innerHTML = `<div class="card"><h2>Правила чата</h2>${RULES}
-          <label class="field"><span>Как вас называть в чате (имя или псевдоним)</span><input id="chat-name" maxlength="30" value="${esc(me.name || '')}" placeholder="например, Галина из Кёльна"></label>
-          <label class="row" style="gap:.6rem;align-items:flex-start"><input type="checkbox" id="chat-ok" style="width:1.5rem;height:1.5rem"><span>Я согласен(на) с правилами. Мои сообщения, имя в чате и город хранятся на сервере чата в Германии и видны другим пользователям.</span></label>
-          <button class="btn" data-act="join" style="margin-top:.8rem">${ico('check')}Войти в чат</button>
-          <p class="small muted">Подробнее — в «Настройки» → «Конфиденциальность».</p></div>`;
-        return;
-      }
-      if (!p) {
-        el.innerHTML = rooms().map(g => `<div class="card"><h2>${esc(g[0])}</h2><div class="list">${g[1].map(r => `<button class="item big" data-go="chat/${r[0]}"><span class="badge-ico">${ico(r[2])}</span><span class="body"><b>${esc(r[1])}</b><span>${esc(r[3])}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>`).join('') +
-          `<div class="card"><div class="row"><span style="flex:1">Ваше имя в чате: <b>${esc(me.name)}</b></span><button class="btn ghost sm" data-act="rename">${ico('pencil')}Изменить</button></div>
-          <details class="acc"><summary><span class="badge-ico">${ico('info')}</span>Правила чата<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${RULES}</div></details>
-          <p class="small muted">Код участника (для модератора): ${esc((me.uid || '—').slice(0, 10))}</p></div>`;
-        return;
-      }
+      if (!joined()) { room = ''; el.innerHTML = joinHtml(); return; }
+      if (p === 'mod') { room = ''; modPage(el); return; }
+      if (!p) { room = ''; el.innerHTML = homeHtml(); const at = location.hash; check().then(() => { net = true; if (location.hash === at && !document.querySelector('.overlay:not(.out)')) { el.innerHTML = homeHtml(); notices(); } }, e => { if (e.code === 'auth') { App.refresh(); return; } net = false; const w = document.getElementById('chat-err'); if (w) w.hidden = false; }); return; }
       if (!/^(city|land|topic|flea|free)_[a-z0-9]+$/.test(p)) { App.go('chat'); return; }
-      if (room !== p) { room = p; msgs = []; last = ''; }
-      el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden></div><div id="chat-list" class="chat-list">${listHtml()}</div>
-        <div class="chat-in">${photoRoom(p) ? `<label class="btn ghost icon" aria-label="Фото">${ico('image')}<input type="file" accept="image/*" data-chatphoto hidden></label>` : ''}
-          <textarea id="chat-text" rows="2" maxlength="1000" placeholder="Сообщение…"></textarea><button class="btn" data-act="send" aria-label="Отправить">${ico('send')}</button></div>
-        <div id="chat-photo" class="small muted" hidden></div></div>`;
-      isAdmin().then(a => { if (a) paint(false); });
-      poll(true); timer = setInterval(() => poll(false), 15000);
+      if (room !== p) { room = p; msgs = []; rev = 0; more = false; ready = false; reply = null; photo = ''; }
+      el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden>${ico('wifi')}<div>Нет связи с сервером. Проверьте интернет — сообщения появятся, когда связь вернётся.</div></div>${photoRoom(p) ? '<p class="small muted">Платите только при встрече, когда вещь у вас в руках.</p>' : ''}<div id="chat-list" class="chat-list" tabindex="0" aria-label="Сообщения">${listHtml()}</div>
+        <div id="chat-att"></div><div class="chat-in"><textarea id="chat-text" rows="2" maxlength="1000" placeholder="Сообщение…" aria-label="Сообщение">${esc(drafts[p] || '')}</textarea>
+        <div class="chat-btns">${photoRoom(p) ? `<label class="btn ghost" tabindex="0">${ico('image')}Фото<input type="file" accept="image/*" data-chatphoto hidden></label>` : ''}<button class="btn" data-act="send">${ico('send')}Отправить</button></div></div></div>`;
+      attach(); if (ready) paint(true); run(p); if (!info) check().catch(() => { });
+      const box = document.getElementById('chat-list'); box.addEventListener('scroll', () => { if (box.scrollHeight - box.scrollTop - box.clientHeight < 80) seen(); }, { passive: true });
       const f = el.querySelector('[data-chatphoto]');
-      if (f) f.onchange = async () => { const file = f.files[0]; if (!file) return; try { photo = await shrink(file); const b = document.getElementById('chat-photo'); b.hidden = false; b.innerHTML = `${ico('image')} Фото готово к отправке <button class="btn ghost sm" data-act="nophoto">${ico('x')}</button>`; } catch (e) { UI.toast('Не удалось прочитать фото', 'info'); } };
+      if (f) f.onchange = async () => { const file = f.files[0]; f.value = ''; if (!file) return; const r = room; try { const x = await shrink(file); if (room === r) { photo = x; attach(); } } catch (e) { UI.toast('Не удалось прочитать фото', 'info'); } };
     },
     actions: {
-      async join() {
+      join: act(async () => {
         const n = (document.getElementById('chat-name').value || '').trim().replace(/\s+/g, ' ');
         if (n.length < 2) { UI.toast('Впишите имя — хотя бы 2 буквы', 'info'); return; }
         if (!document.getElementById('chat-ok').checked) { UI.toast('Отметьте согласие с правилами', 'info'); return; }
-        me.name = n.slice(0, 30); me.agreed = 1; keep();
-        try { await signIn(); } catch (e) { UI.toast('Нет связи с сервером — попробуйте позже', 'wifi'); }
-        App.refresh();
+        const r = await api('POST', '/v1/join', { name: n, place: place(), agreed: true }); me = { token: r.token, code: r.code, name: n.slice(0, 30), agreed: 1, last: {}, hide: me.hide }; keep(); App.refresh();
+      }),
+      rename() {
+        UI.form({ title: 'Имя в чате', values: { name: me.name }, fields: [{ k: 'name', label: 'Как вас называть в чате (имя или псевдоним)', required: true, autofocus: true }], async onSave(v) { try { const r = await api('POST', '/v1/me', { name: v.name, place: place() }); me.name = r.name; keep(); App.refresh(); } catch (e) { fail(e); } } });
       },
-      rename() { me.agreed = 0; keep(); App.refresh(); },
-      nophoto() { photo = ''; const b = document.getElementById('chat-photo'); b.hidden = true; },
-      async send(btn) {
-        const t = document.getElementById('chat-text'), text = t.value.trim().slice(0, 1000);
-        if (!text && !photo) return;
-        btn.disabled = true;
-        try { await send(text, photo); t.value = ''; photo = ''; const b = document.getElementById('chat-photo'); if (b) b.hidden = true; await poll(false); paint(true); }
-        catch (e) { UI.toast(e.status === 403 ? 'Не отправлено: подождите 10 секунд между сообщениями (или вы заблокированы)' : 'Не отправлено: нет связи с сервером', 'info'); }
-        btn.disabled = false;
-      },
-      del(el) {
-        UI.confirmBox('Удалить это сообщение?', 'Удалить', async () => {
-          try { await api(`${DOCS()}/rooms/${room}/msgs/${el.dataset.id}`, { method: 'DELETE' }); msgs = msgs.filter(m => m.id !== el.dataset.id); paint(false); }
-          catch (e) { UI.toast('Не удалось удалить', 'info'); }
+      unhide() { me.hide = []; keep(); App.refresh(); },
+      mine: act(async () => { UI.saveFile('opora-chat.json', 'application/json', JSON.stringify(await api('GET', '/v1/me/export'), null, 1)); }),
+      leave() { UI.confirmBox('Удалить вас из чата? Все ваши сообщения и фото исчезнут у всех. Вернуть их нельзя.', 'Удалить', async () => { try { await api('DELETE', '/v1/me'); me = {}; keep(); info = null; unread = {}; UI.toast('Вы удалены из чата', 'check'); App.refresh(); } catch (e) { fail(e); } }); },
+      older: act(async () => { const r = await api('GET', `/v1/rooms/${room}?before=${msgs.length ? msgs[0].id : 0}`), b = document.getElementById('chat-list'), h = b.scrollHeight - b.scrollTop; msgs = r.msgs.concat(msgs); more = r.more; paint(false); b.scrollTop = b.scrollHeight - h; }),
+      nophoto() { photo = ''; attach(); }, noreply() { reply = null; attach(); },
+      reply(el) { reply = find(el) || null; attach(); const t = document.getElementById('chat-text'); if (t) t.focus(); },
+      photo(el) { const i = el.querySelector('img'); if (i && i.src) UI.modal({ title: 'Фото', wide: true, body: `<img src="${esc(i.src)}" alt="Фото" style="display:block;max-width:100%;margin:auto">` }); },
+      send(btn) {
+        const t = document.getElementById('chat-text'), text = t.value.trim().slice(0, 1000), r = room; if (!text && !photo) { t.focus(); return; }
+        const go = act(async () => {
+          // ключ не меняется, пока сообщение не ушло: при обрыве связи повтор не создаст второе такое же
+          if (!me.key || me.keyFor !== r + text) { me.key = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); me.keyFor = r + text; }
+          await api('POST', '/v1/rooms/' + r, { text, key: me.key, reply: reply ? reply.id : undefined, photo: photo ? photo.split(',')[1] : undefined });
+          me.key = ''; drafts[r] = ''; if (room === r) { t.value = ''; photo = ''; reply = null; attach(); const b = document.getElementById('chat-list'); b.scrollTop = b.scrollHeight; }
         });
+        if (/(?:\+?\d[ ()/-]*){8,}/.test(text) && !/^(flea|free)_/.test(r)) UI.confirmBox('Похоже, в сообщении есть номер телефона. Его увидят все пользователи. Всё равно отправить?', 'Отправить', () => go(btn)); else go(btn);
       },
-      report(el) {
-        const m = msgs.find(x => x.id === el.dataset.id); if (!m) return;
-        UI.confirmBox('Отправить жалобу на это сообщение модератору?', 'Пожаловаться', async () => {
-          const D = DOCS(), id = 'r' + Date.now().toString(36);
-          try {
-            await api(`${D}:commit`, { method: 'POST', body: JSON.stringify({ writes: [{ update: { name: `${D}/reports/${id}`, fields: { room: { stringValue: room }, msg: { stringValue: m.id }, text: { stringValue: (m.text || '[фото]').slice(0, 1000) }, by: { stringValue: me.uid } } }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }] }) });
-            UI.toast('Жалоба отправлена. Спасибо!', 'check');
-          } catch (e) { UI.toast('Не удалось отправить жалобу', 'info'); }
-        });
+      menu(el) {
+        const m = find(el); if (!m) return;
+        if (m.mine) { UI.confirmBox('Удалить это сообщение?', 'Удалить', async () => { try { await api('DELETE', '/v1/msg/' + m.id); merge([{ id: m.id, gone: 'self' }]); paint(false); } catch (e) { fail(e); } }); return; }
+        if (moder()) { pickReason('Удалить сообщение', async o => { try { await api('DELETE', `/v1/msg/${m.id}?reason=${o.reason}`); merge([{ id: m.id, gone: 'mod' }]); paint(false); } catch (e) { fail(e); } }, 'Удалить'); return; }
+        pickReason('Что не так с сообщением?', async o => {
+          try { await api('POST', `/v1/msg/${m.id}/report`, { reason: o.reason, comment: o.comment }); UI.toast('Жалоба отправлена. Спасибо!', 'check'); } catch (e) { fail(e); }
+          if (o.wipe && m.code) { me.hide = hidden().concat(m.code).slice(-200); keep(); paint(false); }
+        }, 'Отправить жалобу', `<label class="field"><span>Пояснение (необязательно)</span><input data-comment maxlength="300"></label><label class="row chat-ok"><input type="checkbox" data-wipe><span>Больше не показывать мне сообщения этого человека</span></label>`);
       },
-      hide(el) {
-        UI.confirmBox('Больше не показывать сообщения этого человека на этом устройстве?', 'Не показывать', () => { me.hide = hidden().concat(el.dataset.uid).slice(-200); keep(); paint(false); });
-      },
+      modin() { UI.form({ title: 'Вход для модератора', fields: [{ k: 'code', label: 'Код модератора', required: true, autofocus: true }], async onSave(v) { try { await api('POST', '/v1/mod/login', { code: v.code.trim() }); info = null; App.refresh(); } catch (e) { fail(e); } } }); },
+      modout: act(async () => { await api('POST', '/v1/mod/logout'); info = null; App.refresh(); }),
+      again() { App.refresh(); },
+      modkeep: act(async el => { await api('POST', '/v1/mod/reports/' + el.dataset.id, { action: 'keep' }); App.refresh(); }),
+      moddel(el) { pickReason('Удалить сообщение', async o => { try { await api('POST', '/v1/mod/reports/' + el.dataset.id, { action: 'delete', reason: o.reason }); App.refresh(); } catch (e) { fail(e); } }, 'Удалить'); },
+      modblock(el) { pickReason('Удалить и закрыть отправку', async o => { try { await api('POST', '/v1/mod/reports/' + el.dataset.id, { action: 'block', reason: o.reason, days: Number(o.days), wipe: o.wipe }); App.refresh(); } catch (e) { fail(e); } }, 'Готово', DAYS); },
+      modfree: act(async el => { await api('POST', '/v1/mod/user/' + el.dataset.code, { action: 'unblock' }); App.refresh(); }),
     },
   };
   App.chatOn = on;
+  /* на главной: есть ли новые сообщения в комнатах, куда человек уже заходил */
+  App.chatCard = () => { const n = Object.values(unread).reduce((a, b) => a + b, 0) + ((info && info.notices) || []).length; return n ? `<button class="tile" data-go="chat" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico">${ico('message-circle')}</span><span style="flex:1"><b>Новое в чате</b><br><span>Новых сообщений: ${n > 99 ? '99+' : n}</span></span>${ico('chevron-right')}</button>` : ''; };
+  App.chatCheck = () => check().then(() => { if (App.chatCard() && (location.hash === '' || location.hash === '#home') && !document.querySelector('.overlay:not(.out)')) App.refresh(); }).catch(() => { });
+  if (on() && joined()) setTimeout(App.chatCheck, 2500);
 })();

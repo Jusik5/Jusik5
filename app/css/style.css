@@ -917,3 +917,18 @@ details.acc .in ol.art-steps { padding: 0; margin: .5rem 0 1rem; }
 
 @media (max-width: 359px) { details[data-card] summary .badge-ico { display: none; } }
 @media (max-height: 430px) and (min-width: 600px) { html[lang="uk"] .talk-mic b { font-size: min(1rem, 2.1vw) !important; } #app .talk-tools .btn { font-size: min(.8rem, 1.9vw) !important; padding: .3rem .25rem; } }
+/* чат */
+.msg.mine { align-self: flex-end; } .msg-time { margin-left: auto; } .msg.mod { max-width: none; margin-bottom: .8rem; }
+.msg-t { overflow-wrap: anywhere; word-break: normal; }
+.msg-q { border-left: 4px solid var(--primary); padding: .2rem .6rem; margin: .35rem 0; color: var(--muted); font-size: .95em; overflow-wrap: anywhere; }
+.msg-ph { border: 0; padding: 0; background: none; display: block; min-height: 6rem; cursor: pointer; }
+.msg-a .btn { min-height: 2.6rem; padding: 0 .7rem; font-size: .92rem; }
+.chat-list { min-height: 9rem; max-height: max(14rem, calc(100vh - 24rem)); overscroll-behavior: contain; }
+.chat-in { flex-direction: column; align-items: stretch; } .chat-in textarea { flex: none; width: 100%; box-sizing: border-box; font-size: 1.05rem; }
+.chat-btns { display: flex; gap: .5rem; flex-wrap: wrap; } .chat-btns .btn { flex: 1 1 8rem; }
+.chat-att { display: flex; align-items: center; gap: .6rem; padding: .3rem 0; } .chat-att .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; } .chat-att img { width: 3.2rem; height: 3.2rem; object-fit: cover; border-radius: .5rem; }
+.chat-ok { gap: .7rem; align-items: flex-start; flex-wrap: nowrap; padding: .4rem 0; } .chat-ok input, .item.pick input { width: 1.6rem; height: 1.6rem; flex: none; }
+.item.pick { cursor: pointer; }
+.note[hidden] { display: none; } .msg-a .btn { padding: 0 .55rem; gap: .3rem; } .msg-a .btn .ico { width: 1.1rem; height: 1.1rem; }
+@media (max-width: 359px) { .msg-a .btn .ico { display: none; } }
+.mb .note + .note { margin-top: .6rem; }

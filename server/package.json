@@ -1,0 +1,11 @@
+{
+  "name": "opora-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сервер чата «Опоры»: Node.js и PostgreSQL",
+  "license": "MIT",
+  "main": "server.js",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "pg": "^8.23.1" }
+}

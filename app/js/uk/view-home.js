@@ -126,6 +126,7 @@
     render(el) {
       // Главная одна для обоих видов; в полном виде ниже добавляются деньги, встречи, платежи, фраза и совет дня.
       simpleHome(el);
+      if (App.chatCard && App.chatCard()) el.insertAdjacentHTML('afterbegin', App.chatCard());
       if (Store.s.settings.simple !== false) return;
       const now = new Date(), m = Store.ym(now), s = App.monthSummary(m);
       const all = window.PHRASES.flatMap(c => c.list), ph = all[Math.floor(now / 864e5) % all.length];

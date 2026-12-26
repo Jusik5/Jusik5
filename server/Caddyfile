@@ -1,0 +1,17 @@
+# HTTPS-сертификат Caddy получает и продлевает сам. Журнал запросов (с адресами людей) не ведётся.
+{
+	log {
+		exclude http.log.error
+	}
+}
+
+{$DOMAIN} {
+	request_body {
+		max_size 700KB
+	}
+	reverse_proxy chat:8080 {
+		header_up X-Forwarded-For {remote_host}
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+}
