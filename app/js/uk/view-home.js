@@ -98,6 +98,7 @@
       ['trip', 'train-front', '', 'Поїзд, автобус: маршрут'],
       ['pharm', 'pill', 'red', 'Що турбує?'],
       ['events', 'calendar', '', 'Мої зустрічі'],
+      ['after', 'flag', 'amber', 'Після 2028 року'],
     ];
     el.innerHTML = `
       <div class="hello"><div style="flex:1;min-width:0"><h2>${hello}${name ? ', ' + esc(name) : ''}!</h2><p class="muted">${UI.cap(now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>

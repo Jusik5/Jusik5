@@ -1,0 +1,1523 @@
+[
+ {
+  "part": "status",
+  "facts": [
+   {
+    "claim": "END DATE IN FORCE IN THE EU: temporary protection for people displaced from Ukraine is extended until 4 March 2028 (one further year from 5 March 2027). This is an adopted Council decision, not a proposal. So the correct phrase is 'after 4 March 2028', not 'after the year 2028'.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng",
+    "source_name": "EUR-Lex, Council Implementing Decision (EU) 2026/1912, Art. 1",
+    "quote": "The temporary protection given to persons displaced from Ukraine [...] is extended for a further period of one year, until 4 March 2028.",
+    "opened": true
+   },
+   {
+    "claim": "The German Interior Ministry confirms the date for Germany: protection for beneficiaries staying in Germany runs until the end of 4 March 2028.",
+    "status": "law_in_force",
+    "date": "2026-08-21",
+    "source_url": "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/DE/2026/08/anderung-aufenthalt-ukrainer.html",
+    "source_name": "Bundesministerium des Innern (BMI)",
+    "quote": "Auf Beschluss des Rats der Europäischen Union wurde der vorübergehende Schutz für Personen aus der Ukraine, die sich als Schutzberechtigte in Deutschland aufhalten, um ein weiteres Jahr bis zum Ablauf des 4. März 2028 verlängert ((EU) 2026/1912).",
+    "opened": true
+   },
+   {
+    "claim": "CARDS, CURRENT LAW: § 24 residence permits of Ukrainian citizens that were valid on 1 February 2026 continue automatically, without individual renewal, but under the ordinance in force only until 4 March 2027. The ordinance itself expires at the end of 4 March 2027. (Text read in the gesetze-im-internet.de PDF generated 4 March 2026; buzer.de shows the same version.)",
+    "status": "law_in_force",
+    "date": "2025-10-22",
+    "source_url": "https://www.gesetze-im-internet.de/ukraineaufenthfgv/UkraineAufenthFGV.pdf",
+    "source_name": "gesetze-im-internet.de, UkraineAufenthFGV § 2(1), § 3(2)",
+    "quote": "Aufenthaltserlaubnisse ukrainischer Staatsangehöriger gemäß § 24 Absatz 1 Aufenthaltsgesetz, die am 1. Februar 2026 gültig sind, gelten einschließlich ihrer Auflagen und Nebenbestimmungen bis zum 4. März 2027 ohne Verlängerung im Einzelfall fort.",
+    "opened": true
+   },
+   {
+    "claim": "CARDS, NEXT STEP, NOT YET DECIDED: on 17 December 2026 the BMI sent the Bundesrat a draft Third Amending Ordinance. Under it all § 24(1) permits of Ukrainian citizens still valid on 1 February 2027 would continue automatically until 4 March 2028, with no application needed. The Bundesrat must still consent; its next sitting is planned for 29 January 2027. Reported by a business association; I could not find the Bundesrat printed paper itself.",
+    "status": "bill_or_proposal",
+    "date": "2026-12-17",
+    "source_url": "https://www.vbw-bayern.de/vbw/Themen-und-Services/Integration-von-Gefluechteten/Verordnung-zur-Verlaengerung-des-Aufenthaltstitel-fuer-Ukraine-Gefluechtete.jsp",
+    "source_name": "vbw - Vereinigung der Bayerischen Wirtschaft",
+    "quote": "Demnach gelten alle am 01. Februar 2027 noch gültigen Aufenthaltserlaubnisse für ukrainische Staatsangehörige nach § 24 Abs. 1 AufenthG automatisch bis zum 04. März 2028 fort. [...] Der Bundesrat muss der Verordnung zustimmen. Die nächste Sitzung des Bundesrates ist geplant für den 29. Januar 2027.",
+    "opened": true
+   },
+   {
+    "claim": "The BMI treats people covered by the automatic continuation as holding a valid residence permit even if the card looks expired; a new card is to be issued only in justified individual cases, for example a business trip to a third country.",
+    "status": "law_in_force",
+    "date": "2026-10-05",
+    "source_url": "https://www.ggua.de/fileadmin/downloads/Ukraine/6._Laenderschreiben_zur_Verlaengerung_des_voruebergehenden_Schutzes__003_.pdf",
+    "source_name": "BMI letter to the Länder of 5 October 2026 (hosted by GGUA); states the ministry's legal view, not binding on the authorities",
+    "quote": "Damit ist der betreffende Personenkreis im Besitz eines gültigen Aufenthaltstitels nach § 24 Abs. 1 AufenthG und es bedarf keiner Verlängerung des scheinbar abgelaufenen Titels.",
+    "opened": true
+   },
+   {
+    "claim": "New § 24 cards can already be issued with validity until 4 March 2028.",
+    "status": "law_in_force",
+    "date": "2026-10-05",
+    "source_url": "https://www.ggua.de/fileadmin/downloads/Ukraine/6._Laenderschreiben_zur_Verlaengerung_des_voruebergehenden_Schutzes__003_.pdf",
+    "source_name": "BMI letter to the Länder of 5 October 2026 (hosted by GGUA)",
+    "quote": "Klarstellend sei vorab darauf hingewiesen, dass Aufenthaltstitel nach § 24 AufenthG ab dem Tag des Inkrafttretens bis zum 04. März 2028 erteilt werden können, auch wenn die Verlängerung des Durchführungsbeschlusses erst ab 05. März 2027 gilt.",
+    "opened": true
+   },
+   {
+    "claim": "ENTRY RULE IN GERMANY: the transitional ordinance (UkraineAufenthÜV) was extended to 4 March 2028. It covers people entering without a residence title until 4 December 2027. It excludes people entering from 9 October 2026 who have military obligations under Ukrainian law, unless they prove compliance. The Bundesrat consented. This ordinance does not extend cards already issued.",
+    "status": "law_in_force",
+    "date": "2026-10-08",
+    "source_url": "https://www.recht.bund.de/bgbl/1/2026/288/regelungstext.pdf?__blob=publicationFile&v=1",
+    "source_name": "Bundesgesetzblatt 2026 I Nr. 288, Neunte Verordnung zur Änderung der UkraineAufenthÜV",
+    "quote": "In § 4 Absatz 2 wird die Angabe „4. März 2027“ durch die Angabe „4. März 2028“ ersetzt. [...] Die Absätze 1 und 2 finden keine Anwendung auf Ausländer, die ab dem 9. Oktober 2026 in das Bundesgebiet einreisen und nach dem Recht der Ukraine militärischen Pflichten unterliegen, es sei denn, sie weisen nach, dass sie diese einhalten.",
+    "opened": true
+   },
+   {
+    "claim": "NEW EXCLUSION: temporary protection is granted only to people who satisfy their military obligations in Ukraine, with proof where applicable. It does not apply to those who already had protection in a given Member State and keep it there without a break. The original text gives the dates 30/31 July 2026; a corrigendum moved them to 4/5 August 2026 (see separate item).",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng",
+    "source_name": "EUR-Lex, Decision (EU) 2026/1912, Art. 2",
+    "quote": "[...] shall only be granted to those who satisfy their military obligations in Ukraine, upon presenting, where applicable, proof thereof. This Article does not apply to persons enjoying temporary protection in a given Member State before or on 30 July 2026 and continuously retaining such status in that given Member State after this date.",
+    "opened": true
+   },
+   {
+    "claim": "The start date of the military-obligations rule was corrected in the Official Journal: it applies from 5 August 2026, not 31 July 2026.",
+    "status": "law_in_force",
+    "date": "2026-08-05",
+    "source_url": "https://www.asyl.net/view/verlaengerung-des-voruebergehenden-schutzes-fuer-personen-aus-der-ukraine-im-amtsblatt-erschienen",
+    "source_name": "asyl.net (Informationsverbund Asyl & Migration)",
+    "quote": "Der Durchführungsbeschluss wurde mit einer am 5. August 2026 im Amtsblatt der EU erschienenen Berichtigung dahingehend geändert, dass der Ausschluss [...] nicht bereits ab dem 31. Juli 2026 gelten sollte, sondern erst ab dem 5. August 2026.",
+    "opened": true
+   },
+   {
+    "claim": "People already living in the EU are not affected by the military rule, even if they reach conscription age or are called up later.",
+    "status": "law_in_force",
+    "date": "2026-08-21",
+    "source_url": "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/DE/2026/08/anderung-aufenthalt-ukrainer.html",
+    "source_name": "BMI",
+    "quote": "Für bereits bisher in der EU lebende Personen gilt dies nicht, auch nicht, wenn zwischenzeitlich, zum Beispiel durch Erreichen des Wehrdienstalters oder eine Einberufung, neue militärische Pflichten entstanden sind.",
+    "opened": true
+   },
+   {
+    "claim": "The Commission adopted revised guidelines on 10 December 2026 (a lawyer's article says formal adoption was planned for 16 December). They repeat that protection is in place until 4 March 2028 and that the new criteria concern newcomers only.",
+    "status": "law_in_force",
+    "date": "2026-12-10",
+    "source_url": "https://home-affairs.ec.europa.eu/news/commission-adopts-revised-guidelines-temporary-protection-displaced-persons-ukraine-2026-12-10_en",
+    "source_name": "European Commission, DG Migration and Home Affairs (guidelines are explanatory, not legislation)",
+    "quote": "Temporary protection for people displaced from Ukraine is currently in place until 4 March 2028. [...] These criteria only apply to newcomers from Ukraine, not to those already benefiting from temporary protection in the EU.",
+    "opened": true
+   },
+   {
+    "claim": "The December guidelines, as summarised by a lawyer: a person who moved from temporary protection to another permit (for example for work) can return to temporary protection in the same Member State without proving military obligations again, provided they were not in Ukraine in the meantime. This is not an unconditional right.",
+    "status": "media_report",
+    "date": "2026-12-16",
+    "source_url": "https://www.anwalt.de/rechtstipps/voruebergehender-schutz-fuer-ukrainer-in-der-eu-was-hat-sich-seit-dem-10-dezember-2026-geaendert-294409.html",
+    "source_name": "anwalt.de, Andrii Bilytskyi",
+    "quote": "Die Europäische Kommission sieht die Möglichkeit vor, erneut vorübergehenden Schutz zu erhalten, ohne die Erfüllung militärischer Pflichten nochmals nachweisen zu müssen, sofern die betreffende Person zuvor vorübergehenden Schutz genossen hat, [...] den erneuten Antrag in demselben Mitgliedstaat stellt und sich in der Zwischenzeit nicht in der Ukraine aufgehalten hat.",
+    "opened": true
+   },
+   {
+    "claim": "SECONDARY MOVEMENT (EU): Member States should reject a temporary-protection permit request when the person has evidently already obtained such a permit in another Member State. This is in a recital ('should'), not in an operative article.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng",
+    "source_name": "EUR-Lex, Decision (EU) 2026/1912, recital 5",
+    "quote": "Member States should reject residence permit requests made on the basis of Article 8(1) of Directive 2001/55/EC when it is apparent that the person concerned has already obtained a residence permit on that basis in another Member State.",
+    "opened": true
+   },
+   {
+    "claim": "SECONDARY MOVEMENT (Germany): according to the BMI, a person refused § 24 because they already have protection in another EU state, and who has no other right to stay, must leave Germany.",
+    "status": "law_in_force",
+    "date": "2026-10-05",
+    "source_url": "https://www.ggua.de/fileadmin/downloads/Ukraine/6._Laenderschreiben_zur_Verlaengerung_des_voruebergehenden_Schutzes__003_.pdf",
+    "source_name": "BMI letter to the Länder of 5 October 2026, no. 8.7 (hosted by GGUA); ministry's legal view",
+    "quote": "[...] weil der Person bereits vorübergehender Schutz in einem anderen Mitgliedstaat gewährt wird und die Person über kein anderes Aufenthaltsrecht in Deutschland verfügt, ist die Person vollziehbar ausreisepflichtig und muss Deutschland wieder verlassen.",
+    "opened": true
+   },
+   {
+    "claim": "LONG ABSENCE FROM GERMANY: if a § 24 holder leaves and does not return within six months (or a longer period set by the immigration office), the permit lapses. On return a new one is to be granted, but subject to the current restrictions.",
+    "status": "law_in_force",
+    "date": "2026-10-05",
+    "source_url": "https://www.ggua.de/fileadmin/downloads/Ukraine/6._Laenderschreiben_zur_Verlaengerung_des_voruebergehenden_Schutzes__003_.pdf",
+    "source_name": "BMI letter to the Länder of 5 October 2026, no. 8.8 (hosted by GGUA)",
+    "quote": "Wird bekannt, dass Inhaber einer Aufenthaltserlaubnis nach § 24 AufenthG ausgereist und nicht innerhalb von sechs Monaten oder einer von der Ausländerbehörde bestimmten längeren Frist wieder eingereist sind, soll das Erlöschen der Aufenthaltstitel nach § 51 Abs. 1 Nr. 7 AufenthG festgestellt werden.",
+    "opened": true
+   },
+   {
+    "claim": "LEGAL MECHANISM: under Art. 4 of Directive 2001/55/EC protection lasts one year and is extended automatically by up to one more. After that the Council may extend 'by up to one year' if reasons persist, by qualified majority on a Commission proposal. The Council has used this repeatedly: to March 2025, 2026, 2027 and now 2028.",
+    "status": "law_in_force",
+    "date": "2026-06-26",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52026PC0345",
+    "source_name": "EUR-Lex, Commission proposal COM(2026) 345, describing Art. 4 of Directive 2001/55/EC",
+    "quote": "Pursuant to Article 4(2) of the Temporary Protection Directive, where reasons for temporary protection persist, the Council may decide to extend temporary protection by up to one year, by qualified majority and on a proposal from the Commission [...]",
+    "opened": true
+   },
+   {
+    "claim": "AFTER 4 MARCH 2028, MAXIMUM DURATION: in a written reply (Ares(2026)7109609, signed 19 August 2026), the Commission reportedly said the Directive sets no maximum duration, protection can be renewed year by year, and a decision on the time after 4 March 2028 would be taken in 2027. No guarantee was given. Known only through a report by relocate.to; the letter itself was not seen.",
+    "status": "media_report",
+    "date": "2026-08-19",
+    "source_url": "https://relocate.to/uk/p/ievrokomisiia-poiasnyla-chy-mozhut-prodovzhyty-zakhyst-ukrayintsiv-pislia-2028-r-5861",
+    "source_name": "relocate.to, citing a written reply from DG HOME",
+    "quote": "Комісія зазначила, що рішення щодо продовження статусу після 2028 року буде ухвалено у 2027 році. Поточне юридичне тлумачення не гарантує прийняття відповідного політичного рішення в майбутньому.",
+    "opened": true
+   },
+   {
+    "claim": "AFTER 4 MARCH 2028, OPEN: German press noted in June 2026 that what follows is undecided; Commissioner Brunner announced a voluntary return programme, and expiry of protection in 2028 is also conceivable.",
+    "status": "media_report",
+    "date": "2026-06-26",
+    "source_url": "https://taz.de/EU-Schutzstatus-fuer-Ukrainer/!6191383/",
+    "source_name": "taz",
+    "quote": "Wie es danach weitergeht, ist aber offen. Brunner kündigte ein freiwilliges Rückkehrprogramm an. Denkbar ist aber auch, dass der Schutz 2028 ausläuft.",
+    "opened": true
+   },
+   {
+    "claim": "EARLIER END IS LEGALLY POSSIBLE: if the reasons disappear before 4 March 2028 (for example safe and durable return becomes possible), the Commission may propose that the Council end protection early under Art. 6. It would not happen automatically and no such proposal was found.",
+    "status": "law_in_force",
+    "date": "2026-06-26",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52026PC0345",
+    "source_name": "EUR-Lex, Commission proposal COM(2026) 345, describing Art. 6 of Directive 2001/55/EC",
+    "quote": "If the circumstances that led to the activation of the Temporary Protection Directive cease to exist before 4 March 2028, the European Commission may in such a case submit to the Council a proposal pursuant to Article 6 of the Temporary Protection Directive.",
+    "opened": true
+   },
+   {
+    "claim": "The Council states it is ready to act under Art. 6(1)(b), the early-end clause, in the event of a sustainable ceasefire. This is a declaration in a recital, not a decision to end protection.",
+    "status": "political_statement",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng",
+    "source_name": "EUR-Lex, Decision (EU) 2026/1912, recital 23",
+    "quote": "[...] in the event of a sustainable ceasefire, the Council stands ready to act in accordance with Article 6(1), point (b), of Directive 2001/55/EC.",
+    "opened": true
+   },
+   {
+    "claim": "The decision extending protection to 2028 also says Member States should speed up moving people to other legal statuses, as well as voluntary returns when the situation allows.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng",
+    "source_name": "EUR-Lex, Decision (EU) 2026/1912, recital 21 (recital, not an operative rule)",
+    "quote": "Member States should accelerate, in a coordinated manner, the transition of persons enjoying temporary protection to other legal statuses, as well as voluntary returns and reintegration when the situation allows for it.",
+    "opened": true
+   },
+   {
+    "claim": "COUNCIL RECOMMENDATION of 16 September 2025 (C/2025/5129), adopted but not binding: before protection ends, states should ease access to national permits (work, self-employment, training, study, family or other grounds, or dedicated permits) for people who meet national conditions. Text read in Council document 12015/25, the version prepared for adoption.",
+    "status": "political_statement",
+    "date": "2025-09-16",
+    "source_url": "https://data.consilium.europa.eu/doc/document/ST-12015-2025-INIT/en/pdf",
+    "source_name": "Council of the EU, doc. 12015/25, point 1 (published as C/2025/5129)",
+    "quote": "Member States should promote and facilitate access to national legal statuses by persons enjoying temporary protection under Implementing Decision (EU) 2022/382.",
+    "opened": true
+   },
+   {
+    "claim": "The Recommendation (non-binding) advises a period of, in principle, one year after protection ends for voluntary departure under return programmes, with legal residence maintained between the end of protection and the end of the enrolment period. Germany's implementation of this was not found.",
+    "status": "political_statement",
+    "date": "2025-09-16",
+    "source_url": "https://data.consilium.europa.eu/doc/document/ST-12015-2025-INIT/en/pdf",
+    "source_name": "Council of the EU, doc. 12015/25, point 4(e)-(f) (published as C/2025/5129)",
+    "quote": "set up a concrete period of, in principle, one year after temporary protection has ended for voluntary departures under voluntary return programmes",
+    "opened": true
+   },
+   {
+    "claim": "RELEVANT FOR OLDER AND ILL PEOPLE: the Recommendation (non-binding) says states should arrange residence for people who do not qualify for another status and have special needs that Ukraine cannot meet when protection ends. It would last only until Ukraine can meet those needs. Pensioners are not named, and this creates no individual right.",
+    "status": "political_statement",
+    "date": "2025-09-16",
+    "source_url": "https://data.consilium.europa.eu/doc/document/ST-12015-2025-INIT/en/pdf",
+    "source_name": "Council of the EU, doc. 12015/25, point 5 (published as C/2025/5129)",
+    "quote": "Member States should take the necessary measures concerning the conditions of residence of persons not meeting the requirements to access other statuses who have special needs [...] which Ukraine cannot cater for on the expiry of temporary protection",
+    "opened": true
+   },
+   {
+    "claim": "The Recommendation (non-binding) also says families with minor children at school should be allowed to stay until the end of the current school period.",
+    "status": "political_statement",
+    "date": "2025-09-16",
+    "source_url": "https://data.consilium.europa.eu/doc/document/ST-12015-2025-INIT/en/pdf",
+    "source_name": "Council of the EU, doc. 12015/25, point 6 (published as C/2025/5129)",
+    "quote": "[...] in order to allow those children to complete the school period current when that Implementing Decision expires.",
+    "opened": true
+   },
+   {
+    "claim": "In March 2026 the Council Presidency asked states what status could suit vulnerable people unable to meet the usual criteria, and whether protection might be limited to a 'safety net'. It was a discussion paper. The decision adopted in July 2026 did not contain such a limit.",
+    "status": "political_statement",
+    "date": "2026-03-17",
+    "source_url": "https://data.consilium.europa.eu/doc/document/ST-7053-2026-INIT/en/pdf",
+    "source_name": "Council of the EU, Presidency note 7053/26",
+    "quote": "In case temporary protection is prolonged, some Member States may want to limit it as ‘residual status’ or ‘safety net’ only for vulnerable groups or those not yet eligible for national statuses.",
+    "opened": true
+   },
+   {
+    "claim": "GERMANY ON THE LONGER TERM: the BMI says beneficiaries may switch to other residence titles, for example for work, if they meet the conditions, and refers to return when conditions allow. No special follow-up status for the time after March 2028 is announced there.",
+    "status": "political_statement",
+    "date": "2026-08-21",
+    "source_url": "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/DE/2026/08/anderung-aufenthalt-ukrainer.html",
+    "source_name": "BMI",
+    "quote": "In Deutschland steht es schutzberechtigten Ukrainerinnen und Ukrainern offen, bei Vorliegen der Voraussetzungen in andere Aufenthaltstitel, beispielsweise zu Erwerbszwecken, zu wechseln und sich dadurch eine langfristige Aufenthaltsperspektive zu eröffnen.",
+    "opened": true
+   },
+   {
+    "claim": "EXPERT PROPOSAL, NOT DECIDED: research staff of the SVR expert council proposed adding Ukraine to the privileged countries in § 26(1) BeschV, so a work permit would not require a skilled-worker qualification. They warn of mass obligations to leave if nothing is done. The proposal helps workers, not pensioners.",
+    "status": "bill_or_proposal",
+    "date": "2026-11-12",
+    "source_url": "https://www.svr-migration.de/presse/wege-aus-dem-voruebergehenden-schutz-fuer-ukrainische-gefluechtete/",
+    "source_name": "Sachverständigenrat für Integration und Migration (SVR), research staff",
+    "quote": "Unser Vorschlag ist, die Ukraine als ‚best friend‘ in die Liste privilegierter Herkunftsstaaten in der Beschäftigungsverordnung aufzunehmen",
+    "opened": true
+   },
+   {
+    "claim": "The occasion the SVR staff had suggested did not materialise: the amending ordinance to the BeschV was removed from the Bundesrat agenda of 18 December 2026 and was not voted on. It can be taken up again later.",
+    "status": "media_report",
+    "date": "2026-12-18",
+    "source_url": "https://www.vbw-bayern.de/vbw/Themen-und-Services/Fachkraeftesicherung/Verordnung-zur-Begrenzung-der-sog.-Westbalkanregelung.jsp",
+    "source_name": "vbw - Vereinigung der Bayerischen Wirtschaft",
+    "quote": "Die von der Bundesregierung vorgesehene Halbierung des Kontingentes der sog. Westbalkanregelung wurde von der Tagesordnung der Bundesratssitzung am 18. Dezember 2026 gestrichen.",
+    "opened": true
+   },
+   {
+    "claim": "Few people have switched so far: of around one million Ukrainians who had received § 24 protection in Germany, just under 19,000 had obtained another residence title by the end of 2025, under two percent.",
+    "status": "media_report",
+    "date": "2026-11-12",
+    "source_url": "https://www.svr-migration.de/presse/wege-aus-dem-voruebergehenden-schutz-fuer-ukrainische-gefluechtete/",
+    "source_name": "SVR press release",
+    "quote": "[...] ist es Ende 2025 nur knapp 19.000 Personen gelungen, einen Aufenthaltstitel aus anderen Gründen zu erhalten – das sind nicht einmal zwei Prozent.",
+    "opened": true
+   },
+   {
+    "claim": "Being refused under § 24 does not automatically mean deportation to Ukraine; other residence titles, international protection and bans on deportation must be examined separately.",
+    "status": "media_report",
+    "date": "2026-12-16",
+    "source_url": "https://www.anwalt.de/rechtstipps/voruebergehender-schutz-fuer-ukrainer-in-der-eu-was-hat-sich-seit-dem-10-dezember-2026-geaendert-294409.html",
+    "source_name": "anwalt.de, Andrii Bilytskyi",
+    "quote": "Die Ablehnung der Erteilung einer Aufenthaltserlaubnis nach § 24 AufenthG führt nicht automatisch zu einer Abschiebung in die Ukraine.",
+    "opened": true
+   }
+  ],
+  "open_questions": [
+   "Will protection be extended beyond 4 March 2028? In my searches I found no decision, no Commission proposal and no official statement that the current extension is the last. The only hint on timing is a second-hand report that the Commission would decide in 2027.",
+   "Automatic continuation of existing German § 24 cards from 5 March 2027 to 4 March 2028 is not yet law as far as I could establish: the draft was reportedly sent to the Bundesrat on 17 December 2026, and the next sitting is planned for 29 January 2027. Re-check after that date. I did not find the Bundesrat printed paper; the only source is vbw. Some sources (search summaries mention a City of Frankfurt leaflet and an NUiF page) already state 4 March 2028 as fact; I could not open the Frankfurt leaflet.",
+   "The draft names 1 February 2027 as the reference date. People whose card is not valid on that date, and non-Ukrainian third-country nationals, need the final text before the page gives them advice.",
+   "What Germany will do if protection really ends on 4 March 2028: I found no government draft for a follow-up status, no hardship rule for pensioners and no German implementation of the recommended one-year voluntary departure period. Absence of a search hit is not proof that none exists.",
+   "The Recommendation of 16 September 2025 was read in the pre-adoption Council document 12015/25, not in the Official Journal version C/2025/5129. Compare the wording before quoting it as the published text.",
+   "The corrigendum of 5 August 2026 to Decision 2026/1912 was not opened on EUR-Lex (empty page); its content is taken from asyl.net and is consistent with the BMI's dates.",
+   "The Commission's December 2026 guidelines: the Commission page says adopted on 10 December, while a lawyer's article says content was approved on 10 December and formal adoption was planned for 16 December. The full guidelines text was not read. Its treatment of exit stamps appears more generous than the BMI's earlier instruction; whether the BMI has adapted is unknown.",
+   "The Directive 2001/55/EC text could not be opened (EUR-Lex returned an empty page); Articles 4 and 6 are cited through the Commission's own description. The absence of an explicit absolute maximum is supported by the reported Commission reply and by repeated Council practice, but I found no court ruling on it.",
+   "Firecrawl credits ran out during the work, so the Council press releases of 16 September 2025 and 15 July 2026 were not opened."
+  ]
+ },
+ {
+  "part": "permits",
+  "facts": [
+   {
+    "claim": "END DATE, EU LEVEL: the '2028' date is right, but it is specifically 4 March 2028, not the end of 2028. The EU Council extended temporary protection by one year to 4 March 2028 (Implementing Decision (EU) 2026/1912). It is adopted and published; the extension year applies from 5 March 2027. Nothing I found extends protection beyond 4 March 2028.",
+    "status": "law_in_force",
+    "date": "2026-07-30 (OJ 2026-08-04)",
+    "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Durchführungsbeschluss (EU) 2026/1912",
+    "quote": "Der Vertriebenen aus der Ukraine nach Artikel 2 des Durchführungsbeschlusses (EU) 2022/382 gewährte und durch die Durchführungsbeschlüsse (EU) 2023/2409, (EU) 2024/1836 und (EU) 2025/1460 verlängerte vorübergehende Schutz wird um ein weiteres Jahr bis zum 4. März 2028 verlängert.",
+    "opened": true
+   },
+   {
+    "claim": "END DATE, GERMAN CARDS: the German regulation in force today still prolongs § 24 permits automatically only to 4 March 2027 (permits of Ukrainian nationals valid on 1 February 2026). Non-Ukrainians and stateless people are covered only if they had international/equivalent protection in Ukraine, are family members, or had a permanent Ukrainian permit.",
+    "status": "law_in_force",
+    "date": "in force; checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/ukraineaufenthfgv/__2.html",
+    "source_name": "gesetze-im-internet.de, § 2 UkraineAufenthFGV",
+    "quote": "Aufenthaltserlaubnisse ukrainischer Staatsangehöriger gemäß § 24 Absatz 1 Aufenthaltsgesetz, die am 1. Februar 2026 gültig sind, gelten einschließlich ihrer Auflagen und Nebenbestimmungen bis zum 4. März 2027 ohne Verlängerung im Einzelfall fort.",
+    "opened": true
+   },
+   {
+    "claim": "DRAFT: on 17 December 2026 the Interior Ministry's draft regulation reached the Bundesrat. It would automatically prolong § 24 permits valid on 1 February 2027 to 4 March 2028, without individual appointments. It needs Bundesrat consent and promulgation and is not yet in force. Around 1,197,000 people held a § 24(1) permit on 31 July 2026.",
+    "status": "bill_or_proposal",
+    "date": "2026-12-17",
+    "source_url": "https://dserver.bundestag.de/brd/2026/0765-26.pdf",
+    "source_name": "Bundesrat Drucksache 765/26 (3. UkraineAufenthÄndFGV)",
+    "quote": "Mit dieser Verordnung wird die Fortgeltung der erteilten und am 1. Februar 2027 noch gültigen Aufenthaltserlaubnisse gemäß § 24 Absatz 1 AufenthG für die Dauer des vorübergehenden Schutzes bis zum 4. März 2028 angeordnet.",
+    "opened": true
+   },
+   {
+    "claim": "New applicants must show that their military duties in Ukraine are met. This does not apply to people already protected in the same member state who keep that status without a break. The published text names 30 July 2026 as cut-off; a lawyer's page says a corrigendum moved it to 4 August 2026 (corrigendum not opened).",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Durchführungsbeschluss (EU) 2026/1912, Art. 2",
+    "quote": "Dieser Artikel findet nicht auf Personen Anwendung, die in einem bestimmten Mitgliedstaat vor dem oder am 30. Juli 2026 vorübergehenden Schutz genießen und diesen Status in dem betreffenden Mitgliedstaat nach diesem Tag fortlaufend beibehalten.",
+    "opened": true
+   },
+   {
+    "claim": "EARLIER END IS LEGALLY POSSIBLE: the Council states it is ready to act under Art. 6(1)(b) of Directive 2001/55/EC (the clause for ending protection by Council decision) if there is a lasting ceasefire. No such step was found.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Durchführungsbeschluss (EU) 2026/1912, recital 23",
+    "quote": "ist bereit, im Falle eines dauerhaften Waffenstillstands gemäß Artikel 6 Absatz 1 Buchstabe b der Richtlinie 2001/55/EG zu handeln.",
+    "opened": true
+   },
+   {
+    "claim": "AFTER 4 MARCH 2028 is undecided. A lawyer's page of 20 December 2026 confirms that there is no secured general extension beyond that date, and says the end of protection does not mean automatic deportation, but a different legal basis would be needed.",
+    "status": "media_report",
+    "date": "2026-12-20",
+    "source_url": "https://advokat-shapoval.de/de/dienstleistungen/konsularrecht/voruebergehender-schutz-paragraph-24-bis-2028",
+    "source_name": "Advokat Volodymyr Shapoval, Hannover",
+    "quote": "Eine gesicherte allgemeine Verlängerung über dieses Datum hinaus gibt es derzeit nicht.",
+    "opened": true
+   },
+   {
+    "claim": "PLANNED GERMAN LAW: my searches found no bill or cabinet decision creating a special residence status for Ukrainians after protection ends. taz reported in June 2026 that what follows is open and that expiry in 2028 is conceivable.",
+    "status": "media_report",
+    "date": "2026-06-26",
+    "source_url": "https://taz.de/EU-Schutzstatus-fuer-Ukrainer/!6191383/",
+    "source_name": "taz",
+    "quote": "Wie es danach weitergeht, ist aber offen. [...] Denkbar ist aber auch, dass der Schutz 2028 ausläuft.",
+    "opened": true
+   },
+   {
+    "claim": "Politician's demand, not a decision: Antje Grotheer (SPD, President of the Bremen parliament) called in Brussels for long-term solutions by March 2028, so that people who have settled can stay longer.",
+    "status": "political_statement",
+    "date": "2026-10-14",
+    "source_url": "https://www.weser-kurier.de/bremen/politik/nach-ende-des-schutzstatus-2028-grotheer-fordert-gemeinsame-eu-loesung-doc87xwkng3lldwkmd37p3",
+    "source_name": "Weser-Kurier",
+    "quote": "Bis März 2028 müssen langfristige Lösungen gefunden werden.",
+    "opened": true
+   },
+   {
+    "claim": "The Federal Government's answer to a parliamentary question in March 2026 stressed that the Directive gives only temporary protection and is not designed to last.",
+    "status": "political_statement",
+    "date": "2026-03-18",
+    "source_url": "https://dserver.bundestag.de/btd/21/048/2104893.pdf",
+    "source_name": "Bundestag Drucksache 21/4893",
+    "quote": "Der Notfallmechanismus der Richtlinie 2001/55/EG gewährt explizit nur vorübergehenden Schutz und ist nicht auf Dauer ausgelegt.",
+    "opened": true
+   },
+   {
+    "claim": "EU RECOMMENDATION (not binding on Germany, adopted 16 September 2025): member states should make it easier to move to a national status based on work, training, family or other reasons, if national conditions are met. The text I read is Council document 12015/25, the pre-adoption version; the final Official Journal text (C/2025/5129) could not be opened.",
+    "status": "unclear",
+    "date": "2025-09-16 (adoption)",
+    "source_url": "https://data.consilium.europa.eu/doc/document/ST-12015-2025-INIT/de/pdf",
+    "source_name": "Rat der EU, Dok. 12015/25",
+    "quote": "Die Mitgliedstaaten sollten den Zugang zu einem nationalen Rechtsstatus für Personen, die gemäß dem Durchführungsbeschluss (EU) 2022/382 vorübergehenden Schutz genießen, fördern und erleichtern.",
+    "opened": true
+   },
+   {
+    "claim": "IMPORTANT FOR SICK, DISABLED OR FRAIL PEOPLE: the same recommendation asks states to arrange continued stay for people who qualify for no other status and whose special needs Ukraine cannot meet when protection ends, but only until Ukraine can meet them. It is a recommendation; I found no German rule implementing it.",
+    "status": "unclear",
+    "date": "2025-09-16 (adoption)",
+    "source_url": "https://data.consilium.europa.eu/doc/document/ST-12015-2025-INIT/de/pdf",
+    "source_name": "Rat der EU, Dok. 12015/25, Nr. 5",
+    "quote": "Dieser Aufenthalt sollte beendet werden, sobald die Ukraine in der Lage ist, den besonderen Bedürfnissen der betroffenen Personen Rechnung zu tragen.",
+    "opened": true
+   },
+   {
+    "claim": "The same recommendation foresees voluntary return programmes with a departure period of, in principle, one year after protection ends, and lawful stay for people taking part. Recommendation only.",
+    "status": "unclear",
+    "date": "2025-09-16 (adoption)",
+    "source_url": "https://data.consilium.europa.eu/doc/document/ST-12015-2025-INIT/de/pdf",
+    "source_name": "Rat der EU, Dok. 12015/25, Nr. 4",
+    "quote": "einen konkreten Zeitraum von grundsätzlich einem Jahr nach dem Ende des vorübergehenden Schutzes für die freiwillige Ausreise im Rahmen von Programmen zur freiwilligen Rückkehr festlegen",
+    "opened": true
+   },
+   {
+    "claim": "GENERAL RULE that blocks most pensioners: a residence title normally requires a secured livelihood, clarified identity and a valid passport. For humanitarian titles (Chapter 2 Section 5) the authority may waive this; for § 25(1)-(3) it must.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__5.html",
+    "source_name": "gesetze-im-internet.de, § 5 AufenthG",
+    "quote": "In den übrigen Fällen der Erteilung eines Aufenthaltstitels nach Kapitel 2 Abschnitt 5 kann von der Anwendung der Absätze 1 und 2 abgesehen werden.",
+    "opened": true
+   },
+   {
+    "claim": "APPLY IN TIME: no visa procedure is needed if the new permit is applied for before the § 24 permit expires, or while its fictional continuation (Fiktionswirkung) still applies.",
+    "status": "unclear",
+    "date": "2026-06",
+    "source_url": "https://www.hi-deutschland-projekte.de/crossroads/wp-content/uploads/sites/9/2021/04/2606-16_arbeitshilfe-ukr-final.pdf",
+    "source_name": "BAGFW Arbeitshilfe (welfare associations' guidance, May/June 2026)",
+    "quote": "Das Durchlaufen eines Visumverfahrens ist nicht erforderlich, solange der Antrag auf Erteilung einer Aufenthaltserlaubnis noch vor Ablauf der Gültigkeit der Aufenthaltserlaubnis nach § 24 AufenthG gestellt wird oder eine „Fiktionswirkung” noch besteht.",
+    "opened": true
+   },
+   {
+    "claim": "A second permit (for example §§ 18a, 18b, 19c(2), 16a, family) can be held alongside § 24. The Schleswig-Holstein decree of 10 February 2026 tells offices to examine such permits even before temporary protection ends.",
+    "status": "law_in_force",
+    "date": "2026-02-10",
+    "source_url": "https://www.frsh.de/fileadmin/pdf/behoerden/Erlasse_ab_2012/MSJFSIGSH_Grunderlass_Ukraine_20260210.pdf",
+    "source_name": "Schleswig-Holstein, Grunderlass Ukraine (administrative decree)",
+    "quote": "Diese Titel können zusätzlich zu der Aufenthaltserlaubnis nach § 24 erteilt werden.",
+    "opened": true
+   },
+   {
+    "claim": "The EU Blue Card (§ 18g), study permit (§ 16b) and some others cannot be held together with § 24. A direct switch is possible, but § 24 is then given up.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__19f.html",
+    "source_name": "gesetze-im-internet.de, § 19f AufenthG",
+    "quote": "Ein Aufenthaltstitel nach § 16b Absatz 1 und 5, den §§ 16e, 17 Absatz 2, §§ 18d, 18g und 19e wird nicht erteilt an Ausländer, die sich im Rahmen einer Regelung zum vorübergehenden Schutz in einem Mitgliedstaat der Europäischen Union aufhalten",
+    "opened": true
+   },
+   {
+    "claim": "WORK PERMITS §§ 18a/18b need a concrete job offer and a recognised qualification. From age 45, a first permit also needs a salary of at least 55% of the pension contribution ceiling, or proof of adequate old-age provision. Not a route for people who no longer work.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__18.html",
+    "source_name": "gesetze-im-internet.de, § 18 AufenthG",
+    "quote": "nach Vollendung des 45. Lebensjahres des Ausländers die Höhe des Gehalts mindestens 55 Prozent der jährlichen Beitragsbemessungsgrenze in der allgemeinen Rentenversicherung entspricht, es sei denn, der Ausländer kann den Nachweis über eine angemessene Altersversorgung erbringen",
+    "opened": true
+   },
+   {
+    "claim": "2026 salary thresholds (gross per year): Blue Card 50,700 EUR, shortage occupations 45,934.20 EUR; § 19c(2) experienced workers 45,630 EUR; first permit at age 45+ 55,770 EUR. These are 2026 figures and will change each year.",
+    "status": "unclear",
+    "date": "2026-06",
+    "source_url": "https://www.hi-deutschland-projekte.de/crossroads/wp-content/uploads/sites/9/2021/04/2606-16_arbeitshilfe-ukr-final.pdf",
+    "source_name": "BAGFW Arbeitshilfe (May/June 2026)",
+    "quote": "müssen in der Regel ein Gehalt von mindestens 55 % der Beitragsbemessungsgrenze für die Rentenversicherung nachweisen (§ 18 Abs. 2 Nr. 5 AufenthG). Für 2026 sind das 55.770 Euro brutto im Jahr.",
+    "opened": true
+   },
+   {
+    "claim": "PERMANENT PERMIT (Niederlassungserlaubnis) directly from § 24: hardly achievable in practice, because administrative regulation AVV 26.4.3 (2009) excludes § 24 holders. The welfare associations question whether this still holds after more than three years of protection. I found no court ruling settling it.",
+    "status": "unclear",
+    "date": "2026-06",
+    "source_url": "https://www.hi-deutschland-projekte.de/crossroads/wp-content/uploads/sites/9/2021/04/2606-16_arbeitshilfe-ukr-final.pdf",
+    "source_name": "BAGFW Arbeitshilfe (May/June 2026)",
+    "quote": "ist damit zu rechnen, dass der Übergang in die Niederlassungserlaubnis direkt aus dieser Aufenthaltserlaubnis heraus in der Praxis schwierig sein wird.",
+    "opened": true
+   },
+   {
+    "claim": "§ 26(4) itself, the provision for humanitarian permits, does not name § 24 as excluded; it is discretionary ('kann') and applies the § 9(2) conditions, including its illness and disability exceptions.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__26.html",
+    "source_name": "gesetze-im-internet.de, § 26 AufenthG",
+    "quote": "Im Übrigen kann einem Ausländer, der eine Aufenthaltserlaubnis nach diesem Abschnitt besitzt, eine Niederlassungserlaubnis erteilt werden, wenn die in § 9 Abs. 2 Satz 1 bezeichneten Voraussetzungen vorliegen. § 9 Abs. 2 Satz 2 bis 6 gilt entsprechend.",
+    "opened": true
+   },
+   {
+    "claim": "§ 9 PERMANENT PERMIT needs five years with a residence permit, secured livelihood, 60 months of pension contributions, sufficient German, basic civic knowledge and adequate housing. Most pensioners who arrived in 2022 or later will lack the contributions.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__9.html",
+    "source_name": "gesetze-im-internet.de, § 9 AufenthG",
+    "quote": "er mindestens 60 Monate Pflichtbeiträge oder freiwillige Beiträge zur gesetzlichen Rentenversicherung geleistet hat",
+    "opened": true
+   },
+   {
+    "claim": "§ 9 EXCEPTION FOR ILLNESS OR DISABILITY: income, pension contributions, language and civic knowledge are waived if a physical, mental or psychological illness or disability makes them impossible. Old age alone is not named in § 9.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__9.html",
+    "source_name": "gesetze-im-internet.de, § 9(2) AufenthG",
+    "quote": "Von diesen Voraussetzungen wird abgesehen, wenn der Ausländer sie wegen einer körperlichen, geistigen oder seelischen Krankheit oder Behinderung nicht erfüllen kann. [...] Darüber hinaus wird von den Voraussetzungen des Satzes 1 Nr. 2 und 3 abgesehen, wenn der Ausländer diese aus den in Satz 3 genannten Gründen nicht erfüllen kann.",
+    "opened": true
+   },
+   {
+    "claim": "§ 9a EU LONG-TERM RESIDENCE cannot be obtained while holding a § 24 permit, because it excludes Section 5 (humanitarian) titles other than § 23(2). It also needs fixed and regular income.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__9a.html",
+    "source_name": "gesetze-im-internet.de, § 9a(3) AufenthG",
+    "quote": "Absatz 2 ist nicht anzuwenden, wenn der Ausländer einen Aufenthaltstitel nach Abschnitt 5 besitzt, der nicht auf Grund des § 23 Abs. 2 erteilt wurde",
+    "opened": true
+   },
+   {
+    "claim": "§ 25b (STAY FOR SUSTAINED INTEGRATION) is potentially the most relevant existing route for older people, but only from a Duldung (or § 104c), so not while § 24 is valid. It normally needs six years in Germany (four with a minor child); years with a residence permit count.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__25b.html",
+    "source_name": "gesetze-im-internet.de, § 25b(1) AufenthG",
+    "quote": "sich seit mindestens sechs Jahren oder, falls er zusammen mit einem minderjährigen ledigen Kind in häuslicher Gemeinschaft lebt, seit mindestens vier Jahren ununterbrochen geduldet, gestattet oder mit einer Aufenthaltserlaubnis im Bundesgebiet aufgehalten hat",
+    "opened": true
+   },
+   {
+    "claim": "§ 25b EXPLICITLY WAIVES income and A2 German for people who cannot meet them because of illness, disability or age. Commitment to the constitutional order, basic civic knowledge and a clarified identity remain relevant.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__25b.html",
+    "source_name": "gesetze-im-internet.de, § 25b(3) AufenthG",
+    "quote": "Von den Voraussetzungen des Absatzes 1 Satz 2 Nummer 3 und 4 wird abgesehen, wenn der Ausländer sie wegen einer körperlichen, geistigen oder seelischen Krankheit oder Behinderung oder aus Altersgründen nicht erfüllen kann.",
+    "opened": true
+   },
+   {
+    "claim": "§ 25a is for young people: application before age 27, at least 12 months of Duldung (or § 104c), three years' stay and usually three years of school or a qualification. Parents of a minor who holds it can get a permit only with their own earnings. No route for pensioners.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__25a.html",
+    "source_name": "gesetze-im-internet.de, § 25a AufenthG",
+    "quote": "der Inhaber einer Aufenthaltserlaubnis nach § 104c oder seit mindestens zwölf Monaten im Besitz einer Duldung ist",
+    "opened": true
+   },
+   {
+    "claim": "§ 25(3): a permit should be issued if a deportation ban under § 60(5) or (7) exists. Livelihood and visa rules are not applied (§ 5(3)). Relevant for seriously ill people.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__25.html",
+    "source_name": "gesetze-im-internet.de, § 25(3) AufenthG",
+    "quote": "Einem Ausländer soll eine Aufenthaltserlaubnis erteilt werden, wenn ein Abschiebungsverbot nach § 60 Absatz 5 oder 7 vorliegt.",
+    "opened": true
+   },
+   {
+    "claim": "The health threshold for a deportation ban is high: only life-threatening or serious illnesses that would worsen substantially through deportation. Care in Ukraine need not equal German care, and care in only part of the country is normally enough.",
+    "status": "law_in_force",
+    "date": "version of 2026-06-12",
+    "source_url": "https://dejure.org/gesetze/AufenthG/60.html",
+    "source_name": "dejure.org, § 60(7) AufenthG",
+    "quote": "lebensbedrohlichen oder schwerwiegenden Erkrankungen",
+    "opened": true
+   },
+   {
+    "claim": "§ 25(4): sentence 1 gives a temporary permit for urgent humanitarian or personal reasons (e.g. an operation or caring for relatives). Sentence 2 allows an existing permit to be extended if leaving would be an exceptional hardship; the welfare associations say this also covers § 24 permits. Discretionary, so apply before the permit expires.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__25.html",
+    "source_name": "gesetze-im-internet.de, § 25(4) AufenthG",
+    "quote": "Eine Aufenthaltserlaubnis kann abweichend von § 8 Abs. 1 und 2 verlängert werden, wenn auf Grund besonderer Umstände des Einzelfalls das Verlassen des Bundesgebiets für den Ausländer eine außergewöhnliche Härte bedeuten würde.",
+    "opened": true
+   },
+   {
+    "claim": "§ 25(5): possible only for someone already enforceably required to leave, whose departure is legally or factually impossible through no fault of their own. It should be granted after 18 months of suspended deportation. Not available while § 24 is valid.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__25.html",
+    "source_name": "gesetze-im-internet.de, § 25(5) AufenthG",
+    "quote": "Einem Ausländer, der vollziehbar ausreisepflichtig ist, kann eine Aufenthaltserlaubnis erteilt werden, wenn seine Ausreise aus rechtlichen oder tatsächlichen Gründen unmöglich ist und mit dem Wegfall der Ausreisehindernisse in absehbarer Zeit nicht zu rechnen ist.",
+    "opened": true
+   },
+   {
+    "claim": "HARDSHIP COMMISSION (§ 23a): as a last resort a Land may order a permit despite unmet conditions, if its hardship commission asks for it. Only for people already enforceably required to leave.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://dejure.org/gesetze/AufenthG/23a.html",
+    "source_name": "dejure.org, § 23a AufenthG",
+    "quote": "wenn eine von der Landesregierung durch Rechtsverordnung eingerichtete Härtefallkommission darum ersucht",
+    "opened": true
+   },
+   {
+    "claim": "§ 23(1) LAND ORDER: a Land may order permits for a defined group on humanitarian grounds, but needs the agreement of the Federal Interior Ministry. This is a possible tool for Ukrainians after protection; I found no such order adopted or announced.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__23.html",
+    "source_name": "gesetze-im-internet.de, § 23(1) AufenthG",
+    "quote": "Zur Wahrung der Bundeseinheitlichkeit bedarf die Anordnung des Einvernehmens mit dem Bundesministerium des Innern, für Bau und Heimat.",
+    "opened": true
+   },
+   {
+    "claim": "§ 36(2) PARENTS JOINING ADULT CHILDREN: discretionary, and only to avoid an exceptional hardship. It also applies to other relatives of Germans via § 28(4).",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__36.html",
+    "source_name": "gesetze-im-internet.de, § 36(2) AufenthG",
+    "quote": "Sonstigen Familienangehörigen eines Ausländers kann zum Familiennachzug eine Aufenthaltserlaubnis erteilt werden, wenn es zur Vermeidung einer außergewöhnlichen Härte erforderlich ist.",
+    "opened": true
+   },
+   {
+    "claim": "Case law on § 36(2) is strict: the relative must be unable to live independently and urgently depend on family care that can reasonably be given only in Germany. The usual secured-livelihood rule applies too. Living near one's children is not enough.",
+    "status": "law_in_force",
+    "date": "2022-12-08",
+    "source_url": "https://www.asyl.net/rsdb/m31859",
+    "source_name": "BVerwG 1 C 56.20 (asyl.net M31859)",
+    "quote": "ein eigenständiges Leben nicht führen kann",
+    "opened": true
+   },
+   {
+    "claim": "§ 36(3) PARENTS OF SKILLED WORKERS: easier than § 36(2), with no hardship test. Parents (and parents-in-law) may get a permit if the child first received a Blue Card, §§ 18a/18b, 19c(2), § 21 or similar title on or after 1 March 2024. Discretionary; the parent's livelihood must be secured. So an adult child's switch from § 24 to a skilled-worker permit may open a route for parents.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__36.html",
+    "source_name": "gesetze-im-internet.de, § 36(3) AufenthG",
+    "quote": "kann eine Aufenthaltserlaubnis zum Familiennachzug erteilt werden; dies gilt auch für die Eltern des Ehegatten, wenn dieser sich dauerhaft im Bundesgebiet aufhält. Die Aufenthaltserlaubnis nach Satz 1 kann nur erteilt werden, wenn die Voraussetzung nach § 5 Absatz 1 Nummer 1 erfüllt ist.",
+    "opened": true
+   },
+   {
+    "claim": "§ 7(1) SENTENCE 3 is the residual clause for purposes not covered by the Act, in justified cases.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__7.html",
+    "source_name": "gesetze-im-internet.de, § 7 AufenthG",
+    "quote": "In begründeten Fällen kann eine Aufenthaltserlaubnis auch für einen von diesem Gesetz nicht vorgesehenen Aufenthaltszweck erteilt werden.",
+    "opened": true
+   },
+   {
+    "claim": "For people living on their own money, § 7(1) sentence 3 is meant for the genuinely wealthy: the Bavarian higher court requires that the capital is not noticeably used up during the expected stay. An ordinary Ukrainian pension will not meet this.",
+    "status": "law_in_force",
+    "date": "2023-03-20",
+    "source_url": "https://www.gesetze-bayern.de/Content/Pdf/Y-300-Z-BECKRS-B-2023-N-7293?all=False",
+    "source_name": "VGH München, 10 ZB 21.1819",
+    "quote": "Nicht jedweder Wohlstand reicht aus, um eine Aufenthaltserlaubnis nach § 7 Abs. 1 S. 3 AufenthG sachlich zu rechtfertigen",
+    "opened": true
+   },
+   {
+    "claim": "ASYLUM APPLICATION: while § 24 protection lasts, the procedure is suspended. After the § 24 permit expires, the person must tell the BAMF within one month that they want to continue, or the application counts as withdrawn.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/asylvfg_1992/__32a.html",
+    "source_name": "gesetze-im-internet.de, § 32a AsylG",
+    "quote": "Der Asylantrag gilt als zurückgenommen, wenn der Ausländer nicht innerhalb eines Monats nach Ablauf der Geltungsdauer seiner Aufenthaltserlaubnis dem Bundesamt anzeigt, dass er das Asylverfahren fortführen will.",
+    "opened": true
+   },
+   {
+    "claim": "RISK OF ASYLUM: a pending application blocks most discretionary permits, and after a final rejection or withdrawal only humanitarian (Section 5) titles are generally possible before departure, with exceptions. Get advice before applying.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://dejure.org/gesetze/AufenthG/10.html",
+    "source_name": "dejure.org, § 10 AufenthG",
+    "quote": "nur nach Maßgabe des Abschnitts 5 erteilt werden.",
+    "opened": true
+   },
+   {
+    "claim": "The welfare associations see no reason for Ukrainians with valid § 24 protection to apply for asylum now, and say this must be reassessed if protection is not extended while the war continues.",
+    "status": "unclear",
+    "date": "2026-06",
+    "source_url": "https://www.hi-deutschland-projekte.de/crossroads/wp-content/uploads/sites/9/2021/04/2606-16_arbeitshilfe-ukr-final.pdf",
+    "source_name": "BAGFW Arbeitshilfe (May/June 2026)",
+    "quote": "Aktuell besteht für Ukrainer:innen mit gültigem Schutz nach § 24 AufenthG regelmäßig kein konkreter Anlass für die Einreichung eines Asylantrags.",
+    "opened": true
+   },
+   {
+    "claim": "Asylum figures are discouraging but not transferable to pensioners: of 284 BAMF decisions on Ukrainian MEN aged 23-60 in January-September 2026, two gave subsidiary protection and one a deportation ban (adjusted rate 1.5%). 667 Ukrainians applied in that period. The source sentence was not captured verbatim; the quote field is my rendering of the figures.",
+    "status": "media_report",
+    "date": "2026-09-30",
+    "source_url": "https://mediendienst-integration.de/fluechtlinge/ukrainische-fluechtlinge-in-deutschland/wie-viele-fluechtlinge-aus-der-ukraine-leben-in-deutschland/",
+    "source_name": "Mediendienst Integration",
+    "quote": "[paraphrase, not verbatim] 667 Anträge; 284 Entscheidungen (Männer 23-60); 2 subsidiärer Schutz, 1 Abschiebungsverbot; Schutzquote 1,5 Prozent",
+    "opened": true
+   },
+   {
+    "claim": "NATURALISATION: not possible while holding only § 24. § 10 StAG also excludes §§ 16a, 16b, 16d, 23a, 25(3)-(5), 104c and others. Titles not on the list include §§ 18a, 18b, 18g, 19c, family titles, § 23(2), § 25a, § 25b, and any permanent right of residence.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/stag/__10.html",
+    "source_name": "gesetze-im-internet.de, § 10(1) Nr. 2 StAG",
+    "quote": "einen Aufenthaltstitel für andere als die in den §§ 16a, 16b, 16d, 16e, 16f, 17, 18f, 19, 19b, 19e, 20, 20a, 22, 23a, 24, 25 Absatz 3 bis 5 und § 104c des Aufenthaltsgesetzes aufgeführten Aufenthaltszwecke besitzt",
+    "opened": true
+   },
+   {
+    "claim": "Naturalisation needs five years of lawful residence. According to a specialist lawyer, years with § 24 count in principle towards this, but a different, qualifying title is needed at the moment of naturalisation. The counting is not stated expressly in § 10 StAG.",
+    "status": "unclear",
+    "date": "2026-12-18",
+    "source_url": "https://www.ra-kuschnir.de/ratgeber/aufenthaltsrecht/ukrainer-paragraf-24-dauerhaft-bleiben/",
+    "source_name": "Rechtsanwältin Anna Kuschnir",
+    "quote": "Für die Einbürgerung zählen sie grundsätzlich als rechtmäßiger Aufenthalt mit. Im Moment der Einbürgerung brauchen Sie aber einen anderen Aufenthaltstitel.",
+    "opened": true
+   },
+   {
+    "claim": "PENSIONERS AND NATURALISATION: the entitlement requires living without SGB II or SGB XII benefits, which includes Grundsicherung im Alter. The listed exceptions cover early guest/contract workers, people in full-time work and certain spouses; there is none for ordinary pensioners.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/stag/__10.html",
+    "source_name": "gesetze-im-internet.de, § 10(1) Nr. 3 StAG",
+    "quote": "den Lebensunterhalt für sich und seine unterhaltsberechtigten Familienangehörigen ohne Inanspruchnahme von Leistungen nach dem Zweiten oder Zwölften Buch Sozialgesetzbuch bestreiten kann",
+    "opened": true
+   },
+   {
+    "claim": "In naturalisation, the B1 German and civic-knowledge requirements are waived if illness, disability or AGE makes them impossible. The income requirement is not waived by this rule.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/stag/__10.html",
+    "source_name": "gesetze-im-internet.de, § 10(6) StAG",
+    "quote": "Von den Voraussetzungen des Absatzes 1 Satz 1 Nr. 6 und 7 wird abgesehen, wenn der Ausländer sie wegen einer körperlichen, geistigen oder seelischen Krankheit oder Behinderung oder altersbedingt nicht erfüllen kann.",
+    "opened": true
+   },
+   {
+    "claim": "Discretionary naturalisation (§ 8 StAG) allows the authority to waive the income requirement in cases of public interest or particular hardship. This is an individual decision, not an entitlement.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/stag/__8.html",
+    "source_name": "gesetze-im-internet.de, § 8(2) StAG",
+    "quote": "oder zur Vermeidung einer besonderen Härte abgesehen werden.",
+    "opened": true
+   },
+   {
+    "claim": "SPOUSES OF GERMANS: entitled to a permit, normally without having to show a secured livelihood; basic German is required, with exceptions. A permanent permit is normally given after three years with sufficient German.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/aufenthg_2004/__28.html",
+    "source_name": "gesetze-im-internet.de, § 28 AufenthG",
+    "quote": "Sie soll in der Regel abweichend von § 5 Abs. 1 Nr. 1 in den Fällen des Satzes 1 Nr. 1 erteilt werden.",
+    "opened": true
+   },
+   {
+    "claim": "SPOUSES OF EU CITIZENS: spouses of working or job-seeking EU citizens get a residence card without proof of language, housing or income. If the EU citizen is economically inactive (e.g. lives on a foreign pension), health insurance and sufficient means are required.",
+    "status": "unclear",
+    "date": "2026-06",
+    "source_url": "https://www.hi-deutschland-projekte.de/crossroads/wp-content/uploads/sites/9/2021/04/2606-16_arbeitshilfe-ukr-final.pdf",
+    "source_name": "BAGFW Arbeitshilfe (May/June 2026)",
+    "quote": "Einfache deutsche Sprachkenntnisse, Wohnraum oder ausreichende Existenzmittel müssen nicht nachgewiesen werden (§ 2 und § 5 FreizügG/EU).",
+    "opened": true
+   },
+   {
+    "claim": "JEWISH IMMIGRATION (§ 23(2)): the BAMF page still describes a special procedure under which Jewish people who fled Ukraine can apply inside Germany through Jewish communities. The page shows no end date, but also no 2025/2026 update, and does not say how § 24 holders are treated.",
+    "status": "law_in_force",
+    "date": "page undated for this notice; checked 2026-12-26",
+    "source_url": "https://www.bamf.de/juedische-zuwanderung",
+    "source_name": "BAMF, Jüdische Zuwanderung",
+    "quote": "Antragstellung nach dem Sonderverfahren für jüdische Zuwandernde aus der Ukraine jetzt in Deutschland",
+    "opened": true
+   },
+   {
+    "claim": "Conditions in the BAMF leaflet for Ukraine: residence in Ukraine on 24 February 2022, Jewish descent (usually a Jewish mother, father or grandparent), acceptance possible by a Jewish community, and A1 German 'if available'. Some passages of the PDF did not extract.",
+    "status": "law_in_force",
+    "date": "2022 (leaflet marked Ukraine/2022)",
+    "source_url": "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/JuedischeZuwanderer/merkblatt-ukraine-sonderverfahren-en.pdf?__blob=publicationFile&v=6",
+    "source_name": "BAMF leaflet, special procedure Ukraine",
+    "quote": "A recommendation for acceptance will usually be issued by the Jewish organisations if you have a Jewish mother, father or grandmother.",
+    "opened": true
+   },
+   {
+    "claim": "LATE REPATRIATES (Spätaussiedler): ethnic Germans from the former Soviet Union who meet the cut-off and birth conditions (born before 1 January 1993) and go through the admission procedure.",
+    "status": "law_in_force",
+    "date": "checked 2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/bvfg/__4.html",
+    "source_name": "gesetze-im-internet.de, § 4 BVFG",
+    "quote": "Spätaussiedler ist in der Regel ein deutscher Volkszugehöriger, der die Republiken der ehemaligen Sowjetunion nach dem 31. Dezember 1992 im Wege des Aufnahmeverfahrens verlassen [...] hat",
+    "opened": true
+   },
+   {
+    "claim": "Federal Administration Office leaflet of May 2022: ethnic Germans who fled Ukraine can apply directly in Friedland (hardship procedure) instead of from Ukraine; recognition brings German citizenship; a § 24 application does no harm. German descent, earlier declared German identity and language skills must be shown. The BVA site still lists its Ukraine hotline (+49 22899358-20255), but whether the 2022 practice is unchanged is unconfirmed.",
+    "status": "unclear",
+    "date": "2022-05",
+    "source_url": "https://www.landkreis-heilbronn.de/infoblatt-spaetaussiedler-deutsch-pdf.86359.htm",
+    "source_name": "Bundesverwaltungsamt Infoblatt (via Landkreis Heilbronn)",
+    "quote": "Aufgrund der aktuellen Situation können aus der Ukraine stammende Spätaussiedler einen Antrag direkt beim BVA in Friedland stellen und brauchen dies nicht – wie sonst vorgesehen – schon im Herkunftsland zu tun (Härtefallverfahren).",
+    "opened": true
+   },
+   {
+    "claim": "STATELESS PEOPLE AND NON-UKRAINIANS who had only a temporary Ukrainian permit and no protection status have not received or been able to renew § 24 since 5 June 2024, and are not covered by the automatic prolongation. The draft for 2028 keeps this restriction. Eligible family members, including non-Ukrainian spouses, remain covered.",
+    "status": "law_in_force",
+    "date": "2026-12-17",
+    "source_url": "https://dserver.bundestag.de/brd/2026/0765-26.pdf",
+    "source_name": "Bundesrat Drucksache 765/26, Begründung",
+    "quote": "Seit dem 5. Juni 2024 werden für den genannten Personenkreis nach Artikel 2 Absatz 3 des Durchführungsbeschlusses keine Aufenthaltstitel nach § 24 Absatz 1 AufenthG mehr erteilt oder verlängert.",
+    "opened": true
+   },
+   {
+    "claim": "BENEFITS BILL: the plan to move Ukrainians who arrived from 1 April 2025 to asylum-seeker benefits (Leistungsrechtsanpassungsgesetz, cabinet draft of 19 November 2025) had not been passed as of 23 October 2026 and was described as stuck. Status in December 2026 not confirmed.",
+    "status": "bill_or_proposal",
+    "date": "2026-10-23",
+    "source_url": "https://www.einwanderer.net/fileadmin/downloads/tabellen_und_uebersichten/Ukraine_Fortgeltung_Stand.pdf",
+    "source_name": "GGUA / Claudius Voigt",
+    "quote": "Aufgrund massiver Kritik von Sachverständigen und hoher Kosten für die Öffentliche Hand steckt das Gesetzgebungsverfahren seither fest.",
+    "opened": true
+   }
+  ],
+  "open_questions": [
+   "What applies after 4 March 2028: no EU or German decision was found. The page should say 'not decided', not predict extension or expulsion.",
+   "When the Bundesrat will vote on Drucksache 765/26 and whether the regulation will be in force before 4 March 2027. Until then the German automatic prolongation legally ends on 4 March 2027. Some media and city websites already state 2028 as settled for the cards, which is ahead of the law.",
+   "Any special German law or Land order (§ 23(1)) for Ukrainians after protection: none found, but my searches do not prove there is none. Positions of the Innenministerkonferenz (autumn/winter 2026) were not found.",
+   "Whether § 24 years can lead to a Niederlassungserlaubnis under § 26(4), given that the 2009 administrative regulation excludes them. No court ruling was found, and a new version of the regulation could not be confirmed.",
+   "Whether § 24 years count towards § 9 or § 9a after switching to another title. The statutes speak of years with a residence permit or title, but I found no official statement for former § 24 holders.",
+   "Whether § 24 years count for naturalisation in every Land. This rests on a lawyer's statement; the Interior Ministry's application notes on the StAG were not read.",
+   "§ 25b after protection ends: whether Ukrainian pensioners would actually receive a Duldung, and how authorities would treat the age exception for them, is untested.",
+   "How Germany will implement point 5 of the EU recommendation (people with special needs whom Ukraine cannot care for). The final Official Journal text C/2025/5129 and Directive 2001/55/EC Art. 23 could not be opened.",
+   "Exact cut-off date for the military-duty rule: the decision as published says 30 July 2026; a lawyer cites a corrigendum moving it to 4/5 August 2026. The corrigendum was not opened.",
+   "Whether the Jewish immigration special procedure and the direct Spätaussiedler application in Friedland still work unchanged in late 2026. The leaflets date from 2022; ask the BAMF, a Jewish community or the BVA.",
+   "Protection rate for Ukrainian women and pensioners in asylum procedures: only figures for men aged 23-60 were found.",
+   "Current December 2026 status of the Leistungsrechtsanpassungsgesetz.",
+   "Method notes: Firecrawl credits ran out midway, so later pages were read through WebFetch, which returns short excerpts; quotes from dejure.org, asyl.net, taz, Weser-Kurier, BAMF web page, § 8 StAG, § 28 AufenthG and § 4 BVFG should be checked against the page before publication. The BMI August 2026 notice, the Commission page and the Council press release could not be opened in full. This is general information, not legal advice; readers should be pointed to a Migrationsberatung or lawyer."
+  ]
+ },
+ {
+  "part": "money",
+  "facts": [
+   {
+    "claim": "EU temporary protection for people displaced from Ukraine is legally extended to 4 March 2028. This is an adopted Council decision, not a proposal. It applies from 5 March 2027. No extension beyond 4 March 2028 was found.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Durchführungsbeschluss (EU) 2026/1912 des Rates",
+    "quote": "wird um ein weiteres Jahr bis zum 4. März 2028 verlängert.",
+    "opened": true
+   },
+   {
+    "claim": "The Council says member states should speed up moving people from temporary protection into other legal statuses, and voluntary return once conditions allow. This is a recital and policy direction. It gives no individual right and sets no benefit rules.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Beschluss (EU) 2026/1912, Erwägungsgrund 21",
+    "quote": "Diesbezüglich sollten die Mitgliedstaaten in koordinierter Weise den Übergang von Personen, die vorübergehenden Schutz genießen, in einen anderen Rechtsstatus sowie die freiwillige Rückkehr und die Wiedereingliederung beschleunigen, sobald die Lage dies zulässt.",
+    "opened": true
+   },
+   {
+    "claim": "In Germany, § 24 permits valid on 1 February 2026 continue automatically only until 4 March 2027. The regulation as published by the Justice Ministry has not been changed to 2028.",
+    "status": "law_in_force",
+    "date": "2025-10-22",
+    "source_url": "https://www.gesetze-im-internet.de/ukraineaufenthfgv/BJNR14E0A0023.html",
+    "source_name": "gesetze-im-internet.de, UkraineAufenthFGV § 2",
+    "quote": "Aufenthaltserlaubnisse ukrainischer Staatsangehöriger gemäß § 24 Absatz 1 Aufenthaltsgesetz, die am 1. Februar 2026 gültig sind, gelten einschließlich ihrer Auflagen und Nebenbestimmungen bis zum 4. März 2027 ohne Verlängerung im Einzelfall fort.",
+    "opened": true
+   },
+   {
+    "claim": "An automatic extension of German § 24 permits to 4 March 2028 is expected by refugee-law advisers but had not been issued as of 23 October 2026. Some websites already claim it is automatic; this is not backed by the published regulation.",
+    "status": "unclear",
+    "date": "2026-10-23",
+    "source_url": "https://www.einwanderer.net/fileadmin/downloads/tabellen_und_uebersichten/Ukraine_Fortgeltung_Stand.pdf",
+    "source_name": "GGUA Münster (Claudius Voigt)",
+    "quote": "Eine Verlängerung dieser Regelung bis 4. März 2028 ist zu erwarten, liegt aber aktuell noch nicht vor.",
+    "opened": true
+   },
+   {
+    "claim": "If no new regulation appears before 4 March 2027, a permit ends that day unless an extension was requested earlier. If requested in time, the permit continues until the authority decides. The site is a private guide that cites § 81(4) AufenthG.",
+    "status": "media_report",
+    "date": "2026-11-22",
+    "source_url": "https://auslaenderbehoerden.org/ratgeber/ukraine-aufenthaltserlaubnis-2027/",
+    "source_name": "auslaenderbehoerden.org (private guide)",
+    "quote": "Erscheint vor dem 4. März 2027 keine neue Regel, endet die Erlaubnis an diesem Tag, wenn Sie die Verlängerung nicht vorher beantragt haben.",
+    "opened": true
+   },
+   {
+    "claim": "A separate German regulation on entry and visa-free stay for people from Ukraine was extended: arrivals until 4 December 2027, regulation valid until 4 March 2028. It does not extend existing § 24 permits.",
+    "status": "law_in_force",
+    "date": "2026-10-08",
+    "source_url": "https://www.recht.bund.de/bgbl/1/2026/288/regelungstext.pdf?__blob=publicationFile&v=1",
+    "source_name": "Bundesgesetzblatt 2026 I Nr. 288 (Neunte Verordnung zur Änderung der UkraineAufenthÜV)",
+    "quote": "In § 4 Absatz 2 wird die Angabe „4. März 2027“ durch die Angabe „4. März 2028“ ersetzt.",
+    "opened": true
+   },
+   {
+    "claim": "The Leistungsrechtsanpassungsgesetz, which would move Ukrainians who arrived from 1 April 2025 to asylum-seeker benefits, is NOT law. The Bundestag database shows it only as 'referred to committee': first reading January 2026, no final vote. The Bundesrat must consent.",
+    "status": "bill_or_proposal",
+    "date": "2026-12-26",
+    "source_url": "https://dip.bundestag.de/vorgang/gesetz-zur-änderung-der-gewährung-von-leistungen-für-personen-die/329468",
+    "source_name": "DIP, Deutscher Bundestag (checked live)",
+    "quote": "Beratungsstand: Überwiesen",
+    "opened": true
+   },
+   {
+    "claim": "Until that law enters into force, affected Ukrainians stay on SGB II or SGB XII benefits. The municipal association said in July 2026 that the open point was funding for Länder and municipalities.",
+    "status": "law_in_force",
+    "date": "2026-07-29",
+    "source_url": "https://kommunen.nrw/themen/migration-und-integration/aktueller-stand-leistungsrechtsanpassungsgesetz-rechtskreiswechsel-ukrainer/",
+    "source_name": "Städte- und Gemeindebund NRW",
+    "quote": "Bis zum Inkrafttreten bleibt es für die betroffenen ukrainischen Geflüchteten bei den bisherigen Leistungen nach dem SGB II beziehungsweise SGB XII.",
+    "opened": true
+   },
+   {
+    "claim": "Media report from November 2026: the bill is still unfinished and stalled over costs, but has not been formally abandoned.",
+    "status": "media_report",
+    "date": "2026-11-08",
+    "source_url": "https://www.gegen-hartz.de/news/buergergeld-fuer-ukrainer-geplante-leistungskuerzung-geraet-ins-stocken",
+    "source_name": "gegen-hartz.de",
+    "quote": "Das Bundesarbeitsministerium führt das Leistungsrechtsanpassungsgesetz weiterhin als nicht abgeschlossenes Vorhaben.",
+    "opened": true
+   },
+   {
+    "claim": "People who arrived before 1 April 2025 would NOT be affected by the bill. They would keep SGB II if able to work, or SGB XII if not (which covers pensioners).",
+    "status": "bill_or_proposal",
+    "date": "2026-06-01",
+    "source_url": "https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1",
+    "source_name": "BMAS, FAQ Rechtskreiswechsel (Stand 01.06.2026)",
+    "quote": "Nicht betroffen vom Rechtskreiswechsel sind Geflüchtete, die vor dem 1. April 2025 eingereist sind.",
+    "opened": true
+   },
+   {
+    "claim": "The exact legal test in the bill is the date of the FIRST § 24 permit or application/certificate (after 31 March 2025), not simply the day of entry.",
+    "status": "bill_or_proposal",
+    "date": "2026-01-11",
+    "source_url": "https://dserver.bundestag.de/btd/21/035/2103539.pdf",
+    "source_name": "Bundestags-Drucksache 21/3539 (Gesetzentwurf)",
+    "quote": "die erstmals nach dem 31. März 2025 eine Aufenthaltserlaubnis zur Aufenthaltsgewährung zum vorübergehenden Schutz aufgrund der Anwendung der Richtinline 2001/55/EG erhalten oder beantragt haben",
+    "opened": true
+   },
+   {
+    "claim": "Planned transition for people already on SGB XII: benefits continue to the end of the approval period, at most to the end of the third month after entry into force. No retroactive repayment is planned.",
+    "status": "bill_or_proposal",
+    "date": "2026-06-01",
+    "source_url": "https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1",
+    "source_name": "BMAS, FAQ Rechtskreiswechsel (Stand 01.06.2026)",
+    "quote": "Leistungen nach dem SGB XII („Sozialhilfe“) werden ebenfalls bis zum Ablauf des Bewilligungszeitraums, längstens bis zum Ende des dritten Monats nach Inkrafttreten des Gesetzes, weiter erbracht.",
+    "opened": true
+   },
+   {
+    "claim": "Under the bill the law would start on the first day of the third calendar month after publication, so even a sudden adoption would not cut benefits overnight.",
+    "status": "bill_or_proposal",
+    "date": "2026-01-11",
+    "source_url": "https://dserver.bundestag.de/btd/21/035/2103539.pdf",
+    "source_name": "Bundestags-Drucksache 21/3539, Artikel 6",
+    "quote": "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am … [einsetzen: Datum des ersten Tages des dritten auf die Verkündung folgenden Kalendermonats] in Kraft.",
+    "opened": true
+   },
+   {
+    "claim": "If the bill passed, a single person in the affected group would get 455 euros instead of 563 euros a month (2026 rates).",
+    "status": "bill_or_proposal",
+    "date": "2026-06-01",
+    "source_url": "https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1",
+    "source_name": "BMAS, FAQ Rechtskreiswechsel (Stand 01.06.2026)",
+    "quote": "Alleinstehende (in der Regelbedarfsstufe 1 im AsylbLG-Grundleistungsbezug) erhalten ab 1. Januar 2026 455 Euro pro Monat. In der Grundsicherung für Arbeitsuchende (SGB II) oder in der Sozialhilfe nach dem SGB XII liegt der Regelsatz für alleinstehende Personen bei 563 Euro monatlich.",
+    "opened": true
+   },
+   {
+    "claim": "Medical care for the affected group under the bill would be basic care only (acute illness and pain). Treatment already begun could be completed in individual cases.",
+    "status": "bill_or_proposal",
+    "date": "2026-06-01",
+    "source_url": "https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1",
+    "source_name": "BMAS, FAQ Rechtskreiswechsel (Stand 01.06.2026)",
+    "quote": "Das AsylbLG sieht eine Basis-Gesundheitsversorgung bei akuten Erkrankungen und Schmerzzuständen sowie bei Schwangerschaft und Geburt vor.",
+    "opened": true
+   },
+   {
+    "claim": "Housing under the bill: reasonable rent and heating would still be covered once people have left the initial reception centre.",
+    "status": "bill_or_proposal",
+    "date": "2026-06-01",
+    "source_url": "https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1",
+    "source_name": "BMAS, FAQ Rechtskreiswechsel (Stand 01.06.2026)",
+    "quote": "Anspruch auf Erstattung angemessener Kosten für Unterkunft und Heizung, wenn sie die Erstaufnahmeeinrichtung bzw. das Ankunftszentrum verlassen haben.",
+    "opened": true
+   },
+   {
+    "claim": "The duty to look for work in the bill would in principle not apply to people already drawing a regular old-age pension.",
+    "status": "bill_or_proposal",
+    "date": "2026-06-01",
+    "source_url": "https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1",
+    "source_name": "BMAS, FAQ Rechtskreiswechsel (Stand 01.06.2026)",
+    "quote": "Diese Verpflichtung, sich um Arbeit zu bemühen, gilt grundsätzlich nicht für Personen, die eine Schule besuchen, eine Ausbildung absolvieren oder bereits eine Regelaltersrente beziehen.",
+    "opened": true
+   },
+   {
+    "claim": "Current rule: asylum-seeker benefits from the first request for protection, then SGB II or SGB XII from the start of the month after the Fiktionsbescheinigung is issued (§ 74 SGB II / § 146 SGB XII).",
+    "status": "law_in_force",
+    "date": "2026-10-23",
+    "source_url": "https://www.einwanderer.net/fileadmin/downloads/tabellen_und_uebersichten/Ukraine_Fortgeltung_Stand.pdf",
+    "source_name": "GGUA Münster (Claudius Voigt), citing § 146 SGB XII",
+    "quote": "Ab Erteilung der Fiktionsbescheinigung: ab Beginn des Folgemonats Leistungen nach SGB II / SGB XII (§ 74 SGB II / § 146 SGB XII).",
+    "opened": true
+   },
+   {
+    "claim": "Since 1 July 2026 Grundsicherungsgeld has replaced Bürgergeld. This concerns job-centre (SGB II) clients. Grundsicherung im Alter for pensioners is a separate benefit under SGB XII.",
+    "status": "law_in_force",
+    "date": "2026-07-01",
+    "source_url": "https://www.arbeitsagentur.de/grundsicherung-loest-buergergeld-ab",
+    "source_name": "Bundesagentur für Arbeit",
+    "quote": "Ab dem 1. Juli 2026 wird das Bürgergeld durch das Grundsicherungsgeld ersetzt.",
+    "opened": true
+   },
+   {
+    "claim": "Standard rates of basic income support and social assistance are frozen at the 31 December 2026 level until 30 June 2028. For a single person that means 563 euros. The next adjustment is due on 1 July 2028.",
+    "status": "law_in_force",
+    "date": "2026-12-21",
+    "source_url": "https://www.recht.bund.de/bgbl/1/2026/393/regelungstext.pdf?__blob=publicationFile&v=1",
+    "source_name": "Bundesgesetzblatt 2026 I Nr. 393, Haushaltsbegleitgesetz 2027 (main part in force from 1 January 2027)",
+    "quote": "Die am 1. April 2027 maßgeblichen Eurobeträge der Regelbedarfsstufen gelten bis zum Ablauf des 30. Juni 2028 fort.",
+    "opened": true
+   },
+   {
+    "claim": "A further bill would recalculate standard rates and set the frozen amounts by law from 1 April 2027 (level 1: 563 euros, level 2: 506 euros). The Bundesrat received it on 18 December 2026; it is not adopted.",
+    "status": "bill_or_proposal",
+    "date": "2026-12-18",
+    "source_url": "https://dserver.bundestag.de/brd/2026/0747-26.pdf",
+    "source_name": "Bundesrats-Drucksache 747/26 (Gesetzentwurf der Bundesregierung)",
+    "quote": "Die bisherigen Zahlbeträge bei den Regelbedarfen gelten bis zum Ablauf des 30. Juni 2028 fort.",
+    "opened": true
+   },
+   {
+    "claim": "A Ukrainian pension generally counts as income for Grundsicherung im Alter, but only money actually received and usable in Germany. The labour ministry told authorities this in 2022; the Bundestag research service reproduces it. Local social offices decide each case.",
+    "status": "law_in_force",
+    "date": "2024",
+    "source_url": "https://bundestag.de/resource/blob/1006568/316529af69ffc09731bc195478b6cacd/WD-6-096-23-pdf.pdf",
+    "source_name": "Wissenschaftliche Dienste des Bundestages, WD 6-3000-096/23 (quoting BMAS)",
+    "quote": "Voraussetzung ist, dass es sich um „bereite Mittel“ handelt, also um Einkünfte, die der leistungsberechtigten Person zugeflossen sind und über die sie in Deutschland tatsächlich verfügen kann.",
+    "opened": true
+   },
+   {
+    "claim": "For a pension paid to a Ukrainian account, what matters is whether the person can access that account from Germany. Bank statements must be shown where possible.",
+    "status": "law_in_force",
+    "date": "2024",
+    "source_url": "https://bundestag.de/resource/blob/1006568/316529af69ffc09731bc195478b6cacd/WD-6-096-23-pdf.pdf",
+    "source_name": "Wissenschaftliche Dienste des Bundestages, WD 6-3000-096/23 (quoting BMAS)",
+    "quote": "Maßgeblich ist daher bei ukrainischen Konten oder anderen Konten im Ausland, ob die leistungsberechtigte Person auf ebenjene Konten von Deutschland aus zugreifen kann.",
+    "opened": true
+   },
+   {
+    "claim": "Health care now: for SGB XII recipients who are not insured themselves, a statutory health insurer provides the treatment (§ 264 SGB V). Read through a fetch tool that returned excerpts, not the full paragraph.",
+    "status": "law_in_force",
+    "date": "2026-12-26",
+    "source_url": "https://www.gesetze-im-internet.de/sgb_5/__264.html",
+    "source_name": "gesetze-im-internet.de, § 264 SGB V",
+    "quote": "Die Krankenbehandlung von Empfängern von Leistungen nach dem Dritten bis Neunten Kapitel des Zwölften Buches,",
+    "opened": true
+   },
+   {
+    "claim": "In March 2026, 106,905 Ukrainians received Grundsicherung im Alter in Germany, about one in seven recipients. The site cites Bundestag document 21/8021, which was not opened.",
+    "status": "media_report",
+    "date": "2026-10-07",
+    "source_url": "https://renten.net/news/grundsicherung-alter-ukraine-rekord-2026/",
+    "source_name": "renten.net",
+    "quote": "Über 100.000 Ukrainer beziehen Grundsicherung im Alter",
+    "opened": true
+   },
+   {
+    "claim": "Losing or being refused § 24 without another status means an obligation to leave and a move to asylum-seeker benefits. GGUA describes this for new arrivals refused § 24 today. Applying it to the period after 4 March 2028 is an inference, not an official rule for that date.",
+    "status": "law_in_force",
+    "date": "2026-10-23",
+    "source_url": "https://www.einwanderer.net/fileadmin/downloads/tabellen_und_uebersichten/Ukraine_Fortgeltung_Stand.pdf",
+    "source_name": "GGUA Münster (Claudius Voigt), citing § 1 Abs. 1 Nr. 4/5 AsylbLG",
+    "quote": "Nach der Ablehnung des § 24 AufenthG besteht vollziehbare Ausreisepflicht. Es besteht dann wieder Anspruch auf Leistungen nach AsylbLG (§ 1 Abs. 1 Nr. 4 oder 5 AsylbLG)",
+    "opened": true
+   },
+   {
+    "claim": "The expert council SVR warns that mass obligations to leave could arise when protection ends on 4 March 2028, and that existing residence options do not fit most Ukrainians. Its main proposal covers people in work, not pensioners.",
+    "status": "bill_or_proposal",
+    "date": "2026-11-12",
+    "source_url": "https://www.svr-migration.de/presse/wege-aus-dem-voruebergehenden-schutz-fuer-ukrainische-gefluechtete/",
+    "source_name": "Sachverständigenrat für Integration und Migration (SVR)",
+    "quote": "Für den überwiegenden Teil der Menschen aus der Ukraine sind diese Regelungen eher ungeeignet und keine Option.",
+    "opened": true
+   },
+   {
+    "claim": "By the end of 2025 only about 19,000 of roughly one million Ukrainians who had received § 24 in Germany had obtained a residence title on other grounds, under two percent.",
+    "status": "media_report",
+    "date": "2026-11-12",
+    "source_url": "https://www.svr-migration.de/presse/wege-aus-dem-voruebergehenden-schutz-fuer-ukrainische-gefluechtete/",
+    "source_name": "Sachverständigenrat für Integration und Migration (SVR)",
+    "quote": "ist es Ende 2025 nur knapp 19.000 Personen gelungen, einen Aufenthaltstitel aus anderen Gründen zu erhalten – das sind nicht einmal zwei Prozent.",
+    "opened": true
+   },
+   {
+    "claim": "The labour ministry says well-integrated people should be able to stay after temporary protection ends. This is a stated intention tied to work and integration, not a law, and it says nothing specific about pensioners.",
+    "status": "political_statement",
+    "date": "2026-06-01",
+    "source_url": "https://www.bmas.de/SharedDocs/Downloads/DE/Gesetze/faq-rechtkreiswechsel-leistungsrechtsanpassungsgesetz.pdf?__blob=publicationFile&v=1",
+    "source_name": "BMAS, FAQ Rechtskreiswechsel (Stand 01.06.2026)",
+    "quote": "Wer sich erfolgreich in Arbeit und Gesellschaft integriert, soll die Möglichkeit bekommen, auch nach Ende der Anwendung des vorübergehenden Schutzes in Deutschland zu bleiben.",
+    "opened": true
+   },
+   {
+    "claim": "URGENT: Ukrainian pensioners temporarily living abroad must pass physical identification once a year, by 31 December.",
+    "status": "law_in_force",
+    "date": "2026-02-27",
+    "source_url": "https://www.pfu.gov.ua/2177518-fizychna-identyfikatsiya-pensioneriv-yaki-perebuvayut-za-kordonom-algorytm-dij/",
+    "source_name": "Пенсійний фонд України",
+    "quote": "Одержувачі пенсій, які тимчасово проживають за межами України, мають один раз на рік проходити фізичну ідентифікацію (до 31 грудня).",
+    "opened": true
+   },
+   {
+    "claim": "Who counts as temporarily living abroad: Ukrainian citizens outside Ukraine at least 183 days in the calendar year, or who received temporary protection or refugee status, and who have not taken up permanent residence abroad. Legal basis: Cabinet resolution No. 299 of 11 February 2025.",
+    "status": "law_in_force",
+    "date": "2026-02-27",
+    "source_url": "https://www.pfu.gov.ua/2177518-fizychna-identyfikatsiya-pensioneriv-yaki-perebuvayut-za-kordonom-algorytm-dij/",
+    "source_name": "Пенсійний фонд України",
+    "quote": "громадяни України, які перебувають за межами України не менше ніж 183 дні протягом календарного року або отримали тимчасовий захист чи статус біженця за межами України у зв’язку з агресією російської федерації та не оформляли документів для постійного проживання за кордоном",
+    "opened": true
+   },
+   {
+    "claim": "Identification can be done three ways: online with Diia.Signature (web portal or Pension Fund app), by video call, or via a Ukrainian embassy or consulate certificate of being alive. Contact centre: 0800 503 753; (044) 281 08 70; (044) 281 08 71.",
+    "status": "law_in_force",
+    "date": "2026-02-27",
+    "source_url": "https://www.pfu.gov.ua/2177518-fizychna-identyfikatsiya-pensioneriv-yaki-perebuvayut-za-kordonom-algorytm-dij/",
+    "source_name": "Пенсійний фонд України",
+    "quote": "Якщо пенсіонер тимчасово проживає за кордоном, він може звернутися до посольства або консульства України для посвідчення факту, що особа є живою.",
+    "opened": true
+   },
+   {
+    "claim": "Pensioners who left temporarily occupied territories, including those now abroad, must also notify the Pension Fund that they receive no payments from Russia.",
+    "status": "law_in_force",
+    "date": "2026-02-27",
+    "source_url": "https://www.pfu.gov.ua/2177518-fizychna-identyfikatsiya-pensioneriv-yaki-perebuvayut-za-kordonom-algorytm-dij/",
+    "source_name": "Пенсійний фонд України",
+    "quote": "Пенсіонерам, які виїхали з тимчасово окупованих територій України (у тому числі й за кордон), потрібно повідомити Пенсійний фонд України про неотримання виплат від рф.",
+    "opened": true
+   },
+   {
+    "claim": "If identification is missed, payment can be suspended from 1 January 2027. The money is not lost: payment resumes with arrears after successful identification. This comes from media, not from the Pension Fund page opened.",
+    "status": "media_report",
+    "date": "2026-12-24",
+    "source_url": "https://racurs.ua/ua/n218925-pensiu-za-kordonom-prizupinyat-z-1-sichnya-pidtverditi-osobu.html",
+    "source_name": "Ракурс (citing 24 Канал)",
+    "quote": "Кошти не анулюються назавжди: одразу після успішного підтвердження особи виплати поновлять разом із накопиченою заборгованістю за весь пропущений період.",
+    "opened": true
+   },
+   {
+    "claim": "The German-Ukrainian social security agreement was signed in 2018 and ratified by Germany in 2020, but it is still not in force because Ukraine has not completed ratification.",
+    "status": "decided_not_in_force",
+    "date": "2026-12-14",
+    "source_url": "https://minfin.com.ua/ua/2026/12/14/187889237/",
+    "source_name": "Мінфін",
+    "quote": "Німеччина завершила її ратифікацію у 2020-му, однак українська сторона свою процедуру не завершила.",
+    "opened": true
+   },
+   {
+    "claim": "Without the agreement, Ukrainian work years do not count towards the five-year minimum for a German old-age pension.",
+    "status": "media_report",
+    "date": "2026-12-14",
+    "source_url": "https://minfin.com.ua/ua/2026/12/14/187889237/",
+    "source_name": "Мінфін",
+    "quote": "За відсутності чинної угоди українські періоди роботи не можна додати до німецьких, щоб виконати цю умову.",
+    "opened": true
+   },
+   {
+    "claim": "Because the agreement is not ratified by Ukraine, the Bundestag research service said Ukrainian pensions are not paid out ('exported') to Germany. In practice they reach accounts in Ukraine. Status of the text: early 2024.",
+    "status": "law_in_force",
+    "date": "2024",
+    "source_url": "https://bundestag.de/resource/blob/1006568/316529af69ffc09731bc195478b6cacd/WD-6-096-23-pdf.pdf",
+    "source_name": "Wissenschaftliche Dienste des Bundestages, WD 6-3000-096/23",
+    "quote": "Da das Deutsch-Ukrainische Sozialversicherungsabkommen vom 7. November 2018 von ukrainischer Seite noch nicht ratifiziert wurde, werden Renten aus der Ukraine derzeit nicht nach Deutschland gezahlt („exportiert“).",
+    "opened": true
+   }
+  ],
+  "open_questions": [
+   "Will Germany extend § 24 permits automatically from 4 March 2027 to 4 March 2028? Not found in the official text checked today. Re-check in January-February 2027. Landkreis Osnabrück and visaguard.berlin already state 2028 (seen only in search results), which contradicts the published regulation.",
+   "No official German rule was found on what benefits and health cover pensioners will have after 4 March 2028. The page should say plainly: not decided. The consequence 'loss of § 24 leads to AsylbLG' is inferred from today's law.",
+   "No residence route aimed specifically at Ukrainian pensioners after temporary protection was found, in law or in a bill. Most ordinary titles require a secured livelihood, which is a problem for people on Grundsicherung im Alter. Not verified paragraph by paragraph.",
+   "The Leistungsrechtsanpassungsgesetz could still be revived in 2027. DIP showed 'Überwiesen' on 26 December 2026; re-check before each app release.",
+   "The military-duties cut-off in Decision 2026/1912 was corrected. The EUR-Lex text read shows 30/31 July 2026. asyl.net (page read) reports a corrigendum changing this to 4/5 August 2026. The corrigendum itself was not opened. The German entry regulation uses 9 October 2026.",
+   "Suspension of Ukrainian pensions from 1 January 2027 is reported by media. The Pension Fund page opened gives the 31 December deadline and mentions renewing payments, but does not state the suspension date.",
+   "Ukrainian ratification status of the social security agreement rests on press of 14 December 2026. The Verkhovna Rada site was not checked. Deutsche Rentenversicherung pages are offline for maintenance (23-28 December 2026 and 30 December 2026-4 January 2027).",
+   "The current wording of § 1 AsylbLG and §§ 41, 82 and 146 SGB XII could not be opened (gesetze-im-internet.de returned 503). These points rest on GGUA and the Bundestag research service.",
+   "The guidance on counting Ukrainian pensions dates from 2022, reproduced in a 2024 document. No newer federal instruction was found, and local social offices may differ.",
+   "Firecrawl credits ran out during the research, so it was not used further."
+  ]
+ },
+ {
+  "part": "return",
+  "facts": [
+   {
+    "claim": "EU law today: temporary protection for people displaced from Ukraine runs until 4 March 2028 (not until the end of 2028). Council Implementing Decision (EU) 2026/1912 was adopted on 30 July 2026 and published on 4 August 2026. The extra year applies from 5 March 2027.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Council Implementing Decision (EU) 2026/1912, Art. 1 and 3",
+    "quote": "is extended for a further period of one year, until 4 March 2028.",
+    "opened": true
+   },
+   {
+    "claim": "German rule in force today: § 24 residence permits that were valid on 1 February 2026 continue automatically, without an individual extension, only until 4 March 2027. The regulation itself expires at the end of that day.",
+    "status": "law_in_force",
+    "date": "2025-10-22",
+    "source_url": "https://www.gesetze-im-internet.de/ukraineaufenthfgv/BJNR14E0A0023.html",
+    "source_name": "gesetze-im-internet.de, UkraineAufenthFGV §§ 2, 3",
+    "quote": "gelten einschließlich ihrer Auflagen und Nebenbestimmungen bis zum 4. März 2027 ohne Verlängerung im Einzelfall fort.",
+    "opened": true
+   },
+   {
+    "claim": "The German follow-up rule has been drafted and sent to the Bundesrat, but as of the document date it was not yet approved or in force. The Interior Ministry's third amending regulation (Bundesrat paper 765/26 of 17 December 2026) would continue § 24 permits valid on 1 February 2027 automatically until 4 March 2028, with no application and no appointment. Bundesrat consent and publication are still needed.",
+    "status": "bill_or_proposal",
+    "date": "2026-12-17",
+    "source_url": "https://dserver.bundestag.de/brd/2026/0765-26.pdf",
+    "source_name": "Bundesrat, Drucksache 765/26 (3. UkraineAufenthÄndFGV)",
+    "quote": "Mit dieser Verordnung wird die Fortgeltung der erteilten und am 1. Februar 2027 noch gültigen Aufenthaltserlaubnisse gemäß § 24 Absatz 1 AufenthG für die Dauer des vorübergehenden Schutzes bis zum 4. März 2028 angeordnet.",
+    "opened": true
+   },
+   {
+    "claim": "A separate German regulation (the Ukraine-Aufenthalts-Übergangsverordnung on entry and stay without a visa) was extended to 4 March 2028. The Bundesrat approved it on 25 September 2026 and it is in force. It does not itself extend residence permits already issued, which explains why many media reports say Germany has already 'extended everything to 2028'.",
+    "status": "law_in_force",
+    "date": "2026-10-08",
+    "source_url": "https://www.unternehmen-integrieren-fluechtlinge.de/verlaengerung-vorubergehender-schutz-maerz-2028/",
+    "source_name": "NETZWERK Unternehmen integrieren Flüchtlinge",
+    "quote": "Die Ukraine-Aufenthalts-Übergangsverordnung verlängert nicht automatisch die bereits erteilten Aufenthaltserlaubnisse",
+    "opened": true
+   },
+   {
+    "claim": "No decision was found on what happens after 4 March 2028. The EU states it is ready to end protection earlier if there is a sustainable ceasefire: Art. 6(1)(b) of Directive 2001/55/EC allows the Council to end it by decision. This is a statement of readiness in a recital, not a date.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Decision (EU) 2026/1912, recital 23",
+    "quote": "in the event of a sustainable ceasefire, the Council stands ready to act in accordance with Article 6(1), point (b), of Directive 2001/55/EC.",
+    "opened": true
+   },
+   {
+    "claim": "The EU calls on Member States to speed up moving people to other residence statuses and to support voluntary return 'when the situation allows for it'. The Council itself says that most displaced people cannot currently return in safe and durable conditions.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Decision (EU) 2026/1912, recitals 9 and 21",
+    "quote": "The situation in Ukraine does not allow for the majority of displaced people to return to Ukraine in safe and durable conditions.",
+    "opened": true
+   },
+   {
+    "claim": "EU recommendation (adopted, but not legally binding on Germany): after temporary protection ends, countries should allow in principle one year for voluntary departure under voluntary return programmes. People have to enrol in such a programme to benefit.",
+    "status": "unclear",
+    "date": "2025-09-16",
+    "source_url": "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng",
+    "source_name": "EUR-Lex, Council Recommendation C/2025/5129, point 4(e) (non-binding)",
+    "quote": "set up a concrete period of, in principle, one year after temporary protection has ended for voluntary departures under voluntary return programmes",
+    "opened": true
+   },
+   {
+    "claim": "EU recommendation (non-binding): participants in a return programme should keep the rights attached to temporary protection until their return or until the departure period expires, and their stay should remain legal while they can still enrol.",
+    "status": "unclear",
+    "date": "2025-09-16",
+    "source_url": "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng",
+    "source_name": "EUR-Lex, Council Recommendation C/2025/5129, point 4(f) (non-binding)",
+    "quote": "until the date of their return to Ukraine or until the expiry of the period for voluntary departure under the voluntary return programme concerned",
+    "opened": true
+   },
+   {
+    "claim": "Potentially important for pensioners, but only a non-binding recommendation: countries should regulate residence for people with special needs who do not qualify for another status and whose needs Ukraine cannot meet when protection ends. The text does not name age as such, and such residence should end once Ukraine can provide for them.",
+    "status": "unclear",
+    "date": "2025-09-16",
+    "source_url": "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng",
+    "source_name": "EUR-Lex, Council Recommendation C/2025/5129, point 5 (non-binding)",
+    "quote": "Member States should take the necessary measures concerning the conditions of residence of persons not meeting the requirements to access other statuses who have special needs",
+    "opened": true
+   },
+   {
+    "claim": "EU recommendation (non-binding): countries should allow exploratory visits to Ukraine at the person's own expense, so they can decide about returning. This is not a German rule; anyone planning a longer trip should check consequences for benefits and residence with their office first.",
+    "status": "unclear",
+    "date": "2025-09-16",
+    "source_url": "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng",
+    "source_name": "EUR-Lex, Council Recommendation C/2025/5129, point 3 (non-binding)",
+    "quote": "to undertake exploratory visits to Ukraine on a self-funded basis, duly considering Article 21(1) of Directive 2001/55/EC.",
+    "opened": true
+   },
+   {
+    "claim": "EU recommendation (non-binding): families whose minor children attend school should be allowed to stay beyond the end of protection to complete the current school period, usually the school year.",
+    "status": "unclear",
+    "date": "2025-09-16",
+    "source_url": "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng",
+    "source_name": "EUR-Lex, Council Recommendation C/2025/5129, point 6 (non-binding)",
+    "quote": "in order to allow those children to complete the school period current when that Implementing Decision expires.",
+    "opened": true
+   },
+   {
+    "claim": "The European Commission announced a pilot programme for voluntary return and recovery (jobs, housing, schooling), to be developed with Member States and Kyiv. It also said protection could be suspended before March 2028 if conditions allow. No launch date, budget or conditions were found.",
+    "status": "bill_or_proposal",
+    "date": "2026-06-26",
+    "source_url": "https://www.eunews.it/en/2026/06/26/european-commission-proposes-to-extend-temporary-protection-for-ukrainian-refugees-until-2028/",
+    "source_name": "Eunews on the Commission proposal",
+    "quote": "the protection scheme be suspended before its expiry in March 2028.",
+    "opened": true
+   },
+   {
+    "claim": "Funded return to Ukraine through the German federal-state programmes REAG/GARP and StarthilfePlus is currently NOT available because of the war. Support exists only for moving on to a third country with a residence permit of at least twelve months.",
+    "status": "law_in_force",
+    "date": "2026-12-26 (page undated, read on this day)",
+    "source_url": "https://www.returningfromgermany.de/de/countries/ukraine/",
+    "source_name": "returningfromgermany.de, Ukraine (official programme rule, not a statute)",
+    "quote": "wird eine geförderte freiwillige Rückkehr durch die Programme REAG/GARP sowie StarthilfePlus in der Ukraine, derzeit nicht unterstützt.",
+    "opened": true
+   },
+   {
+    "claim": "The Interior Ministry describes the Unity Hub Berlin as a Ukrainian-run centre with advice mainly on voluntary return, plus on request job search and integration in Germany. Germany provides the premises free of charge.",
+    "status": "unclear",
+    "date": "2025-12-19",
+    "source_url": "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/DE/2025/12/ukraine-beratungszentrum.html",
+    "source_name": "BMI, Schlüsselübergabe für den Unity Hub Berlin (official announcement)",
+    "quote": "Im Unity Hub Berlin wird die ukrainische Regierung in Kürze Beratungsangebote insbesondere zur freiwilligen Rückkehr von Geflüchteten sowie Begegnungsmöglichkeiten anbieten.",
+    "opened": true
+   },
+   {
+    "claim": "The Unity Hub Berlin was inaugurated on 14 April 2026 and opened to the public on 15 April 2026. It helps with identity documents, recognition of diplomas, and work and housing for returnees. UNHCR is among the organisations represented there.",
+    "status": "media_report",
+    "date": "2026-04-14",
+    "source_url": "https://live.deutsche-boerse.com/nachrichten/Neues-Zentrum-in-Berlin-unterstuetzt-Ukrainer-bei-Rueckkehr-6e1addf0-644d-4ab0-bcff-a95d7583fc0f",
+    "source_name": "dpa-AFX",
+    "quote": "Wer in die Ukraine zurückkehren will, bekommt Hilfe bei der Suche nach Arbeit und Wohnung.",
+    "opened": true
+   },
+   {
+    "claim": "Useful for pensioners: the Ukrainian government says the Unity Hub Berlin also offers consultations of the Pension Fund of Ukraine on pensions, housing subsidies, benefits and insurance contributions.",
+    "status": "unclear",
+    "date": "2026-04-10",
+    "source_url": "https://www.kmu.gov.ua/en/news/minsotspolityky-u-berlini-zapratsiuie-pershyi-v-ievropi-tsentr-iednosti-ukraintsiv",
+    "source_name": "Cabinet of Ministers of Ukraine / Ministry of Social Policy (official announcement; content read as a summary, quote is a short fragment)",
+    "quote": "Starting 15 April",
+    "opened": true
+   },
+   {
+    "claim": "From April to the end of October 2026 the hub had about 6,000 enquiries, but only about 60 to 66 about returning. The greatest interest in return came from people of pension age. Most would consider return only after fighting ends and security is stable. Other questions were mainly about pensions, benefits, documents, residence and housing.",
+    "status": "media_report",
+    "date": "2026-11-04",
+    "source_url": "https://www.berliner-zeitung.de/article/ukraine-rueckkehr-nur-drei-anfragen-von-wehrfaehigen-maennern-10564757",
+    "source_name": "Berliner Zeitung (citing Rheinische Post, epd, the Ukrainian embassy, NV)",
+    "quote": "Das größte Interesse hätten Menschen im Rentenalter gezeigt.",
+    "opened": true
+   },
+   {
+    "claim": "EU Asylum Agency survey in Germany: only about one fifth of respondents in 2025-2026 intended to return, but among those aged 65+ it was 40% (29% at ages 45-64, 17% at ages 18-44). About 1,650 people took part between February 2023 and February 2026.",
+    "status": "unclear",
+    "date": "2026-03-05",
+    "source_url": "https://euaa.europa.eu/sites/default/files/publications/2026-03/2026_02_AdHocReport_SAM-UKR_Germany.pdf",
+    "source_name": "EUAA, SAM-UKR Ad Hoc Report Germany (survey; day of publication taken from a search result)",
+    "quote": "Age also impacted return intentions, with older Ukrainians being more interested to return home (40% aged 65+, 29% aged 45-64 and 17% aged 18-44).",
+    "opened": true
+   },
+   {
+    "claim": "The interior ministers of all Länder (IMK, 17-19 June 2026, item 63) said they expect a practical solution for when protection runs out, support moving well-integrated workers to other permits, and asked for digital tools to find appropriate solutions for people with and without prospects of staying. The text was written before the EU extension, so its date of March 2027 is outdated.",
+    "status": "political_statement",
+    "date": "2026-06-19",
+    "source_url": "https://www.innenministerkonferenz.de/IMK/DE/termine/to-beschluesse/2026-06-19_DOK/Freie_Beschl%C3%BCsse.pdf?__blob=publicationFile&v=1",
+    "source_name": "Innenministerkonferenz, resolutions of the 225th session, TOP 63",
+    "quote": "Sie erwartet insofern auch eine sach- und praxisgerechte Lösung für das Auslaufen des vorübergehenden Schutzstatus.",
+    "opened": true
+   },
+   {
+    "claim": "Foreign Minister Wadephul proposed using residence registration data to persuade Ukrainian men of military age to return, 'without coercion'. This is a proposal about men of military age, not about pensioners, and he did not explain how it would work.",
+    "status": "political_statement",
+    "date": "2026-09-10",
+    "source_url": "https://www.berliner-zeitung.de/article/wadephul-meldedaten-ukrainer-rueckkehr-krieg-10379430",
+    "source_name": "Berliner Zeitung (on the podcast Ronzheimer)",
+    "quote": "Ohne Zwang",
+    "opened": true
+   },
+   {
+    "claim": "Ukraine's ambassador Makeiev said a German-Ukrainian working group exchanges information on encouraging voluntary returns, including men of military age. He did not disclose any mechanisms.",
+    "status": "political_statement",
+    "date": "2026-07-03",
+    "source_url": "https://kyivindependent.com/germany-mulls-return-of-ukrainian-men-amid-wider-eu-clampdown/",
+    "source_name": "Kyiv Independent (citing Ukrinform)",
+    "quote": "a working group has been created between Ukrainian and German departments, where information is exchanged",
+    "opened": true
+   },
+   {
+    "claim": "Independent experts (staff of the SVR) say protection ends on 4 March 2028 and warn that authorities and courts face mass obligations to leave if politicians do not act. They propose easier access to work permits for Ukrainians. This is a proposal, and it concerns working people, not pensioners.",
+    "status": "bill_or_proposal",
+    "date": "2026-11-12",
+    "source_url": "https://www.svr-migration.de/presse/wege-aus-dem-voruebergehenden-schutz-fuer-ukrainische-gefluechtete/",
+    "source_name": "Sachverständigenrat für Integration und Migration (SVR), expert proposal",
+    "quote": "würde sie Behörden und Gerichte entlasten, die vor einer drohenden massenhaft entstehenden Ausreisepflicht stehen",
+    "opened": true
+   },
+   {
+    "claim": "SVR: of about one million Ukrainians who had received § 24 protection, only just under 19,000 (less than 2%) had obtained a different residence title by the end of 2025. The SVR finds the existing alternative routes unsuitable for most.",
+    "status": "unclear",
+    "date": "2026-11-12",
+    "source_url": "https://www.svr-migration.de/presse/wege-aus-dem-voruebergehenden-schutz-fuer-ukrainische-gefluechtete/",
+    "source_name": "SVR (expert analysis)",
+    "quote": "Für den überwiegenden Teil der Menschen aus der Ukraine sind diese Regelungen eher ungeeignet und keine Option.",
+    "opened": true
+   },
+   {
+    "claim": "The Bundesrat took the employment regulation, which the SVR saw as a chance to add Ukraine, off its agenda on 18 December 2026. No evidence was found that Ukraine was added.",
+    "status": "media_report",
+    "date": "2026-12-19",
+    "source_url": "https://www.sionconsulting.de/ratgeber/westbalkanregelung-2027/",
+    "source_name": "Sion Consulting (consultancy site, secondary source)",
+    "quote": "Der Bundesrat hat die Verordnung von der Tagesordnung seiner Sitzung am 18. Dezember 2026 genommen.",
+    "opened": true
+   },
+   {
+    "claim": "IAB researcher: more than half of Ukrainian refugees in Germany now aim to stay long term, but there is considerable uncertainty about future residence prospects and the possibility of return. The underlying survey data are from the second half of 2023.",
+    "status": "unclear",
+    "date": "2026-05-18",
+    "source_url": "https://laender-analysen.de/ukraine-analysen/332/integration-ukrainischer-gefluechteter-in-deutschland-2026/",
+    "source_name": "Ukraine-Analysen 332, Kseniia Gatskova (IAB)",
+    "quote": "Mehr als die Hälfte der ukrainischen Geflüchteten in Deutschland strebt inzwischen einen langfristigen Verbleib an.",
+    "opened": true
+   },
+   {
+    "claim": "Number of refugees from Ukraine in Germany: 1,366,969 in the Central Register of Foreigners on 30 September 2026.",
+    "status": "unclear",
+    "date": "2026-09-30",
+    "source_url": "https://mediendienst-integration.de/fluechtlinge/ukrainische-fluechtlinge-in-deutschland/ukrainische-fluechtlinge-alter-geschlecht-wohnort/",
+    "source_name": "Mediendienst Integration (statistic)",
+    "quote": "1.366.969",
+    "opened": true
+   },
+   {
+    "claim": "Holders of a § 24 residence permit in Germany: about 1,197,000 on 31 July 2026.",
+    "status": "unclear",
+    "date": "2026-07-31",
+    "source_url": "https://dserver.bundestag.de/brd/2026/0765-26.pdf",
+    "source_name": "Bundesrat, Drucksache 765/26 (statistic, Central Register of Foreigners)",
+    "quote": "aktuell rund 1.197.000 Personen mit einer Aufenthaltserlaubnis gemäß § 24 Absatz 1 AufenthG (Stand: 31. Juli 2026)",
+    "opened": true
+   },
+   {
+    "claim": "Older people: 117,844 refugees from Ukraine aged 65 and over lived in Germany on 31 December 2025 (82,830 women, 34,765 men), and another 49,866 aged 60-64.",
+    "status": "unclear",
+    "date": "2025-12-31",
+    "source_url": "https://dserver.bundestag.de/btd/21/053/2105316.pdf",
+    "source_name": "Bundestag, Drucksache 21/5316, answer of the Federal Government of 9 April 2026 (statistic)",
+    "quote": "65 Jahre und älter 10 34.765 239 82.830 117.844",
+    "opened": true
+   },
+   {
+    "claim": "101,700 Ukrainian citizens aged 66 and over received Grundsicherung im Alter und bei Erwerbsminderung in the third quarter of 2025. The claim of 190,000 spread on social media is false according to a dpa fact check.",
+    "status": "unclear",
+    "date": "2026-08-13",
+    "source_url": "https://dpa-factchecking.com/germany/260812-99-316054/",
+    "source_name": "dpa fact check, based on Bundestag Drucksache 21/5316 (statistic)",
+    "quote": "101.700 Menschen aus der Ukraine Grundsicherung im Alter, nicht wie behauptet 190.000.",
+    "opened": true
+   },
+   {
+    "claim": "Ukraine has allowed multiple citizenship with listed countries since 16 January 2026, and Germany is on the list.",
+    "status": "law_in_force",
+    "date": "2026-01-16",
+    "source_url": "https://legalaid.gov.ua/publikatsiyi/mnozhynne-gromadyanstvo-shho-cze-oznachaye-dlya-ukrayincziv/",
+    "source_name": "Ukrainian state legal aid (legalaid.gov.ua)",
+    "quote": "З 16 січня 2026 року в Україні запровадили інститут множинного громадянства.",
+    "opened": true
+   },
+   {
+    "claim": "According to Kyiv Post, Ukrainians who obtain the passport of a listed country such as Germany no longer lose Ukrainian citizenship (Law No. 4502-IX). The statute text itself could not be opened.",
+    "status": "media_report",
+    "date": "2026-01-16",
+    "source_url": "https://www.kyivpost.com/post/74121",
+    "source_name": "Kyiv Post",
+    "quote": "no longer lose their Ukrainian one",
+    "opened": true
+   },
+   {
+    "claim": "Free advice: the federal migration advice service for adults (MBE) is always free. It is offered by AWO, Caritas, the German Red Cross and other providers. Nearby centres can be found at bamf-navi.bamf.de, and online advice at www.mbeon.de.",
+    "status": "unclear",
+    "date": "2026-12-26 (page undated, read on this day)",
+    "source_url": "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/BeratungErwachsene/beratung-erwachsene-node.html",
+    "source_name": "BAMF, Beratung für Erwachsene (official service information)",
+    "quote": "ist für Sie jederzeit kostenlos",
+    "opened": true
+   },
+   {
+    "claim": "From 1 January 2027 the MBE focuses on people in their first three years in Germany. Many Ukrainians who arrived in 2022-2023 are past that point, so they should ask the centre whether it can still help and otherwise try other local advice services.",
+    "status": "decided_not_in_force",
+    "date": "2026-12-22",
+    "source_url": "https://www.bamf.de/SharedDocs/Meldungen/DE/2026/261222-mbe-neue-foerderrichtlinien.html",
+    "source_name": "BAMF, new MBE funding guideline",
+    "quote": "Fokussierung der Beratungsleistung auf die ersten drei Aufenthaltsjahre, damit neuankommende Menschen schnelle Unterstützung finden.",
+    "opened": true
+   },
+   {
+    "claim": "The taz reports that the new guideline shortens the entitlement to MBE advice from five to three years after arrival, and that the 2027 budget plan cuts MBE by 4 million euros. The budget figure is a plan as of November 2026.",
+    "status": "media_report",
+    "date": "2026-11-11",
+    "source_url": "https://taz.de/Kuerzungen-im-Haushalt-2027/!6229127/",
+    "source_name": "taz",
+    "quote": "Eine neue Förderrichtlinie verkürzt den Anspruch von Migrantinnen und Migranten von fünf auf drei Jahre nach Ankunft.",
+    "opened": true
+   },
+   {
+    "claim": "Verbraucherzentrale (contracts, telecoms, insurance, not asylum law): Hessen offers phone advice in Ukrainian on Mondays 10-13 h at +49 69 971940246, free for refugees less than three years in Germany. Bavaria answers e-mails free of charge in any language at gefluechtete@verbraucherzentrale.bayern. Information status: 16 October 2025, so recheck before publishing.",
+    "status": "unclear",
+    "date": "2025-10-16",
+    "source_url": "https://www.verbraucherzentrale.de/informationen-fuer-menschen-aus-der-ukraine-87617",
+    "source_name": "Verbraucherzentrale (service information)",
+    "quote": "montags, 10 bis 13 Uhr",
+    "opened": true
+   },
+   {
+    "claim": "Scam directly aimed at older Russian speakers: Berlin police warned of shock calls in Russian (a 'relative' caused a fatal accident, a 'police officer' demands bail). There were about 20 cases with about 400,000 euros in losses from January to 24 February 2026. Police never ask for money by phone; call 110. The notice is also published in Russian.",
+    "status": "unclear",
+    "date": "2026-02-26",
+    "source_url": "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1647457.php",
+    "source_name": "Polizei Berlin, Polizeimeldung Nr. 0215 (official warning)",
+    "quote": "Полиция никогда не требует денег по телефону!",
+    "opened": true
+   },
+   {
+    "claim": "UNHCR warns that fraudsters promise help or faster registration for money or personal data through apps, messages and calls, and stresses that UNHCR services are always free. The page concerns UNHCR in Ukraine and was seen only as a search result.",
+    "status": "unclear",
+    "date": "unknown",
+    "source_url": "https://help.unhcr.org/ukraine/online-fraud-schemes/",
+    "source_name": "UNHCR Help Ukraine (search snippet only, page blocked)",
+    "quote": "services in exchange for money or personal information",
+    "opened": false
+   },
+   {
+    "claim": "The military-obligation condition applies only to people newly seeking protection. Those who had protection on or before 30 July 2026 in a Member State and have kept it continuously there are not affected. Note that the Commission's guidance uses 5 August 2026 as the date for new arrivals.",
+    "status": "law_in_force",
+    "date": "2026-07-30",
+    "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601912",
+    "source_name": "EUR-Lex, Decision (EU) 2026/1912, Art. 2",
+    "quote": "This Article does not apply to persons enjoying temporary protection in a given Member State before or on 30 July 2026 and continuously retaining such status in that given Member State after this date.",
+    "opened": true
+   },
+   {
+    "claim": "The most recent EU communication found (10 December 2026) confirms protection until 4 March 2028 and gives countries guidance on the military-obligation rule. It mentions no further extension.",
+    "status": "unclear",
+    "date": "2026-12-10",
+    "source_url": "https://germany.representation.ec.europa.eu/nachrichten-und-veranstaltungen/pressemitteilungen/vorubergehender-schutz-fur-gefluchtete-aus-der-ukraine-kommission-veroffentlicht-leitlinien-2026-12-10_de",
+    "source_name": "European Commission, Representation in Germany (official press release)",
+    "quote": "Im August hatte der Rat den vorübergehenden Schutz für Geflüchtete aus der Ukraine um ein weiteres Jahr bis zum 4. März 2028 verlängert.",
+    "opened": true
+   }
+  ],
+  "open_questions": [
+   "Wording for the page: 'after 2028' is imprecise. The legal end date is 4 March 2028, so 'after 4 March 2028' is correct. No decision on the time after that date was found.",
+   "When will the Bundesrat vote on Drucksache 765/26? No session date was found. Until it is approved and published in the Bundesgesetzblatt, German permits continue automatically only to 4 March 2027. Recheck before 1 February 2027 and before 4 March 2027. Some local pages (studierendenWERK Berlin, reportedly also Frankfurt and Bad Kissingen) already state 2028 as settled.",
+   "The autumn IMK (Hamburg, early December 2026) was due to receive a federal report on the follow-up solution for Ukrainians. No published resolution or report on this was found.",
+   "No statement by the Federal Government was found on what happens to pensioners who cannot switch to a work permit after 4 March 2028, nor on whether Germany will implement the one-year departure period or the special-needs recommendation.",
+   "Status labels: the schema has no value for official statistics, expert analysis, service information or non-binding EU recommendations, so these are marked 'unclear'. That label refers to legal status, not to doubt about the source. The Council Recommendation of 16 September 2025 is adopted but not binding.",
+   "The Commission's pilot for voluntary return and recovery: no conditions, budget, start date or confirmed German participation were found.",
+   "No official warning was found specifically about paid 'help' with § 24 permits or fake letters from an Ausländerbehörde to Ukrainians. The page should not claim one exists. The confirmed warning concerns Russian-language shock calls. That no application or appointment is needed for the current automatic continuation is documented; that a demand for payment is therefore suspicious is our inference.",
+   "No 2026 position by Pro Asyl on the time after March 2028 was found.",
+   "Consequences of exploratory visits for German benefits and residence were not verified (Commission Q&A page was unavailable). The page should advise asking the Sozialamt/Jobcenter and Ausländerbehörde before travelling.",
+   "Not checked individually: Diakonie, Caritas and UNHCR Help Germany contact pages (UNHCR blocked access). The text of Ukrainian Law 4502-IX on zakon.rada.gov.ua could not be read, and the current list of countries was reported as extended beyond five during 2026.",
+   "Several pages were read through a summarising tool, so short quotes from Mediendienst Integration, Kyiv Independent, Kyiv Post, Eunews, taz, Verbraucherzentrale, legalaid.gov.ua and kmu.gov.ua should be compared with the original before being shown as verbatim quotes. The EUR-Lex, Bundesrat 765/26, Bundestag, IMK, EUAA, SVR, BMI, police and returningfromgermany texts were read directly.",
+   "Firecrawl ran out of credits during the research, so it was no longer used; remaining pages were opened by direct download or WebFetch."
+  ]
+ }
+]

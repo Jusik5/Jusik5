@@ -16,6 +16,7 @@
     window.RX && window.RX.groups.forEach(g => g.items.forEach(m => add('Аптека', 'pill', m[0] + ' (за рецептом)', strip(m[2]), 'pharm/' + g.id, m[1] + ' ' + g.n + ' ' + strip(m[3]))));
     (window.SYMPTOMS || []).forEach(s => add('Аптека', 'stethoscope', s.n, 'Що прийняти і коли до лікаря', 'pharm/q=' + s.n, s.kw));
     window.DIRECTORY.cats.forEach(c => c.items.forEach(p => add('Адреси і телефони', c.ic, p.name, [p.addr, p.phone].filter(Boolean).join(' · '), 'dir/' + c.id, [p.note, p.kw, p.tag, c.n].join(' '))));
+    const F = window.AFTER; if (F) { add('Після 2028 року', 'flag', 'Що буде після 2028 року', F.short[0], 'after', F.untilT + ' тимчасовий захист продовження'); ['todo', 'ways', 'decided', 'discussed', 'money', 'return', 'help'].forEach(k => F[k].forEach(x => add('Після 2028 року', 'flag', x.t, '', k === 'todo' ? 'after' : 'after/' + k, x.x))); }
     const T = window.TRAVEL || {};
     const K = window.CARDS || {}; ['dticket', 'social', 'senior', 'bahncard', 'disability'].forEach(k => (K[k] || []).forEach(x => add('Поїздки', 'ticket', x.t, x.p, 'trip/cards/' + k, (x.who || '') + ' ' + (x.steps || []).join(' '))));
     [['tips', 'save'], ['fares', 'save'], ['laender', 'save'], ['rights', 'help']].forEach(([k, r]) => (T[k] || []).forEach(x => add('Поїздки', 'train-front', x.t, x.p, 'trip/' + r, x.x)));
