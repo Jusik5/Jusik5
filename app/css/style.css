@@ -915,7 +915,6 @@ html[data-font="2"] .trip-tabs button { font-size: clamp(.66rem, 3vw, 1rem); }
 details.acc .in ol.art-steps { padding: 0; margin: .5rem 0 1rem; }
 @media (max-width: 479px) { .art-head { flex-direction: column; align-items: stretch; gap: .7rem; } .art-head .art { flex: none; } .art-head .art svg { max-height: 10rem; object-fit: cover; } }
 
-@media (max-width: 359px) { details[data-card] summary .badge-ico { display: none; } }
 @media (max-height: 430px) and (min-width: 600px) { html[lang="uk"] .talk-mic b { font-size: min(1rem, 2.1vw) !important; } #app .talk-tools .btn { font-size: min(.8rem, 1.9vw) !important; padding: .3rem .25rem; } }
 /* чат */
 .msg.mine { align-self: flex-end; } .msg-time { margin-left: auto; } .msg.mod { max-width: none; margin-bottom: .8rem; }
@@ -938,3 +937,9 @@ details.acc .in ol.art-steps { padding: 0; margin: .5rem 0 1rem; }
 @media (max-width: 379px) { .chat-room [data-act=pick] { flex: 0 0 auto; font-size: 0; gap: 0; padding: 0 .9rem; } .chat-room [data-act=pick] .ico { font-size: 1.1rem; } body.in-room .chat-in textarea { min-height: 2.9rem; } }
 #chat-new[hidden] { display: none; }
 @media (max-height: 430px) { .chat-full { min-height: 0; } .chat-room > p { display: none; } .chat-room > .chat-list { min-height: 4rem; } body.in-room .chat-in { flex-direction: row; align-items: center; } body.in-room .chat-in textarea { flex: 1; width: auto; min-height: 2.9rem; height: 2.9rem; } .chat-btns { flex-wrap: nowrap; } #chat-new { margin: 0; min-height: 2.2rem; } }
+.card-pick .grow { grid-template-columns: minmax(0, 1fr); } #view .card-pick b { color: var(--ink, inherit); } .card-pick .grow span { overflow-wrap: anywhere; }
+.card-ask { margin: .8rem 0 0; } .card-pick { flex-direction: row; align-items: center; gap: .9rem; min-height: 0; text-align: left; } .card-pick .art { flex: 0 0 min(30%, 7.5rem); } .card-pick .grow { flex: 1; min-width: 0; display: grid; gap: .2rem; } .card-pick b { font-size: 1.15rem; overflow-wrap: anywhere; }
+.card-price { color: var(--primary); font-size: 1.15em; } .card-ph { margin: .8rem 0; } .card-ph img { display: block; width: 100%; max-width: 26rem; height: auto; border-radius: .8rem; border: 1px solid var(--line); } .card-ph figcaption { display: grid; gap: .15rem; margin-top: .4rem; } .card-ph small { color: var(--muted); overflow-wrap: anywhere; }
+details[data-card] > .in > p { font-size: 1.05rem; line-height: 1.5; } details[data-card] .note { margin-top: 1rem; } details[data-card] .art-steps p { font-size: 1.05rem; }
+.card-more { margin: 1rem 0; border: 0; } .card-more > summary { cursor: pointer; display: flex; align-items: center; gap: .4rem; min-height: 3rem; font-weight: 700; color: var(--primary); list-style: none; } .card-more > summary::-webkit-details-marker { display: none; } .card-more[open] > summary .ico { transform: rotate(180deg); }
+@media (max-width: 379px) { .card-pick { flex-wrap: wrap; } .card-pick .art { flex: 0 0 5rem; } }
