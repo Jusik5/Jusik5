@@ -296,7 +296,9 @@
   }
 
   /* ---------- советы ---------- */
-  const tip = x => `<details class="acc"><summary><span class="badge-ico">${ico('circle-check')}</span><span>${esc(x.t)}${x.p ? `<br><small class="muted">${esc(x.p)}</small>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in"><p>${esc(x.x)}</p><div class="row">${UI.contactButtons({ phone: x.tel, web: x.web }, true)}</div></div></details>`;
+  /* настоящее фото карты; автор и лицензия — под снимком */
+  const photoHtml = ids => (ids || []).map(id => { const f = (window.CARD_PHOTOS || {})[id]; return f ? `<figure class="card-ph"><img src="img/cards/${esc(id)}.jpg" alt="${esc(f[uk ? 1 : 0])}" loading="lazy"><figcaption><b>${esc(f[uk ? 1 : 0])}</b><small>Джерело: <a href="${esc(f[4])}" target="_blank" rel="noopener">${esc(f[2])}, ${esc(f[3])}</a></small></figcaption></figure>` : ''; }).join('');
+  const tip = x => `<details class="acc"><summary><span class="badge-ico">${ico('circle-check')}</span><span>${esc(x.t)}${x.p ? `<br><small class="muted">${esc(x.p)}</small>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in"><p>${esc(x.x)}</p>${photoHtml(x.ph)}<div class="row">${UI.contactButtons({ phone: x.tel, web: x.web }, true)}</div></div></details>`;
   const block = (title, list) => list && list.length ? `<div class="card"><h2>${title}</h2>${list.map(tip).join('')}</div>` : '';
   function saveHtml() {
     const T = window.TRAVEL || {}, c = CITIES.find(x => x.id === window.PLACE_ID) || {}, mine = (T.laender || []).filter(x => x.id.split('-').includes(c.land)), rest = (T.laender || []).filter(x => !mine.includes(x));
@@ -310,8 +312,6 @@
   }
   /* ---------- как оформить карты и проездные ---------- */
   const CG = [['dticket', 'Проїзний по всій Німеччині', 'Deutschlandticket: автобус, трамвай, метро й місцеві поїзди', 'chip'], ['social', 'У мене допомога або малий дохід', 'проїзний дешевше з Grundsicherung та іншими виплатами', 'save'], ['senior', 'Мені більше 60 або 65 років', 'проїзні для літніх у вашій землі та місті', 'ride'], ['bahncard', 'Я їжджу далекими поїздами', 'BahnCard: знижка 25 або 50 % на квитки', 'station'], ['disability', 'У мене інвалідність', 'посвідчення й безплатний проїзд', 'pass']];
-  /* настоящее фото карты; автор и лицензия — под снимком */
-  const photoHtml = id => { const f = (window.CARD_PHOTOS || {})[id]; return f ? `<figure class="card-ph"><img src="img/cards/${esc(id)}.jpg" alt="${esc(f[uk ? 1 : 0])}" loading="lazy"><figcaption><b>${esc(f[uk ? 1 : 0])}</b><small>Фото: <a href="${esc(f[4])}" target="_blank" rel="noopener">${esc(f[2])}, ${esc(f[3])}</a></small></figcaption></figure>` : ''; };
   const list = l => `<ul class="trip-docs">${l.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`;
   const card = x => `<details class="acc" data-card="${esc(x.id)}"><summary><span>${esc(x.t)}${x.p ? `<br><b class="card-price">${esc(x.p)}</b>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">
       ${x.who ? `<p>${esc(x.who)}</p>` : ''}${x.p2 ? `<p><b>${esc(x.p2)}</b></p>` : ''}${photoHtml(x.ph)}

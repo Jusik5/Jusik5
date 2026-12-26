@@ -144,7 +144,10 @@ window.TRAVEL = {
    "x": "Касса на вокзале называется Reisezentrum. Сотрудник продаст и распечатает билет. Платите наличными или картой. Скажите: «Bitte das günstigste Ticket» (пожалуйста, самый дешёвый билет).",
    "web": "https://www.bahn.de/service/informationen-buchung/digitales-ticket/digitales-ticket-im-reisezentrum",
    "tel": "030 2970",
-   "g": "buy"
+   "g": "buy",
+   "ph": [
+    "reisezentrum_inside"
+   ]
   },
   {
    "id": "buy_video",
@@ -159,7 +162,10 @@ window.TRAVEL = {
    "x": "В автомате можно купить многие билеты. Почти везде он берёт монеты, купюры и карты. За дешёвым билетом Sparpreis лучше идите в кассу. Если автомат сломан, запишите его номер и сразу скажите в поезде.",
    "web": "https://www.bahn.de/service/informationen-buchung/verkaufsstellen/automat",
    "tel": "0800 2886644",
-   "g": "buy"
+   "g": "buy",
+   "ph": [
+    "db_automat"
+   ]
   },
   {
    "id": "buy_phone",
@@ -201,7 +207,10 @@ window.TRAVEL = {
    "x": "С этим билетом можно проехать всю Германию. Но в ICE, IC и FlixTrain он не действует. Ехать долго и с пересадками: Берлин–Мюнхен примерно 9–10 часов. Выезжайте утром, возьмите еду и лекарства.",
    "web": "https://www.bahn.de/angebot/regio/deutschland-ticket",
    "tel": "030 65212848",
-   "g": "dt"
+   "g": "dt",
+   "ph": [
+    "dticket_hvv"
+   ]
   },
   {
    "id": "dticket_filter",
@@ -249,7 +258,11 @@ window.TRAVEL = {
    "t": "Deutschlandticket: вся Германия за месяц",
    "p": "66,80 € в месяц",
    "x": "Вся Германия, кроме ICE и IC: автобус, трамвай, метро, S-Bahn, RE и RB. Это подписка, отменяйте её до 10-го числа. Купили у DB до 15 октября и не приняли новую цену? Билет кончится 31 декабря.",
-   "web": "https://www.bahn.de/angebot/regio/deutschland-ticket"
+   "web": "https://www.bahn.de/angebot/regio/deutschland-ticket",
+   "ph": [
+    "dticket_hvv",
+    "dticket_phone"
+   ]
   },
   {
    "id": "super_sparpreis",
@@ -305,7 +318,10 @@ window.TRAVEL = {
    "p": "40,90 € в год",
    "x": "Скидка 25 % на Super Sparpreis, Sparpreis и Flexpreis. Карта выгодна, если за год билеты стоят примерно от 164 €. Осторожно: она сама продлевается на год. Отменяйте письменно, минимум за 4 недели до конца срока.",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/seniorenbahncard25",
-   "tel": "030 2970"
+   "tel": "030 2970",
+   "ph": [
+    "bahncard25"
+   ]
   },
   {
    "id": "bahncard50_senior",
@@ -313,7 +329,10 @@ window.TRAVEL = {
    "p": "122 € в год",
    "x": "Скидка 50 % на гибкий билет Flexpreis. На дешёвые билеты скидка только 25 %, для них хватит BahnCard 25. Осторожно: карта сама продлевается на год. Отменяйте письменно, минимум за 4 недели до конца срока.",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard50/seniorenbahncard50",
-   "tel": "030 2970"
+   "tel": "030 2970",
+   "ph": [
+    "bahncard50"
+   ]
   },
   {
    "id": "bahncard25",
@@ -321,7 +340,10 @@ window.TRAVEL = {
    "p": "62,90 € в год",
    "x": "При инвалидности от 70 или пенсии по полной нетрудоспособности: 40,90 €. Пробная на 3 месяца: 19,90 €, потом она станет платной годовой. Карта продлевается сама. Отменяйте письменно, минимум за 4 недели до конца срока.",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25",
-   "tel": "030 2970"
+   "tel": "030 2970",
+   "ph": [
+    "bahncard25"
+   ]
   },
   {
    "id": "bahncard50",
@@ -329,7 +351,10 @@ window.TRAVEL = {
    "p": "244 € в год",
    "x": "Скидка 50 % на Flexpreis, на дешёвые билеты 25 %. При инвалидности от 70 или пенсии по полной нетрудоспособности: 122 €. Карта, даже пробная, продлевается сама. Отменяйте письменно, минимум за 4 недели до конца срока.",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard50",
-   "tel": "030 2970"
+   "tel": "030 2970",
+   "ph": [
+    "bahncard50"
+   ]
   },
   {
    "id": "sitzplatzreservierung",
@@ -519,7 +544,10 @@ window.TRAVEL = {
    "t": "Wertmarke: проезд при инвалидности",
    "p": "115 € в год",
    "x": "С маркой бесплатны автобусы, трамваи, метро и региональные поезда. Нужна отметка G, aG, Gl, H, Bl или TBl в удостоверении инвалида. При H, Bl, TBl, Grundsicherung или пособии Jobcenter марка бесплатна. В ICE и IC нужен билет.",
-   "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/"
+   "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
+   "ph": [
+    "wertmarke"
+   ]
   },
   {
    "id": "begleitperson-b",
@@ -527,7 +555,10 @@ window.TRAVEL = {
    "p": "0 € для сопровождающего",
    "x": "В удостоверении инвалида стоит буква B? С вами бесплатно едет один человек, даже в ICE и IC. Вам самим для ICE и IC нужен билет. Два места рядом забронируют бесплатно.",
    "web": "https://www.bahn.de/service/individuelle-reise/barrierefrei/verguenstigungen",
-   "tel": "030 65212888"
+   "tel": "030 65212888",
+   "ph": [
+    "sba_front"
+   ]
   },
   {
    "id": "bahnhofsmission",

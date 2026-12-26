@@ -250,7 +250,10 @@
    "web": "https://www.bahn.de/service/informationen-buchung/digitales-ticket/digitales-ticket-im-reisezentrum",
    "phone": "030 2970",
    "src": "https://www.bahn.de/service/informationen-buchung/digitales-ticket/digitales-ticket-im-reisezentrum ; https://www.bahn.de/faq/pk/angebot/sparpreis/super-sparpreis",
-   "g": "buy"
+   "g": "buy",
+   "photo": [
+    "reisezentrum_inside"
+   ]
   },
   {
    "id": "buy_video",
@@ -278,7 +281,10 @@
    "web": "https://www.bahn.de/service/informationen-buchung/verkaufsstellen/automat",
    "phone": "0800 2886644",
    "src": "https://www.bahn.de/service/informationen-buchung/verkaufsstellen/automat ; https://www.bahn.de/service/informationen-buchung/fahrkartenautomat-defekt ; https://www.bahn.de/faq/pk/angebot/sparpreis/super-sparpreis",
-   "g": "buy"
+   "g": "buy",
+   "photo": [
+    "db_automat"
+   ]
   },
   {
    "id": "buy_phone",
@@ -348,7 +354,10 @@
    "web": "https://www.bahn.de/angebot/regio/deutschland-ticket",
    "phone": "030 65212848",
    "src": "https://www.bahn.de/angebot/regio/deutschland-ticket ; https://www.wanderfeeling.de/tipps-und-tricks/zugverbindungen-mit-dem-deutschlandticket-von-und-nach-berlin",
-   "g": "dt"
+   "g": "dt",
+   "photo": [
+    "dticket_hvv"
+   ]
   },
   {
    "id": "dticket_filter",
@@ -433,7 +442,11 @@
    "valid": "63 € — до 31.12.2026; 66,80 € — с 01.01.2027 (bahn.de и тариф Deutschlandtarifverbund от 08.12.2026)",
    "web": "https://www.bahn.de/angebot/regio/deutschland-ticket",
    "phone": "",
-   "src": "https://www.bahn.de/angebot/regio/deutschland-ticket ; https://www.deutschlandtarifverbund.de/wp-content/uploads/2026/12/20261207_TB-DTX_V17.Dez_2026.pdf (Nr. 1.3, 1.4)"
+   "src": "https://www.bahn.de/angebot/regio/deutschland-ticket ; https://www.deutschlandtarifverbund.de/wp-content/uploads/2026/12/20261207_TB-DTX_V17.Dez_2026.pdf (Nr. 1.3, 1.4)",
+   "photo": [
+    "dticket_hvv",
+    "dticket_phone"
+   ]
   },
   {
    "id": "super_sparpreis",
@@ -524,7 +537,10 @@
    "valid": "Условия DB от 14.12.2026; 2-й класс; в списке изменений DB от 21.12.2026 новой цены с января нет",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/seniorenbahncard25",
    "phone": "030 2970",
-   "src": "https://www.bahn.de/angebot/bahncard/bahncard25/seniorenbahncard25 ; Beförderungsbedingungen der DB AG, Stand 14.12.2026, BahnCard Nr. 2.3, 2.5, 2.6.1.1"
+   "src": "https://www.bahn.de/angebot/bahncard/bahncard25/seniorenbahncard25 ; Beförderungsbedingungen der DB AG, Stand 14.12.2026, BahnCard Nr. 2.3, 2.5, 2.6.1.1",
+   "photo": [
+    "bahncard25"
+   ]
   },
   {
    "id": "bahncard50_senior",
@@ -537,7 +553,10 @@
    "valid": "Условия DB от 14.12.2026; 2-й класс; в списке изменений DB от 21.12.2026 новой цены с января нет",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard50/seniorenbahncard50",
    "phone": "030 2970",
-   "src": "https://www.bahn.de/angebot/bahncard/bahncard50/seniorenbahncard50 ; Beförderungsbedingungen der DB AG, Stand 14.12.2026, BahnCard Nr. 2.1, 2.3, 2.6.1.1"
+   "src": "https://www.bahn.de/angebot/bahncard/bahncard50/seniorenbahncard50 ; Beförderungsbedingungen der DB AG, Stand 14.12.2026, BahnCard Nr. 2.1, 2.3, 2.6.1.1",
+   "photo": [
+    "bahncard50"
+   ]
   },
   {
    "id": "bahncard25",
@@ -550,7 +569,10 @@
    "valid": "Условия DB от 14.12.2026; 2-й класс; в списке изменений DB от 21.12.2026 новой цены с января нет",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25",
    "phone": "030 2970",
-   "src": "https://www.bahn.de/angebot/bahncard/bahncard25/bahncard25 ; https://www.bahn.de/angebot/bahncard/bahncard25/probebahncard25 ; https://www.bahn.de/angebot/bahncard/bahncard25/ermaessigtebahncard25 ; Beförderungsbedingungen der DB AG, Stand 14.12.2026, BahnCard Nr. 2.3"
+   "src": "https://www.bahn.de/angebot/bahncard/bahncard25/bahncard25 ; https://www.bahn.de/angebot/bahncard/bahncard25/probebahncard25 ; https://www.bahn.de/angebot/bahncard/bahncard25/ermaessigtebahncard25 ; Beförderungsbedingungen der DB AG, Stand 14.12.2026, BahnCard Nr. 2.3",
+   "photo": [
+    "bahncard25"
+   ]
   },
   {
    "id": "bahncard50",
@@ -563,7 +585,10 @@
    "valid": "Условия DB от 14.12.2026; 2-й класс; в списке изменений DB от 21.12.2026 новой цены с января нет",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard50",
    "phone": "030 2970",
-   "src": "https://www.bahn.de/angebot/bahncard/bahncard50/bahncard50 ; https://www.bahn.de/angebot/bahncard/bahncard50/ermaessigtebahncard50 ; https://www.bahn.de/angebot/bahncard/bahncard50/probebahncard50 ; Beförderungsbedingungen der DB AG, Stand 14.12.2026, BahnCard Nr. 2.3"
+   "src": "https://www.bahn.de/angebot/bahncard/bahncard50/bahncard50 ; https://www.bahn.de/angebot/bahncard/bahncard50/ermaessigtebahncard50 ; https://www.bahn.de/angebot/bahncard/bahncard50/probebahncard50 ; Beförderungsbedingungen der DB AG, Stand 14.12.2026, BahnCard Nr. 2.3",
+   "photo": [
+    "bahncard50"
+   ]
   },
   {
    "id": "sitzplatzreservierung",
@@ -879,7 +904,10 @@
    "valid": "Цена с 01.01.2027 подтверждена ведомством LAGeSo Berlin; сумма одинакова по всей Германии. До 31.12.2026: 104 € и 53 €. За марку, которая уже действует, доплачивать не нужно.",
    "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
    "phone": "",
-   "src": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/ ; https://www.gesetze-im-internet.de/sgb_9_2018/__228.html ; https://www.oepnv-info.de/aktuelles/neuste-beitraege/erhoehter-eigenanteil-bei-der-wertmarke-ab-2027 ; https://www.bahn.de/service/individuelle-reise/barrierefrei/verguenstigungen"
+   "src": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/ ; https://www.gesetze-im-internet.de/sgb_9_2018/__228.html ; https://www.oepnv-info.de/aktuelles/neuste-beitraege/erhoehter-eigenanteil-bei-der-wertmarke-ab-2027 ; https://www.bahn.de/service/individuelle-reise/barrierefrei/verguenstigungen",
+   "photo": [
+    "wertmarke"
+   ]
   },
   {
    "id": "begleitperson-b",
@@ -892,7 +920,10 @@
    "valid": "Действует сейчас внутри Германии: bahn.de, LAGeSo Berlin и § 228 SGB IX, проверено 25.12.2026.",
    "web": "https://www.bahn.de/service/individuelle-reise/barrierefrei/verguenstigungen",
    "phone": "030 65212888",
-   "src": "https://www.bahn.de/service/individuelle-reise/barrierefrei/verguenstigungen ; https://www.gesetze-im-internet.de/sgb_9_2018/__228.html ; https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/"
+   "src": "https://www.bahn.de/service/individuelle-reise/barrierefrei/verguenstigungen ; https://www.gesetze-im-internet.de/sgb_9_2018/__228.html ; https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
+   "photo": [
+    "sba_front"
+   ]
   },
   {
    "id": "bahnhofsmission",

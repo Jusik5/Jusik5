@@ -39,6 +39,10 @@ window.CARDS = {
     "Немає свого рахунку? Запитайте, чи можна платити з рахунку іншої людини.",
     "У швидких поїздах ICE, IC та EC квиток зазвичай не діє."
    ],
+   "ph": [
+    "dticket_hvv",
+    "dticket_vbn_front"
+   ],
    "web": "https://www.deutschlandticket-verkaeufer.de"
   },
   {
@@ -74,6 +78,9 @@ window.CARDS = {
     "Мала пенсія? Спершу запитайте про пільговий квиток. Він є не всюди.",
     "Замовили в Deutsche Bahn до 15 жовтня 2026 року? Перевірте, чи погодилися ви з новою ціною.",
     "Не погодилися? Тоді підписка діє лише до 31 грудня 2026 року. Потім потрібне нове замовлення."
+   ],
+   "ph": [
+    "dticket_phone"
    ],
    "web": "https://www.bahn.de/angebot/regio/deutschland-ticket"
   },
@@ -230,6 +237,9 @@ window.CARDS = {
     "Готівкою платити не можна. Гроші знімають із рахунку.",
     "Деякі Jobcenter дають лист лише на прохання. Наприклад, у Франкфурті, Дармштадті та Касселі."
    ],
+   "ph": [
+    "rmv_eticket"
+   ],
    "web": "https://wirtschaft.hessen.de/hessenpass-mobil",
    "tel": "069 24248024",
    "lands": [
@@ -272,6 +282,9 @@ window.CARDS = {
     "Без знижки квиток коштує 66,80 € на місяць.",
     "Паперовий квиток продають лише в бюро hvv. Заява потрібна щомісяця.",
     "Знижку можна попросити й за минулі 3 місяці."
+   ],
+   "ph": [
+    "dticket_hvv"
    ],
    "web": "https://www.hvv.de/de/sozialrabatt",
    "tel": "040 19449",
@@ -527,6 +540,9 @@ window.CARDS = {
     "Не хочете підписку? Скажіть: «Direktkauf ohne Abo». Платите одразу за рік. Квиток закінчиться сам.",
     "Влітку 2027 ціни змінюються. Перед купівлею запитайте нову ціну."
    ],
+   "ph": [
+    "rmv_eticket"
+   ],
    "web": "https://www.rmv.de/seniorenticket",
    "tel": "069 24 24 80 24",
    "lands": [
@@ -566,6 +582,9 @@ window.CARDS = {
    "end": "Квиток продовжується сам. Скасуйте до 10-го числа, і він закінчиться наприкінці місяця.",
    "more": [
     "Можна замовити на сайті hvv.de. Картка йде поштою близько 10 робочих днів."
+   ],
+   "ph": [
+    "dticket_hvv"
    ],
    "web": "https://www.hvv.de/senioren",
    "tel": "040 19449",
@@ -1244,6 +1263,10 @@ window.CARDS = {
     "Немає смартфона? Попросіть ще аркуш із кодом. Він називається «Ersatzdokument».",
     "Адреса для листа: DB Fernverkehr AG, BahnCard-Service, 60643 Frankfurt am Main."
    ],
+   "ph": [
+    "bahncard25",
+    "reisezentrum_inside"
+   ],
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/seniorenbahncard25",
    "tel": "030 2970"
   },
@@ -1283,6 +1306,9 @@ window.CARDS = {
     "Витрачаєте на квитки Flexpreis менше 325 € на рік? Тоді зазвичай вигідніша картка 25.",
     "Немає смартфона? Попросіть ще аркуш із кодом. Він називається «Ersatzdokument».",
     "Адреса для листа: DB Fernverkehr AG, BahnCard-Service, 60643 Frankfurt am Main."
+   ],
+   "ph": [
+    "bahncard50"
    ],
    "web": "https://www.bahn.de/angebot/bahncard/bahncard50/seniorenbahncard50",
    "tel": "030 2970"
@@ -1325,6 +1351,9 @@ window.CARDS = {
     "Немає смартфона? Попросіть ще аркуш із кодом. Він називається «Ersatzdokument».",
     "Адреса для листа: DB Fernverkehr AG, BahnCard-Service, 60643 Frankfurt am Main."
    ],
+   "ph": [
+    "bahncard50"
+   ],
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/ermaessigtebahncard25",
    "tel": "030 2970"
   },
@@ -1364,6 +1393,9 @@ window.CARDS = {
     "Вам 65 років? Картка 25 на цілий рік коштує 40,90 €. Часто це вигідніше.",
     "Картка не замінює квиток. Квиток купують окремо, але дешевше.",
     "Адреса для листа: DB Fernverkehr AG, BahnCard-Service, 60643 Frankfurt am Main."
+   ],
+   "ph": [
+    "bahncard25"
    ],
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/probebahncard25",
    "tel": "030 2970"
@@ -1407,6 +1439,10 @@ window.CARDS = {
     "Не згодні з рішенням? Надішліть лист із підписом протягом 1 місяця. E-Mail не підходить.",
     "Посвідчення саме не продовжується. Напишіть у відомство за 3 місяці до кінця строку."
    ],
+   "ph": [
+    "sba_front",
+    "sba_back"
+   ],
    "web": "https://www.familienratgeber.de/rechte-leistungen/schwerbehinderung/versorgungsamt",
    "tel": "115"
   },
@@ -1446,6 +1482,9 @@ window.CARDS = {
     "Допомога на житло (Wohngeld) безкоштовної марки не дає.",
     "Літера G або Gl: або марка, або знижка на податок на авто. З aG можна і те, й інше.",
     "Річна марка не потрібна? Поверніть її, поки лишилося понад 6 місяців. Повернуть близько половини грошей."
+   ],
+   "ph": [
+    "wertmarke"
    ],
    "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
    "tel": "115"
@@ -1487,6 +1526,9 @@ window.CARDS = {
     "Допомога на житло (Wohngeld) не підходить. Тоді марка платна.",
     "У Берліні на бланку потрібна печатка. В інших місцях запитайте, чи досить копії листа."
    ],
+   "ph": [
+    "wertmarke"
+   ],
    "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
    "tel": "115"
   },
@@ -1522,6 +1564,9 @@ window.CARDS = {
     "Потрібна допомога під час посадки? Зателефонуйте не пізніше ніж за 24 години до поїздки.",
     "Телефонувати можна в будні з 6 до 22 години. У вихідні та свята з 8 до 20 години.",
     "За кордоном правила інші. Запитайте заздалегідь за цим телефоном."
+   ],
+   "ph": [
+    "sba_front"
    ],
    "web": "https://www.bahn.de/service/individuelle-reise/barrierefrei",
    "tel": "030 65212888"
@@ -1559,8 +1604,89 @@ window.CARDS = {
     "Для FlixBus і FlixTrain теж потрібен квиток.",
     "Марка сама не продовжується. Нову замовте заздалегідь."
    ],
+   "ph": [
+    "wertmarke"
+   ],
    "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/"
   }
  ]
 };
-window.CARD_PHOTOS = {};
+window.CARD_PHOTOS = {
+ "bahncard25": [
+  "Старая пластиковая BahnCard 25, 2015 год. Сейчас карта на бумаге или в телефоне",
+  "Стара пластикова BahnCard 25, 2015 рік. Зараз картка на папері або в телефоні",
+  "DB, Scan by User:Mattes",
+  "Public domain",
+  "https://commons.wikimedia.org/wiki/File:BahnCard_25_(Vorderseite)_2015.jpg"
+ ],
+ "bahncard50": [
+  "Старая пластиковая BahnCard 50, 2015 год. Сейчас карта на бумаге или в телефоне",
+  "Стара пластикова BahnCard 50, 2015 рік. Зараз картка на папері або в телефоні",
+  "Deutsche Bahn",
+  "Public domain",
+  "https://commons.wikimedia.org/wiki/File:BahnCard_50_-_2015-16.jpg"
+ ],
+ "db_automat": [
+  "Красный автомат с билетами на вокзале",
+  "Червоний автомат із квитками на вокзалі",
+  "Bahnthaler",
+  "CC BY 3.0",
+  "https://commons.wikimedia.org/wiki/File:DB-Fahrkartenautomat.JPG"
+ ],
+ "dticket_hvv": [
+  "Настоящая карта из Гамбурга. В других городах рисунок другой",
+  "Справжня картка з Гамбурга. В інших містах малюнок інший",
+  "MissyWegner",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:HVV_Deutschlandticket_230420_Front.jpg"
+ ],
+ "dticket_phone": [
+  "Билет в телефоне. Код и имя мы закрыли, у вас код будет чётким",
+  "Квиток у телефоні. Код та ім’я ми закрили, у вас код буде чітким",
+  "Nicbou",
+  "CC0",
+  "https://commons.wikimedia.org/wiki/File:Bvg-app-digital-deutschland-ticket.jpg"
+ ],
+ "dticket_vbn_front": [
+  "Карта из Бремена. Номер закрыт",
+  "Картка з Бремена. Номер закрито",
+  "Sänger",
+  "CC BY-SA 4.0",
+  "https://commons.wikimedia.org/wiki/File:D-Ticket_des_VBN_Vorderseite.jpg"
+ ],
+ "reisezentrum_inside": [
+  "Касса на вокзале: ищите надпись Reisezentrum",
+  "Каса на вокзалі: шукайте напис Reisezentrum",
+  "Thesenbauer",
+  "CC BY-SA 3.0",
+  "https://commons.wikimedia.org/wiki/File:Reisezentrum_Ingolstadt_Hbf.jpg"
+ ],
+ "rmv_eticket": [
+  "Карта для проезда в Гессене, вариант из Майнца. Рисунок может быть другим",
+  "Картка для проїзду в Гессені, варіант із Майнца. Малюнок може бути іншим",
+  "MVG-Redaktion",
+  "CC BY-SA 3.0",
+  "https://commons.wikimedia.org/wiki/File:ETicket_MVG.png"
+ ],
+ "sba_back": [
+  "Обратная сторона. Вверху буквы (Merkzeichen) и степень инвалидности (GdB)",
+  "Зворотний бік. Угорі літери (Merkzeichen) і ступінь інвалідності (GdB)",
+  "BGBl. I 2012, 1277",
+  "§ 5 UrhG",
+  "https://www.gesetze-im-internet.de/schwbawv/muster_5.html"
+ ],
+ "sba_front": [
+  "Официальный образец, лицевая сторона. Буква B: можно ехать с сопровождающим",
+  "Офіційний зразок, лицьовий бік. Літера B: можна їхати із супровідником",
+  "BGBl. I 2012, 1277",
+  "§ 5 UrhG",
+  "https://commons.wikimedia.org/wiki/File:J1275-1_0030.jpg"
+ ],
+ "wertmarke": [
+  "Лист с маркой справа. Это старый бланк 2011 года, новый может отличаться",
+  "Аркуш із маркою праворуч. Це старий бланк 2011 року, новий може відрізнятися",
+  "Bundesdruckerei",
+  "Public domain",
+  "https://commons.wikimedia.org/wiki/File:Schwerbehinderten-Wertmarke_2011-012.jpg"
+ ]
+};

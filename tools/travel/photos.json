@@ -1,0 +1,90 @@
+{
+ "bahncard25": {
+  "ru": "Старая пластиковая BahnCard 25, 2015 год. Сейчас карта на бумаге или в телефоне",
+  "uk": "Стара пластикова BahnCard 25, 2015 рік. Зараз картка на папері або в телефоні",
+  "by": "DB, Scan by User:Mattes",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:BahnCard_25_(Vorderseite)_2015.jpg",
+  "note": "Scan. I also blacked out the remaining first name. DB logo is a trademark. PD tag is the Commons uploader's assessment; not a licence granted by DB, small residual risk because of the leaf background."
+ },
+ "bahncard50": {
+  "ru": "Старая пластиковая BahnCard 50, 2015 год. Сейчас карта на бумаге или в телефоне",
+  "uk": "Стара пластикова BahnCard 50, 2015 рік. Зараз картка на папері або в телефоні",
+  "by": "Deutsche Bahn",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:BahnCard_50_-_2015-16.jpg",
+  "note": "Scan, pixelated by uploader. Commons marks it trademarked. PD tag is the Commons assessment, not a DB licence; small residual risk."
+ },
+ "db_automat": {
+  "ru": "Красный автомат с билетами на вокзале",
+  "uk": "Червоний автомат із квитками на вокзалі",
+  "by": "Bahnthaler",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:DB-Fahrkartenautomat.JPG",
+  "note": "Sharp and simple, best choice for machine."
+ },
+ "dticket_hvv": {
+  "ru": "Настоящая карта из Гамбурга. В других городах рисунок другой",
+  "uk": "Справжня картка з Гамбурга. В інших містах малюнок інший",
+  "by": "MissyWegner",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:HVV_Deutschlandticket_230420_Front.jpg",
+  "note": "Real photo, sharp, no personal data. Not the generic hvv Card. hvv logo is a trademark. Resized."
+ },
+ "dticket_phone": {
+  "ru": "Билет в телефоне. Код и имя мы закрыли, у вас код будет чётким",
+  "uk": "Квиток у телефоні. Код та ім’я ми закрили, у вас код буде чітким",
+  "by": "Nicbou",
+  "lic": "CC0",
+  "src": "https://commons.wikimedia.org/wiki/File:Bvg-app-digital-deutschland-ticket.jpg",
+  "note": "Changed by me: holder name, ticket number and barcode pixelated because the original shows them readable. Caption should keep saying so: a real ticket has a sharp code."
+ },
+ "dticket_vbn_front": {
+  "ru": "Карта из Бремена. Номер закрыт",
+  "uk": "Картка з Бремена. Номер закрито",
+  "by": "Sänger",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:D-Ticket_des_VBN_Vorderseite.jpg",
+  "note": "Real photo, portrait format; number painted over by the author. Resized."
+ },
+ "reisezentrum_inside": {
+  "ru": "Касса на вокзале: ищите надпись Reisezentrum",
+  "uk": "Каса на вокзалі: шукайте напис Reisezentrum",
+  "by": "Thesenbauer",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Reisezentrum_Ingolstadt_Hbf.jpg",
+  "note": "Best one for the counter. One person seen from behind only."
+ },
+ "rmv_eticket": {
+  "ru": "Карта для проезда в Гессене, вариант из Майнца. Рисунок может быть другим",
+  "uk": "Картка для проїзду в Гессені, варіант із Майнца. Малюнок може бути іншим",
+  "by": "MVG-Redaktion",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:ETicket_MVG.png",
+  "note": "Card artwork, uploader account is named MVG-Redaktion (Mainzer Verkehrsgesellschaft, not Munich). Shows a number without any name; I could not tell whether it is a sample number. Logos are trademarks. Older design."
+ },
+ "sba_back": {
+  "ru": "Обратная сторона. Вверху буквы (Merkzeichen) и степень инвалидности (GdB)",
+  "uk": "Зворотний бік. Угорі літери (Merkzeichen) і ступінь інвалідності (GdB)",
+  "by": "BGBl. I 2012, 1277",
+  "lic": "§ 5 UrhG",
+  "src": "https://www.gesetze-im-internet.de/schwbawv/muster_5.html",
+  "note": "Official specimen, 317x200 px. This image is part of the ordinance text itself. The source page I read shows no explicit licence line; the § 5 status is inferred from it being part of the ordinance and from Commons treating the front the same way. I did not find the back on Commons."
+ },
+ "sba_front": {
+  "ru": "Официальный образец, лицевая сторона. Буква B: можно ехать с сопровождающим",
+  "uk": "Офіційний зразок, лицьовий бік. Літера B: можна їхати із супровідником",
+  "by": "BGBl. I 2012, 1277",
+  "lic": "§ 5 UrhG",
+  "src": "https://commons.wikimedia.org/wiki/File:J1275-1_0030.jpg",
+  "note": "Official specimen drawing, not a photo. Only 317x198 px: show at small size, do not enlarge. File taken from https://www.gesetze-im-internet.de/schwbawv/muster_5.html; Commons marks the same file public domain."
+ },
+ "wertmarke": {
+  "ru": "Лист с маркой справа. Это старый бланк 2011 года, новый может отличаться",
+  "uk": "Аркуш із маркою праворуч. Це старий бланк 2011 року, новий може відрізнятися",
+  "by": "Bundesdruckerei",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Schwerbehinderten-Wertmarke_2011-012.jpg",
+  "note": "Scan of a real form, no name and no file number visible. Cites the old § 145 SGB IX."
+ }
+}

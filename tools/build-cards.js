@@ -4,7 +4,7 @@ const d = JSON.parse(fs.readFileSync(path.join(__dirname, 'travel/cards.json'), 
 // настоящие фото карт: tools/travel/photos.json, снимки лежат в app/img/cards
 const F = path.join(__dirname, 'travel/photos.json'), pics = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F, 'utf8')) : {}, PH = {};
 for (const id in pics) { const x = pics[id]; if (!fs.existsSync(path.join(root, 'app/img/cards', id + '.jpg'))) throw new Error('нет снимка ' + id); PH[id] = [x.ru, x.uk, x.by, x.lic, x.src]; }
-for (const k in d) if (Array.isArray(d[k])) d[k].forEach(x => { if (x.photo && !PH[x.photo]) throw new Error('нет фото ' + x.photo); });
+for (const k in d) if (Array.isArray(d[k])) d[k].forEach(x => { (x.photo || []).forEach(p => { if (!PH[p]) throw new Error('нет фото ' + p); }); });
 for (const l of ['ru', 'uk']) {
   const out = { updated: '25.12.2026' };
   for (const k of ['dticket', 'social', 'senior', 'bahncard', 'disability']) out[k] = (d[k] || []).map(x => {

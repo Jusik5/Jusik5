@@ -60,7 +60,10 @@
     "Немає свого рахунку? Запитайте, чи можна платити з рахунку іншої людини.",
     "У швидких поїздах ICE, IC та EC квиток зазвичай не діє."
    ],
-   "photo": "",
+   "photo": [
+    "dticket_hvv",
+    "dticket_vbn_front"
+   ],
    "web": "https://www.deutschlandticket-verkaeufer.de",
    "phone": "",
    "lands": [],
@@ -129,7 +132,9 @@
     "Замовили в Deutsche Bahn до 15 жовтня 2026 року? Перевірте, чи погодилися ви з новою ціною.",
     "Не погодилися? Тоді підписка діє лише до 31 грудня 2026 року. Потім потрібне нове замовлення."
    ],
-   "photo": "",
+   "photo": [
+    "dticket_phone"
+   ],
    "web": "https://www.bahn.de/angebot/regio/deutschland-ticket",
    "phone": "",
    "lands": [],
@@ -194,7 +199,7 @@
     "Не натискайте посилання в листах про борг. Уже заплатили? Одразу телефонуйте в банк і в поліцію.",
     "Безкоштовно з вами їдуть лише діти до 6 років. Для собаки й велосипеда часто потрібен квиток."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.deutschlandticket-verkaeufer.de",
    "phone": "",
    "lands": [],
@@ -259,7 +264,7 @@
     "Гроші все одно списали? Напишіть компанії й додайте копію скасування.",
     "Не допомогло? Є безкоштовна служба спорів: 030 6449933-0. Вона працює не з усіма компаніями."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.schlichtung-reise-und-verkehr.de/",
    "phone": "030 6449933-0",
    "lands": [],
@@ -328,7 +333,7 @@
     "У Вестфалії цей квиток продають не всюди. Запитайте у своєму місті.",
     "Є лише доплата на житло? У Вестфалії право на квиток визначає ваше місто."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.mobil.nrw/deutschlandticket.html",
    "phone": "0800 6 504030",
    "lands": [
@@ -393,7 +398,9 @@
     "Готівкою платити не можна. Гроші знімають із рахунку.",
     "Деякі Jobcenter дають лист лише на прохання. Наприклад, у Франкфурті, Дармштадті та Касселі."
    ],
-   "photo": "",
+   "photo": [
+    "rmv_eticket"
+   ],
    "web": "https://wirtschaft.hessen.de/hessenpass-mobil",
    "phone": "069 24248024",
    "lands": [
@@ -464,7 +471,9 @@
     "Паперовий квиток продають лише в бюро hvv. Заява потрібна щомісяця.",
     "Знижку можна попросити й за минулі 3 місяці."
    ],
-   "photo": "",
+   "photo": [
+    "dticket_hvv"
+   ],
    "web": "https://www.hvv.de/de/sozialrabatt",
    "phone": "040 19449",
    "lands": [
@@ -529,7 +538,7 @@
     "Смартфон і заява для квитка не потрібні.",
     "Fairgnügen-Pass — це новий паспорт пільг у Берліні."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.berlin.de/sen/soziales/soziale-sicherung/berlinpass/",
    "phone": "115",
    "lands": [
@@ -593,7 +602,7 @@
     "Потрібні два райони? Звичайний Deutschlandticket за 66,80 € дешевший. Він діє і в Берліні.",
     "Гроші від Jobcenter? Там квиток часто дають лише на телефон."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.vbb.de/tickets/monatskarten/mobilitaetsticket-brandenburg/",
    "phone": "030 25414141",
    "lands": [
@@ -653,7 +662,7 @@
    "more_uk": [
     "Є лише доплата на житло (Wohngeld)? Спочатку запитайте в соціальному центрі."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.bsag.de/tickets/details/stadtticket-bremen/erwachsener",
    "phone": "0421 596059",
    "lands": [
@@ -716,7 +725,7 @@
     "У вихідні та свята простий квиток діє весь день.",
     "Під час купівлі скажіть: «Ein Fair-Ticket, bitte»."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://saarvv.de/abo/fair-ticket-und-fair-ticket-plus/",
    "phone": "06898 5004000",
    "lands": [
@@ -787,7 +796,7 @@
     "Лише місцевий транспорт: Геттінген 31,50 €, Штутгарт 33,40 €, Лейпциг 35 €, Мюнхен 36,50 €.",
     "Кіль: 29 € від 65 років за малого доходу. Магдебург: 19 € до 30 квітня 2027, місцевий."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.115.de",
    "phone": "115",
    "lands": [
@@ -864,7 +873,9 @@
     "Не хочете підписку? Скажіть: «Direktkauf ohne Abo». Платите одразу за рік. Квиток закінчиться сам.",
     "Влітку 2027 ціни змінюються. Перед купівлею запитайте нову ціну."
    ],
-   "photo": "",
+   "photo": [
+    "rmv_eticket"
+   ],
    "web": "https://www.rmv.de/seniorenticket",
    "phone": "069 24 24 80 24",
    "lands": [
@@ -926,7 +937,9 @@
    "more_uk": [
     "Можна замовити на сайті hvv.de. Картка йде поштою близько 10 робочих днів."
    ],
-   "photo": "",
+   "photo": [
+    "dticket_hvv"
+   ],
    "web": "https://www.hvv.de/senioren",
    "phone": "040 19449",
    "lands": [
@@ -989,7 +1002,7 @@
     "Квиток починається з 1-го числа наступного місяця.",
     "Росток: центр RSAG, Lange Straße 28. Шверін: центр NVS, Lübecker Straße 4."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://mvfaehrtgut.de/tickets-abos/d-ticket-senioren/",
    "phone": "0381 802 1900",
    "lands": [
@@ -1052,7 +1065,7 @@
     "Майте при собі документ із фотографією.",
     "Квиток безкоштовний поки до 31 грудня 2027."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://vvr-bus.de/fahrkarten/70-ticket/",
    "phone": "038326 600 800",
    "lands": [
@@ -1108,7 +1121,7 @@
    "cancel_uk": "Квиток продовжується сам. Скасуйте до 10-го числа, і він закінчиться наприкінці місяця.",
    "more_ru": [],
    "more_uk": [],
-   "photo": "",
+   "photo": [],
    "web": "https://www.ikv-ilmkreis.de/tickets-und-preise/ilm-kreis-seniorenticket/",
    "phone": "03677 8889-0",
    "lands": [
@@ -1173,7 +1186,7 @@
     "Потрібно три зони або більше? Порівняйте з Deutschlandticket за 66,80 €.",
     "Підписка починається з 1-го числа. Потрібно раніше? Запитайте картку «StarterCard» за доплату."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.mvg.de/abos-tickets/abos/mvv-abo-65.html",
    "phone": "0800 344 22 66 11",
    "lands": [
@@ -1244,7 +1257,7 @@
     "Після 19:00 та у вихідні беріть із собою близьких безкоштовно. Можна: один дорослий і до 3 дітей.",
     "Адреса центру: Karmarschstraße 30/32. З квітня 2027 — Goethestraße 19."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.uestra.de/fahrkarten-preise/fahrkartensortiment/seniorennetzkarten/",
    "phone": "0511 1668-0",
    "lands": [
@@ -1307,7 +1320,7 @@
    "more_uk": [
     "Дохід не важливий. Квиток діє вдень і вночі."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.vbb.de/abonnements/vbb-abo-63vorort/",
    "phone": "",
    "lands": [
@@ -1367,7 +1380,7 @@
     "У бюро підписок квиток дають одразу. Приходьте до 1-го числа: Otto-von-Guericke-Straße 25.",
     "Можна безкоштовно взяти велосипед, якщо є місце."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.mvbnet.de/abo-uebersicht/",
    "phone": "0391 548 1229",
    "lands": [
@@ -1434,7 +1447,7 @@
     "У міських автобусах Hoyerswerda квиток не діє.",
     "Можна безкоштовно взяти двох школярів до 15 років."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.zvon.de/de/alle-ab-65/seniorenticket",
    "phone": "03591 326969",
    "lands": [
@@ -1491,7 +1504,7 @@
    "cancel_uk": "Квиток продовжується сам. Скасуйте до 10-го числа, і він закінчиться наприкінці місяця.",
    "more_ru": [],
    "more_uk": [],
-   "photo": "",
+   "photo": [],
    "web": "https://www.landkreis-st-wendel.de/oepnv-und-ostertalbahn",
    "phone": "06851 801-4541",
    "lands": [
@@ -1549,7 +1562,7 @@
    "more_uk": [
     "Квиток без підписки купіть у водія або в автоматі: «Mobil 63 Monatskarte»."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.hvg-bus.de/de/tickets/htv-abonnements/abo-mobil-63",
    "phone": "07321 358243",
    "lands": [
@@ -1611,7 +1624,7 @@
     "Свої діти та онуки до 15 років їдуть із вами безкоштовно.",
     "Назавжди здаєте водійські права? Тоді 6 місяців безкоштовно. Спочатку запитайте в KVV."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.kvv.de/fahrkarten/fahrkarten-preise/senioren-seniorinnen/karte-ab-65.html",
    "phone": "0721 6107-5885",
    "lands": [
@@ -1677,7 +1690,7 @@
     "Квиток починається з 1-го числа наступного місяця.",
     "Через інтернет можна замовити до 20-го числа."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.vrn.de/tickets/ticketuebersicht/jahreskarte/karteab60/index.html",
    "phone": "0621 1077077",
    "lands": [
@@ -1743,7 +1756,7 @@
     "Картка для партнера — для пар, які живуть разом.",
     "У Біберасі йдіть до Stadtwerke: Freiburger Straße 6."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://ding.eu/Ticket65plus",
    "phone": "0731 166 2840",
    "lands": [
@@ -1809,7 +1822,7 @@
     "У «MünsterAbo» термін щонайменше 12 місяців. Брати із собою дітей безкоштовно не можна.",
     "З 60plusAbo можна безкоштовно взяти до 3 дітей. Дітям має бути від 6 до 14 років."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.stadtwerke-muenster.de/unterwegs/abos-und-tickets/abos/60plusabo",
    "phone": "0251 694-1515",
    "lands": [
@@ -1876,7 +1889,7 @@
     "Квиток починається з 1-го числа наступного місяця.",
     "Після 19:00 та у вихідні беріть із собою близьких безкоштовно. Можна: один дорослий і до 4 дітей."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://bremerhavenbus.de/tarife-tickets/neuantraege-fuer-vielfahrer/umsteigen70-antrag",
    "phone": "0471 3003-560",
    "lands": [
@@ -1943,7 +1956,7 @@
     "3 місяці: Recklinghausen, Gladbeck, Herten, Marl, Dorsten, Datteln, Waltrop, Oer-Erkenschwick.",
     "3 місяці від 60 років: Kreis Soest і Hochsauerlandkreis. 2 місяці: Dortmund."
    ],
-   "photo": "",
+   "photo": [],
    "web": "https://www.kvv.de/fahrkarten/fahrkarten-preise/senioren-seniorinnen/fuehrerscheinrueckgabe.html",
    "phone": "",
    "lands": [
@@ -2015,7 +2028,10 @@
     "Немає смартфона? Попросіть ще аркуш із кодом. Він називається «Ersatzdokument».",
     "Адреса для листа: DB Fernverkehr AG, BahnCard-Service, 60643 Frankfurt am Main."
    ],
-   "photo": "",
+   "photo": [
+    "bahncard25",
+    "reisezentrum_inside"
+   ],
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/seniorenbahncard25",
    "phone": "030 2970",
    "lands": [],
@@ -2082,7 +2098,9 @@
     "Немає смартфона? Попросіть ще аркуш із кодом. Він називається «Ersatzdokument».",
     "Адреса для листа: DB Fernverkehr AG, BahnCard-Service, 60643 Frankfurt am Main."
    ],
-   "photo": "",
+   "photo": [
+    "bahncard50"
+   ],
    "web": "https://www.bahn.de/angebot/bahncard/bahncard50/seniorenbahncard50",
    "phone": "030 2970",
    "lands": [],
@@ -2151,7 +2169,9 @@
     "Немає смартфона? Попросіть ще аркуш із кодом. Він називається «Ersatzdokument».",
     "Адреса для листа: DB Fernverkehr AG, BahnCard-Service, 60643 Frankfurt am Main."
    ],
-   "photo": "",
+   "photo": [
+    "bahncard50"
+   ],
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/ermaessigtebahncard25",
    "phone": "030 2970",
    "lands": [],
@@ -2218,7 +2238,9 @@
     "Картка не замінює квиток. Квиток купують окремо, але дешевше.",
     "Адреса для листа: DB Fernverkehr AG, BahnCard-Service, 60643 Frankfurt am Main."
    ],
-   "photo": "",
+   "photo": [
+    "bahncard25"
+   ],
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/probebahncard25",
    "phone": "030 2970",
    "lands": [],
@@ -2289,7 +2311,10 @@
     "Не згодні з рішенням? Надішліть лист із підписом протягом 1 місяця. E-Mail не підходить.",
     "Посвідчення саме не продовжується. Напишіть у відомство за 3 місяці до кінця строку."
    ],
-   "photo": "",
+   "photo": [
+    "sba_front",
+    "sba_back"
+   ],
    "web": "https://www.familienratgeber.de/rechte-leistungen/schwerbehinderung/versorgungsamt",
    "phone": "115",
    "lands": [],
@@ -2356,7 +2381,9 @@
     "Літера G або Gl: або марка, або знижка на податок на авто. З aG можна і те, й інше.",
     "Річна марка не потрібна? Поверніть її, поки лишилося понад 6 місяців. Повернуть близько половини грошей."
    ],
-   "photo": "",
+   "photo": [
+    "wertmarke"
+   ],
    "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
    "phone": "115",
    "lands": [],
@@ -2423,7 +2450,9 @@
     "Допомога на житло (Wohngeld) не підходить. Тоді марка платна.",
     "У Берліні на бланку потрібна печатка. В інших місцях запитайте, чи досить копії листа."
    ],
-   "photo": "",
+   "photo": [
+    "wertmarke"
+   ],
    "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
    "phone": "115",
    "lands": [],
@@ -2485,7 +2514,9 @@
     "Телефонувати можна в будні з 6 до 22 години. У вихідні та свята з 8 до 20 години.",
     "За кордоном правила інші. Запитайте заздалегідь за цим телефоном."
    ],
-   "photo": "",
+   "photo": [
+    "sba_front"
+   ],
    "web": "https://www.bahn.de/service/individuelle-reise/barrierefrei",
    "phone": "030 65212888",
    "lands": [],
@@ -2545,7 +2576,9 @@
     "Для FlixBus і FlixTrain теж потрібен квиток.",
     "Марка сама не продовжується. Нову замовте заздалегідь."
    ],
-   "photo": "",
+   "photo": [
+    "wertmarke"
+   ],
    "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
    "phone": "",
    "lands": [],

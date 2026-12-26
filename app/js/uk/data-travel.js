@@ -144,7 +144,10 @@ window.TRAVEL = {
    "x": "Каса на вокзалі називається Reisezentrum. Працівник продасть і роздрукує квиток. Платіть готівкою або карткою. Скажіть: «Bitte das günstigste Ticket» (будь ласка, найдешевший квиток).",
    "web": "https://www.bahn.de/service/informationen-buchung/digitales-ticket/digitales-ticket-im-reisezentrum",
    "tel": "030 2970",
-   "g": "buy"
+   "g": "buy",
+   "ph": [
+    "reisezentrum_inside"
+   ]
   },
   {
    "id": "buy_video",
@@ -159,7 +162,10 @@ window.TRAVEL = {
    "x": "В автоматі можна купити багато квитків. Майже всюди він бере монети, купюри й картки. По дешевий квиток Sparpreis краще йдіть до каси. Якщо автомат зламаний, запишіть його номер і одразу скажіть у потязі.",
    "web": "https://www.bahn.de/service/informationen-buchung/verkaufsstellen/automat",
    "tel": "0800 2886644",
-   "g": "buy"
+   "g": "buy",
+   "ph": [
+    "db_automat"
+   ]
   },
   {
    "id": "buy_phone",
@@ -201,7 +207,10 @@ window.TRAVEL = {
    "x": "Із цим квитком можна проїхати всю Німеччину. Але в ICE, IC та FlixTrain він не діє. Їхати довго й з пересадками: Берлін–Мюнхен приблизно 9–10 годин. Виїжджайте вранці, візьміть їжу та ліки.",
    "web": "https://www.bahn.de/angebot/regio/deutschland-ticket",
    "tel": "030 65212848",
-   "g": "dt"
+   "g": "dt",
+   "ph": [
+    "dticket_hvv"
+   ]
   },
   {
    "id": "dticket_filter",
@@ -249,7 +258,11 @@ window.TRAVEL = {
    "t": "Deutschlandticket: уся Німеччина на місяць",
    "p": "66,80 € на місяць",
    "x": "Уся Німеччина, крім ICE та IC: автобус, трамвай, метро, S-Bahn, RE та RB. Це підписка, скасовуйте її до 10-го числа. Купили в DB до 15 жовтня й не прийняли нову ціну? Квиток закінчиться 31 грудня.",
-   "web": "https://www.bahn.de/angebot/regio/deutschland-ticket"
+   "web": "https://www.bahn.de/angebot/regio/deutschland-ticket",
+   "ph": [
+    "dticket_hvv",
+    "dticket_phone"
+   ]
   },
   {
    "id": "super_sparpreis",
@@ -305,7 +318,10 @@ window.TRAVEL = {
    "p": "40,90 € на рік",
    "x": "Знижка 25 % на Super Sparpreis, Sparpreis і Flexpreis. Картка вигідна, якщо за рік квитки коштують приблизно від 164 €. Обережно: вона сама продовжується на рік. Скасовуйте письмово, щонайменше за 4 тижні до кінця строку.",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25/seniorenbahncard25",
-   "tel": "030 2970"
+   "tel": "030 2970",
+   "ph": [
+    "bahncard25"
+   ]
   },
   {
    "id": "bahncard50_senior",
@@ -313,7 +329,10 @@ window.TRAVEL = {
    "p": "122 € на рік",
    "x": "Знижка 50 % на гнучкий квиток Flexpreis. На дешеві квитки знижка лише 25 %, для них вистачить BahnCard 25. Обережно: картка сама продовжується на рік. Скасовуйте письмово, щонайменше за 4 тижні до кінця строку.",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard50/seniorenbahncard50",
-   "tel": "030 2970"
+   "tel": "030 2970",
+   "ph": [
+    "bahncard50"
+   ]
   },
   {
    "id": "bahncard25",
@@ -321,7 +340,10 @@ window.TRAVEL = {
    "p": "62,90 € на рік",
    "x": "При інвалідності від 70 або пенсії через повну непрацездатність: 40,90 €. Пробна на 3 місяці: 19,90 €, потім вона стане платною річною. Картка продовжується сама. Скасовуйте письмово, щонайменше за 4 тижні до кінця строку.",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard25",
-   "tel": "030 2970"
+   "tel": "030 2970",
+   "ph": [
+    "bahncard25"
+   ]
   },
   {
    "id": "bahncard50",
@@ -329,7 +351,10 @@ window.TRAVEL = {
    "p": "244 € на рік",
    "x": "Знижка 50 % на Flexpreis, на дешеві квитки 25 %. При інвалідності від 70 або пенсії через повну непрацездатність: 122 €. Картка, навіть пробна, продовжується сама. Скасовуйте письмово, щонайменше за 4 тижні до кінця строку.",
    "web": "https://www.bahn.de/angebot/bahncard/bahncard50",
-   "tel": "030 2970"
+   "tel": "030 2970",
+   "ph": [
+    "bahncard50"
+   ]
   },
   {
    "id": "sitzplatzreservierung",
@@ -519,7 +544,10 @@ window.TRAVEL = {
    "t": "Wertmarke: проїзд при інвалідності",
    "p": "115 € на рік",
    "x": "З маркою безкоштовні автобуси, трамваї, метро й регіональні поїзди. Потрібна позначка G, aG, Gl, H, Bl або TBl у посвідченні. При H, Bl, TBl, Grundsicherung або виплатах Jobcenter марка безкоштовна. В ICE та IC потрібен квиток.",
-   "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/"
+   "web": "https://www.berlin.de/lageso/behinderung/schwerbehinderung-versorgungsamt/nachteilsausgleiche/personenbefoerderung/",
+   "ph": [
+    "wertmarke"
+   ]
   },
   {
    "id": "begleitperson-b",
@@ -527,7 +555,10 @@ window.TRAVEL = {
    "p": "0 € для супровідника",
    "x": "У посвідченні особи з інвалідністю є літера B? З вами безкоштовно їде одна людина, навіть в ICE та IC. Вам самим для ICE та IC потрібен квиток. Два місця поруч забронюють безкоштовно.",
    "web": "https://www.bahn.de/service/individuelle-reise/barrierefrei/verguenstigungen",
-   "tel": "030 65212888"
+   "tel": "030 65212888",
+   "ph": [
+    "sba_front"
+   ]
   },
   {
    "id": "bahnhofsmission",
