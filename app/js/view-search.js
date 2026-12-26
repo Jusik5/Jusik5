@@ -2,6 +2,8 @@
 (function () {
   const { ico, esc } = UI;
   let q = '', index = null;
+  /* вид находок → рисунок и поле */
+  const DRAW = { 'Разделы': ['signpost', 'y'], 'Готовые письма': ['letters', 'n'], 'Инструкции': ['book', 'y'], 'Аптека': ['pills', 't'], 'Адреса и телефоны': ['phonebook', 's'], 'После 2028 года': ['sheet', 'n'], 'Поездки': ['tram', 's'], 'Фразы на немецком': ['talk', 's'] };
   const strip = h => String(h || '').replace(/<[^>]+>/g, ' ');
 
   function build() {
@@ -24,20 +26,21 @@
     return out;
   }
   function results() {
-    if (q.length < 2) return `<div class="empty">${ico('search')}<div>Начните печатать: например, «зубной», «Miete», «продлить», «аптека».</div></div>`;
+    if (q.length < 2) return `<section class="pp-hero find">${ART.pic('glass', 'y')}<div><p>Начните печатать: например,</p><div class="find-ex">${['зубной', 'Miete', 'продлить', 'аптека'].map(w => `<button class="btn ghost" data-act="ex">${w}</button>`).join('')}</div></div></section>`;
     index = index || build();
     const words = q.toLowerCase().split(/\s+/).filter(Boolean), hit = index.filter(x => words.every(w => x.hay.includes(w)));
-    if (!hit.length) return `<div class="empty">${ico('search')}<div>Ничего не найдено. Попробуйте другое слово — короче или по-немецки.</div></div>`;
+    if (!hit.length) return `<p class="find-no">Ничего не найдено. Попробуйте другое слово — короче или по-немецки.</p>`;
     const kinds = [...new Set(hit.map(x => x.kind))];
-    return kinds.map(k => { const list = hit.filter(x => x.kind === k); return `<div class="card"><h2>${esc(k)} <span class="muted small">${list.length}</span></h2><div class="list">${list.slice(0, 8).map(x => `<button class="item" ${x.say ? `data-say="${esc(x.say)}"` : `data-go="${x.go}"`}><span class="badge-ico">${ico(x.icon)}</span><span class="body"><b>${esc(x.title)}</b><span>${esc(x.sub || '')}</span></span>${ico(x.say ? 'volume-2' : 'chevron-right')}</button>`).join('')}</div></div>`; }).join('');
+    return kinds.map(k => { const list = hit.filter(x => x.kind === k); const a = DRAW[k] || ['sheet', 's']; return `<section class="find-g"><div class="find-h">${ART.pic(a[0], a[1])}<h2>${esc(k)}</h2><span>${list.length}</span></div>${list.slice(0, 8).map(x => `<button class="find-i" ${x.say ? `data-say="${esc(x.say)}"` : `data-go="${x.go}"`}><span><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>${ico(x.say ? 'volume-2' : 'chevron-right')}</button>`).join('')}</section>`; }).join('');
   }
   App.views.search = {
     title: 'Поиск', back: 'home',
     render(el) {
-      el.innerHTML = `<label class="search">${ico('search')}<input id="sq" type="search" placeholder="Что вы ищете?" value="${esc(q)}" autocomplete="off"></label><div id="sres" class="stack">${results()}</div>`;
-      el.classList.add('stack');
+      el.innerHTML = `<label class="search">${ico('search')}<input id="sq" type="search" placeholder="Что вы ищете?" value="${esc(q)}" autocomplete="off"></label><div id="sres" >${results()}</div>`;
+      el.classList.add('pp');
       setTimeout(() => { const i = document.getElementById('sq'); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } }, 80);
     },
     onInput(e) { if (e.target.id !== 'sq') return; q = e.target.value.trim(); document.getElementById('sres').innerHTML = results(); },
+    actions: { ex(b) { q = b.textContent.trim(); document.getElementById('sq').value = q; document.getElementById('sres').innerHTML = results(); } },
   };
 })();

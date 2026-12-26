@@ -107,41 +107,42 @@
     return out;
   };
 
-  const fmt = d => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  const fmt = d => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ (?=\S\.$)/, '\u00a0');
   const daysTo = d => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5);
   let last = null;
 
   function show(a, url) {
     last = a; const box = document.getElementById('brief-out'); if (!box) return;
-    if (a.empty) { box.innerHTML = `<div class="note warn">${ico('triangle-alert')}<div><b>Текст не прочитался.</b> Сфотографируйте ещё раз: лист расправить, положить на стол у окна, снимать сверху, чтобы вся страница была в кадре и буквы были чёткими.</div></div>`; return; }
+    if (a.empty) { box.innerHTML = `<section class="pp-hero br-bad">${ART.pic('glass', 'y')}<div><h2>Текст не прочитался.</h2><p>Сфотографируйте ещё раз: лист расправить, положить на стол у окна, снимать сверху, чтобы вся страница была в кадре и буквы были чёткими.</p></div></section>`; return; }
     const s0 = a.signals[0], L = a.level, dl = a.deadline, n = dl ? daysTo(dl) : null;
     const head = a.missed && L !== 'red' ? 'Срок из письма уже прошёл' : L === 'red' ? 'Срочно: в письме есть срок или требование' : L === 'yellow' ? 'Нужно что-то сделать' : 'Похоже, это письмо для сведения';
     const sub = s0 ? s0.what : L === 'green' ? 'Требований и сроков в тексте не найдено. Но распознавание может ошибаться — если сомневаетесь, покажите письмо консультанту.' : '';
     const tpl = s0 && s0.template && (window.TEMPLATES || []).find(t => t.id === s0.template);
+    const row = (n, b, x) => `<div class="br-row"><span>${n}</span><b>${b}</b>${x ? `<p>${x}</p>` : ''}</div>`, leaf = d => `<span class="pp-leaf" aria-hidden="true"><b>${d.getDate()}</b><i>${d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }).replace(/[\d\s.]+/g, '')}</i></span>`;
     box.innerHTML = `
-      <div class="light ${L}"><span class="dot"></span><div style="flex:1;min-width:0"><b>${head}</b>${sub ? `<div>${esc(sub)}</div>` : ''}</div></div>
-      <div class="card"><div class="list">
-        <div class="item"><span class="badge-ico">${ico('landmark')}</span><span class="body"><span>От кого</span><b>${a.sender ? esc(a.sender.n) : 'Не удалось определить — посмотрите шапку письма'}</b></span></div>
-        <div class="item"><span class="badge-ico ${dl ? (a.missed || n <= 7 ? 'red' : 'amber') : ''}">${ico('calendar')}</span><span class="body"><span>Крайний срок</span><b>${dl ? (a.approx ? 'примерно ' : '') + esc(fmt(dl)) : a.dateUnread ? 'Срок назван, но точную дату прочитать не удалось' : 'В тексте не найден'}</b>
-          ${dl ? `<span>${a.missed ? 'Этот срок уже прошёл — сегодня же идите к консультанту, часто ещё можно помочь.' : n === 0 ? 'Это сегодня.' : 'Осталось дней: ' + n + '.'}${a.approx ? ' Срок посчитан от даты письма; точнее — от дня, когда письмо пришло.' : ''}</span>` : `<span>${a.dateUnread ? (a.vague ? 'В письме написано: «' + esc(a.vague) + '». ' : '') + 'Найдите дату в письме сами или покажите его консультанту — не откладывайте.' : 'Проверьте сами: ищите слова «bis zum», «spätestens», «Frist», «innerhalb».'}</span>`}</span></div>
-        ${a.objection && a.period ? `<div class="item"><span class="badge-ico">${ico('circle-help')}</span><span class="body"><span>Если вы не согласны с решением</span><b>Возразить можно в течение: ${a.period.n} ${a.period.u === 'tag' ? 'дн.' : a.period.u === 'woche' ? 'нед.' : 'мес.'}</b><span>Срок считается со дня, когда письмо пришло. Возражение — готовое письмо «Widerspruch».</span></span></div>` : ''}
-        ${a.appointment ? `<div class="item"><span class="badge-ico amber">${ico('clock')}</span><span class="body"><span>Вас приглашают</span><b>${esc(fmt(a.appointment.date))}, ${esc(a.appointment.time)}</b><span>Не можете прийти — позвоните и перенесите заранее.</span></span></div>` : ''}
-      </div></div>
-      ${s0 ? `<div class="card"><h2>Что делать</h2><p>${esc(s0.todo)}</p>${a.signals.length > 1 ? `<p class="muted small">Ещё в письме: ${a.signals.slice(1, 4).map(x => esc(x.what)).join(' ')}</p>` : ''}</div>` : ''}
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:.7rem">
-        ${dl || a.appointment ? `<button class="btn" style="min-height:3.8rem" data-act="remind">${ico('bell')}Записать в мои напоминания</button>` : ''}
-        <button class="btn ${dl || a.appointment ? 'soft' : ''}" style="min-height:3.8rem" data-go="${tpl ? 'docs/' + tpl.id : 'docs'}">${ico('notebook-pen')}${tpl ? 'Составить ответ: ' + esc(tpl.n) : 'Составить ответное письмо'}</button>
-        <button class="btn ghost" style="min-height:3.8rem" data-go="dir/help">${ico('users')}Кто поможет бесплатно</button></div>
-      ${a.words.length ? `<div class="card"><h2>Слова из этого письма</h2><div class="tbl-wrap"><table class="tbl">${a.words.map(g => `<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('')}</table></div></div>` : ''}
-      <details class="card acc" style="padding:0 1.2rem"><summary><span class="badge-ico">${ico('file-text')}</span>Распознанный текст письма<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${url ? `<img src="${url}" alt="" style="max-width:100%;border-radius:.6rem">` : ''}<pre style="white-space:pre-wrap;font-size:.85rem">${esc(a.text)}</pre>
-        <button class="btn ghost sm" data-act="copy">${ico('copy')}Скопировать текст (можно вставить в переводчик)</button></div></details>
-      <div class="note">${ico('info')}<div>Это подсказка программы, а не юридическая оценка: она читает текст по ключевым словам и может ошибиться. Важное письмо покажите консультанту — Caritas, Diakonie, Verrus D помогают бесплатно.</div></div>`;
+      <section class="br-head ${L}"><h2>${head}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</section>
+      <section class="pp-sec br-facts">
+        <div class="br-dl ${dl ? '' : 'none'}">${dl ? leaf(dl) : ''}${row('Крайний срок', dl ? (a.approx ? 'примерно ' : '') + esc(fmt(dl)) : a.dateUnread ? 'Срок назван, но точную дату прочитать не удалось' : 'В тексте не найден',
+          dl ? `${a.missed ? 'Этот срок уже прошёл — сегодня же идите к консультанту, часто ещё можно помочь.' : n === 0 ? 'Это сегодня.' : 'Осталось дней: ' + n + '.'}${a.approx ? ' Срок посчитан от даты письма; точнее — от дня, когда письмо пришло.' : ''}`
+            : a.dateUnread ? (a.vague ? 'В письме написано: «' + esc(a.vague) + '». ' : '') + 'Найдите дату в письме сами или покажите его консультанту — не откладывайте.' : 'Проверьте сами: ищите слова «bis zum», «spätestens», «Frist», «innerhalb».')}</div>
+        ${a.appointment ? `<div class="br-dl">${leaf(a.appointment.date)}${row('Вас приглашают', `${esc(fmt(a.appointment.date))}, ${esc(a.appointment.time)}`, 'Не можете прийти — позвоните и перенесите заранее.')}</div>` : ''}
+        ${row('От кого', a.sender ? esc(a.sender.n) : 'Не удалось определить — посмотрите шапку письма')}
+        ${a.objection && a.period ? row('Если вы не согласны с решением', `Возразить можно в течение: ${a.period.n} ${a.period.u === 'tag' ? 'дн.' : a.period.u === 'woche' ? 'нед.' : 'мес.'}`, 'Срок считается со дня, когда письмо пришло. Возражение — готовое письмо «Widerspruch».') : ''}</section>
+      ${s0 ? `<section class="pp-sec"><h2>Что делать</h2><p class="br-do">${esc(s0.todo)}</p>${a.signals.length > 1 ? `<p>Ещё в письме: ${a.signals.slice(1, 4).map(x => esc(x.what)).join(' ')}</p>` : ''}</section>` : ''}
+      <div class="doc-acts">
+        ${dl || a.appointment ? `<button class="btn main" data-act="remind">${ico('bell')}Записать в мои напоминания</button>` : ''}
+        <button class="btn ${dl || a.appointment ? 'ghost' : 'main'}" data-go="${tpl ? 'docs/' + tpl.id : 'docs'}">${tpl ? 'Составить ответ: ' + esc(tpl.n) : 'Составить ответное письмо'}</button>
+        <button class="btn ghost" data-go="dir/help">Кто поможет бесплатно</button></div>
+      <div class="pp-folds">${a.words.length ? `<details class="pp-fold" open><summary><span><b>Слова из этого письма</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in"><div class="tbl-wrap"><table class="tbl">${a.words.map(g => `<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('')}</table></div></div></details>` : ''}
+      <details class="pp-fold"><summary><span><b>Распознанный текст письма</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">${url ? `<img src="${url}" alt="" style="max-width:100%">` : ''}<pre class="br-text">${esc(a.text)}</pre>
+        <button class="btn ghost" data-act="copy">${ico('copy')}Скопировать текст (можно вставить в переводчик)</button></div></details></div>
+      <p class="pp-foot">Это подсказка программы, а не юридическая оценка: она читает текст по ключевым словам и может ошибиться. Важное письмо покажите консультанту — Caritas, Diakonie, Verrus D помогают бесплатно.</p>`;
     box.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function pick(camera) { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; if (camera) inp.capture = 'environment'; inp.onchange = () => { if (inp.files[0]) run(inp.files[0]); }; inp.click(); }
   function run(file) {
     const box = document.getElementById('brief-out'); if (!box) return;
-    box.innerHTML = `<div class="card" style="text-align:center"><div class="spin"></div><h2>Читаю письмо…</h2><p class="muted">Целая страница читается от 20 секунд до двух минут. Приложение на это время замирает — подождите, ничего не нажимайте.</p></div>`;
+    box.innerHTML = `<div class="pp-sec br-wait"><div class="spin"></div><h2>Читаю письмо…</h2><p>Целая страница читается от 20 секунд до двух минут. Приложение на это время замирает — подождите, ничего не нажимайте.</p></div>`;
     box.scrollIntoView({ block: 'nearest' });
     setTimeout(async () => { try { const r = await App.ocr(file, 4); show(App.analyzeLetter(r.text), r.url); } catch (e) { show({ empty: true }); } }, 120);
   }
@@ -149,18 +150,17 @@
   App.views.brief = {
     title: 'Письмо: понять',
     render(el) {
-      el.innerHTML = `<div class="card"><h2>Пришло письмо на немецком</h2>
-          <p>Сфотографируйте страницу — приложение подскажет главное: <b>от кого</b> письмо, <b>срочно ли</b> это и <b>до какого числа</b> нужно ответить.</p>
-          <div class="btn-pair">
-            <button class="btn" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="cam">${ico('camera')}Снять письмо</button>
-            <button class="btn soft" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="file">${ico('image')}Выбрать фото</button></div>
-          <p class="muted small" style="margin-top:.8rem">Работает без интернета. Снимок никуда не отправляется. Снимайте первую страницу — на ней отправитель и срок.</p>
-          <details class="acc"><summary>${ico('pencil')}Письмо пришло по электронной почте<span class="chev">${ico('chevron-down')}</span></summary><div class="in">
+      el.innerHTML = `<div class="br-ask"><h2>Пришло письмо на немецком</h2>
+          <p>Сфотографируйте страницу — приложение подскажет главное: <b>от кого</b> письмо, <b>срочно ли</b> это и <b>до какого числа</b> нужно ответить.</p></div>
+        <div class="br-pick"><button class="cam" data-act="cam">${ART.pic('camera', 'y')}<b>Снять письмо</b></button>
+          <button data-act="file">${ART.pic('frame', 's')}<b>Выбрать фото</b></button>
+          <details class="pp-fold"><summary><span><b>Письмо пришло по электронной почте</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">
             <label class="field"><span>Скопируйте текст письма и вставьте сюда</span><textarea id="brief-text" rows="6" placeholder="Sehr geehrte Frau …"></textarea></label>
-            <button class="btn" data-act="text">${ico('scan-text')}Разобрать текст</button></div></details></div>
-        <div id="brief-out" class="stack"></div>
-        <div class="card flat"><h3>Чтобы письмо прочиталось</h3><ol class="rules"><li>Положите лист на ровный стол у окна или под лампой.</li><li>Держите телефон двумя руками, локти поставьте на стол.</li><li>Вся страница в кадре, без тени от рук. В тёмной комнате включите вспышку в камере.</li><li>Буквы на снимке должны быть чёткими — если размыто, снимите ещё раз.</li></ol></div>`;
-      el.classList.add('stack');
+            <button class="btn" data-act="text">Разобрать текст${ico('arrow-right')}</button></div></details></div>
+        <p class="pp-foot">Работает без интернета. Снимок никуда не отправляется. Снимайте первую страницу — на ней отправитель и срок.</p>
+        <div id="brief-out"></div>
+        <h2 class="pp-h">Чтобы письмо прочиталось</h2><ol class="pp-nums pp-sec"><li><span>Положите лист на ровный стол у окна или под лампой.</span></li><li><span>Держите телефон двумя руками, локти поставьте на стол.</span></li><li><span>Вся страница в кадре, без тени от рук. В тёмной комнате включите вспышку в камере.</span></li><li><span>Буквы на снимке должны быть чёткими — если размыто, снимите ещё раз.</span></li></ol>`;
+      el.classList.add('pp');
     },
     actions: {
       cam: () => pick(true), file: () => pick(false),

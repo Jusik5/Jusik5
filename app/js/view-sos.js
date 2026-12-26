@@ -2,8 +2,21 @@
 (function () {
   const { ico, esc, telHref } = UI;
 
-  const stepsHtml = steps => `<ol class="steps">${steps.map(s => `<li>${s.t}${s.say ? `<span class="say"><span class="row" style="flex-wrap:nowrap"><span style="flex:1" class="tap" data-say="${esc(s.say)}">${esc(s.say)}<small>${esc(s.ru || '')}</small></span><button class="btn ghost icon sm" data-show="${esc(s.say)}" data-hint="${esc(s.ru || '')}" aria-label="Показать собеседнику на весь экран">${ico('expand')}</button><button class="btn soft icon sm" data-say="${esc(s.say)}" aria-label="Прослушать">${ico('volume-2')}</button></span></span>` : ''}</li>`).join('')}</ol>`;
+  /* длинные немецкие слова переносим по частям, номера телефонов не разрываем */
+  const soft = s => s.replace(/§ (?=\d)/g, '§\u00A0').replace(/(достоприме)(чатель)(?=н)/gi, '$1\u00AD$2\u00AD').replace(/(Krankenbehandlungs|Schwerbehinderten|Zuzahlungs|Rundfunk|Haupt|Grund|Personen|Versicherten|Aufenthalts|Bereitschafts)(?=[a-z]{5})/g, '$1\u00AD').replace(/(\d) (?=\d|€)/g, '$1\u00A0');
+  App.soft = soft;
+  /* то же для готовой разметки: только видимый текст, атрибуты тегов не трогаем */
+  const softHtml = h => h.replace(/(^|>)[^<]+/g, soft);
+  /** Немецкая фраза: сама фраза, перевод и две подписанные кнопки — послушать и показать собеседнику. pr — произношение. */
+  App.sayHtml = (de, ru, pr) => `<span class="say"><span class="tap" data-say="${esc(de)}"><span lang="de">${soft(esc(de))}</span>${pr ? `<i>[${esc(pr)}]</i>` : ''}${ru ? `<small>${esc(ru)}</small>` : ''}</span><span class="say-b"><button class="btn" data-say="${esc(de)}">${ico('volume-2')}Послушать</button><button class="btn ghost" data-show="${esc(de)}" data-hint="${esc(ru || '')}">${ico('expand')}Показать</button></span></span>`;
+  const stepsHtml = steps => `<ol class="steps">${steps.map(s => `<li>${s.t}${s.say ? App.sayHtml(s.say, s.ru) : ''}</li>`).join('')}</ol>`;
   App.stepsHtml = stepsHtml;
+  /* Общие детали экранов здоровья и справок: полоса с рисунком, раскрывающаяся строка, заголовок с рисунком. */
+  App.band = (go, pic, field, name, sub) => `<button class="band" data-go="${go}">${ART.pic(pic, field)}<span><b>${name}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+  App.fold = (name, html, attrs) => `<details class="acc" ${attrs || ''}><summary><span>${soft(name)}</span><i class="pm" aria-hidden="true"></i></summary><div class="in">${softHtml(html)}</div></details>`;
+  App.headPic = (name, pic, field) => `<div class="hh"><h2>${soft(name)}</h2>${ART.pic(pic, field)}</div>`;
+  App.lead = (pic, field, html) => `<div class="lead">${ART.pic(pic, field)}<div>${html}</div></div>`;
+  const PR_PIC = { 'heart-pulse': ['ambulance', 's'], accessibility: ['people', 'y'], stethoscope: ['stetho', 'n'], flame: ['bell', 's'], shield: ['money', 'y'], phone: ['phone', 's'], key: ['key', 'n'], zap: ['lamp', 'y'] };
 
   App.views.sos = {
     title: 'Экстренная помощь',
@@ -19,27 +32,26 @@
       ];
       const floor = (p.floor || '').trim(), own = (p.addressSay || '').trim(), sayAddr = own && (p.addressSayFor == null || p.addressSayFor === p.address) ? own : (p.address ? window.deToCyr(p.address) : '');
       const addrDe = p.address ? `Meine Adresse ist ${p.address}${floor ? ', ' + floor : ''}.` : '';
-      const addrCard = p.address ? `<div class="card addr-card"><div class="small muted" style="font-weight:700">ВАШ АДРЕС — НАЗОВИТЕ ЕГО ПЕРВЫМ</div>
-          <div class="addr-de">${esc(p.address)}${floor ? '<br>' + esc(floor) : ''}</div>
+      const addrCard = p.address ? `<div class="card addr-card"><h2>Ваш адрес — назовите его первым</h2>
+          <div class="addr-de" lang="de">${esc(p.address)}${floor ? '<br>' + esc(floor) : ''}</div>
           <div class="addr-say">${esc(sayAddr)}</div>
-          <div class="small muted" style="margin:.3rem 0 .7rem">Вторая строка — как это примерно произнести. Поправить можно в «Моей карточке».</div>
-          <div class="row"><button class="btn" data-say="${esc(addrDe)}">${ico('volume-2')}Послушать</button><button class="btn soft" data-show="${esc(p.address + (floor ? ', ' + floor : ''))}" data-hint="${esc(sayAddr)}">${ico('expand')}Показать крупно</button></div></div>`
-        : `<a class="note" href="#card" style="text-decoration:none;color:inherit">${ico('map-pin')}<div><b>Впишите свой адрес в «Мою карточку»</b> — он будет показан здесь крупно и с подсказкой, как его произнести по телефону.</div></a>`;
+          <p>Вторая строка — как это примерно произнести. Поправить можно в «Моей карточке».</p>
+          <div class="acts"><button class="btn" data-say="${esc(addrDe)}">${ico('volume-2')}Послушать</button><button class="btn ghost" data-show="${esc(p.address + (floor ? ', ' + floor : ''))}" data-hint="${esc(sayAddr)}">${ico('expand')}Показать крупно</button></div></div>`
+        : `<div class="bands"><a class="band" href="#card">${ART.pic('house', 'y')}<span><b>Впишите свой адрес в «Мою карточку»</b><small>Он будет показан здесь крупно и с подсказкой, как его произнести по телефону.</small></span></a></div>`;
       el.innerHTML = `
+        <div class="sos-num">${window.EMERGENCY.map(e => `<a class="${e.cls}" href="${telHref(e.num)}"><span class="n">${esc(e.num)}</span>${ART.st('tel')}<span class="t"><b>${esc(e.name)}</b><small>${esc(e.note)}</small></span></a>`).join('')}</div>
         ${addrCard}
-        <div class="sos-grid stagger">${window.EMERGENCY.map(e => `<a class="sos-btn ${e.cls}" href="${telHref(e.num)}"><span class="pulse">${ico(e.ic)}</span><span class="t"><span class="n">${esc(e.num)}</span><b>${esc(e.name)}</b><span>${esc(e.note)}</span></span></a>`).join('')}</div>
-        <div class="note red">${ico('triangle-alert')}<div><b>112 — при угрозе жизни:</b> боль в груди, удушье, потеря сознания, признаки инсульта (перекосило лицо, не слушается рука, невнятная речь), сильное кровотечение, пожар. Звонок бесплатный, работает даже без денег на счёте.<br><b>116 117</b> — если врач нужен срочно, но жизни ничто не угрожает (ночь, выходные).</div></div>
-        ${App.flowHtml ? App.flowHtml('sos') : ''}
-        <div class="grid g2">
-          <div class="card"><h2>Что говорить по номеру 112</h2>${stepsHtml(script)}
-            ${p.address ? '' : `<a class="btn soft sm" href="#card">${ico('id-card')}Внести адрес в карточку — он подставится сюда</a>`}</div>
-          <div class="stack">
-            <a class="tile" href="#card" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center;min-height:0"><span class="badge-ico red">${ico('id-card')}</span><span style="flex:1"><b>Моя карточка для врачей</b><br><span class="muted small">болезни, лекарства, кому позвонить — на немецком</span></span>${ico('chevron-right')}</a>
-            <div class="card"><h2>Важные телефоны</h2><div class="list">${window.HELPLINES.map(h => `<div class="item"><span class="body"><b>${esc(h.name)}</b><span>${esc(h.note)}</span></span><a class="btn sm nowrap" href="${telHref(h.num)}">${ico('phone')}<span class="num">${esc(h.show || h.num)}</span></a></div>`).join('')}</div></div>
-          </div>
-        </div>
-        <div class="card"><h2>Порядок действий</h2>${window.PROCEDURES.map(pr => `<details class="acc"><summary><span class="badge-ico ${pr.col || ''}">${ico(pr.ic)}</span>${esc(pr.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${stepsHtml(pr.steps)}${pr.note ? `<div class="note">${ico('info')}<div>${pr.note}</div></div>` : ''}</div></details>`).join('')}</div>`;
-      el.classList.add('stack');
+        <div class="card sos-when"><p><b>112 — при угрозе жизни:</b> боль в груди, удушье, потеря сознания, признаки инсульта (перекосило лицо, не слушается рука, невнятная речь), сильное кровотечение, пожар. Звонок бесплатный, работает даже без денег на счёте.</p><p><b>116 117</b> — если врач нужен срочно, но жизни ничто не угрожает (ночь, выходные).</p></div>
+        <div class="bands"><a class="band" href="#card">${ART.pic('card', 's')}<span><b>Моя карточка для врачей</b><small>болезни, лекарства, кому позвонить — на немецком</small></span></a></div>
+        ${App.headPic('Что говорить по номеру 112', 'phone', 'y')}
+        <div class="card">${stepsHtml(script)}
+          ${p.address ? '' : `<a class="btn ghost" href="#card">Внести адрес в карточку — он подставится сюда</a>`}</div>
+        <h2 class="hh">Порядок действий</h2>
+        <div class="bands folds">${window.PROCEDURES.map(pr => { const d = PR_PIC[pr.ic] || ['sheet', 's']; return `<details class="acc"><summary>${ART.pic(d[0], d[1])}<span><b>${esc(pr.n)}</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">${stepsHtml(pr.steps)}${pr.note ? `<div class="note"><div>${pr.note}</div></div>` : ''}</div></details>`; }).join('')}</div>
+        <h2 class="hh">Важные телефоны</h2>
+        <div class="lines">${window.HELPLINES.map(h => `<div class="line"><b>${esc(h.name)}</b><p>${soft(esc(h.note))}</p><a class="tel-big" href="${telHref(h.num)}">${ART.st('tel')}<span class="num">${esc(h.show || h.num)}</span></a></div>`).join('')}</div>
+        ${App.flowHtml ? App.flowHtml('sos') : ''}`;
+      el.classList.add('stack', 'hs');
     },
   };
 
@@ -57,13 +69,13 @@
     render(el) {
       const p = Store.s.profile, filled = FIELDS.filter(f => p[f[0]] && f[1]);
       el.innerHTML = `
-        <div class="note info no-print">${ico('info')}<div>Покажите эту карточку врачу скорой или в больнице — она на немецком. Данные хранятся только на вашем устройстве. Карточку можно распечатать и носить в кошельке.</div></div>
-        <div class="idcard"><div class="hd">${ico('briefcase-medical')}NOTFALLKARTE · Medizinische Angaben</div>
-          ${filled.length ? `<dl>${filled.map(f => `<dt>${f[1]}</dt><dd>${esc(p[f[0]]).replace(/\n/g, '<br>')}</dd>`).join('')}</dl>` : `<div class="empty">Карточка пока пустая. Нажмите «Заполнить».</div>`}</div>
-        <div class="row no-print"><button class="btn" data-act="edit">${ico('pencil')}${filled.length ? 'Изменить' : 'Заполнить'}</button>
+        <p class="no-print">Покажите эту карточку врачу скорой или в больнице — она на немецком. Данные хранятся только на вашем устройстве. Карточку можно распечатать и носить в кошельке.</p>
+        <div class="idcard"><div class="hd" lang="de"><b>NOTFALLKARTE</b><span>Medizinische Angaben</span></div>
+          ${filled.length ? `<dl>${filled.map(f => `<div><dt>${f[1]}</dt><dd>${esc(p[f[0]]).replace(/\n/g, '<br>')}</dd></div>`).join('')}</dl>` : `<div class="empty">${ART.pic('card', 's')}Карточка пока пустая. Нажмите «Заполнить».</div>`}</div>
+        <div class="acts no-print"><button class="btn" data-act="edit">${ico('pencil')}${filled.length ? 'Изменить' : 'Заполнить'}</button>
           ${filled.length ? `<button class="btn ghost" data-act="print">${ico('file-text')}Распечатать</button>` : ''}
           ${p.contactPhone ? `<a class="btn accent" href="${telHref(p.contactPhone)}">${ico('phone')}Позвонить: ${esc(p.contactName || 'близкому')}</a>` : ''}</div>`;
-      el.classList.add('stack');
+      el.classList.add('stack', 'hs');
     },
     actions: {
       print: () => UI.print(),

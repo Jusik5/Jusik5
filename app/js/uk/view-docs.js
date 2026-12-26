@@ -70,24 +70,24 @@
       if (idx.length > 1) rows.push(`<div class="br-for">${esc(O.o[i][1])}</div>`);
       names.forEach((x, n) => { const m = BR[x] || ['Впишіть', ''], many = names.filter(y => y === x).length > 1, ord = names.slice(0, n + 1).filter(y => y === x).length;
         rows.push(`<label class="field br"><span>${esc(m[0])}${many ? ' (' + ord + ')' : ''} <small>${esc(x)}</small></span><input data-br="${n}" data-bri="${i}" data-brk="${k}" value="${esc(f[n] || '')}" placeholder="${esc(m[1])}"></label>`); }); });
-    return rows.length ? `<div class="br-title">${ico('pencil')}Допишіть свої дані:</div>` + rows.join('') : ''; };
+    return rows.length ? `<div class="br-title">Допишіть свої дані:</div>` + rows.join('') : ''; };
   const fieldHtml = (f, v, t) => {
     const [k, label, ph, opts] = f, val = v[k] || '', O = t && optsOf(t, k), hint = (((window.DOC_OPTS || {})[t ? t.id : ''] || {})[k] || {}).hint || '';
     if (O) {
       const saved = picksOf(O, v, k), fills = (v._br || {})[k] || {};
       // без сохранённого выбора (старые записи): отмечаем вариант, только если поле в точности равно ему
       const isOn = (d, i) => saved ? saved.includes(i) : val.trim() === d;
-      const card = (o, i) => `<button type="button" class="opt ${isOn(o[0], i) ? 'on' : ''}" data-act="opt" data-k="${k}" data-i="${i}"><span class="opt-mark">${ico('check')}</span><span class="opt-body"><b>${esc(o[1])}</b><small>${esc(o[0])}</small></span></button>`;
+      const card = (o, i) => `<button type="button" class="opt ${O.multi ? 'many' : ''} ${isOn(o[0], i) ? 'on' : ''}" data-act="opt" data-k="${k}" data-i="${i}"><span class="opt-mark">${ico('check')}</span><span class="opt-body"><b>${esc(o[1])}</b><small>${esc(o[0])}</small></span></button>`;
       const first = O.o.slice(0, SHOWN), rest = O.o.slice(SHOWN), restOn = rest.some((o, i) => isOn(o[0], i + SHOWN));
       const own = val.trim() && !saved && !O.o.some(o => o[0] === val.trim());
       return `<div class="field choice" data-choice="${k}" data-multi="${O.multi || ''}"><span>${esc(label)}</span>
-        <div class="choice-hint">${ico(O.multi ? 'list-checks' : 'circle-dot')}<span>${esc(hint || (O.multi ? 'Можна обрати кілька.' : 'Оберіть один варіант.'))}</span></div>
+        <div class="choice-hint"><span>${esc(hint || (O.multi ? 'Можна обрати кілька.' : 'Оберіть один варіант.'))}</span></div>
         <div class="opts">${first.map(card).join('')}</div>
-        ${rest.length ? `<details class="more-opts" ${restOn ? 'open' : ''}><summary>${ico('chevron-down')}Показати ще варіантів: ${rest.length}</summary><div class="opts">${rest.map((o, i) => card(o, i + SHOWN)).join('')}</div></details>` : ''}
+        ${rest.length ? `<details class="more-opts" ${restOn ? 'open' : ''}><summary><span>Показати ще варіантів: ${rest.length}</span><i class="pm" aria-hidden="true"></i></summary><div class="opts">${rest.map((o, i) => card(o, i + SHOWN)).join('')}</div></details>` : ''}
         <div class="br-box" data-brbox="${k}">${saved ? brHtml(O, saved, fills, k) : ''}</div>
         <div class="choice-out ${val ? '' : 'empty'}"><span>У листі буде написано німецькою:</span><i data-out="${k}">${esc(val || '— поки нічого не обрано —')}</i></div>
-        <details class="own-text" ${own ? 'open' : ''}><summary>${ico('pencil')}Немає підхожого — написати самому німецькою</summary><textarea data-f="${k}" data-own placeholder="${esc(ph)}">${esc(val)}</textarea>
-          <p class="muted small">Пишіть латинськими літерами, німецькою. Якщо почати писати тут, обрані вище варіанти знімаються. Не знаєте, як написати, — оберіть варіант, найближчий до вашого випадку, і покажіть лист консультанту.</p></details></div>`;
+        <details class="own-text" ${own ? 'open' : ''}><summary><span>Немає підхожого — написати самому німецькою</span><i class="pm" aria-hidden="true"></i></summary><textarea data-f="${k}" data-own placeholder="${esc(ph)}">${esc(val)}</textarea>
+          <p>Пишіть латинськими літерами, німецькою. Якщо почати писати тут, обрані вище варіанти знімаються. Не знаєте, як написати, — оберіть варіант, найближчий до вашого випадку, і покажіть лист консультанту.</p></details></div>`;
     }
     const long = (opts && opts.some(o => o.length > 40)) || ph.length > 40;
     return `<label class="field"><span>${esc(label)}</span>
@@ -99,47 +99,48 @@
   /** Подробное пояснение к письму простыми словами. */
   function moreHtml(t) {
     const m = (window.DOC_MORE || {})[t.id];
-    if (!m) return `<div class="note info no-print">${ico('info')}<div>${esc(t.ru)}</div></div>`;
-    const row = (icon, cls, title, text) => `<div class="explain-row"><span class="badge-ico ${cls}">${ico(icon)}</span><div><b>${title}</b><p>${esc(text)}</p></div></div>`;
-    return `<div class="card no-print explain"><p class="lead">${esc(t.ru)}</p>
-      ${row('circle-help', '', 'Що це і навіщо', m.what)}${row('clock', 'amber', 'Коли подавати', m.when)}${row('arrow-right', 'green', 'Що буде далі', m.next)}${row('triangle-alert', 'red', 'На що звернути увагу', m.warn)}</div>`;
+    if (!m) return `<p class="pp-lead no-print">${esc(t.ru)}</p>`;
+    const row = (title, text) => `<details class="pp-fold"><summary><span><b>${title}</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in"><p>${esc(text)}</p></div></details>`;
+    return `<p class="pp-lead no-print">${esc(t.ru)}</p>
+      <div class="pp-folds no-print">${row('Що це і навіщо', m.what)}${row('Коли подавати', m.when)}${row('Що буде далі', m.next)}</div>
+      <div class="pp-warn no-print"><div><h2>На що звернути увагу</h2><p>${esc(m.warn)}</p></div></div>`;
   }
 
   function renderTemplate(el, t) {
     const v = values(t), p = Store.s.profile;
+    const h = (n, x) => `<h2 class="doc-h"><b>${n}</b>${x}</h2>`;
     el.innerHTML = `
-      ${moreHtml(t)}
-      <div class="grid g2">
-        <div class="stack no-print">
-          <div class="card"><h2>1. Мої дані</h2>
+      <p class="doc-de no-print de">${esc(t.subj)}</p>${moreHtml(t)}
+      <div class="doc-2">
+        <div class="no-print">
+          <section class="pp-sec">${h(1, 'Мої дані')}
             <label class="field"><span>Ім’я та прізвище (латиницею)</span><input data-p="name" value="${esc(p.name || '')}" placeholder="Anna Petrenko"></label>
             <label class="field"><span>Адреса</span><input data-p="address" value="${esc(p.address || '')}" placeholder="${esc(SAMPLE_ADDR)}"></label>
             <div class="btn-pair"><label class="field"><span>Дата народження</span><input data-p="birth" value="${esc(p.birth || '')}" placeholder="05.03.1950"></label>
             <label class="field"><span>Телефон</span><input data-p="phone" value="${esc(p.phone || '')}" placeholder="0151 …"></label></div>
-            <label class="field" style="margin:0"><span>Номер справи (Aktenzeichen) — з їхніх листів</span><input data-f="az" value="${esc(v.az)}" placeholder="якщо є"></label>
-            <details class="acc" style="margin-top:.5rem"><summary>${ico('circle-help')}Де в листі шукати номер справи<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${window.PICS.az}<p class="muted small">Номер справи стоїть праворуч угорі в листі відомства. Поруч написано «Aktenzeichen», «Unser Zeichen», «Geschäftszeichen» або «BG-Nummer». Перепишіть його точно. Це малюнок-схема, не справжній лист.</p></div></details></div>
-          <div class="card"><h2>2. Що написати</h2>
-            ${t.fields.map(f => fieldHtml(f, v, t)).join('') || '<p class="muted">У цьому листі нічого доповнювати не потрібно.</p>'}
+            <label class="field"><span>Номер справи (Aktenzeichen) — з їхніх листів</span><input data-f="az" value="${esc(v.az)}" placeholder="якщо є"></label>
+            <details class="pp-fold in-sec"><summary><span><b>Де в листі шукати номер справи</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">${window.PICS.az}<p>Номер справи стоїть праворуч угорі в листі відомства. Поруч написано «Aktenzeichen», «Unser Zeichen», «Geschäftszeichen» або «BG-Nummer». Перепишіть його точно. Це малюнок-схема, не справжній лист.</p></div></details></section>
+          <section class="pp-sec">${h(2, 'Що написати')}
+            ${t.fields.map(f => fieldHtml(f, v, t)).join('') || '<p>У цьому листі нічого доповнювати не потрібно.</p>'}
             <label class="field"><span>Кому: оберіть відомство або впишіть адресу нижче</span><select data-to>${[['', '— обрати готову адресу —']].concat(window.RECIPIENT_LIST || []).map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join('')}</select>
               <textarea data-f="to" rows="4" style="margin-top:.4rem">${esc(v.to)}</textarea></label>
-            <label class="field" style="margin:0"><span>Електронна пошта отримувача (для надсилання e-mail)</span><input data-f="mail" type="email" value="${esc(v.mail)}" placeholder="name@beispiel.de"></label></div>
-          ${t.attach ? `<div class="card"><h2>Що додати</h2><ul class="in" style="margin:0;padding-left:1.2rem">${t.attach.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
-          ${t.tip ? `<div class="note">${ico('info')}<div>${esc(t.tip)}</div></div>` : ''}
+            <label class="field" style="margin:0"><span>Електронна пошта отримувача (для надсилання e-mail)</span><input data-f="mail" type="email" value="${esc(v.mail)}" placeholder="name@beispiel.de"></label></section>
+          ${t.attach || t.tip ? `<section class="pp-sec">${t.attach ? `<h2>Що додати</h2><ul class="af-short">${t.attach.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${t.tip ? `<p class="doc-tip">${esc(t.tip)}</p>` : ''}</section>` : ''}
         </div>
-        <div class="stack">
-          <div class="row no-print"><h2 style="flex:1">3. Готовий лист</h2></div>
-          <button class="btn soft block no-print" data-act="tr" id="tr-btn" style="min-height:3.4rem">${ico('languages')}<span>Показати переклад під кожним абзацом</span></button>
+        <div>
+          <div class="no-print doc-ready">${h(3, 'Готовий лист')}</div>
+          <button class="btn ghost block no-print" data-act="tr" id="tr-btn">${ico('languages')}<span>Показати переклад під кожним абзацом</span></button>
           <pre class="letter" id="letter">${esc(letter(t, v))}</pre>
           <div class="letter tr-on no-print" id="letter-tr" hidden></div>
-          <div class="grid no-print" style="grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.6rem">
-            <button class="btn" style="min-height:3.6rem" data-act="pdf">${ico('file-down')}Завантажити PDF</button>
-            <button class="btn" style="min-height:3.6rem" data-act="print">${ico('file-text')}Друк</button>
-            <button class="btn soft" style="min-height:3.6rem" data-act="share">${ico('share-2')}Переслати близьким на перевірку</button>
-            <button class="btn ghost" style="min-height:3.6rem" data-act="copy">${ico('copy')}Копіювати текст</button></div>
-          <div class="card no-print"><h3 style="margin-bottom:.6rem">Надіслати електронною поштою</h3>
-            <div class="row"><button class="btn accent" data-act="mail">${ico('mail')}Поштова програма</button><button class="btn soft" data-act="gmail">${ico('mail')}Gmail</button></div>
-            <p class="small muted" style="margin:.7rem 0 0">Відкриється новий лист із готовим текстом і темою — перевірте і натисніть «Надіслати». E-mail підходить для запитань, повідомлень і запису на прийом. <b>Заяви з терміном і Widerspruch</b> надсилайте на папері з підписом (або додайте до e-mail фото підписаного листа і все одно віднесіть оригінал).</p></div>
-          <div class="note no-print">${ico('pencil')}<div>Роздрукуйте, <b>підпишіть власноруч</b>, зробіть копію для себе. Здайте особисто під штамп або надішліть рекомендованим листом (Einschreiben). Текст у «…» та [дужках] замініть своїми даними.</div></div>
+          <div class="doc-acts no-print">
+            <button class="btn main" data-act="print">${ico('printer')}Друк</button>
+            <button class="btn ghost" data-act="pdf">${ico('file-down')}Завантажити PDF</button>
+            <button class="btn ghost" data-act="copy">${ico('copy')}Копіювати текст</button>
+            <button class="btn ghost" data-act="share">${ico('share-2')}Переслати близьким на перевірку</button></div>
+          <p class="doc-sign no-print">Роздрукуйте, <b>підпишіть власноруч</b>, зробіть копію для себе. Здайте особисто під штамп або надішліть рекомендованим листом (Einschreiben). Текст у «…» та [дужках] замініть своїми даними.</p>
+          <section class="pp-sec no-print"><h2>Надіслати електронною поштою</h2>
+            <div class="doc-acts"><button class="btn ghost" data-act="mail">${ico('mail')}Поштова програма</button><button class="btn ghost" data-act="gmail">${ico('mail')}Gmail</button></div>
+            <p>Відкриється новий лист із готовим текстом і темою — перевірте і натисніть «Надіслати». E-mail підходить для запитань, повідомлень і запису на прийом. <b>Заяви з терміном і Widerspruch</b> надсилайте на папері з підписом (або додайте до e-mail фото підписаного листа і все одно віднесіть оригінал).</p></section>
         </div>
       </div>`;
   }
@@ -190,23 +191,30 @@
     UI.openUrl(gmail ? `https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${e(subject)}&body=${e(body)}` : `mailto:${e(to)}?subject=${e(subject)}&body=${e(body.replace(/\n/g, '\r\n'))}`);
   }
 
+  /* группа писем → рисунок и поле; открытая группа помнится, чтобы «Назад» из письма возвращал в тот же список */
+  const ART_G = { soz: ['amt', 'y'], med: ['health', 't'], abh: ['card', 's'], other: ['receipt', 'n'], wohnen: ['key', 'y'], kur: ['tree', 't'], auto: ['car', 's'] };
+  let openG = '';
+  const count = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'лист' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? 'листи' : 'листів');
   App.views.docs = {
-    title: p => { const t = T().find(x => x.id === p); return t ? t.n : p === 'forms' ? 'Як заповнювати анкети' : 'Документи та листи'; },
+    // немецкое слово в скобках в заголовок не берём: тема по-немецки стоит строкой ниже, а длинное слово ломает крупный заголовок
+    title: p => { const t = T().find(x => x.id === p); return t ? t.n.replace(/\s*\([A-Za-zÄÖÜäöüß -]+\)$/, '') : p === 'forms' ? 'Як заповнювати анкети' : 'Документи та листи'; },
     back: p => p ? 'docs' : null,
     render(el, p) {
       const t = T().find(x => x.id === p);
       if (t) renderTemplate(el, t);
       else if (p === 'forms') {
-        el.innerHTML = `<div class="card"><h2>10 правил</h2><ol class="in" style="margin:0;padding-left:1.3rem">${window.FORM_RULES.map(r => `<li>${r}</li>`).join('')}</ol></div>
-          ${(window.FORM_GUIDES || []).length ? `<div class="card"><h2>Головні анкети крок за кроком</h2>${window.FORM_GUIDES.map(g => `<details class="acc"><summary><span class="badge-ico">${ico('file-text')}</span>${esc(g.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${g.html}</div></details>`).join('')}</div>` : ''}
-          <div class="card"><h2>Словник анкети: що означає графа</h2>${window.FORM_FIELDS.map((g, i) => `<details class="acc" ${i ? '' : 'open'}><summary>${esc(g.n)}<span class="chev">${ico('chevron-down')}</span></summary><div class="in"><div class="tbl-wrap"><table class="tbl"><tr><th>В анкеті</th><th>Переклад</th><th>Що писати</th></tr>${g.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="muted">${esc(r[2])}</td></tr>`).join('')}</table></div></div></details>`).join('')}</div>`;
+        const fold = (n, html, open) => `<details class="pp-fold" ${open ? 'open' : ''}><summary><span><b>${esc(n)}</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">${html}</div></details>`;
+        el.innerHTML = `<h2 class="pp-h">10 правил</h2><ol class="pp-nums pp-sec">${window.FORM_RULES.map(r => `<li><span>${r}</span></li>`).join('')}</ol>
+          ${(window.FORM_GUIDES || []).length ? `<h2 class="pp-h">Головні анкети крок за кроком</h2><div class="pp-folds">${window.FORM_GUIDES.map(g => fold(g.n, g.html)).join('')}</div>` : ''}
+          <h2 class="pp-h">Словник анкети: що означає графа</h2><div class="pp-folds">${window.FORM_FIELDS.map((g, i) => fold(g.n, `<div class="tbl-wrap"><table class="tbl words"><tr><th>В анкеті</th><th>Переклад</th><th>Що писати</th></tr>${g.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table></div>`, !i)).join('')}</div>`;
       } else {
-        el.innerHTML = `<div class="note info">${ico('info')}<div>Виберіть лист, впишіть свої дані — застосунок складе текст <b>німецькою</b>. Залишиться роздрукувати і підписати. Ваші дані підставляються з «Моєї картки».</div></div>
-          ${window.DOC_GROUPS.map(g => `<div class="card"><h2>${esc(g[1])}</h2><div class="list">${T().filter(t => t.g === g[0]).map(t => `<button class="item" data-go="docs/${t.id}"><span class="badge-ico">${ico(g[2])}</span><span class="body"><b>${esc(t.n)}</b><span class="de">${esc(t.subj)}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>`).join('')}
-          <button class="tile" data-go="docs/forms" style="flex-direction:row;align-items:center;min-height:0"><span class="badge-ico amber">${ico('notebook-pen')}</span><span style="flex:1"><b>Як заповнювати анкети</b><br><span>правила і словник: що означає кожна графа</span></span>${ico('chevron-right')}</button>
+        el.innerHTML = `<p class="pp-lead">Виберіть лист, впишіть свої дані — застосунок складе текст <b>німецькою</b>. Залишиться роздрукувати і підписати. Ваші дані підставляються з «Моєї картки».</p>
+          <div class="bands one">${window.DOC_GROUPS.map(g => { const l = T().filter(t => t.g === g[0]), a = ART_G[g[0]] || ['letters', 's']; return `<details ${openG === g[0] ? 'open' : ''} data-grp="${g[0]}"><summary>${ART.pic(a[0], a[1])}<span><b>${esc(g[1]).replace('Ausländerbehörde', 'Ausländer&shy;behörde')}</b><small>${count(l.length)}</small></span><i class="pm" aria-hidden="true"></i></summary><div class="doc-list">${l.map(t => `<button data-go="docs/${t.id}"><b>${esc(t.n)}</b><span class="de">${esc(t.subj)}</span></button>`).join('')}</div></details>`; }).join('')}
+          <button class="band" data-go="docs/forms">${ART.pic('pen', 'y')}<span><b>Як заповнювати анкети</b><small>правила і словник: що означає кожна графа</small></span></button></div>
           ${App.flowHtml ? App.flowHtml('letter') : ''}`;
+        el.querySelectorAll('[data-grp]').forEach(d => d.addEventListener('toggle', () => { if (d.open) openG = d.dataset.grp; else if (openG === d.dataset.grp) openG = ''; }));
       }
-      el.classList.add('stack');
+      el.classList.add('pp');
     },
     onInput(e) {
       const to = e.target.closest('[data-to]');

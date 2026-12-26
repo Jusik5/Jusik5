@@ -2,6 +2,8 @@
 (function () {
   const { ico, esc } = UI;
   const PREFIX = 'OPORA1:';
+  /* рисунок: телефон и компьютер */
+  ART.A.syncpair = '<path class="n" d="M44 14h68v48H44z"/><path class="p" d="M50 20h56v36H50z"/><path class="n" d="M70 62h16v10H70zM58 72h40v6H58z"/><path class="r" d="M8 24h32v56H8z"/><path class="p" d="M13 31h22v38H13z"/><circle class="p" cx="24" cy="74.5" r="2.5"/><path class="y" d="M22 42h50v-9l18 15-18 15v-9H22z"/>';
   let incoming = null, pasted = '';
 
   const b64 = bytes => { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -29,7 +31,7 @@
   const count = d => (d.tx || []).length + (d.recurring || []).length + (d.events || []).length + (d.goals || []).length + (d.shopping || []).length;
 
   async function accept(text) {
-    try { incoming = await readCode(text); App.refresh(); }
+    try { incoming = await readCode(text); App.refresh(); document.getElementById('view').scrollTo({ top: 0, behavior: 'instant' }); }
     catch (e) { UI.toast(e.message || 'Не удалось прочитать код', 'circle-alert'); }
   }
 
@@ -38,29 +40,29 @@
     render(el) {
       if (incoming) {
         const d = incoming.data, when = incoming.at ? new Date(incoming.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
-        el.innerHTML = `<div class="card"><h2>Данные получены</h2>
+        el.innerHTML = `<section class="fin-part"><h2>Данные получены</h2>
           <p>В коде: записей — <b>${count(d)}</b>${d.profile && d.profile.name ? `, карточка: <b>${esc(d.profile.name)}</b>` : ''}${when ? `, сохранено ${esc(when)}` : ''}.</p>
           <p>На этом устройстве сейчас записей — <b>${count(Store.s)}</b>.</p>
-          <div class="stack" style="margin-top:1rem">
-            <button class="btn block" style="min-height:3.6rem" data-act="merge">${ico('plus')}Объединить с тем, что уже есть здесь</button>
-            <button class="btn soft block" style="min-height:3.6rem" data-act="replace">${ico('repeat')}Заменить всё на этом устройстве</button>
+          <div class="stack">
+            <button class="btn block fin-main" data-act="merge">${ico('plus')}Объединить с тем, что уже есть здесь</button>
+            <button class="btn soft block" data-act="replace">${ico('repeat')}Заменить всё на этом устройстве</button>
             <button class="btn ghost block" data-act="cancel">Отмена</button></div>
-          <p class="muted small" style="margin-top:.8rem">«Объединить» ничего не удаляет: добавляет записи, которых здесь нет. «Заменить» делает это устройство точной копией второго.</p></div>`;
+          <p style="margin-top:1rem">«Объединить» ничего не удаляет: добавляет записи, которых здесь нет. «Заменить» делает это устройство точной копией второго.</p></section>`;
         el.classList.add('stack'); return;
       }
       el.innerHTML = `
-        <div class="note info">${ico('info')}<div>Регистрация не нужна. Ваши записи превращаются в код — длинную строку букв. Перешлите её самому себе (WhatsApp, Telegram, почта) и вставьте на втором устройстве. Записи никуда больше не отправляются.</div></div>
-        <div class="card"><div class="row" style="flex-wrap:nowrap"><span class="badge-ico">${ico('upload')}</span><h2 style="flex:1;margin:0">1. С этого устройства</h2></div>
-          <p class="muted" style="margin-top:.6rem">Здесь записей: ${count(Store.s)}. Создайте код и отправьте его себе.</p>
-          <div class="row">${UI.isAndroid() ? `<button class="btn" style="min-height:3.4rem" data-act="share">${ico('message-circle')}Отправить код себе</button>` : ''}
-            <button class="btn ${UI.isAndroid() ? 'soft' : ''}" style="min-height:3.4rem" data-act="copy">${ico('copy')}Скопировать код</button>
-            <button class="btn ghost" style="min-height:3.4rem" data-act="file">${ico('download')}Сохранить файлом</button></div></div>
-        <div class="card"><div class="row" style="flex-wrap:nowrap"><span class="badge-ico green">${ico('download')}</span><h2 style="flex:1;margin:0">2. На это устройство</h2></div>
-          <p class="muted" style="margin-top:.6rem">Вставьте сюда код, полученный с другого устройства.</p>
-          <label class="field"><textarea id="sync-code" rows="4" placeholder="OPORA1:…" style="font-family:monospace;font-size:.85rem">${esc(pasted)}</textarea></label>
-          <div class="row"><button class="btn" style="min-height:3.4rem" data-act="paste">${ico('check')}Принять код</button><button class="btn ghost" style="min-height:3.4rem" data-act="pick">${ico('upload')}Выбрать файл</button></div></div>
+        <section class="fin-part scan-top">${ART.pic('syncpair', 's')}<p>Регистрация не нужна. Ваши записи превращаются в код — длинную строку букв. Перешлите её самому себе (WhatsApp, Telegram, почта) и вставьте на втором устройстве. Записи никуда больше не отправляются.</p></section>
+        <div class="fin-two"><section class="fin-part sync-part"><h2><i>1.</i> С этого устройства</h2>
+          <p>Здесь записей: ${count(Store.s)}. Создайте код и отправьте его себе.</p>
+          ${UI.isAndroid() ? `<button class="btn block fin-main" data-act="share">Отправить код себе</button>` : ''}
+          <button class="btn block ${UI.isAndroid() ? 'ghost' : 'fin-main'}" data-act="copy">Скопировать код</button>
+          <button class="btn ghost block" data-act="file">Сохранить файлом</button></section>
+        <section class="fin-part sync-part"><h2><i>2.</i> На это устройство</h2>
+          <p>Вставьте сюда код, полученный с другого устройства.</p>
+          <label class="field"><textarea id="sync-code" rows="3" placeholder="OPORA1:…">${esc(pasted)}</textarea></label>
+          <button class="btn block fin-main" data-act="paste">Принять код</button><button class="btn ghost block" data-act="pick">Выбрать файл</button></section></div>
         ${App.flowHtml ? App.flowHtml('sync') : ''}
-        <div class="card flat"><h3>Как пользоваться двумя устройствами</h3><ol class="in" style="margin:.5rem 0 0;padding-left:1.3rem"><li>Вносите записи там, где удобно.</li><li>Раз в неделю или после важных изменений сделайте перенос на второе устройство и выберите «Объединить».</li><li>Код — это ваши личные данные. Отправляйте его только себе и удалите сообщение после переноса.</li></ol></div>`;
+        <section class="fin-part"><h2>Как пользоваться двумя устройствами</h2><ol class="fin-steps"><li>Вносите записи там, где удобно.</li><li>Раз в неделю или после важных изменений сделайте перенос на второе устройство и выберите «Объединить».</li><li>Код — это ваши личные данные. Отправляйте его только себе и удалите сообщение после переноса.</li></ol></section>`;
       el.classList.add('stack');
     },
     onInput(e) { if (e.target.id === 'sync-code') pasted = e.target.value; },

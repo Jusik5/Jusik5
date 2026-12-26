@@ -6,18 +6,21 @@
 
   const photo = p => { const P = window.PLACE_IMG || {}, k = P[p.id] && P[p.id].use ? P[p.id].use : p.id, m = P[k];
     return m ? `<figure class="place-img"><img src="img/places/${k}.jpg" alt="" loading="lazy"><figcaption>Фото: ${esc(m.by)}, ${esc(m.lic)}</figcaption></figure>` : ''; };
-  const placeCard = (p, c) => `<div class="card place">${photo(p)}
-    <div class="hd">${p.logo ? `<img class="brand-logo" src="img/brands/${p.logo}.svg" alt="">` : `<span class="badge-ico ${c.col || ''}">${ico(c.ic)}</span>`}
-      <div style="flex:1;min-width:0"><h3>${esc(p.name)}</h3>${p.ru ? '<span class="pill green">говорят по-русски</span> ' : ''}${p.ua ? '<span class="pill green">говорят по-украински</span> ' : ''}${p.tag ? `<span class="pill">${esc(p.tag)}</span>` : ''}</div>
-      <button class="fav ${Store.s.favs.includes(p.id) ? 'on' : ''}" data-act="fav" data-id="${p.id}" aria-label="В избранное">${ico('star')}</button></div>
-    ${p.note ? `<div>${esc(p.note)}</div>` : ''}
+  /* рисунок для раздела справочника: [рисунок, поле] */
+  const PICS = { fav: ['signpost', 'y'], med: ['ambulance', 's'], rudoc: ['stetho', 'y'], ru: ['people', 'n'], ua: ['docs', 's'], amt: ['amt', 'y'], police: ['shield', 's'], kreis: ['signpost', 's'], igel: ['tree', 's'], shops: ['receipt', 's'], help: ['desk', 's'], wohnen: ['house', 's'], cheap: ['gift', 'y'], leisure: ['tea', 'n'], sights: ['porta', 'y'], church: ['bell', 's'], kur: ['spa', 's'], lux: ['ticket', 'n'], move: ['bus', 'y'], auto: ['car', 's'], sto: ['wrench', 'n'], daily: ['letters', 's'], land: ['land', 's'] };
+  const picOf = (c, i) => ART.pic((PICS[c.id] || ['signpost'])[0], 'sny'[i % 3]);
+  const placeCard = p => `<div class="card place">${photo(p)}
+    <div class="hd">${p.logo ? `<img class="brand-logo" src="img/brands/${p.logo}.svg" alt="">` : ''}
+      <div style="flex:1;min-width:0"><h3>${esc(p.name)}</h3>${p.tag ? `<p class="tag">${esc(p.tag)}</p>` : ''}</div>
+      <button class="fav ${Store.s.favs.includes(p.id) ? 'on' : ''}" data-act="fav" data-id="${p.id}" aria-pressed="${Store.s.favs.includes(p.id)}" aria-label="В избранное">${ico('star')}</button></div>
+    ${p.ru || p.ua ? `<div class="langs">${p.ru ? '<span class="pill amber">говорят по-русски</span>' : ''}${p.ua ? '<span class="pill amber">говорят по-украински</span>' : ''}</div>` : ''}
+    ${p.note ? `<div>${App.soft(esc(p.note).replace(/&lt;(\/?b)&gt;/g, '<$1>'))}</div>` : ''}
     <div class="meta">
       ${p.addr ? `<div>${ico('map-pin')}<span>${esc(p.addr)}</span></div>` : ''}
-      ${p.phone ? `<div>${ico('phone')}<span><b class="num">${esc(p.phone)}</b>${p.phone2 ? `, ${esc(p.phone2)}` : ''} <button class="btn ghost sm" style="min-height:1.8rem;padding:0 .5rem" data-copy="${esc(p.phone)}">${ico('copy')}</button></span></div>` : ''}
       ${p.hours ? `<div>${ico('clock')}<span>${esc(p.hours)}</span></div>` : ''}
-      ${p.rcp ? `<div><button class="btn sm" data-letter="wohn-such:${p.rcp}">${ico('notebook-pen')}Написать письмо этой фирме</button></div>` : ''}
+      ${p.phone ? `<div class="ph"><span><b class="num">${esc(p.phone)}</b>${p.phone2 ? `<br>${esc(p.phone2)}` : ''}</span><button class="btn ghost icon" data-copy="${esc(p.phone)}" aria-label="Скопировать">${ico('copy')}</button></div>` : ''}
     </div>
-    <div class="row">${UI.contactButtons(p)}${p.pics && p.addr ? `<a class="btn ghost sm" href="${UI.mapHref(p.name + ', ' + p.addr)}" target="_blank" rel="noopener">${ico('image')}Фото и отзывы на карте</a>` : ''}</div></div>`;
+    <div class="acts">${UI.contactButtons(p, false)}${p.pics && p.addr ? `<a class="btn ghost" href="${UI.mapHref(p.name + ', ' + p.addr)}" target="_blank" rel="noopener">${ico('image')}Фото и отзывы на карте</a>` : ''}${p.rcp ? `<button class="btn ghost" data-letter="wohn-such:${p.rcp}">${ico('notebook-pen')}Написать письмо этой фирме</button>` : ''}</div></div>`;
 
   const allPlaces = () => D().cats.flatMap(c => c.items.map(p => [p, c]));
   const search = q => {
@@ -37,30 +40,30 @@
   function groupedHtml(c) {
     const G = GR()[c.id], sel = groupSel[c.id], used = new Set(G.flatMap(g => g[1]));
     const rest = c.items.filter(x => !used.has(x.id)), all = rest.length ? [...G, ['Другое', rest.map(x => x.id)]] : G;
-    return `<button class="tile" data-go="guides/termin" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico green">${ico('calendar')}</span><span style="flex:1"><b>Как записаться к врачу</b><br><span>Пошаговая инструкция с готовыми фразами</span></span>${ico('chevron-right')}</button>
+    return `<div class="bands">${App.band('guides/termin', 'week', 'y', 'Как записаться к врачу', 'Пошаговая инструкция с готовыми фразами')}</div>
       <div class="chips">${[['', 'Все']].concat(all.map((g, i) => [String(i), g[0].split(' (')[0]])).map(o => `<button class="chip ${(sel || '') === o[0] ? 'on' : ''}" data-act="group" data-c="${c.id}" data-v="${o[0]}">${esc(o[1])}</button>`).join('')}</div>
-      ${all.filter((g, i) => !sel || sel === String(i)).map(g => `<div class="sec-title" style="margin-top:.6rem"><h2>${esc(g[0])}</h2></div><div class="grid g2">${g[1].map(id => c.items.find(x => x.id === id)).filter(Boolean).map(x => placeCard(x, c)).join('')}</div>`).join('')}`;
+      ${all.filter((g, i) => !sel || sel === String(i)).map(g => `<h2 class="hh">${esc(g[0])}</h2><div class="grid g2">${g[1].map(id => c.items.find(x => x.id === id)).filter(Boolean).map(x => placeCard(x, c)).join('')}</div>`).join('')}`;
   }
 
   App.views.dir = {
-    title: p => { const c = D().cats.find(x => x.id === p); return c ? c.n : p === 'fav' ? 'Избранное' : 'Справочник'; },
+    title: p => { const c = D().cats.find(x => x.id === p); return c ? App.soft(c.n) : p === 'fav' ? 'Избранное' : 'Справочник'; },
     back: p => p ? 'dir' : null,
     render(el, p) {
       const c = D().cats.find(x => x.id === p);
       if (c) {
-        el.innerHTML = `${c.intro ? `<div class="note info">${ico('info')}<div>${c.intro}</div></div>` : ''}${GR()[c.id] ? groupedHtml(c) : `<div class="grid g2 stagger">${c.items.map(x => placeCard(x, c)).join('')}</div>`}${c.outro ? `<div class="note">${ico('info')}<div>${c.outro}</div></div>` : ''}`;
+        el.innerHTML = `${c.intro ? App.lead(...(PICS[c.id] || ['signpost', 's']), c.intro) : ''}${GR()[c.id] ? groupedHtml(c) : `<div class="grid g2 stagger">${c.items.map(x => placeCard(x, c)).join('')}</div>`}${c.outro ? `<div class="card">${c.outro}</div>` : ''}`;
       } else if (p === 'fav') {
         const f = allPlaces().filter(([x]) => Store.s.favs.includes(x.id));
-        el.innerHTML = `<div class="grid g2 stagger">${f.map(([x, cc]) => placeCard(x, cc)).join('')}</div>${f.length ? '' : `<div class="empty">${ico('star')}<div>Нажмите на звёздочку у нужного места — и оно появится здесь.</div></div>`}`;
+        el.innerHTML = `<div class="grid g2 stagger">${f.map(([x, cc]) => placeCard(x, cc)).join('')}</div>${f.length ? '' : `<div class="empty">${ART.pic('signpost', 'y')}<div>Нажмите на звёздочку у нужного места — и оно появится здесь.</div></div>`}`;
       } else {
-        el.innerHTML = `<label class="search">${ico('search')}<input id="q" type="search" placeholder="Поиск: врач, аптека, Sozialamt…" value="${esc(query)}" autocomplete="off"></label>
+        el.innerHTML = `<label class="search">${ico('search')}<input id="q" type="search" placeholder="Врач, аптека, Sozialamt…" value="${esc(query)}" autocomplete="off"></label>
           <div id="res" class="grid g2" ${query ? '' : 'hidden'}>${query ? results() : ''}</div>
-          <div id="cats" ${query ? 'hidden' : ''}><div class="grid g3 stagger">
-            <button class="tile" data-go="dir/fav"><span class="badge-ico amber">${ico('star')}</span><b>Избранное</b><span>${Store.s.favs.length} мест</span></button>
-            ${D().cats.map(x => `<button class="tile" data-go="dir/${x.id}"><span class="badge-ico ${x.col || ''}">${ico(x.ic)}</span><b>${esc(x.n)}</b><span>${esc(x.sub || '')}</span></button>`).join('')}</div>
-          <p class="muted small" style="margin-top:1.2rem">${ico('info')} Данные проверены по официальным сайтам: ${esc(D().updated)}. Телефоны и часы работы меняются — перед поездкой позвоните или откройте сайт. Включение в справочник не является рекламой или рекомендацией.</p></div>`;
+          <div id="cats" ${query ? 'hidden' : ''}><div class="bands">
+            ${App.band('dir/fav', 'signpost', 'y', 'Избранное', `${Store.s.favs.length} мест`)}
+            ${D().cats.map((x, i) => `<button class="band" data-go="dir/${x.id}">${picOf(x, i)}<span><b>${App.soft(esc(x.n))}</b><small>${esc(x.sub || '')}</small></span></button>`).join('')}</div>
+          <p class="src">Данные проверены по официальным сайтам: ${esc(D().updated)}. Телефоны и часы работы меняются — перед поездкой позвоните или откройте сайт. Включение в справочник не является рекламой или рекомендацией.</p></div>`;
       }
-      el.classList.add('stack');
+      el.classList.add('stack', 'hs');
     },
     onInput(e) {
       if (e.target.id !== 'q') return;
@@ -68,6 +71,6 @@
       const res = document.getElementById('res'), cats = document.getElementById('cats');
       res.hidden = !query; cats.hidden = !!query; if (query) res.innerHTML = results();
     },
-    actions: { group(el) { groupSel[el.dataset.c] = el.dataset.v; App.refresh(); }, fav(el) { const on = Store.toggleFav(el.dataset.id); el.classList.toggle('on', on); UI.toast(on ? 'Добавлено в избранное' : 'Убрано из избранного', 'star'); } },
+    actions: { group(el) { groupSel[el.dataset.c] = el.dataset.v; App.refresh(); }, fav(el) { const on = Store.toggleFav(el.dataset.id); el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); UI.toast(on ? 'Добавлено в избранное' : 'Убрано из избранного', 'star'); } },
   };
 })();

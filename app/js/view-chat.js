@@ -44,14 +44,15 @@
 
   /* --- комнаты --- */
   const P = () => window.PLACE;
-  const TOPICS = [['health', 'Здоровье', 'heart-pulse', 'врачи, лекарства, советы'], ['leisure', 'Досуг', 'sparkles', 'встречи, прогулки, хобби'], ['auto', 'Авто и мото', 'car', 'машины, ремонт, права'],
-    ['docs', 'Документы и ведомства', 'file-text', 'письма, пособия, вопросы'], ['housing', 'Жильё', 'house', 'квартиры, переезд'], ['work', 'Подработка', 'briefcase', 'вакансии, мини-джоб'], ['talk', 'Просто поговорить', 'message-circle', 'обо всём']];
+  const TOPICS = [['talk', 'Просто поговорить', 'tea', 'n', 'обо всём'], ['health', 'Здоровье', 'health', 't', 'врачи, лекарства, советы'], ['docs', 'Документы и ведомства', 'docs', 'y', 'письма, пособия, вопросы'],
+    ['housing', 'Жильё', 'house', 's', 'квартиры, переезд'], ['leisure', 'Досуг', 'tree', 't', 'встречи, прогулки, хобби'], ['auto', 'Авто и мото', 'car', 'y', 'машины, ремонт, права'], ['work', 'Подработка', 'work', 's', 'вакансии, мини-джоб']];
+  /* комната: [адрес, название, рисунок, поле, пояснение] */
   function rooms() {
     const p = P();
     return [
-      ['Где вы живёте', [[`city_${p.id}`, 'Мой город: ' + (p.town || p.name), 'map-pin', 'все, кто выбрал этот город'], [`land_${p.land}`, 'Моя земля: ' + p.landName, 'landmark', 'все из вашей земли']]],
-      ['Отдам и продам', [[`flea_${p.land}`, 'Барахолка: ' + p.landName, 'shopping-cart', 'продам, куплю, обменяю — можно с фото'], [`free_${p.id}`, 'Вещи даром: ' + (p.town || p.name), 'gift', 'отдам бесплатно, приму в дар']]],
-      ['Темы для всей Германии', TOPICS.map(t => [`topic_${t[0]}`, t[1], t[2], t[3]])],
+      ['Где вы живёте', [[`city_${p.id}`, 'Мой город: ' + (p.town || p.name), 'porta', 'y', 'все, кто выбрал этот город'], [`land_${p.land}`, 'Моя земля: ' + p.landName, 'land', 's', 'все из вашей земли']]],
+      ['Отдам и продам', [[`flea_${p.land}`, 'Барахолка: ' + p.landName, 'lamp', 'n', 'продам, куплю, обменяю — можно с фото'], [`free_${p.id}`, 'Вещи даром: ' + (p.town || p.name), 'gift', 's', 'отдам бесплатно, приму в дар']]],
+      ['Темы для всей Германии', TOPICS.map(t => [`topic_${t[0]}`, t[1], t[2], t[3], t[4]])],
     ];
   }
   const roomName = id => {
@@ -66,9 +67,9 @@
   const quote = r => `<div class="msg-q">${r.code && hidden().includes(r.code) ? 'Скрытое сообщение' : r.name ? `<b>${esc(r.name)}</b> ${esc(r.text) || ico('image')}` : 'Сообщение удалено'}</div>`;
   const moder = () => !!(info && info.moder);
   const msgHtml = m => `<div class="msg ${m.mine ? 'mine' : ''}" data-id="${m.id}">
-      <div class="msg-h"><b>${esc(m.name || '?')}</b>${m.mod ? '<span class="pill">модератор</span>' : ''}${m.place ? `<span class="muted">${esc(m.place)}</span>` : ''}<span class="muted small msg-time">${timeOf(m.at)}</span></div>
+      <div class="msg-h"><b>${esc(m.name || '?')}</b>${m.mod ? '<span class="pill">модератор</span>' : ''}${m.place ? `<span>${esc(m.place)}</span>` : ''}<span class="msg-time">${timeOf(m.at)}</span></div>
       ${m.reply ? quote(m.reply) : ''}${m.photo ? `<button class="msg-ph" data-act="photo" data-id="${m.id}" aria-label="Открыть фото"><img class="msg-img" data-ph="${m.id}" alt="Фото"></button>` : ''}${m.text ? `<div class="msg-t">${esc(m.text)}</div>` : ''}
-      <div class="msg-a">${m.mine ? `<button class="btn ghost sm" data-act="menu" data-id="${m.id}">${ico('trash-2')}Удалить</button>` : `<button class="btn ghost sm" data-act="reply" data-id="${m.id}">${ico('message-circle')}Ответить</button><button class="btn ghost sm" data-act="menu" data-id="${m.id}">${ico('flag')}Жалоба</button>`}</div></div>`;
+      <div class="msg-a">${m.mine ? `<button class="msg-b" data-act="menu" data-id="${m.id}">${ico('trash-2')}Удалить</button>` : `<button class="msg-b" data-act="reply" data-id="${m.id}">${ico('message-circle')}Ответить</button><button class="msg-b" data-act="menu" data-id="${m.id}">${ico('flag')}Жалоба</button>`}</div></div>`;
   const parts = () => {
     const v = msgs.filter(m => !m.code || !hidden().includes(m.code)), l = more ? [['more', `<button class="btn ghost" data-act="older">${ico('clock')}Показать более старые</button>`]] : [];
     return l.concat(v.length ? v.map(m => [String(m.id), msgHtml(m)]) : [['none', `<div class="empty">${ico('message-circle')}<div>${!ready ? 'Загружаю сообщения…' : msgs.length ? 'Здесь только сообщения людей, которых вы скрыли' : 'Сообщений пока нет. Напишите первым!'}</div></div>`]]);
@@ -160,31 +161,35 @@
   const KEEPS = `<ul><li>Сервер хранит ваше имя в чате, город, сообщения и фото. Телефон, почту и пароль чат не спрашивает.</li><li>Сообщения удаляются сами через 180 дней, объявления барахолки — через 60 дней.</li><li>Всё своё можно скачать или удалить: внизу списка комнат.</li></ul>`;
 
   function joinHtml() {
-    return `<div class="card"><h2>${ico('message-circle')} Правила чата</h2>${RULES}<h3>Что хранится</h3>${KEEPS}
-      <label class="field"><span>Как вас называть в чате (имя или псевдоним)</span><input id="chat-name" maxlength="30" autocomplete="off" value="${esc(me.name || '')}" placeholder="например, Галина из Кёльна"></label>
+    return `<div class="card lead-card">${ART.pic('tea', 'n')}<div><h2>Правила чата</h2>${RULES}</div></div>
+      <div class="card"><h2>Что хранится</h2>${KEEPS}</div>
+      <div class="card chat-join"><label class="field"><span>Как вас называть в чате (имя или псевдоним)</span><input id="chat-name" maxlength="30" autocomplete="off" value="${esc(me.name || '')}" placeholder="например, Галина из Кёльна"></label>
       <label class="row chat-ok"><input type="checkbox" id="chat-ok"><span>Я согласен(на) с правилами. Мои сообщения, имя в чате и город хранятся на сервере чата в Германии и видны другим пользователям.</span></label>
-      <button class="btn" data-act="join" style="margin-top:.8rem">${ico('check')}Войти в чат</button></div>`;
+      <button class="btn" data-act="join">Войти в чат</button></div>`;
   }
-  const roomBtn = r => `<button class="item big" data-go="chat/${r[0]}"><span class="badge-ico">${ico(r[2])}</span><span class="body"><b>${esc(r[1])}</b><span>${esc(r[3])}</span></span>${unread[r[0]] ? `<span class="pill red">${unread[r[0]] > 99 ? '99+' : unread[r[0]]}</span>` : ''}${ico('chevron-right')}</button>`;
+  const isNew = n => `<i class="pill red new">${n > 99 ? '99+' : n} ${n % 10 === 1 && n % 100 !== 11 ? 'новое' : 'новых'}</i>`;
+  const roomBtn = r => `<button class="band" data-go="chat/${r[0]}">${ART.pic(r[2], r[3])}<span><b>${esc(r[1])}</b><small>${esc(r[4])}</small></span>${unread[r[0]] ? isNew(unread[r[0]]) : ''}</button>`;
   function homeHtml() {
     const known = rooms().flatMap(g => g[1].map(r => r[0])), others = Object.keys(unread).filter(r => unread[r] && !known.includes(r));
     return `<div id="chat-err" class="note warn" ${net ? 'hidden' : ''}>${ico('wifi')}<div>Нет связи с сервером. Проверьте интернет — сообщения появятся, когда связь вернётся.</div></div>` + (info && info.blocked ? `<div class="note warn"><div>${blockedHtml(info.blocked)}</div></div>` : '') +
-      (moder() ? `<div class="card"><h2>${ico('shield')} Модератор</h2><button class="item big" data-go="chat/mod"><span class="badge-ico amber">${ico('flag')}</span><span class="body"><b>Жалобы</b><span>проверить сообщения</span></span>${info.reports ? `<span class="pill red">${info.reports}</span>` : ''}${ico('chevron-right')}</button></div>` : '') +
-      rooms().concat(others.length ? [['Другие комнаты', others.map(r => [r, roomName(r), 'message-circle', 'есть новые сообщения'])]] : []).map(g => `<div class="card"><h2>${esc(g[0])}</h2><div class="list">${g[1].map(roomBtn).join('')}</div></div>`).join('') +
-      `<div class="card"><h2>Мои данные в чате</h2><p>Ваше имя в чате: <b>${esc(me.name)}</b></p>
-        <div class="row"><button class="btn soft" data-act="rename">${ico('pencil')}Изменить имя</button>${hidden().length ? `<button class="btn ghost" data-act="unhide">${ico('eye')}Показать скрытых людей</button>` : ''}<button class="btn ghost" data-act="mine">${ico('download')}Скачать мои данные</button><button class="btn ghost" data-act="leave">${ico('trash-2')}Удалить меня из чата</button></div>
-        <details class="acc"><summary><span class="badge-ico">${ico('info')}</span>Правила чата<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${RULES}${KEEPS}</div></details>
-        <p class="small muted">Код участника (для модератора): <b>${esc(me.code || '—')}</b></p><button class="btn ghost sm" data-act="${moder() ? 'modout' : 'modin'}">${moder() ? 'Выйти из режима модератора' : 'Вход для модератора'}</button></div>`;
+      (moder() ? `<section class="rooms"><h2>Модератор</h2><div class="bands"><button class="band" data-go="chat/mod">${ART.pic('bell', 'y')}<span><b>Жалобы</b><small>проверить сообщения</small></span>${info.reports ? isNew(info.reports) : ''}</button></div></section>` : '') +
+      rooms().concat(others.length ? [['Другие комнаты', others.map(r => [r, roomName(r), 'talk', 's', 'есть новые сообщения'])]] : []).map(g => `<section class="rooms"><h2>${esc(g[0])}</h2><div class="bands">${g[1].map(roomBtn).join('')}</div></section>`).join('') +
+      `<div class="card chat-me"><h2>Мои данные в чате</h2><p class="me-name">Ваше имя в чате: <b>${esc(me.name)}</b></p>
+        <button class="btn ghost" data-act="rename">${ico('pencil')}Изменить имя</button>
+        <details><summary><b>Правила чата</b><span class="pm"></span></summary><div class="in">${RULES}${KEEPS}</div></details>
+        ${hidden().length ? `<button class="me-row" data-act="unhide">${ico('eye')}Показать скрытых людей</button>` : ''}<button class="me-row" data-act="mine">${ico('download')}Скачать мои данные</button><button class="me-row del" data-act="leave">${ico('trash-2')}Удалить меня из чата</button>
+        <button class="me-row" data-act="${moder() ? 'modout' : 'modin'}">${ico('shield')}${moder() ? 'Выйти из режима модератора' : 'Вход для модератора'}</button>
+        <p class="me-code">Код участника (для модератора): <b>${esc(me.code || '—')}</b></p></div>`;
   }
   async function modPage(el) {
     el.innerHTML = `<div class="card"><p class="muted">Загружаю…</p></div>`;
     try {
       const [a, b] = await Promise.all([api('GET', '/v1/mod/reports'), api('GET', '/v1/mod/blocked')]); if (location.hash !== '#chat/mod') return;
-      el.innerHTML = `<div class="card"><h2>${ico('flag')} Жалобы</h2>${a.reports.length ? a.reports.map(r => `<div class="msg mod"><div class="msg-h"><b>${esc(r.name)}</b><span class="muted">${esc(roomName(r.room))}</span><span class="muted small msg-time">${timeOf(r.at)}</span></div>
+      el.innerHTML = `<div class="card"><h2>Жалобы</h2>${a.reports.length ? a.reports.map(r => `<div class="msg mod"><div class="msg-h"><b>${esc(r.name)}</b><span class="muted">${esc(roomName(r.room))}</span><span class="muted small msg-time">${timeOf(r.at)}</span></div>
           ${r.photo ? `<img class="msg-img" data-mph="${r.id}" alt="Фото">` : ''}<div class="msg-t">${esc(r.text)}</div>
           <p class="small">Жалоб: <b>${r.n}</b> · ${r.reasons.map(x => esc(WHY[x] || x)).join(', ')}${r.before ? ` · <b>раньше удаляли: ${r.before}</b>` : ''}</p>${r.comments.map(c => `<p class="small muted">«${esc(c)}»</p>`).join('')}${r.gone ? `<p class="small"><span class="pill amber">${r.gone === 'auto' ? 'скрыто до вашего решения' : 'уже удалено'}</span></p>` : ''}
-          <div class="row"><button class="btn soft" data-act="modkeep" data-id="${r.id}">${ico('check')}Оставить</button><button class="btn danger" data-act="moddel" data-id="${r.id}">${ico('trash-2')}Удалить</button>${r.code ? `<button class="btn ghost" data-act="modblock" data-id="${r.id}">${ico('ban')}Удалить и закрыть отправку</button>` : ''}</div></div>`).join('') : `<div class="empty">${ico('circle-check')}<div>Жалоб нет</div></div>`}</div>
-        <div class="card"><h2>${ico('ban')} Кому закрыта отправка</h2>${b.users.length ? `<div class="list">${b.users.map(u => `<div class="item"><span class="body"><b>${esc(u.name)}</b><span>${esc(WHY[u.reason] || '')}${far(u.until) ? '' : ' · ' + esc(day(u.until))}</span></span><button class="btn ghost sm" data-act="modfree" data-code="${esc(u.code)}">Открыть</button></div>`).join('')}</div>` : '<p class="muted">Никому</p>'}</div>`;
+          <div class="mod-btns"><button class="btn ghost" data-act="modkeep" data-id="${r.id}">${ico('check')}Оставить</button><button class="btn danger" data-act="moddel" data-id="${r.id}">${ico('trash-2')}Удалить</button>${r.code ? `<button class="btn ghost" data-act="modblock" data-id="${r.id}">${ico('ban')}Удалить и закрыть отправку</button>` : ''}</div></div>`).join('') : `<div class="empty">${ico('circle-check')}<div>Жалоб нет</div></div>`}</div>
+        <div class="card"><h2>Кому закрыта отправка</h2>${b.users.length ? `<div class="list">${b.users.map(u => `<div class="item"><span class="body"><b>${esc(u.name)}</b><span>${esc(WHY[u.reason] || '')}${far(u.until) ? '' : ' · ' + esc(day(u.until))}</span></span><button class="btn ghost sm" data-act="modfree" data-code="${esc(u.code)}">Открыть</button></div>`).join('')}</div>` : '<p class="muted">Никому</p>'}</div>`;
       el.querySelectorAll('img[data-mph]').forEach(async i => { try { i.src = await viewOf(await api('GET', '/v1/mod/photo/' + i.dataset.mph)); } catch (e) { i.remove(); } });
     } catch (e) { el.innerHTML = `<div class="card"><p>Не удалось загрузить жалобы.</p><button class="btn" data-act="again">Попробовать ещё раз</button></div>`; }
   }
@@ -209,7 +214,7 @@
     render(el, p) {
       stop(); el.classList.add('stack');
       if (!on()) {
-        el.innerHTML = `<div class="card"><h2>${ico('message-circle')} Чат скоро заработает</h2><p>Здесь можно будет общаться с другими пользователями «Опоры»: в комнате своего города, своей земли и по темам — здоровье, досуг, авто, барахолка, вещи даром.</p><p class="muted">Сервер для чата ещё подключается. Как только он заработает, чат появится после обновления приложения.</p></div>`;
+        el.innerHTML = `<div class="card lead-card"><div class="chat-strip">${[['porta', 'y'], ['tea', 'n'], ['lamp', 's'], ['gift', 's'], ['car', 'y'], ['tree', 't']].map(x => ART.pic(x[0], x[1])).join('')}</div><div><h2>Чат скоро заработает</h2><p>Здесь можно будет общаться с другими пользователями «Опоры»: в комнате своего города, своей земли и по темам — здоровье, досуг, авто, барахолка, вещи даром.</p><p><b>Сервер для чата ещё подключается.</b> Как только он заработает, чат появится после обновления приложения.</p></div></div>`;
         return;
       }
       if (!joined()) { setRoom(''); el.innerHTML = joinHtml(); return; }
@@ -217,7 +222,7 @@
       if (!p) { setRoom(''); const h = homeHtml(); el.innerHTML = h; el._h = h; pollHome(); return; }
       if (!/^(city|land|topic|flea|free)_[a-z0-9]+$/.test(p)) { App.go('chat'); return; }
       if (room !== p) { setRoom(p); msgs = []; rev = 0; more = false; ready = false; }
-      el.classList.add('chat-full'); el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden>${ico('wifi')}<div>Нет связи с сервером. Проверьте интернет — сообщения появятся, когда связь вернётся.</div></div>${photoRoom(p) ? '<p class="small muted">Платите только при встрече, когда вещь у вас в руках.</p>' : ''}<div id="chat-list" class="chat-list" tabindex="0" aria-label="Сообщения"></div>
+      el.classList.add('chat-full'); el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden>${ico('wifi')}<div>Нет связи с сервером. Проверьте интернет — сообщения появятся, когда связь вернётся.</div></div>${photoRoom(p) ? '<p class="chat-tip">Платите только при встрече, когда вещь у вас в руках.</p>' : ''}<div id="chat-list" class="chat-list" tabindex="0" aria-label="Сообщения"></div>
         <button id="chat-new" class="btn soft sm" data-act="down" hidden>${ico('chevron-down')}Новые сообщения</button><div id="chat-why" class="note warn" role="alert" hidden>${ico('info')}<div></div></div><div id="chat-att"></div><div class="chat-in"><textarea id="chat-text" rows="2" maxlength="1000" placeholder="Сообщение…" aria-label="Сообщение">${esc(drafts[p] || '')}</textarea>
         <div class="chat-btns">${photoRoom(p) ? `<button class="btn ghost" data-act="pick" aria-label="Фото">${ico('image')}Фото</button><input type="file" accept="image/*" data-chatphoto hidden>` : ''}<button class="btn" data-act="send">${ico('send')}Отправить</button></div></div></div>`;
       attach(); paint(true); run(p); if (!info) check().catch(() => { });

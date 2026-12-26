@@ -109,4 +109,10 @@ body.desk .board { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-templa
 /* мало места или крупные буквы */
 .tight h1 { font-size: 1.55rem; } .tight .big-n { font-size: 5rem; } .tight .mon { font-size: 1.3rem; } .tight .wd { font-size: 1.1rem; } .tight .date { gap: .6rem; } .tight .tile-pic b { font-size: 1.12rem; padding: .5rem .5rem .6rem; hyphens: auto; } .tight .tile-pic .pic { height: 5.2rem; } .tight .tile-pic.wide .pic { width: 5.6rem; height: auto; min-height: 4.6rem; }
 .tight .band .pic, .tight .bands summary .pic { width: 4.4rem; padding: .3rem; } .tight .band, .tight .bands summary { gap: .7rem; padding-right: .6rem; } .tight .band b, .tight .bands summary b { font-size: 1.1rem; hyphens: auto; } .tight .mark { font-size: 1.25rem; } .tight .mark svg { width: 1.9rem; } .tight .bind { padding-left: .6rem; } .tight .abc, .tight .back { gap: .3rem; }
+/* на компьютере заголовок и содержимое — по одной линии */
+@media (min-width: 861px) { #view > .wrap:not(.hs) { max-width: 62.8rem; } body[data-route="home"] #view > .wrap { max-width: none; } }
+.bands { border-bottom: 0; }
+.g-n svg .tn + .tp { fill: #17264f; }
+@media (max-width: 860px) and (max-height: 430px) { #top .abc { order: 6; margin-left: auto; } }
+.bigshow-text { grid-template-columns: minmax(0, 1fr); }
 @media print { .card { border: 0; } }

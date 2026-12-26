@@ -228,11 +228,13 @@
       onMount(ov, close) {
         const box = ov.querySelector('#pl');
         const lands = () => {
+          const mb = box.closest('.mb'); if (mb) mb.scrollTop = 0;
           box.innerHTML = `<p>Выберите федеральную землю — приложение покажет адреса, телефоны и правила для вашего места.</p>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.6rem">${Object.entries(P.lands).map(([id, l]) => [id, l]).sort((a, b) => cmp(a[1], b[1])).map(([id, l]) => `<button class="btn soft" data-land="${id}" style="${big}">${esc(nm(l))}<span class="muted small">${esc(l.de)}</span></button>`).join('')}</div>`;
           box.querySelectorAll('[data-land]').forEach(b => { b.onclick = () => { land = b.dataset.land; cities(); }; });
         };
         const cities = () => {
+          const mb = box.closest('.mb'); if (mb) mb.scrollTop = 0;
           const list = P.cities.filter(c => c.land === land).sort(cmp);
           box.innerHTML = `<p><b>${esc(nm(P.lands[land]))}.</b> Выберите свой город:</p>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-city="${c.id}" style="${big}">${esc(nm(c))}<span class="muted small">${esc(c.de)}</span></button>`).join('')}</div>
@@ -243,6 +245,7 @@
           box.querySelector('[data-backland]').onclick = lands;
         };
         const other = () => {
+          const mb = box.closest('.mb'); if (mb) mb.scrollTop = 0;
           const list = P.cities.filter(c => c.land === land).sort(cmp);
           box.innerHTML = `<p>Подробные адреса есть для крупных городов. Напишите свой город или посёлок и выберите ближайший крупный город — мы покажем его больницы и службы, а также всё, что действует во всей земле.</p>
             <label class="field"><span>Мой город или посёлок</span><input id="pl-town" placeholder="например, Bitburg" autocomplete="off"></label>

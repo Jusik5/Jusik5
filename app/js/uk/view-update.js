@@ -39,9 +39,8 @@
   App.updateBanner = () => {
     const u = App.update(); if (!u) return '';
     const text = isDesktopApp() ? 'Вона завантажиться сама і встановиться, коли ви закриєте програму.' : UI.isAndroid() ? 'Натисніть «Оновити», потім відкрийте завантажений файл. Ваші записи збережуться.' : 'Натисніть «Оновити» і запустіть завантажений файл. Ваші записи збережуться.';
-    return `<div class="card update-bar"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="badge-ico green">${ico('download')}</span>
-      <div style="flex:1;min-width:0"><b>Доступна нова версія ${esc(u.v)}</b><div class="small muted">${text}</div></div></div>
-      ${isDesktopApp() ? '' : `<div class="row" style="margin-top:.6rem"><button class="btn" data-update="${esc(u.url)}">${ico('download')}Оновити</button><button class="btn ghost sm" data-update="${esc(u.page)}">Що нового</button></div>`}</div>`;
+    return `<div class="note update-bar"><div><b>Доступна нова версія ${esc(u.v)}</b><p>${text}</p>
+      ${isDesktopApp() ? '' : `<div class="btn-pair"><button class="btn" data-update="${esc(u.url)}">${ico('download')}Оновити</button><button class="btn ghost" data-update="${esc(u.page)}">Що нового</button></div>`}</div></div>`;
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-update]'); if (b) UI.openUrl(b.dataset.update); });
 

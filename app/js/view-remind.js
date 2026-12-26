@@ -87,7 +87,7 @@
   };
   App.remindReady = () => Object.keys(sit()).length > 0;
 
-  const LVL = { over: ['red', 'triangle-alert', 'Срок прошёл'], now: ['red', 'bell', 'Сделать сейчас'], soon: ['amber', 'clock', 'Скоро'], tip: ['', 'info', 'Совет'], later: ['green', 'calendar', 'Позже'] };
+  const LVL = { over: ['hot', 'Срок прошёл'], now: ['hot', 'Сделать сейчас'], soon: ['sun', 'Скоро'], tip: ['', 'Совет'], later: ['', 'Позже'] };
   function when(r) {
     if (!r.due) return '';
     const d = daysTo(r.due);
@@ -96,14 +96,17 @@
     if (d === 0) return 'подать сегодня';
     return 'подать до ' + fmtDate(r.due);
   }
+  /** Листок календаря с днём срока: крупное число и месяц. */
+  const sheet = d => `<span class="pp-leaf" aria-hidden="true"><b>${parse(d).getDate()}</b><i>${fmtDate(d).replace(/[\d\s.]+/g, '')}</i></span>`;
   /** Карточка одного дела — используется и на главной. */
   App.remindCard = (r, compact) => {
-    const L = LVL[r.lvl];
-    return `<div class="card remind ${r.lvl}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="badge-ico ${L[0]}">${ico(L[1])}</span>
-      <div style="flex:1;min-width:0"><span class="pill ${L[0]}">${L[2]}</span> <span class="small muted">${when(r)}</span>
-      <h3 style="margin:.25rem 0">${esc(r.title)}</h3>${compact ? '' : `<p style="margin:0">${esc(r.lvl === 'over' && r.overText ? r.overText : r.text)}</p>`}</div></div>
-      <div class="row" style="margin-top:.7rem">${r.tpl ? `<a class="btn sm" href="#docs/${r.tpl}">${ico('notebook-pen')}Открыть готовое письмо</a>` : ''}${r.go ? `<a class="btn soft sm" href="#${r.go}">${esc(r.goLabel)}</a>` : ''}
-      ${r.lvl === 'later' ? '' : `<button class="btn ghost sm" data-act="rem-done" data-key="${esc(r.key)}">${ico('check')}Сделано</button>`}</div></div>`;
+    // на листке — день, до которого подать; срок уже прошёл — последний день документа; рекомендованный день миновал — колокольчик
+    const L = LVL[r.lvl], day = r.lvl === 'over' ? r.end : r.due && daysTo(r.due) >= 0 ? r.due : '';
+    return `<section class="rem ${r.lvl}"><div class="rem-top">${day ? sheet(day) : ART.pic(r.lvl === 'tip' ? 'book' : 'bell', r.lvl === 'tip' ? 's' : 'y')}
+      <div><span class="rem-lvl ${L[0]}">${L[1]}</span><h2>${esc(r.title)}</h2>${r.due && r.lvl !== 'over' ? `<b class="rem-when">${when(r)}</b>` : ''}</div></div>
+      ${compact ? '' : `<p>${esc(r.lvl === 'over' && r.overText ? r.overText : r.text)}</p>`}
+      <div class="rem-acts">${r.tpl ? `<a class="btn" href="#docs/${r.tpl}">${ico('notebook-pen')}Открыть готовое письмо</a>` : ''}${r.go ? `<a class="btn ${r.tpl ? 'ghost' : ''}" href="#${r.go}">${esc(r.goLabel)}</a>` : ''}
+      ${r.lvl === 'later' ? '' : `<button class="btn ghost" data-act="rem-done" data-key="${esc(r.key)}">${ico('check')}Сделано</button>`}</div></section>`;
   };
   App.remindDone = el => { doneMap()[el.dataset.key] = Store.today(); Store.save(); App.syncNotify(); UI.toast('Отмечено как сделанное'); App.refresh(); };
 
@@ -112,15 +115,13 @@
   function setupHtml() {
     const list = active(); step = Math.max(0, Math.min(step, list.length - 1));
     const st = list[step], s = sit(), val = s[st.k] || '';
-    return `<div class="card wizard">
-      <div class="bar" style="margin-bottom:1rem"><i style="width:${Math.round((step + 1) / list.length * 100)}%"></i></div>
-      <div class="small muted">Вопрос ${step + 1} из ${list.length}</div>
-      <h2 style="margin:.3rem 0 .5rem">${esc(st.q)}</h2><p class="muted">${esc(st.hint)}</p>
-      ${st.date ? `<label class="field big"><input type="date" id="wz-date" value="${esc(val)}"></label>`
-        : `<div class="stack" style="margin:1rem 0">${st.opts.map(o => `<button class="btn block ${val === o[0] ? '' : 'soft'}" style="min-height:3.6rem;justify-content:flex-start;text-align:left" data-act="wz-pick" data-v="${o[0]}">${val === o[0] ? ico('circle-check') : ''}${esc(o[1])}</button>`).join('')}</div>`}
-      <div class="row" style="margin-top:1rem">${step > 0 ? `<button class="btn ghost" data-act="wz-back">${ico('arrow-left')}Назад</button>` : ''}<span class="spacer"></span>
-      ${st.date ? `<button class="btn ghost" data-act="wz-skip">Пропустить</button><button class="btn" data-act="wz-next">Дальше${ico('arrow-right')}</button>` : `<button class="btn ghost" data-act="wz-skip">Не знаю</button>`}</div></div>
-      <p class="muted small">Ответы хранятся только на вашем устройстве. Их можно изменить в любой момент.</p>`;
+    return `<div class="wz"><div class="pp-stubs" aria-hidden="true">${list.map((x, i) => `<i class="${i < step ? 'was' : i === step ? 'now' : ''}"></i>`).join('')}</div>
+      <p class="wz-n">Вопрос ${step + 1} из ${list.length}</p>
+      <h2>${esc(st.q)}</h2><p class="wz-hint">${esc(st.hint)}</p>
+      ${st.date ? `<label class="field big"><input type="date" id="wz-date" value="${esc(val)}" aria-label="${esc(st.q)}"></label><button class="btn main" data-act="wz-next">Дальше${ico('arrow-right')}</button>`
+        : `<div class="wz-opts">${st.opts.map(o => `<button class="${val === o[0] ? 'on' : ''}" ${val === o[0] ? 'aria-pressed="true"' : ''} data-act="wz-pick" data-v="${o[0]}"><span>${esc(o[1])}</span>${ico(val === o[0] ? 'circle-check' : 'chevron-right')}</button>`).join('')}</div>`}
+      <div class="wz-foot">${step > 0 ? `<button class="btn ghost" data-act="wz-back">${ico('arrow-left')}Назад</button>` : ''}<button class="btn ghost" data-act="wz-skip">${st.date ? 'Пропустить' : 'Не знаю'}</button></div></div>
+      <p class="pp-foot">Ответы хранятся только на вашем устройстве. Их можно изменить в любой момент.</p>`;
   }
   const advance = () => { if (step >= active().length - 1) { step = 0; UI.toast('Готово! Напоминания составлены'); App.syncNotify(); App.go('remind'); } else { step++; App.refresh(); } };
 
@@ -128,22 +129,21 @@
     title: p => p === 'setup' ? 'Моя ситуация' : 'Напоминания',
     back: p => p === 'setup' ? 'remind' : null,
     render(el, p) {
-      if (p === 'setup') { el.innerHTML = setupHtml(); el.classList.add('stack'); return; }
+      el.classList.add('pp');
+      if (p === 'setup') { el.innerHTML = setupHtml(); return; }
       if (!App.remindReady()) {
-        el.innerHTML = `<div class="card" style="text-align:center;padding:2rem 1.2rem"><span class="badge-ico amber" style="margin:0 auto 1rem;width:4rem;height:4rem">${ico('bell')}</span>
-          <h2>Приложение подскажет, что и когда подать</h2><p class="muted" style="max-width:34rem;margin:.6rem auto 1.2rem">Ответьте на несколько простых вопросов о себе. После этого здесь и на главной странице появится список дел: какое письмо отправить, до какого числа, и кнопка с готовым текстом.</p>
-          <button class="btn" style="min-height:3.6rem;font-size:1.1rem" data-go="remind/setup">${ico('play')}Начать — это 3 минуты</button></div>`;
+        el.innerHTML = `<section class="pp-hero">${ART.pic('bell', 'y')}<div><h2>Приложение подскажет, что и когда подать</h2><p>Ответьте на несколько простых вопросов о себе. После этого здесь и на главной странице появится список дел: какое письмо отправить, до какого числа, и кнопка с готовым текстом.</p>
+          <button class="btn main" data-go="remind/setup">Начать — это 3 минуты${ico('arrow-right')}</button></div></section>`;
         return;
       }
       const all = compute(), urgent = all.filter(r => r.lvl !== 'later' && r.lvl !== 'tip'), tips = all.filter(r => r.lvl === 'tip'), later = all.filter(r => r.lvl === 'later');
       const done = Object.keys(doneMap()).length;
-      el.innerHTML = `${urgent.length ? `<div class="stack">${urgent.map(r => App.remindCard(r)).join('')}</div>` : `<div class="card empty">${ico('circle-check')}<div><b>Срочных дел нет</b><br>Когда приблизится срок, напоминание появится здесь и на главной странице.</div></div>`}
-        ${tips.length ? `<div class="sec-title"><h2>Полезно сделать</h2></div><div class="stack">${tips.map(r => App.remindCard(r)).join('')}</div>` : ''}
-        ${later.length ? `<div class="sec-title"><h2>Сроки на будущее</h2></div><div class="card"><div class="list">${later.map(r => `<div class="item"><span class="badge-ico green">${ico('calendar')}</span><span class="body"><b>${esc(r.title)}</b><span>${when(r)}</span></span></div>`).join('')}</div></div>` : ''}
-        <div class="row"><button class="btn soft" data-go="remind/setup">${ico('pencil')}Изменить ответы анкеты</button>${done ? `<button class="btn ghost" data-act="rem-reset">Вернуть сделанные (${done})</button>` : ''}</div>
-        ${UI.isAndroid() ? `<div class="note info">${ico('bell')}<div>Телефон сам покажет уведомление утром, когда подойдёт срок, — даже если приложение закрыто. Разрешите приложению показывать уведомления.</div></div>` : ''}
-        <div class="note info">${ico('info')}<div>Напоминания видны, когда вы открываете приложение, — заглядывайте хотя бы раз в неделю. Получили новое решение с новой датой — нажмите «Изменить ответы анкеты» и впишите её.</div></div>`;
-      el.classList.add('stack');
+      el.innerHTML = `${urgent.length ? `<div class="rems">${urgent.map(r => App.remindCard(r)).join('')}</div>` : `<section class="pp-hero">${ART.pic('tea', 's')}<div><h2>Срочных дел нет</h2><p>Когда приблизится срок, напоминание появится здесь и на главной странице.</p></div></section>`}
+        ${later.length ? `<h2 class="pp-h">Сроки на будущее</h2><ul class="rem-later pp-sec">${later.map(r => `<li>${sheet(r.due)}<span><b>${esc(r.title)}</b>${when(r)}</span></li>`).join('')}</ul>` : ''}
+        ${tips.length ? `<h2 class="pp-h">Полезно сделать</h2><div class="rems">${tips.map(r => App.remindCard(r)).join('')}</div>` : ''}
+        <div class="rem-acts"><button class="btn ghost" data-go="remind/setup">${ico('pencil')}Изменить ответы анкеты</button>${done ? `<button class="btn ghost" data-act="rem-reset">Вернуть сделанные (${done})</button>` : ''}</div>
+        ${UI.isAndroid() ? `<p class="pp-lead">Телефон сам покажет уведомление утром, когда подойдёт срок, — даже если приложение закрыто. Разрешите приложению показывать уведомления.</p>` : ''}
+        <p class="pp-lead">Напоминания видны, когда вы открываете приложение, — заглядывайте хотя бы раз в неделю. Получили новое решение с новой датой — нажмите «Изменить ответы анкеты» и впишите её.</p>`;
     },
     actions: {
       'wz-pick'(el) { sit()[active()[step].k] = el.dataset.v; Store.save(); advance(); },

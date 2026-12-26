@@ -1,0 +1,121 @@
+/* Город и быт: поездка, табло, проездные, машина, жильё, связь, встречи.
+   Общие детали (tw-, tkt) строят App.town в view-housing.js и view-trip.js. */
+:is([data-route="trip"], [data-route="car"], [data-route="housing"], [data-route="telecom"], [data-route="events"]) { --pad: 1.6rem; }
+@media (max-width: 860px) { body[data-route] { --pad: 1rem; } } @media (max-width: 480px) { body[data-route] { --pad: .8rem; } }
+.price, .tw-d > summary b, .tw-steps .n, .tw-say > b, .trip-time, .t-at, .t-line, .tw-facts dd, .tw-leaf .hd, .tw-tel { font-family: var(--display); font-variation-settings: "FLAR" 100, "VOLM" 100; font-weight: 800; letter-spacing: -.012em; }
+.tw-src { font-size: 1rem; color: var(--muted); } .tw-lead { font-size: 1.12rem; } .tw-h { margin-top: 1.6rem !important; }
+.tw-q { font-weight: 700; margin-bottom: .5rem; }
+
+/* ---------- раскрывающиеся строки во всю ширину ---------- */
+.tw-list { background: var(--surface); border-top: 3px solid var(--rule); border-bottom: 3px solid var(--rule); } .stack > .tw-h + * { margin-top: .7rem; }
+@media (max-width: 860px) { #view > .wrap > .tw-list { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); } }
+.tw-list > h2 { padding: 1.1rem 1rem .9rem; border-bottom: 3px solid var(--rule); } .tw-list > p { padding: 1rem; margin: 0; }
+.tw-d > summary { display: flex; align-items: center; gap: 1rem; min-height: 4rem; padding: 0 1rem 0 0; list-style: none; cursor: pointer; }
+.tw-d > summary::-webkit-details-marker { display: none; }
+.tw-d > summary > span:not(.pic) { flex: 1; min-width: 0; padding: .7rem 0 .75rem 1rem; overflow-wrap: break-word; } .tw-d > summary > .pic + span:not(.pic) { padding-left: 0; }
+.tw-d > summary b { display: block; font-size: 1.18rem; line-height: 1.2; hyphens: auto; hyphenate-limit-chars: 10 4 4; } .tw-d > summary small { display: block; margin-top: .2rem; font-size: 1.02rem; font-weight: 700; line-height: 1.25; }
+.tw-d > summary .pic { width: 6.2rem; min-height: 4.8rem; align-self: stretch; flex: none; padding: .45rem .6rem; }
+.tw-d > summary:active { box-shadow: inset 0 0 0 5px var(--accent); }
+.tw-list > .tw-d + .tw-d { border-top: 3px solid var(--rule); }
+.tw-d[open] > summary { background: var(--bind); color: #fff; }
+.tw-d > .in { padding: 1rem; } .tw-d > .in > :last-child { margin-bottom: 0; } .tw-d .in ul, .tw-d .in ol:not(.steps):not(.tw-steps) { padding-left: 1.3rem; } .tw-d .in li { margin-bottom: .35rem; }
+.tw-d > .in .row { margin-top: .9rem; } .tw-d h3 { margin: 1.3rem 0 .5rem; font-family: var(--display); font-size: 1.3rem; }
+/* строки внутри строки */
+.nest > .in { padding: 0; background: var(--surface); border-left: .7rem solid var(--bind); } .nest > .in > .tw-d + .tw-d { border-top: 2px solid var(--rule); } .nest .nest > .in, .nest > .in > .tw-d[open] > summary { background: var(--primary-soft); color: var(--ink); }
+.tw-plus { border: solid var(--rule); border-width: 2px 0; margin: 1.2rem -1rem !important; } .tw-plus[open] > summary { background: var(--primary-soft); color: var(--ink); } .tw-plus > .in { padding-top: .8rem; }
+
+/* ---------- билет: рисунок, пунктир отрыва, крупная цена ---------- */
+.tkt { display: flex; background: var(--y); color: #17264f; margin: 0 0 1rem; } .tkt > .pic { width: 36%; max-width: 13rem; min-height: 7rem; height: auto; flex: none; padding: .6rem; align-self: stretch; }
+.tkt > .g-y { background: var(--s); } .tkt > .g-y svg { --y: #f3b72e; --s: #fff; }
+.tkt > :last-child { flex: 1; min-width: 0; margin: 0; padding: .9rem 1rem; border-left: 4px dotted #17264f; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .tkt span { display: block; } .tkt .p2 { margin-top: .45rem; padding-top: .45rem; border-top: 2px solid; font-weight: 600; line-height: 1.3; }
+.price { display: block; font-size: min(2.5rem, 10.4vw); line-height: 1.05; } .price.mid { font-size: 1.5rem; }
+.tc .tkt { margin: -1rem -1rem 1.1rem; } .tc[open] > summary small, .tc[open] > summary > .pic { display: none; } .tc[open] > summary > .pic + span:not(.pic) { padding-left: 1rem; }
+
+/* ---------- шаги: томатная цифра, слова, рисунок ---------- */
+.tw-d .in ol.tw-steps { list-style: none; margin: .7rem -1rem 0; padding: 0; border-top: 3px solid var(--rule); }
+.tw-steps li { display: grid; grid-template-columns: 3.3rem minmax(0, 1fr) 6.6rem; align-items: center; min-height: 6rem; margin: 0 !important; border-bottom: 3px solid var(--rule); }
+.tw-steps .n { font-size: 3.3rem; line-height: 1; text-align: center; color: var(--danger); } .tw-steps p { margin: 0; padding: .75rem .8rem .75rem .1rem; font-size: 1.08rem; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 12 5 5; } .tw-steps .pic { align-self: stretch; padding: .5rem; }
+.tw-say { display: grid; gap: .45rem; justify-items: start; margin: 0 -1rem 1.2rem; padding: 1.1rem 1rem 1.2rem; background: var(--bind); color: #fff; } .tw-say small { font-size: 1rem; color: #cde3f0; } .tw-say > b { font-size: 1.5rem; line-height: 1.22; overflow-wrap: break-word; }
+.tw-steps + .tw-say { margin-top: -3px; } .tw-d .tw-say .row { margin-top: .5rem; } .tw-say .btn.accent { background: #f3b72e; color: #17264f; } .tw-say .btn.ghost { background: #fff; color: #17264f; border-color: #fff; }
+.tw-warn { display: flex; gap: .8rem; align-items: flex-start; border: 4px solid var(--danger); padding: .9rem 1rem; margin: 1.2rem 0; font-weight: 700; } .tw-warn .ico { width: 1.9rem; height: 1.9rem; color: var(--danger); } .tw-warn div { min-width: 0; }
+.trip-docs { font-size: 1.08rem; list-style: square; } .trip-docs li::marker { color: var(--danger); }
+[data-route="trip"] .card-ph { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: flex-end; margin: 1.1rem 0; } .card-ph a { display: inline-block; padding: .2rem 0; }
+[data-route="trip"] .card-ph img { flex: 0 1 auto; max-width: min(100%, 22rem); max-height: 13rem; border: 2px solid var(--rule); } [data-route="trip"] .card-ph figcaption { flex: 1 1 12rem; min-width: 0; } [data-route="trip"] .card-ph small { font-size: .94rem; }
+.tw-go .btn { flex: 1 1 9rem; }
+@media (min-width: 861px) { .tw-d > .in { padding: 1.2rem 1.4rem; } .tc .tkt { margin: -1.2rem -1.4rem 1.2rem; } .tw-d .in ol.tw-steps, .tw-say, .tw-plus { margin-left: -1.4rem !important; margin-right: -1.4rem !important; } .tw-say { padding-left: 1.4rem; padding-right: 1.4rem; } .nest > .in { padding: 0; } .tw-steps li { grid-template-columns: 5rem minmax(0, 1fr) 9rem; } .tw-steps p { font-size: 1.15rem; } .tw-go .btn { flex: 0 1 auto; } .tkt .price { font-size: 3.1rem; } }
+.tight .tw-steps li { grid-template-columns: 2.4rem minmax(0, 1fr) 4rem; min-height: 5rem; } .tight .tw-steps .n { font-size: 2.5rem; } .tight .tw-steps .pic { padding: .25rem; } .tight .tw-steps p { font-size: 1rem; padding-right: .5rem; }
+.tight .tw-d > summary { gap: .5rem; padding-right: .5rem; } .tight .tw-d > summary .pic { width: 3.7rem; padding: .25rem; } .tight .tw-d > summary b { font-size: 1.08rem; } .tight .tkt { flex-direction: column; } .tight .tkt > .pic { width: 100%; max-width: none; height: 5.6rem; min-height: 0; } .tight .tkt > :last-child { border-left: 0; border-top: 4px dotted #17264f; }
+
+/* ---------- выбор в строке: галочка, а не только цвет ---------- */
+:is([data-route="trip"], [data-route="car"], [data-route="housing"]) #view .seg { gap: 0; background: var(--surface); } :is([data-route="trip"], [data-route="car"], [data-route="housing"]) #view .seg button { min-height: 3.2rem; box-shadow: 0 0 0 1px var(--line); font-size: 1.03rem; }
+:is([data-route="trip"], [data-route="car"], [data-route="housing"]) #view .seg button.on::before { content: ""; display: inline-block; width: .42em; height: .8em; margin-right: .6em; border: solid; border-width: 0 3px 3px 0; transform: translateY(-.08em) rotate(42deg); }
+[data-route="housing"] #view .seg { grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-columns: none; } [data-route="housing"] #view .seg button { font-size: 1.35rem; min-height: 3.6rem; padding: 0; } [data-route="housing"] #view .seg button.on::before { margin-right: .5em; border-width: 0 4px 4px 0; }
+
+/* ---------- поездка: вкладки и форма ---------- */
+.trip-tabs { gap: 0; background: var(--surface); border: solid var(--rule); border-width: 3px 0; }
+@media (max-width: 860px) { #view .trip-tabs { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); } }
+#view .trip-tabs button { border: 0; border-left: 2px solid var(--line); min-height: 4rem; font-size: min(1rem, 4.2vw); background: none; } #view .trip-tabs button:first-child { border-left: 0; } #view .trip-tabs button.on { background: var(--bind); color: #fff; }
+.trip-tabs .ico { stroke-width: 2.4; }
+.trip-tabs + * { margin-top: 1.1rem; } .trip-tabs + :is(.card, .tw-list, .bands) { margin-top: 0; border-top: 0; } .stack > .card-ask { margin: 1.3rem 0 .9rem; font-size: 1.6rem; }
+@media (max-width: 420px) { .tight .trip-tabs { grid-template-columns: 1fr 1fr; } .tight #view .trip-tabs button { flex-direction: row; justify-content: flex-start; gap: .5rem; padding: .3rem .6rem; min-height: 3.3rem; font-size: min(1rem, 5.4vw); } .tight #view .trip-tabs button:nth-child(3) { border-left: 0; } .tight #view .trip-tabs button:nth-child(n+3) { border-top: 2px solid var(--line); } }
+.trip-ends { background: var(--y); color: #17264f; margin: -1rem -1rem 1.1rem; padding: 1rem; gap: .8rem; border-bottom: 3px solid var(--rule); } .trip-ends > div { gap: .7rem; }
+.trip-spot { background: #fff; color: #17264f; border: 2px solid #17264f; min-height: 4.4rem; padding: .55rem .9rem .65rem; } .trip-spot small { font-size: 1rem; color: #3b4970; } .trip-spot b { font-size: 1.32rem; line-height: 1.2; font-weight: 800; overflow-wrap: break-word; } .trip-spot:active { background: #cde3f0; }
+.trip-ends .btn.icon { width: 3.4rem; height: 3.4rem; background: #17264f; color: #fff; border-color: #17264f; } .trip-ends .btn.icon .ico { width: 1.9rem; height: 1.9rem; }
+.trip-form .field > span { font-size: 1rem; } .trip-form .field input, .trip-form .field select { font-size: 1.15rem; font-weight: 700; min-height: 3.4rem; } .trip-calm { min-height: 3rem; font-size: 1.05rem; } .trip-calm input { width: 1.8rem; height: 1.8rem; accent-color: var(--primary); }
+.trip-who { border: solid var(--rule); border-width: 2px 0; margin: .6rem -1rem 1.1rem; } .trip-who > .in > .btn { margin-top: .5rem; }
+.trip-go { min-height: 4rem; font-size: 1.3rem; font-weight: 800; } .trip-go .ico { width: 1.7rem; height: 1.7rem; }
+@media (min-width: 861px) { .trip-form { display: grid; } .trip-ends { margin: -1.1rem -1.2rem 1.2rem; } .trip-ends > div { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }
+
+/* ---------- найденные поездки ---------- */
+.tw-busy { display: flex; align-items: center; gap: 1rem; } .tw-busy .pic { width: 6rem; height: 4.8rem; flex: none; padding: .3rem; } .tw-busy p { margin: 0; font-size: 1.12rem; font-weight: 700; }
+.trip-more { min-height: 3.4rem; } .trip-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .trip-sub { grid-column: 1 / -1; } .trip-it .trip-time { font-size: min(2rem, 8.6vw); line-height: 1.1; white-space: nowrap; } @media (max-width: 860px) { #trip-res > .card { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); max-width: none; } } .trip-head > .ico { width: 1.9rem; height: 1.9rem; } .trip-sub { color: var(--ink); font-size: 1.05rem; padding-top: .2rem; }
+.t-line { background: var(--bind); color: #fff; font-size: 1.05rem; padding: .12rem .55rem .18rem; } .trip-lines { gap: .4rem; margin-top: .7rem; } .trip-lines i { color: var(--ink); font-weight: 800; }
+[data-route="trip"] #view .trip-tags .chip { border: 0; background: none; padding: 0 0 0 1rem; min-height: 0; font-size: 1rem; font-weight: 700; white-space: normal; position: relative; } [data-route="trip"] #view .trip-tags .chip::before { content: ""; position: absolute; left: 0; top: .42em; width: .6rem; height: .6rem; background: var(--s); } [data-route="trip"] #view .trip-tags .chip.good::before { background: var(--y); } [data-route="trip"] #view .trip-tags .chip.bad { background: #b52c17; color: #fff; padding: .1rem .6rem; } [data-route="trip"] #view .trip-tags .chip.bad::before { display: none; } .trip-tags { gap: .3rem 1rem; }
+.trip-price { background: var(--y); color: #17264f; border: 0; margin: 1rem -1rem -1rem; padding: .8rem 1rem .9rem; } .tp-sum b, .tp-sum.good b { font-family: var(--display); font-weight: 800; font-size: 1.6rem; line-height: 1.15; color: inherit; } .tp-sum small { color: inherit; font-size: 1rem; line-height: 1.3; }
+.trip-price .btn { background: #17264f; color: #fff; border-color: #17264f; min-height: 3.4rem; padding-left: 1.4rem; padding-right: 1.4rem; } .trip-it.open .trip-price { margin-bottom: 1rem; } #trip-res .card > .trip-price:not(:last-child) { margin-bottom: 1rem; } .tp-more { margin: .6rem 0 0; }
+@media (min-width: 861px) { .trip-price { margin-left: -1.2rem; margin-right: -1.2rem; padding-left: 1.2rem; padding-right: 1.2rem; } }
+/* путь: время слева, станции на толстой линии */
+.t-legs { margin: 1.1rem 0; } .t-legs li { padding: .8rem 0; border-top: 2px solid var(--line); margin: 0 !important; } .tw-d .in ul.t-legs { padding: 0; } .t-legs li.t-leg { display: block; }
+.t-name { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-size: 1.05rem; margin-bottom: .7rem; } .t-name .ico { width: 1.7rem; height: 1.7rem; }
+.t-legs li > .t-st { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); margin: 0; } .t-st .t-h b { font-size: 1.3rem; line-height: 1.2; font-weight: 800; font-variant-numeric: tabular-nums; } .t-st .t-late { display: block; font-size: 1rem !important; }
+.t-st > :last-child { position: relative; border-left: 5px solid var(--rule); padding: 0 0 1.1rem 1.2rem; font-size: 1.08rem; line-height: 1.3; } .t-st + .t-st > :last-child { border-color: transparent; padding-bottom: .4rem; } .t-st > :last-child::before { content: ""; position: absolute; left: -.72rem; top: .15rem; width: 1rem; height: 1rem; background: var(--surface); border: 4px solid var(--rule); box-sizing: border-box; margin-left: .06rem; }
+.t-st > :last-child b { display: inline; } .t-gl { display: block; margin-top: .15rem; } .t-gl b { background: #17264f; color: #fff; padding: 0 .5rem; margin-left: .2rem; } [data-theme="dark"] .t-gl b { background: #fff; color: #17264f; }
+.t-in { padding-left: calc(4.6rem + 1.2rem + 5px); font-size: 1rem; color: var(--muted); } .t-change, .t-walk { font-weight: 700; color: var(--ink); } .t-change { background: var(--primary-soft); padding: .7rem .8rem !important; } .t-change.warn { background: none; border: 3px solid var(--danger) !important; } .t-change + .t-leg { border-top: 0; }
+.tight .t-legs li > .t-st { grid-template-columns: 4.3rem minmax(0, 1fr); } .tight .t-st .t-h b { font-size: 1.12rem; } .tight .t-in { padding-left: 0; }
+
+/* ---------- табло: как на вокзале ---------- */
+.tw-dep { background: #17264f; color: #fff; border-color: #17264f; } [data-theme="dark"] .tw-dep { background: #101b3a; border-color: var(--rule); } .tw-dep h2 { font-size: 1.6rem; }
+.t-board { margin: .6rem 0 1rem; } .t-board li { grid-template-columns: 5.2rem minmax(0, 1fr); gap: .3rem .6rem; padding: .85rem 0; border-top: 2px solid #5c6f94; } .t-board .t-at { font-size: 1.6rem; line-height: 1.1; color: #f3b72e; } .t-board .t-at .t-late { font-size: 1.02rem; margin-top: .25rem; } .tw-dep .t-late { color: #ffb5a3; }
+.t-board .t-line { background: #9ccbe4; color: #17264f; } .t-board .t-to { font-size: 1.2rem; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; } .t-board .t-pl b { background: #fff; color: #17264f; padding: 0 .55rem; margin-left: .2rem; } .t-board .t-day { color: #9ccbe4; font-size: 1.15rem; } .tw-dep .trip-more { background: #fff; color: #17264f; border-color: #fff; }
+.tight .t-board li { grid-template-columns: 4.3rem minmax(0, 1fr); } .tight .t-board .t-at { font-size: 1.35rem; }
+@media (min-width: 861px) { .t-board li:not(.t-day) { grid-template-columns: 7rem 7rem minmax(0, 1fr) auto; align-items: center; } .t-board li:not(.t-day) > * { grid-column: auto !important; grid-row: auto !important; } }
+
+/* перевозчики по городам */
+[data-route="trip"] .trip-city { padding: .9rem 0; border-bottom: 2px solid var(--line); gap: .5rem .7rem; } .trip-city .body b { font-size: 1.15rem; } .trip-city .body span { font-size: 1rem; } .trip-city .btn { flex: 1 1 7rem !important; } @media (min-width: 640px) { .trip-city .btn { flex: 0 0 auto !important; } }
+
+/* ---------- машина ---------- */
+[data-route="car"] .card > .pic { height: 8.5rem; margin: -1rem -1rem 1rem; padding: .8rem; border-bottom: 3px solid var(--rule); } :is([data-route="car"], [data-route="housing"], [data-route="trip"]) .field > span { font-size: 1.05rem; } :is([data-route="car"], [data-route="housing"]) .field :is(input, select) { min-height: 3.4rem; font-size: 1.15rem; font-weight: 600; } [data-route="car"] #view .card > .row > .btn { flex: 1 1 10rem; min-height: 3.6rem; font-size: 1.12rem; }
+@media (min-width: 861px) { [data-route="car"] .card > .pic { margin: -1.1rem -1.2rem 1.2rem; } }
+.tw-car .tkt { margin: -1rem -1rem 1rem; } .tw-car .tkt h2 { font-size: 1.7rem; margin: 0 0 .2rem; overflow-wrap: break-word; } .tw-car .tkt span { font-weight: 600; } .tw-car .tkt .btn { margin-top: .7rem; background: #fff; color: #17264f; border-color: #17264f; } .tw-car > .btn { margin-top: 1rem; } @media (min-width: 861px) { .tw-car .tkt { margin: -1.1rem -1.2rem 1.2rem; } }
+.tw-leaf { border: 3px solid var(--rule); } .tw-leaf .hd { display: block; background: var(--bind); color: #fff; padding: .55rem 1rem .65rem; font-size: 1.12rem; position: relative; } .tw-leaf p { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.1rem; margin: 0; padding: 1.2rem 1rem 1rem; position: relative; } .tw-leaf p::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: .55rem; background: var(--fold); -webkit-mask: var(--saw); mask: var(--saw); } .tw-leaf .price { font-size: min(3.4rem, 14vw); color: var(--danger); } .tw-leaf span { flex: 1 1 11rem; min-width: 0; font-size: 1.05rem; } .tw-leaf.soon { border-color: var(--danger); } .tw-tel { display: inline-block; font-size: 1.4rem; margin: .3rem .4rem .3rem 0; white-space: nowrap; }
+a.band .ico, .band > .ico { width: 1.7rem; height: 1.7rem; stroke-width: 3; }
+
+/* узкий телефон: рисунок уже, чтобы длинные слова помещались целиком */
+@media (max-width: 480px) { :is([data-route="trip"], [data-route="car"], [data-route="housing"]) .band { gap: .8rem; padding-right: .7rem; } :is([data-route="trip"], [data-route="car"], [data-route="housing"]) .band .pic, .tw-d > summary .pic { width: 5.2rem; padding: .35rem .4rem; } :is([data-route="trip"], [data-route="car"], [data-route="housing"]) .band b, .tw-d > summary b { font-size: 1.1rem; } .tw-d > summary { gap: .8rem; padding-right: .8rem; } }
+.tw-d .steps .say .btn { flex: 1 1 9rem; } .tw-d .steps .say > .row { flex-wrap: wrap !important; }
+
+/* ---------- жильё ---------- */
+[data-route="housing"] .tkt { margin: 1.1rem 0 0; } [data-route="housing"] .tkt .price { font-size: min(3.2rem, 14vw); } .tw-facts { margin: 0 0 1rem; } .tw-facts div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: .7rem 0; border-bottom: 2px solid var(--rule); } .tw-facts dt { font-weight: 600; } .tw-facts dd { margin: 0; font-size: 1.6rem; }
+.tw-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .9rem .8rem; align-items: end; } .tw-sums input { font-size: 1.5rem !important; font-weight: 800 !important; } .tw-wait { margin-top: 1rem; font-size: 1.05rem; }
+#h-verdict .verdict { background: none; border: 3px solid var(--ok); align-items: flex-start; padding: .8rem .9rem; margin-top: .8rem; font-size: 1.08rem; } #h-verdict .verdict > .ico { width: 1.9rem; height: 1.9rem; color: var(--ok); } #h-verdict .verdict.bad { border-color: var(--danger); } #h-verdict .verdict.bad > .ico { color: var(--danger); } #h-verdict .verdict.warn { border-color: var(--y); } #h-verdict .verdict.warn > .ico { color: var(--ink); } #h-verdict .verdict div { min-width: 0; }
+[data-route="housing"] .list .item { border-bottom: 2px solid var(--line); min-height: 4rem; } [data-route="housing"] .list .item .body b { font-size: 1.12rem; } [data-route="housing"] .list .item .body span { font-size: 1rem; } [data-route="housing"] .list .item:last-child { border: 0; }
+
+/* ---------- связь и встречи: разметка общая, вид — здесь ---------- */
+:is([data-route="telecom"], [data-route="events"]) #view > .wrap > .note { background: none; padding: 0; font-size: 1.1rem; } :is([data-route="telecom"], [data-route="events"]) #view > .wrap > .note > .ico { display: none; }
+/* три раздела связи полосой, цена тарифа крупно */
+[data-route="telecom"] .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 3px; padding: 0; background: var(--rule); border: solid var(--rule); border-width: 3px 0; } [data-route="telecom"] #view .chip { border: 0; min-height: 3.6rem; padding: .4rem 1rem; gap: .9rem; font-size: 1.12rem; font-weight: 700; white-space: normal; text-align: left; } [data-route="telecom"] .chip .ico { width: 1.8rem; height: 1.8rem; } [data-route="telecom"] #view .chip.on { background: var(--bind); color: #fff; }
+@media (max-width: 860px) { [data-route="telecom"] #view > .wrap > .chips { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); } } [data-route="telecom"] .card h3 { flex: 1 1 11rem !important; font-family: var(--display); font-weight: 800; font-size: 1.5rem; } [data-route="telecom"] .pill { background: var(--s); color: #17264f; font-size: 1rem; padding: .15rem .6rem; } [data-route="telecom"] .card .small { font-size: 1rem; } [data-route="telecom"] .card .btn { min-height: 3.2rem; font-size: 1rem; }
+[data-route="telecom"] .plans td:nth-child(2) { font-weight: 800; font-size: 1.3rem; } [data-route="telecom"] .plans td b { font-size: 1.1rem; } [data-route="telecom"] .plans td { font-size: 1rem; }
+/* встречи: дата видна сразу */
+[data-route="events"] .item > .badge-ico { display: none; } [data-route="events"] .item { flex-wrap: wrap; gap: .5rem 1rem; padding: 1rem 0; min-height: 5rem; border-bottom: 2px solid var(--line); } [data-route="events"] .item .body { flex: 1 1 13rem; } [data-route="events"] .item .body b { font-family: var(--display); font-weight: 800; font-size: 1.25rem; } [data-route="events"] .item .body span { font-size: 1.05rem; color: var(--ink); } [data-route="events"] .item .pill { background: var(--y); color: #17264f; font-size: 1rem; } [data-route="events"] .item .pill.red { background: #b52c17; color: #fff; } [data-route="events"] .wrap > .row > .btn { flex: 1 1 100%; min-height: 4rem; font-size: 1.2rem; } @media (min-width: 640px) { [data-route="events"] .wrap > .row > .btn { flex: 0 1 auto; padding: 0 2rem; } }
+@media print { .tw-d > summary { color: #000 !important; background: none !important; } }

@@ -1,7 +1,7 @@
 /* Создано tools/build-uk.js — не править вручную. */
 /* Моя машина: марка, год, топливо, техосмотр — и советы именно для этой машины. */
 (function () {
-  const { ico, esc } = UI;
+  const { ico, esc } = UI, { pic, row, nav } = App.town;
   const BRANDS = ['Volkswagen', 'Mercedes-Benz', 'BMW', 'Audi', 'Opel', 'Ford', 'Škoda', 'Seat', 'Cupra', 'Renault', 'Dacia', 'Toyota', 'Hyundai', 'Kia', 'Fiat', 'Peugeot', 'Citroën', 'DS', 'Nissan', 'Mazda', 'Volvo', 'Mini', 'Suzuki', 'Honda', 'Mitsubishi', 'Tesla', 'smart', 'Porsche', 'Jeep', 'Alfa Romeo', 'MG', 'BYD', 'Subaru', 'Land Rover', 'Lexus', 'Jaguar', 'Lada', 'Polestar'];
   const FUELS = [['benzin', 'Бензин'], ['diesel', 'Дизель'], ['hybrid', 'Гібрид'], ['elektro', 'Електро'], ['gas', 'Газ (LPG/CNG)']];
   const EUROS = [['', 'Не знаю'], ['1', 'Euro 1'], ['2', 'Euro 2'], ['3', 'Euro 3'], ['4', 'Euro 4'], ['5', 'Euro 5'], ['6', 'Euro 6']];
@@ -16,7 +16,7 @@
 
   function form() {
     const c = car(), seg = (k, opts) => `<div class="seg" style="margin:0;--seg:${2 + Math.max(...opts.map(o => String(o[1]).length)) * .58}rem">${opts.map(o => `<button data-act="pick" data-k="${k}" data-v="${o[0]}" class="${String(c[k] || '') === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
-    return `<div class="card"><h2>Моє авто</h2><p class="muted">Заповніть один раз — застосунок покаже поради саме для вашого авто і нагадає про техогляд. Дані залишаються лише на цьому пристрої.</p>
+    return `<div class="card">${pic('car', 'y')}<p class="tw-lead">Заповніть один раз — застосунок покаже поради саме для вашого авто і нагадає про техогляд. Дані залишаються лише на цьому пристрої.</p>
       <label class="field"><span>Марка</span><select data-c="brand"><option value="">— оберіть —</option>${BRANDS.map(b => `<option ${c.brand === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}<option value="other" ${c.brand === 'other' ? 'selected' : ''}>Інша марка</option></select></label>
       <label class="field"><span>Модель (необов’язково)</span><input data-c="model" value="${esc(c.model || '')}" placeholder="наприклад, Golf"></label>
       <label class="field"><span>Рік випуску (першої реєстрації)</span><input data-c="year" inputmode="numeric" maxlength="4" value="${esc(c.year || '')}" placeholder="2012"></label>
@@ -51,27 +51,26 @@
     const age = /^\d{4}$/.test(c.year || '') ? new Date().getFullYear() - Number(c.year) : null;
     const fuel = (FUELS.find(x => x[0] === c.fuel) || [0, ''])[1];
     const mt = monthsTo(c.hu);
-    const huHtml = mt == null ? `<div class="note">${ico('calendar')}<div>Впишіть місяць наступного техогляду — застосунок нагадає заздалегідь.</div></div>`
+    const huHtml = mt == null ? `<div class="note info">${ico('calendar')}<div>Впишіть місяць наступного техогляду — застосунок нагадає заздалегідь.</div></div>`
       : mt < 0 ? `<div class="note warn">${ico('triangle-alert')}<div><b>Техогляд прострочено (${ymText(c.hu)}).</b> Запишіться якнайшвидше: якщо прострочено понад 2 місяці — штраф від 15 € і дорожча перевірка, понад 8 місяців — 60 € і бал у Фленсбурзі.</div></div>`
-        : `<div class="note ${mt <= 1 ? 'warn' : 'info'}">${ico('calendar')}<div>Наступний техогляд: <b>${ymText(c.hu)}</b> — ${mt === 0 ? 'цього місяця' : `через ${mt} міс.`} Можна пройти й на місяць раніше.</div></div>`;
-    el.innerHTML = `<div class="card"><div class="row" style="flex-wrap:nowrap"><span class="badge-ico">${ico('car')}</span><div style="flex:1"><h2 style="margin:0">${esc([b || 'Моє авто', c.model].filter(Boolean).join(' '))}</h2>
-        <span class="muted">${esc([c.year, fuel, c.euro ? 'Euro ' + c.euro : ''].filter(Boolean).join(' · '))}${age != null ? ` · ${age} ${age % 10 === 1 && age % 100 !== 11 ? 'рік' : age % 10 >= 2 && age % 10 <= 4 && (age % 100 < 10 || age % 100 >= 20) ? 'роки' : 'років'}` : ''}</span></div>
-        <button class="btn ghost sm" data-act="edit">${ico('pencil')}Змінити</button></div>
-        ${huHtml}${mt != null && mt >= 0 ? `<button class="btn soft sm" data-act="remind">${ico('bell')}Нагадати за місяць до техогляду</button>` : ''}</div>
-      <div class="card"><h2>Сервіс поруч</h2><div class="list">
-        ${b ? `<a class="item" href="${map(b + ' Vertragswerkstatt ' + city)}" target="_blank" rel="noopener"><span class="badge-ico amber">${ico('wrench')}</span><span class="body"><b>Офіційний сервіс ${esc(b)}</b><span>на мапі поруч із ${esc(city)}</span></span>${ico('chevron-right')}</a>` : ''}
-        <a class="item" href="${map('freie Kfz-Werkstatt ' + city)}" target="_blank" rel="noopener"><span class="badge-ico">${ico('wrench')}</span><span class="body"><b>Незалежні майстерні</b><span>зазвичай дешевше — для авто після гарантії</span></span>${ico('chevron-right')}</a>
-        <a class="item" href="${map('TÜV DEKRA Prüfstelle ' + city)}" target="_blank" rel="noopener"><span class="badge-ico green">${ico('circle-check')}</span><span class="body"><b>Техогляд: TÜV, DEKRA, GTÜ</b><span>пункти перевірки поруч</span></span>${ico('chevron-right')}</a>
-        <a class="item" href="${map('Reifenservice ' + city)}" target="_blank" rel="noopener"><span class="badge-ico">${ico('repeat')}</span><span class="body"><b>Шиномонтаж</b><span>заміна і зберігання шин</span></span>${ico('chevron-right')}</a></div></div>
+        : `<div class="tw-leaf ${mt <= 1 ? 'soon' : ''}"><b class="hd">Наступний техогляд:</b><p><b class="price">${ymText(c.hu)}</b><span><b>${mt === 0 ? 'цього місяця' : `через ${mt} міс.`}</b> Можна пройти й на місяць раніше.</span></p></div>`;
+    el.innerHTML = `<div class="card tw-car"><div class="tkt">${pic('car', 's')}<div><h2>${esc([b || 'Моє авто', c.model].filter(Boolean).join(' '))}</h2>
+        <span>${esc([c.year, fuel, c.euro ? 'Euro ' + c.euro : ''].filter(Boolean).join(' · '))}${age != null ? ` · ${age} ${age % 10 === 1 && age % 100 !== 11 ? 'рік' : age % 10 >= 2 && age % 10 <= 4 && (age % 100 < 10 || age % 100 >= 20) ? 'роки' : 'років'}` : ''}</span>
+        <button class="btn ghost" data-act="edit">${ico('pencil')}Змінити</button></div></div>
+        ${huHtml}${mt != null && mt >= 0 ? `<button class="btn" data-act="remind">${ico('bell')}Нагадати за місяць до техогляду</button>` : ''}</div>
+      <h2 class="tw-h">Сервіс поруч</h2><div class="bands">
+        ${b ? `<a class="band" href="${map(b + ' Vertragswerkstatt ' + city)}" target="_blank" rel="noopener">${pic('wrench', 'y')}<span><b>Офіційний сервіс ${esc(b)}</b><small>на мапі поруч із ${esc(city)}</small></span>${ico('chevron-right')}</a>` : ''}
+        <a class="band" href="${map('freie Kfz-Werkstatt ' + city)}" target="_blank" rel="noopener">${pic('gears', 's')}<span><b>Незалежні майстерні</b><small>зазвичай дешевше — для авто після гарантії</small></span>${ico('chevron-right')}</a>
+        <a class="band" href="${map('TÜV DEKRA Prüfstelle ' + city)}" target="_blank" rel="noopener">${pic('shield', 'n')}<span><b>Техогляд: TÜV, DEKRA, GTÜ</b><small>пункти перевірки поруч</small></span>${ico('chevron-right')}</a>
+        <a class="band" href="${map('Reifenservice ' + city)}" target="_blank" rel="noopener">${pic('wheel', 'y')}<span><b>Шиномонтаж</b><small>заміна і зберігання шин</small></span>${ico('chevron-right')}</a></div>
       ${d ? `<div class="card"><h2>${esc(b)}: допомога і гарантія</h2>
-        ${d.hotline ? `<p>${ico('phone')} Допомога в разі поломки: <b class="num">${esc(d.hotline)}</b> <button class="btn ghost sm" data-copy="${esc(d.hotline)}">${ico('copy')}</button><br><span class="muted small">${esc(T(d, 'hotline'))}</span></p>` : ''}
+        ${d.hotline ? `<p>${ico('phone')} Допомога в разі поломки: <b class="num tw-tel">${esc(d.hotline)}</b> <button class="btn ghost icon" data-copy="${esc(d.hotline)}" aria-label="Скопіювати">${ico('copy')}</button><br><span class="muted">${esc(T(d, 'hotline'))}</span></p>` : ''}
         ${T(d, 'warranty') ? `<p><b>Гарантія:</b> ${esc(T(d, 'warranty'))}</p>` : ''}${T(d, 'tip') ? `<p><b>Порада:</b> ${esc(T(d, 'tip'))}</p>` : ''}
-        <div class="row">${d.dealer_url ? `<a class="btn ghost sm" href="${esc(d.dealer_url)}" target="_blank" rel="noopener">${ico('map-pin')}Сервіси марки</a>` : ''}${d.recall_url ? `<a class="btn ghost sm" href="${esc(d.recall_url)}" target="_blank" rel="noopener">${ico('triangle-alert')}Відкличні кампанії</a>` : ''}</div></div>` : ''}
-      <div class="card"><h2>Для вашого авто</h2>${rules(c, age).map(r => `<details class="acc"><summary><span class="badge-ico">${ico('info')}</span>${esc(r[0])}<span class="chev">${ico('chevron-down')}</span></summary><div class="in"><p>${esc(r[1])}</p></div></details>`).join('')}</div>
+        <div class="row">${d.dealer_url ? `<a class="btn ghost" href="${esc(d.dealer_url)}" target="_blank" rel="noopener">${ico('map-pin')}Сервіси марки</a>` : ''}${d.recall_url ? `<a class="btn ghost" href="${esc(d.recall_url)}" target="_blank" rel="noopener">${ico('triangle-alert')}Відкличні кампанії</a>` : ''}</div></div>` : ''}
+      <h2 class="tw-h">Для вашого авто</h2><div class="tw-list">${rules(c, age).map(r => row(esc(r[0]), `<p>${esc(r[1])}</p>`)).join('')}</div>
       <div class="card"><h2>Відкликання авто виробником</h2><p>Іноді виробник безкоштовно виправляє заводський дефект (Rückruf). Лист приходить на адресу власника. Перелік усіх відкликань — на сайті відомства KBA; номер авто (VIN, поле E в техпаспорті) можна перевірити в офіційному сервісі марки.</p>
-        <a class="btn ghost sm" href="https://www.kba.de/DE/Themen/Marktueberwachung/Rueckrufe/rueckrufe_node.html" target="_blank" rel="noopener">${ico('external-link')}Відкликання на сайті KBA</a></div>
-      <div class="grid g3"><button class="tile" data-go="auto" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico">${ico('car')}</span><b style="flex:1">Права, штрафи, аварія</b></button>
-        <button class="tile" data-go="dir/auto" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico">${ico('landmark')}</span><b style="flex:1">Реєстрація і права: адреси</b></button></div>`;
+        <a class="btn ghost" href="https://www.kba.de/DE/Themen/Marktueberwachung/Rueckrufe/rueckrufe_node.html" target="_blank" rel="noopener">${ico('external-link')}Відкликання на сайті KBA</a></div>
+      ${nav([['auto', 'Права, штрафи, аварія', 'docs', 'y'], ['dir/auto', 'Реєстрація і права: адреси', 'amt', 's']])}`;
   }
 
   App.views.car = {

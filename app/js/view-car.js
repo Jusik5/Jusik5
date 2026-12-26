@@ -1,6 +1,6 @@
 /* Моя машина: марка, год, топливо, техосмотр — и советы именно для этой машины. */
 (function () {
-  const { ico, esc } = UI;
+  const { ico, esc } = UI, { pic, row, nav } = App.town;
   const BRANDS = ['Volkswagen', 'Mercedes-Benz', 'BMW', 'Audi', 'Opel', 'Ford', 'Škoda', 'Seat', 'Cupra', 'Renault', 'Dacia', 'Toyota', 'Hyundai', 'Kia', 'Fiat', 'Peugeot', 'Citroën', 'DS', 'Nissan', 'Mazda', 'Volvo', 'Mini', 'Suzuki', 'Honda', 'Mitsubishi', 'Tesla', 'smart', 'Porsche', 'Jeep', 'Alfa Romeo', 'MG', 'BYD', 'Subaru', 'Land Rover', 'Lexus', 'Jaguar', 'Lada', 'Polestar'];
   const FUELS = [['benzin', 'Бензин'], ['diesel', 'Дизель'], ['hybrid', 'Гибрид'], ['elektro', 'Электро'], ['gas', 'Газ (LPG/CNG)']];
   const EUROS = [['', 'Не знаю'], ['1', 'Euro 1'], ['2', 'Euro 2'], ['3', 'Euro 3'], ['4', 'Euro 4'], ['5', 'Euro 5'], ['6', 'Euro 6']];
@@ -15,7 +15,7 @@
 
   function form() {
     const c = car(), seg = (k, opts) => `<div class="seg" style="margin:0;--seg:${2 + Math.max(...opts.map(o => String(o[1]).length)) * .58}rem">${opts.map(o => `<button data-act="pick" data-k="${k}" data-v="${o[0]}" class="${String(c[k] || '') === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
-    return `<div class="card"><h2>Моя машина</h2><p class="muted">Заполните один раз — приложение покажет советы именно для вашей машины и напомнит о техосмотре. Данные остаются только на этом устройстве.</p>
+    return `<div class="card">${pic('car', 'y')}<p class="tw-lead">Заполните один раз — приложение покажет советы именно для вашей машины и напомнит о техосмотре. Данные остаются только на этом устройстве.</p>
       <label class="field"><span>Марка</span><select data-c="brand"><option value="">— выберите —</option>${BRANDS.map(b => `<option ${c.brand === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}<option value="other" ${c.brand === 'other' ? 'selected' : ''}>Другая марка</option></select></label>
       <label class="field"><span>Модель (необязательно)</span><input data-c="model" value="${esc(c.model || '')}" placeholder="например, Golf"></label>
       <label class="field"><span>Год выпуска (первой регистрации)</span><input data-c="year" inputmode="numeric" maxlength="4" value="${esc(c.year || '')}" placeholder="2012"></label>
@@ -50,27 +50,26 @@
     const age = /^\d{4}$/.test(c.year || '') ? new Date().getFullYear() - Number(c.year) : null;
     const fuel = (FUELS.find(x => x[0] === c.fuel) || [0, ''])[1];
     const mt = monthsTo(c.hu);
-    const huHtml = mt == null ? `<div class="note">${ico('calendar')}<div>Впишите месяц следующего техосмотра — приложение напомнит заранее.</div></div>`
+    const huHtml = mt == null ? `<div class="note info">${ico('calendar')}<div>Впишите месяц следующего техосмотра — приложение напомнит заранее.</div></div>`
       : mt < 0 ? `<div class="note warn">${ico('triangle-alert')}<div><b>Техосмотр просрочен (${ymText(c.hu)}).</b> Запишитесь как можно скорее: при просрочке больше 2 месяцев — штраф от 15 € и более дорогая проверка, больше 8 месяцев — 60 € и балл во Фленсбурге.</div></div>`
-        : `<div class="note ${mt <= 1 ? 'warn' : 'info'}">${ico('calendar')}<div>Следующий техосмотр: <b>${ymText(c.hu)}</b> — ${mt === 0 ? 'в этом месяце' : `через ${mt} мес.`} Можно пройти и на месяц раньше.</div></div>`;
-    el.innerHTML = `<div class="card"><div class="row" style="flex-wrap:nowrap"><span class="badge-ico">${ico('car')}</span><div style="flex:1"><h2 style="margin:0">${esc([b || 'Моя машина', c.model].filter(Boolean).join(' '))}</h2>
-        <span class="muted">${esc([c.year, fuel, c.euro ? 'Euro ' + c.euro : ''].filter(Boolean).join(' · '))}${age != null ? ` · ${age} ${age % 10 === 1 && age % 100 !== 11 ? 'год' : age % 10 >= 2 && age % 10 <= 4 && (age % 100 < 10 || age % 100 >= 20) ? 'года' : 'лет'}` : ''}</span></div>
-        <button class="btn ghost sm" data-act="edit">${ico('pencil')}Изменить</button></div>
-        ${huHtml}${mt != null && mt >= 0 ? `<button class="btn soft sm" data-act="remind">${ico('bell')}Напомнить за месяц до техосмотра</button>` : ''}</div>
-      <div class="card"><h2>Сервис рядом</h2><div class="list">
-        ${b ? `<a class="item" href="${map(b + ' Vertragswerkstatt ' + city)}" target="_blank" rel="noopener"><span class="badge-ico amber">${ico('wrench')}</span><span class="body"><b>Официальный сервис ${esc(b)}</b><span>на карте рядом с ${esc(city)}</span></span>${ico('chevron-right')}</a>` : ''}
-        <a class="item" href="${map('freie Kfz-Werkstatt ' + city)}" target="_blank" rel="noopener"><span class="badge-ico">${ico('wrench')}</span><span class="body"><b>Свободные мастерские</b><span>обычно дешевле — для машин после гарантии</span></span>${ico('chevron-right')}</a>
-        <a class="item" href="${map('TÜV DEKRA Prüfstelle ' + city)}" target="_blank" rel="noopener"><span class="badge-ico green">${ico('circle-check')}</span><span class="body"><b>Техосмотр: TÜV, DEKRA, GTÜ</b><span>пункты проверки рядом</span></span>${ico('chevron-right')}</a>
-        <a class="item" href="${map('Reifenservice ' + city)}" target="_blank" rel="noopener"><span class="badge-ico">${ico('repeat')}</span><span class="body"><b>Шиномонтаж</b><span>смена и хранение шин</span></span>${ico('chevron-right')}</a></div></div>
+        : `<div class="tw-leaf ${mt <= 1 ? 'soon' : ''}"><b class="hd">Следующий техосмотр:</b><p><b class="price">${ymText(c.hu)}</b><span><b>${mt === 0 ? 'в этом месяце' : `через ${mt} мес.`}</b> Можно пройти и на месяц раньше.</span></p></div>`;
+    el.innerHTML = `<div class="card tw-car"><div class="tkt">${pic('car', 's')}<div><h2>${esc([b || 'Моя машина', c.model].filter(Boolean).join(' '))}</h2>
+        <span>${esc([c.year, fuel, c.euro ? 'Euro ' + c.euro : ''].filter(Boolean).join(' · '))}${age != null ? ` · ${age} ${age % 10 === 1 && age % 100 !== 11 ? 'год' : age % 10 >= 2 && age % 10 <= 4 && (age % 100 < 10 || age % 100 >= 20) ? 'года' : 'лет'}` : ''}</span>
+        <button class="btn ghost" data-act="edit">${ico('pencil')}Изменить</button></div></div>
+        ${huHtml}${mt != null && mt >= 0 ? `<button class="btn" data-act="remind">${ico('bell')}Напомнить за месяц до техосмотра</button>` : ''}</div>
+      <h2 class="tw-h">Сервис рядом</h2><div class="bands">
+        ${b ? `<a class="band" href="${map(b + ' Vertragswerkstatt ' + city)}" target="_blank" rel="noopener">${pic('wrench', 'y')}<span><b>Официальный сервис ${esc(b)}</b><small>на карте рядом с ${esc(city)}</small></span>${ico('chevron-right')}</a>` : ''}
+        <a class="band" href="${map('freie Kfz-Werkstatt ' + city)}" target="_blank" rel="noopener">${pic('gears', 's')}<span><b>Свободные мастерские</b><small>обычно дешевле — для машин после гарантии</small></span>${ico('chevron-right')}</a>
+        <a class="band" href="${map('TÜV DEKRA Prüfstelle ' + city)}" target="_blank" rel="noopener">${pic('shield', 'n')}<span><b>Техосмотр: TÜV, DEKRA, GTÜ</b><small>пункты проверки рядом</small></span>${ico('chevron-right')}</a>
+        <a class="band" href="${map('Reifenservice ' + city)}" target="_blank" rel="noopener">${pic('wheel', 'y')}<span><b>Шиномонтаж</b><small>смена и хранение шин</small></span>${ico('chevron-right')}</a></div>
       ${d ? `<div class="card"><h2>${esc(b)}: помощь и гарантия</h2>
-        ${d.hotline ? `<p>${ico('phone')} Помощь при поломке: <b class="num">${esc(d.hotline)}</b> <button class="btn ghost sm" data-copy="${esc(d.hotline)}">${ico('copy')}</button><br><span class="muted small">${esc(T(d, 'hotline'))}</span></p>` : ''}
+        ${d.hotline ? `<p>${ico('phone')} Помощь при поломке: <b class="num tw-tel">${esc(d.hotline)}</b> <button class="btn ghost icon" data-copy="${esc(d.hotline)}" aria-label="Скопировать">${ico('copy')}</button><br><span class="muted">${esc(T(d, 'hotline'))}</span></p>` : ''}
         ${T(d, 'warranty') ? `<p><b>Гарантия:</b> ${esc(T(d, 'warranty'))}</p>` : ''}${T(d, 'tip') ? `<p><b>Совет:</b> ${esc(T(d, 'tip'))}</p>` : ''}
-        <div class="row">${d.dealer_url ? `<a class="btn ghost sm" href="${esc(d.dealer_url)}" target="_blank" rel="noopener">${ico('map-pin')}Сервисы марки</a>` : ''}${d.recall_url ? `<a class="btn ghost sm" href="${esc(d.recall_url)}" target="_blank" rel="noopener">${ico('triangle-alert')}Отзывные кампании</a>` : ''}</div></div>` : ''}
-      <div class="card"><h2>Для вашей машины</h2>${rules(c, age).map(r => `<details class="acc"><summary><span class="badge-ico">${ico('info')}</span>${esc(r[0])}<span class="chev">${ico('chevron-down')}</span></summary><div class="in"><p>${esc(r[1])}</p></div></details>`).join('')}</div>
+        <div class="row">${d.dealer_url ? `<a class="btn ghost" href="${esc(d.dealer_url)}" target="_blank" rel="noopener">${ico('map-pin')}Сервисы марки</a>` : ''}${d.recall_url ? `<a class="btn ghost" href="${esc(d.recall_url)}" target="_blank" rel="noopener">${ico('triangle-alert')}Отзывные кампании</a>` : ''}</div></div>` : ''}
+      <h2 class="tw-h">Для вашей машины</h2><div class="tw-list">${rules(c, age).map(r => row(esc(r[0]), `<p>${esc(r[1])}</p>`)).join('')}</div>
       <div class="card"><h2>Отзыв машины производителем</h2><p>Иногда производитель бесплатно исправляет заводской дефект (Rückruf). Письмо приходит на адрес владельца. Список всех отзывов — на сайте ведомства KBA; номер машины (VIN, поле E в техпаспорте) можно проверить у официального сервиса марки.</p>
-        <a class="btn ghost sm" href="https://www.kba.de/DE/Themen/Marktueberwachung/Rueckrufe/rueckrufe_node.html" target="_blank" rel="noopener">${ico('external-link')}Отзывы на сайте KBA</a></div>
-      <div class="grid g3"><button class="tile" data-go="auto" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico">${ico('car')}</span><b style="flex:1">Права, штрафы, авария</b></button>
-        <button class="tile" data-go="dir/auto" style="min-height:0;flex-direction:row;align-items:center"><span class="badge-ico">${ico('landmark')}</span><b style="flex:1">Регистрация и права: адреса</b></button></div>`;
+        <a class="btn ghost" href="https://www.kba.de/DE/Themen/Marktueberwachung/Rueckrufe/rueckrufe_node.html" target="_blank" rel="noopener">${ico('external-link')}Отзывы на сайте KBA</a></div>
+      ${nav([['auto', 'Права, штрафы, авария', 'docs', 'y'], ['dir/auto', 'Регистрация и права: адреса', 'amt', 's']])}`;
   }
 
   App.views.car = {

@@ -1,6 +1,6 @@
 /* Наглядные схемы «шаг за шагом»: картинка, номер и короткая подпись на каждый шаг. */
 (function () {
-  const { ico, esc } = UI;
+  const { ico } = UI;
   /* шаг: [значок, маленький значок-уточнение, цвет, подпись, куда ведёт нажатие (маршрут или tel:), если есть действие] */
   const FLOWS = {
     letter: { n: 'Как отправить письмо в ведомство', ic: 'mail', go: 'docs', goLabel: 'Открыть готовые письма', steps: [
@@ -30,20 +30,26 @@
       ['download', '', 'violet', 'Вставьте код и нажмите «Принять»', 'sync'], ['plus', 'circle-check', 'green', 'Выберите «Объединить»']] },
   };
 
-  /** Схема одной процедуры. */
-  App.flowHtml = (id, withLink) => {
-    const f = FLOWS[id]; if (!f) return '';
-    return `<div class="card flow"><div class="row" style="flex-wrap:nowrap;margin-bottom:.8rem"><span class="badge-ico">${ico(f.ic)}</span><h2 style="flex:1;margin:0">${f.n}</h2></div>
-      <ol class="flow-steps">${f.steps.map((s, i) => { const pic = `<span class="flow-pic">${ico(s[0])}${s[1] ? `<span class="flow-sub">${ico(s[1])}</span>` : ''}<span class="flow-num">${i + 1}</span></span><span class="flow-cap">${s[3]}</span>`;
-        const to = s[4]; return `<li class="flow-step c-${s[2]}">${!to ? `<span class="flow-in">${pic}</span>` : to.startsWith('tel:') ? `<a class="flow-in go" href="${to}">${pic}<span class="flow-go">${ico('phone')}Позвонить</span></a>` : `<button class="flow-in go" data-go="${to}">${pic}<span class="flow-go">Открыть${ico('chevron-right')}</span></button>`}</li>`; }).join('')}</ol>
-      ${withLink && f.go ? `<a class="btn soft sm" href="#${f.go}" style="margin-top:.9rem">${f.goLabel}${ico('chevron-right')}</a>` : ''}</div>`;
-  };
+  /* рисунок к шагу: значок из схемы → рисунок «отрывного календаря»; цвет шага → поле рисунка */
+  const DRAW = { 'notebook-pen': 'pen', printer: 'docs', signature: 'pen', files: 'docs', mailbox: 'letters', stamp: 'receipt', mail: 'letters', calendar: 'sheet', bell: 'bell', languages: 'talk', 'pen-line': 'pen', phone: 'phone', 'message-circle': 'talk', 'id-card': 'card', clock: 'clock', 'map-pin': 'signpost', 'heart-pulse': 'ambulance', users: 'people', 'door-open': 'house',
+    landmark: 'amt', stethoscope: 'stetho', 'file-text': 'docs', 'clipboard-check': 'docs', receipt: 'receipt', calculator: 'numbers', search: 'glass', house: 'house', key: 'key', 'building-2': 'porta', 'triangle-alert': 'car', camera: 'camera', send: 'letters', smartphone: 'phone', copy: 'docs', download: 'gears', plus: 'people' };
+  const FIELD = { teal: 's', blue: 'n', amber: 'y', violet: 't', green: 's', red: 'y' };
+  const COVER = { letter: ['letters', 'n'], brief: ['glass', 'y'], termin: ['stetho', 's'], sos: ['ambulance', 't'], schein: ['pills', 'y'], wohnung: ['house', 's'], unfall: ['car', 't'], sync: ['router', 'n'] };
+  const stepsOf = (f, withLink) => `<ol class="flow-steps">${f.steps.map((s, i) => { const to = s[4], cap = `<span class="flow-num">${i + 1}</span><span class="flow-txt"><span class="flow-cap">${s[3]}</span>`, pic = '</span>' + ART.pic(DRAW[s[0]] || 'sheet', FIELD[s[2]]);
+        return `<li class="flow-step c-${s[2]}">${!to ? `<span class="flow-in">${cap}${pic}</span>` : to.startsWith('tel:') ? `<a class="flow-in go" href="${to}">${cap}<span class="flow-go">${ico('phone')}Позвонить</span>${pic}</a>` : `<button class="flow-in go" data-go="${to}">${cap}<span class="flow-go">Открыть${ico('chevron-right')}</span>${pic}</button>`}</li>`; }).join('')}</ol>
+      ${withLink && f.go ? `<a class="btn" href="#${f.go}">${f.goLabel}${ico('chevron-right')}</a>` : ''}`;
 
+  /** Схема одной процедуры. */
+  App.flowHtml = (id, withLink) => { const f = FLOWS[id]; return f ? `<div class="card flow"><h2>${f.n}</h2>${stepsOf(f, withLink)}</div>` : ''; };
+
+  let opened = '';
   App.views.pics = {
     title: 'В картинках',
     render(el) {
-      el.innerHTML = `<div class="note info">${ico('image')}<div>Главные действия — по шагам и с картинками. Идите по номерам. Нажмите на картинку со словом «Открыть» — приложение сразу откроет нужное.</div></div>${Object.keys(FLOWS).map(k => App.flowHtml(k, true)).join('')}`;
-      el.classList.add('stack');
+      el.innerHTML = `<p class="pp-lead">Главные действия — по шагам и с картинками. Идите по номерам. Нажмите на картинку со словом «Открыть» — приложение сразу откроет нужное.</p>
+        <div class="bands one">${Object.keys(FLOWS).map(k => `<details class="flow-d" ${opened === k ? 'open' : ''} data-flow="${k}"><summary>${ART.pic(COVER[k][0], COVER[k][1])}<span><b>${FLOWS[k].n}</b></span><i class="pm" aria-hidden="true"></i></summary><div class="flow">${stepsOf(FLOWS[k], true)}</div></details>`).join('')}</div>`;
+      el.querySelectorAll('[data-flow]').forEach(d => d.addEventListener('toggle', () => { if (d.open) opened = d.dataset.flow; else if (opened === d.dataset.flow) opened = ''; }));
+      el.classList.add('pp');
     },
   };
 })();

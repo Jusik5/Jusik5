@@ -45,14 +45,15 @@
 
   /* --- комнаты --- */
   const P = () => window.PLACE;
-  const TOPICS = [['health', 'Здоров’я', 'heart-pulse', 'лікарі, ліки, поради'], ['leisure', 'Дозвілля', 'sparkles', 'зустрічі, прогулянки, хобі'], ['auto', 'Авто і мото', 'car', 'авто, ремонт, права'],
-    ['docs', 'Документи й відомства', 'file-text', 'листи, допомоги, запитання'], ['housing', 'Житло', 'house', 'квартири, переїзд'], ['work', 'Підробіток', 'briefcase', 'вакансії, міні-джоб'], ['talk', 'Просто поговорити', 'message-circle', 'про все']];
+  const TOPICS = [['talk', 'Просто поговорити', 'tea', 'n', 'про все'], ['health', 'Здоров’я', 'health', 't', 'лікарі, ліки, поради'], ['docs', 'Документи й відомства', 'docs', 'y', 'листи, допомоги, запитання'],
+    ['housing', 'Житло', 'house', 's', 'квартири, переїзд'], ['leisure', 'Дозвілля', 'tree', 't', 'зустрічі, прогулянки, хобі'], ['auto', 'Авто і мото', 'car', 'y', 'авто, ремонт, права'], ['work', 'Підробіток', 'work', 's', 'вакансії, міні-джоб']];
+  /* комната: [адрес, название, рисунок, поле, пояснение] */
   function rooms() {
     const p = P();
     return [
-      ['Де ви живете', [[`city_${p.id}`, 'Моє місто: ' + (p.town || p.name), 'map-pin', 'усі, хто обрав це місто'], [`land_${p.land}`, 'Моя земля: ' + p.landName, 'landmark', 'усі з вашої землі']]],
-      ['Віддам і продам', [[`flea_${p.land}`, 'Барахолка: ' + p.landName, 'shopping-cart', 'продам, куплю, обміняю — можна з фото'], [`free_${p.id}`, 'Речі задарма: ' + (p.town || p.name), 'gift', 'віддам безкоштовно, прийму в дар']]],
-      ['Теми для всієї Німеччини', TOPICS.map(t => [`topic_${t[0]}`, t[1], t[2], t[3]])],
+      ['Де ви живете', [[`city_${p.id}`, 'Моє місто: ' + (p.town || p.name), 'porta', 'y', 'усі, хто обрав це місто'], [`land_${p.land}`, 'Моя земля: ' + p.landName, 'land', 's', 'усі з вашої землі']]],
+      ['Віддам і продам', [[`flea_${p.land}`, 'Барахолка: ' + p.landName, 'lamp', 'n', 'продам, куплю, обміняю — можна з фото'], [`free_${p.id}`, 'Речі задарма: ' + (p.town || p.name), 'gift', 's', 'віддам безкоштовно, прийму в дар']]],
+      ['Теми для всієї Німеччини', TOPICS.map(t => [`topic_${t[0]}`, t[1], t[2], t[3], t[4]])],
     ];
   }
   const roomName = id => {
@@ -67,9 +68,9 @@
   const quote = r => `<div class="msg-q">${r.code && hidden().includes(r.code) ? 'Приховане повідомлення' : r.name ? `<b>${esc(r.name)}</b> ${esc(r.text) || ico('image')}` : 'Повідомлення видалено'}</div>`;
   const moder = () => !!(info && info.moder);
   const msgHtml = m => `<div class="msg ${m.mine ? 'mine' : ''}" data-id="${m.id}">
-      <div class="msg-h"><b>${esc(m.name || '?')}</b>${m.mod ? '<span class="pill">модератор</span>' : ''}${m.place ? `<span class="muted">${esc(m.place)}</span>` : ''}<span class="muted small msg-time">${timeOf(m.at)}</span></div>
+      <div class="msg-h"><b>${esc(m.name || '?')}</b>${m.mod ? '<span class="pill">модератор</span>' : ''}${m.place ? `<span>${esc(m.place)}</span>` : ''}<span class="msg-time">${timeOf(m.at)}</span></div>
       ${m.reply ? quote(m.reply) : ''}${m.photo ? `<button class="msg-ph" data-act="photo" data-id="${m.id}" aria-label="Відкрити фото"><img class="msg-img" data-ph="${m.id}" alt="Фото"></button>` : ''}${m.text ? `<div class="msg-t">${esc(m.text)}</div>` : ''}
-      <div class="msg-a">${m.mine ? `<button class="btn ghost sm" data-act="menu" data-id="${m.id}">${ico('trash-2')}Видалити</button>` : `<button class="btn ghost sm" data-act="reply" data-id="${m.id}">${ico('message-circle')}Відповісти</button><button class="btn ghost sm" data-act="menu" data-id="${m.id}">${ico('flag')}Скарга</button>`}</div></div>`;
+      <div class="msg-a">${m.mine ? `<button class="msg-b" data-act="menu" data-id="${m.id}">${ico('trash-2')}Видалити</button>` : `<button class="msg-b" data-act="reply" data-id="${m.id}">${ico('message-circle')}Відповісти</button><button class="msg-b" data-act="menu" data-id="${m.id}">${ico('flag')}Скарга</button>`}</div></div>`;
   const parts = () => {
     const v = msgs.filter(m => !m.code || !hidden().includes(m.code)), l = more ? [['more', `<button class="btn ghost" data-act="older">${ico('clock')}Показати старіші</button>`]] : [];
     return l.concat(v.length ? v.map(m => [String(m.id), msgHtml(m)]) : [['none', `<div class="empty">${ico('message-circle')}<div>${!ready ? 'Завантажую повідомлення…' : msgs.length ? 'Тут лише повідомлення людей, яких ви приховали' : 'Повідомлень поки немає. Напишіть першим!'}</div></div>`]]);
@@ -161,31 +162,35 @@
   const KEEPS = `<ul><li>Сервер зберігає ваше ім’я в чаті, місто, повідомлення та фото. Телефон, пошту й пароль чат не запитує.</li><li>Повідомлення видаляються самі через 180 днів, оголошення барахолки — через 60 днів.</li><li>Усе своє можна завантажити або видалити: унизу списку кімнат.</li></ul>`;
 
   function joinHtml() {
-    return `<div class="card"><h2>${ico('message-circle')} Правила чату</h2>${RULES}<h3>Що зберігається</h3>${KEEPS}
-      <label class="field"><span>Як вас називати в чаті (ім’я або псевдонім)</span><input id="chat-name" maxlength="30" autocomplete="off" value="${esc(me.name || '')}" placeholder="наприклад, Галина з Кельна"></label>
+    return `<div class="card lead-card">${ART.pic('tea', 'n')}<div><h2>Правила чату</h2>${RULES}</div></div>
+      <div class="card"><h2>Що зберігається</h2>${KEEPS}</div>
+      <div class="card chat-join"><label class="field"><span>Як вас називати в чаті (ім’я або псевдонім)</span><input id="chat-name" maxlength="30" autocomplete="off" value="${esc(me.name || '')}" placeholder="наприклад, Галина з Кельна"></label>
       <label class="row chat-ok"><input type="checkbox" id="chat-ok"><span>Я погоджуюся з правилами. Мої повідомлення, ім’я в чаті та місто зберігаються на сервері чату в Німеччині й видні іншим користувачам.</span></label>
-      <button class="btn" data-act="join" style="margin-top:.8rem">${ico('check')}Увійти в чат</button></div>`;
+      <button class="btn" data-act="join">Увійти в чат</button></div>`;
   }
-  const roomBtn = r => `<button class="item big" data-go="chat/${r[0]}"><span class="badge-ico">${ico(r[2])}</span><span class="body"><b>${esc(r[1])}</b><span>${esc(r[3])}</span></span>${unread[r[0]] ? `<span class="pill red">${unread[r[0]] > 99 ? '99+' : unread[r[0]]}</span>` : ''}${ico('chevron-right')}</button>`;
+  const isNew = n => `<i class="pill red new">${n > 99 ? '99+' : n} ${n % 10 === 1 && n % 100 !== 11 ? 'нове' : 'нових'}</i>`;
+  const roomBtn = r => `<button class="band" data-go="chat/${r[0]}">${ART.pic(r[2], r[3])}<span><b>${esc(r[1])}</b><small>${esc(r[4])}</small></span>${unread[r[0]] ? isNew(unread[r[0]]) : ''}</button>`;
   function homeHtml() {
     const known = rooms().flatMap(g => g[1].map(r => r[0])), others = Object.keys(unread).filter(r => unread[r] && !known.includes(r));
     return `<div id="chat-err" class="note warn" ${net ? 'hidden' : ''}>${ico('wifi')}<div>Немає зв’язку із сервером. Перевірте інтернет — повідомлення з’являться, коли зв’язок повернеться.</div></div>` + (info && info.blocked ? `<div class="note warn"><div>${blockedHtml(info.blocked)}</div></div>` : '') +
-      (moder() ? `<div class="card"><h2>${ico('shield')} Модератор</h2><button class="item big" data-go="chat/mod"><span class="badge-ico amber">${ico('flag')}</span><span class="body"><b>Скарги</b><span>перевірити повідомлення</span></span>${info.reports ? `<span class="pill red">${info.reports}</span>` : ''}${ico('chevron-right')}</button></div>` : '') +
-      rooms().concat(others.length ? [['Інші кімнати', others.map(r => [r, roomName(r), 'message-circle', 'є нові повідомлення'])]] : []).map(g => `<div class="card"><h2>${esc(g[0])}</h2><div class="list">${g[1].map(roomBtn).join('')}</div></div>`).join('') +
-      `<div class="card"><h2>Мої дані в чаті</h2><p>Ваше ім’я в чаті: <b>${esc(me.name)}</b></p>
-        <div class="row"><button class="btn soft" data-act="rename">${ico('pencil')}Змінити ім’я</button>${hidden().length ? `<button class="btn ghost" data-act="unhide">${ico('eye')}Показати прихованих людей</button>` : ''}<button class="btn ghost" data-act="mine">${ico('download')}Завантажити мої дані</button><button class="btn ghost" data-act="leave">${ico('trash-2')}Видалити мене з чату</button></div>
-        <details class="acc"><summary><span class="badge-ico">${ico('info')}</span>Правила чату<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${RULES}${KEEPS}</div></details>
-        <p class="small muted">Код учасника (для модератора): <b>${esc(me.code || '—')}</b></p><button class="btn ghost sm" data-act="${moder() ? 'modout' : 'modin'}">${moder() ? 'Вийти з режиму модератора' : 'Вхід для модератора'}</button></div>`;
+      (moder() ? `<section class="rooms"><h2>Модератор</h2><div class="bands"><button class="band" data-go="chat/mod">${ART.pic('bell', 'y')}<span><b>Скарги</b><small>перевірити повідомлення</small></span>${info.reports ? isNew(info.reports) : ''}</button></div></section>` : '') +
+      rooms().concat(others.length ? [['Інші кімнати', others.map(r => [r, roomName(r), 'talk', 's', 'є нові повідомлення'])]] : []).map(g => `<section class="rooms"><h2>${esc(g[0])}</h2><div class="bands">${g[1].map(roomBtn).join('')}</div></section>`).join('') +
+      `<div class="card chat-me"><h2>Мої дані в чаті</h2><p class="me-name">Ваше ім’я в чаті: <b>${esc(me.name)}</b></p>
+        <button class="btn ghost" data-act="rename">${ico('pencil')}Змінити ім’я</button>
+        <details><summary><b>Правила чату</b><span class="pm"></span></summary><div class="in">${RULES}${KEEPS}</div></details>
+        ${hidden().length ? `<button class="me-row" data-act="unhide">${ico('eye')}Показати прихованих людей</button>` : ''}<button class="me-row" data-act="mine">${ico('download')}Завантажити мої дані</button><button class="me-row del" data-act="leave">${ico('trash-2')}Видалити мене з чату</button>
+        <button class="me-row" data-act="${moder() ? 'modout' : 'modin'}">${ico('shield')}${moder() ? 'Вийти з режиму модератора' : 'Вхід для модератора'}</button>
+        <p class="me-code">Код учасника (для модератора): <b>${esc(me.code || '—')}</b></p></div>`;
   }
   async function modPage(el) {
     el.innerHTML = `<div class="card"><p class="muted">Завантажую…</p></div>`;
     try {
       const [a, b] = await Promise.all([api('GET', '/v1/mod/reports'), api('GET', '/v1/mod/blocked')]); if (location.hash !== '#chat/mod') return;
-      el.innerHTML = `<div class="card"><h2>${ico('flag')} Скарги</h2>${a.reports.length ? a.reports.map(r => `<div class="msg mod"><div class="msg-h"><b>${esc(r.name)}</b><span class="muted">${esc(roomName(r.room))}</span><span class="muted small msg-time">${timeOf(r.at)}</span></div>
+      el.innerHTML = `<div class="card"><h2>Скарги</h2>${a.reports.length ? a.reports.map(r => `<div class="msg mod"><div class="msg-h"><b>${esc(r.name)}</b><span class="muted">${esc(roomName(r.room))}</span><span class="muted small msg-time">${timeOf(r.at)}</span></div>
           ${r.photo ? `<img class="msg-img" data-mph="${r.id}" alt="Фото">` : ''}<div class="msg-t">${esc(r.text)}</div>
           <p class="small">Скарг: <b>${r.n}</b> · ${r.reasons.map(x => esc(WHY[x] || x)).join(', ')}${r.before ? ` · <b>раніше видаляли: ${r.before}</b>` : ''}</p>${r.comments.map(c => `<p class="small muted">«${esc(c)}»</p>`).join('')}${r.gone ? `<p class="small"><span class="pill amber">${r.gone === 'auto' ? 'приховано до вашого рішення' : 'вже видалено'}</span></p>` : ''}
-          <div class="row"><button class="btn soft" data-act="modkeep" data-id="${r.id}">${ico('check')}Залишити</button><button class="btn danger" data-act="moddel" data-id="${r.id}">${ico('trash-2')}Видалити</button>${r.code ? `<button class="btn ghost" data-act="modblock" data-id="${r.id}">${ico('ban')}Видалити й закрити надсилання</button>` : ''}</div></div>`).join('') : `<div class="empty">${ico('circle-check')}<div>Скарг немає</div></div>`}</div>
-        <div class="card"><h2>${ico('ban')} Кому закрито надсилання</h2>${b.users.length ? `<div class="list">${b.users.map(u => `<div class="item"><span class="body"><b>${esc(u.name)}</b><span>${esc(WHY[u.reason] || '')}${far(u.until) ? '' : ' · ' + esc(day(u.until))}</span></span><button class="btn ghost sm" data-act="modfree" data-code="${esc(u.code)}">Відкрити</button></div>`).join('')}</div>` : '<p class="muted">Нікому</p>'}</div>`;
+          <div class="mod-btns"><button class="btn ghost" data-act="modkeep" data-id="${r.id}">${ico('check')}Залишити</button><button class="btn danger" data-act="moddel" data-id="${r.id}">${ico('trash-2')}Видалити</button>${r.code ? `<button class="btn ghost" data-act="modblock" data-id="${r.id}">${ico('ban')}Видалити й закрити надсилання</button>` : ''}</div></div>`).join('') : `<div class="empty">${ico('circle-check')}<div>Скарг немає</div></div>`}</div>
+        <div class="card"><h2>Кому закрито надсилання</h2>${b.users.length ? `<div class="list">${b.users.map(u => `<div class="item"><span class="body"><b>${esc(u.name)}</b><span>${esc(WHY[u.reason] || '')}${far(u.until) ? '' : ' · ' + esc(day(u.until))}</span></span><button class="btn ghost sm" data-act="modfree" data-code="${esc(u.code)}">Відкрити</button></div>`).join('')}</div>` : '<p class="muted">Нікому</p>'}</div>`;
       el.querySelectorAll('img[data-mph]').forEach(async i => { try { i.src = await viewOf(await api('GET', '/v1/mod/photo/' + i.dataset.mph)); } catch (e) { i.remove(); } });
     } catch (e) { el.innerHTML = `<div class="card"><p>Не вдалося завантажити скарги.</p><button class="btn" data-act="again">Спробувати ще раз</button></div>`; }
   }
@@ -210,7 +215,7 @@
     render(el, p) {
       stop(); el.classList.add('stack');
       if (!on()) {
-        el.innerHTML = `<div class="card"><h2>${ico('message-circle')} Чат незабаром запрацює</h2><p>Тут можна буде спілкуватися з іншими користувачами «Опори»: у кімнаті свого міста, своєї землі та за темами — здоров’я, дозвілля, авто, барахолка, речі задарма.</p><p class="muted">Сервер для чату ще підключається. Щойно він запрацює, чат з’явиться після оновлення застосунку.</p></div>`;
+        el.innerHTML = `<div class="card lead-card"><div class="chat-strip">${[['porta', 'y'], ['tea', 'n'], ['lamp', 's'], ['gift', 's'], ['car', 'y'], ['tree', 't']].map(x => ART.pic(x[0], x[1])).join('')}</div><div><h2>Чат незабаром запрацює</h2><p>Тут можна буде спілкуватися з іншими користувачами «Опори»: у кімнаті свого міста, своєї землі та за темами — здоров’я, дозвілля, авто, барахолка, речі задарма.</p><p><b>Сервер для чату ще підключається.</b> Щойно він запрацює, чат з’явиться після оновлення застосунку.</p></div></div>`;
         return;
       }
       if (!joined()) { setRoom(''); el.innerHTML = joinHtml(); return; }
@@ -218,7 +223,7 @@
       if (!p) { setRoom(''); const h = homeHtml(); el.innerHTML = h; el._h = h; pollHome(); return; }
       if (!/^(city|land|topic|flea|free)_[a-z0-9]+$/.test(p)) { App.go('chat'); return; }
       if (room !== p) { setRoom(p); msgs = []; rev = 0; more = false; ready = false; }
-      el.classList.add('chat-full'); el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden>${ico('wifi')}<div>Немає зв’язку із сервером. Перевірте інтернет — повідомлення з’являться, коли зв’язок повернеться.</div></div>${photoRoom(p) ? '<p class="small muted">Платіть лише під час зустрічі, коли річ у вас у руках.</p>' : ''}<div id="chat-list" class="chat-list" tabindex="0" aria-label="Повідомлення"></div>
+      el.classList.add('chat-full'); el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden>${ico('wifi')}<div>Немає зв’язку із сервером. Перевірте інтернет — повідомлення з’являться, коли зв’язок повернеться.</div></div>${photoRoom(p) ? '<p class="chat-tip">Платіть лише під час зустрічі, коли річ у вас у руках.</p>' : ''}<div id="chat-list" class="chat-list" tabindex="0" aria-label="Повідомлення"></div>
         <button id="chat-new" class="btn soft sm" data-act="down" hidden>${ico('chevron-down')}Нові повідомлення</button><div id="chat-why" class="note warn" role="alert" hidden>${ico('info')}<div></div></div><div id="chat-att"></div><div class="chat-in"><textarea id="chat-text" rows="2" maxlength="1000" placeholder="Повідомлення…" aria-label="Повідомлення">${esc(drafts[p] || '')}</textarea>
         <div class="chat-btns">${photoRoom(p) ? `<button class="btn ghost" data-act="pick" aria-label="Фото">${ico('image')}Фото</button><input type="file" accept="image/*" data-chatphoto hidden>` : ''}<button class="btn" data-act="send">${ico('send')}Надіслати</button></div></div></div>`;
       attach(); paint(true); run(p); if (!info) check().catch(() => { });

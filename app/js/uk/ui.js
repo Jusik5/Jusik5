@@ -26,7 +26,7 @@
     const ov = document.createElement('div');
     ov.className = 'overlay';
     ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}" ${wide ? 'style="width:min(46rem,100%)"' : ''}>
-      <div class="mh"><h2>${esc(title)}</h2><button class="btn ghost icon sm" data-close aria-label="Закрити">${ico('x')}</button></div>
+      <div class="mh"><h2>${esc(title)}</h2><button class="modal-x" data-close aria-label="Закрити">${ico('x')}</button></div>
       <div class="mb">${body}</div>${footer ? `<div class="mf">${footer}</div>` : ''}</div>`;
     const close = () => { ov.classList.add('out'); document.removeEventListener('keydown', onKey); setTimeout(() => ov.remove(), 200); };
     const onKey = e => { if (e.key === 'Escape') close(); };
@@ -41,7 +41,7 @@
   function confirmBox(text, okLabel, onOk) {
     modal({
       title: 'Підтвердьте', body: `<p>${esc(text)}</p>`,
-      footer: `<button class="btn ghost" data-close>Скасувати</button><span class="spacer"></span><button class="btn danger" data-ok>${esc(okLabel)}</button>`,
+      footer: `<button class="btn ghost" data-close>Скасувати</button><button class="btn danger" data-ok>${esc(okLabel)}</button>`,
       onMount(el, close) { el.querySelector('[data-ok]').onclick = () => { close(); onOk(); }; },
     });
   }
@@ -49,11 +49,11 @@
   /** Показать немецкую фразу собеседнику: белый экран, очень крупный чёрный текст, кнопка звука. */
   function showBig(de, hint) {
     const root = document.getElementById('modal-root'), ov = document.createElement('div');
-    const n = de.length, size = n < 30 ? 3.2 : n < 60 ? 2.6 : n < 110 ? 2.1 : n < 180 ? 1.7 : 1.4;
+    const n = de.length, size = n < 30 ? 3.2 : n < 60 ? 2.6 : n < 110 ? 2.1 : n < 180 ? 1.7 : 1.4, word = Math.max(...de.split(/\s+/).map(w => w.length));
     ov.className = 'overlay bigshow';
-    ov.innerHTML = `<div class="bigshow-in"><div class="bigshow-text" style="font-size:${size}rem">${esc(de)}</div>
+    ov.innerHTML = `<div class="bigshow-in"><div class="bigshow-text" style="font-size:min(${size}rem, ${Math.round(135 / word)}vw)">${esc(de)}</div>
       ${hint ? `<div class="bigshow-hint">${esc(hint)}</div>` : ''}
-      <div class="bigshow-bar"><button class="btn" data-say="${esc(de)}" style="min-height:3.6rem;font-size:1.15rem">${ico('volume-2')}Вимовити вголос</button><button class="btn ghost" data-close style="min-height:3.6rem;font-size:1.15rem">${ico('x')}Закрити</button></div></div>`;
+      <div class="bigshow-bar"><button class="btn" data-say="${esc(de)}" >${ico('volume-2')}Вимовити вголос</button><button class="btn ghost" data-close >${ico('x')}Закрити</button></div></div>`;
     const close = () => { document.removeEventListener('keydown', onKey); ov.remove(); };
     const onKey = e => { if (e.key === 'Escape') close(); };
     ov.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
@@ -84,14 +84,15 @@
     };
     modal({
       title,
-      body: `<form id="f">${fields.map(draw).join('')}</form>`,
-      footer: `${onDelete ? `<button class="btn danger-ghost icon" data-del aria-label="Видалити">${ico('trash-2')}</button>` : ''}<span class="spacer"></span><button class="btn ghost" data-close>Скасувати</button><button class="btn" data-save>${ico('check')}${esc(saveLabel)}</button>`,
+      body: `<form id="f">${fields.map(draw).join('')}</form>${onDelete ? `<button type="button" class="btn danger-ghost block" data-del>${ico('trash-2')}Видалити</button>` : ''}`,
+      footer: `<button class="btn ghost" data-close>Скасувати</button><button class="btn" data-save>${esc(saveLabel)}</button>`,
       onMount(el, close) {
         const drawCats = () => el.querySelectorAll('[data-cat]').forEach(box => {
           const f = fields.find(x => x.k === box.dataset.cat);
           const type = typeof f.catType === 'function' ? f.catType(v) : f.catType;
           const keys = Store.catsOf(type);
           if (!keys.includes(v[f.k])) v[f.k] = keys[0];
+          box.classList.toggle('long', keys.some(k => Store.CATS[k].n.split(' ').some(w => w.length > 10)));
           box.innerHTML = keys.map(k => `<button type="button" data-v="${k}" class="${v[f.k] === k ? 'on' : ''}">${ico(Store.CATS[k].ic)}${esc(Store.CATS[k].n)}</button>`).join('');
         });
         drawCats();

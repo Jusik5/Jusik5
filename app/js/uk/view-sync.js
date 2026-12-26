@@ -3,6 +3,8 @@
 (function () {
   const { ico, esc } = UI;
   const PREFIX = 'OPORA1:';
+  /* рисунок: телефон и компьютер */
+  ART.A.syncpair = '<path class="n" d="M44 14h68v48H44z"/><path class="p" d="M50 20h56v36H50z"/><path class="n" d="M70 62h16v10H70zM58 72h40v6H58z"/><path class="r" d="M8 24h32v56H8z"/><path class="p" d="M13 31h22v38H13z"/><circle class="p" cx="24" cy="74.5" r="2.5"/><path class="y" d="M22 42h50v-9l18 15-18 15v-9H22z"/>';
   let incoming = null, pasted = '';
 
   const b64 = bytes => { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -30,7 +32,7 @@
   const count = d => (d.tx || []).length + (d.recurring || []).length + (d.events || []).length + (d.goals || []).length + (d.shopping || []).length;
 
   async function accept(text) {
-    try { incoming = await readCode(text); App.refresh(); }
+    try { incoming = await readCode(text); App.refresh(); document.getElementById('view').scrollTo({ top: 0, behavior: 'instant' }); }
     catch (e) { UI.toast(e.message || 'Не вдалося прочитати код', 'circle-alert'); }
   }
 
@@ -39,29 +41,29 @@
     render(el) {
       if (incoming) {
         const d = incoming.data, when = incoming.at ? new Date(incoming.at).toLocaleString('uk-UA', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
-        el.innerHTML = `<div class="card"><h2>Дані отримано</h2>
+        el.innerHTML = `<section class="fin-part"><h2>Дані отримано</h2>
           <p>У коді: записів — <b>${count(d)}</b>${d.profile && d.profile.name ? `, картка: <b>${esc(d.profile.name)}</b>` : ''}${when ? `, збережено ${esc(when)}` : ''}.</p>
           <p>На цьому пристрої зараз записів — <b>${count(Store.s)}</b>.</p>
-          <div class="stack" style="margin-top:1rem">
-            <button class="btn block" style="min-height:3.6rem" data-act="merge">${ico('plus')}Об’єднати з тим, що вже є тут</button>
-            <button class="btn soft block" style="min-height:3.6rem" data-act="replace">${ico('repeat')}Замінити все на цьому пристрої</button>
+          <div class="stack">
+            <button class="btn block fin-main" data-act="merge">${ico('plus')}Об’єднати з тим, що вже є тут</button>
+            <button class="btn soft block" data-act="replace">${ico('repeat')}Замінити все на цьому пристрої</button>
             <button class="btn ghost block" data-act="cancel">Скасувати</button></div>
-          <p class="muted small" style="margin-top:.8rem">«Об’єднати» нічого не видаляє: додає записи, яких тут немає. «Замінити» робить цей пристрій точною копією другого.</p></div>`;
+          <p style="margin-top:1rem">«Об’єднати» нічого не видаляє: додає записи, яких тут немає. «Замінити» робить цей пристрій точною копією другого.</p></section>`;
         el.classList.add('stack'); return;
       }
       el.innerHTML = `
-        <div class="note info">${ico('info')}<div>Реєстрація не потрібна. Ваші записи перетворюються на код — довгий рядок літер. Перешліть його самому собі (WhatsApp, Telegram, пошта) і вставте на другому пристрої. Записи більше нікуди не надсилаються.</div></div>
-        <div class="card"><div class="row" style="flex-wrap:nowrap"><span class="badge-ico">${ico('upload')}</span><h2 style="flex:1;margin:0">1. З цього пристрою</h2></div>
-          <p class="muted" style="margin-top:.6rem">Тут записів: ${count(Store.s)}. Створіть код і надішліть його собі.</p>
-          <div class="row">${UI.isAndroid() ? `<button class="btn" style="min-height:3.4rem" data-act="share">${ico('message-circle')}Надіслати код собі</button>` : ''}
-            <button class="btn ${UI.isAndroid() ? 'soft' : ''}" style="min-height:3.4rem" data-act="copy">${ico('copy')}Скопіювати код</button>
-            <button class="btn ghost" style="min-height:3.4rem" data-act="file">${ico('download')}Зберегти файлом</button></div></div>
-        <div class="card"><div class="row" style="flex-wrap:nowrap"><span class="badge-ico green">${ico('download')}</span><h2 style="flex:1;margin:0">2. На цей пристрій</h2></div>
-          <p class="muted" style="margin-top:.6rem">Вставте сюди код, отриманий з іншого пристрою.</p>
-          <label class="field"><textarea id="sync-code" rows="4" placeholder="OPORA1:…" style="font-family:monospace;font-size:.85rem">${esc(pasted)}</textarea></label>
-          <div class="row"><button class="btn" style="min-height:3.4rem" data-act="paste">${ico('check')}Прийняти код</button><button class="btn ghost" style="min-height:3.4rem" data-act="pick">${ico('upload')}Обрати файл</button></div></div>
+        <section class="fin-part scan-top">${ART.pic('syncpair', 's')}<p>Реєстрація не потрібна. Ваші записи перетворюються на код — довгий рядок літер. Перешліть його самому собі (WhatsApp, Telegram, пошта) і вставте на другому пристрої. Записи більше нікуди не надсилаються.</p></section>
+        <div class="fin-two"><section class="fin-part sync-part"><h2><i>1.</i> З цього пристрою</h2>
+          <p>Тут записів: ${count(Store.s)}. Створіть код і надішліть його собі.</p>
+          ${UI.isAndroid() ? `<button class="btn block fin-main" data-act="share">Надіслати код собі</button>` : ''}
+          <button class="btn block ${UI.isAndroid() ? 'ghost' : 'fin-main'}" data-act="copy">Скопіювати код</button>
+          <button class="btn ghost block" data-act="file">Зберегти файлом</button></section>
+        <section class="fin-part sync-part"><h2><i>2.</i> На цей пристрій</h2>
+          <p>Вставте сюди код, отриманий з іншого пристрою.</p>
+          <label class="field"><textarea id="sync-code" rows="3" placeholder="OPORA1:…">${esc(pasted)}</textarea></label>
+          <button class="btn block fin-main" data-act="paste">Прийняти код</button><button class="btn ghost block" data-act="pick">Обрати файл</button></section></div>
         ${App.flowHtml ? App.flowHtml('sync') : ''}
-        <div class="card flat"><h3>Як користуватися двома пристроями</h3><ol class="in" style="margin:.5rem 0 0;padding-left:1.3rem"><li>Вносьте записи там, де зручно.</li><li>Раз на тиждень або після важливих змін зробіть перенесення на другий пристрій і оберіть «Об’єднати».</li><li>Код — це ваші особисті дані. Надсилайте його лише собі й видаліть повідомлення після перенесення.</li></ol></div>`;
+        <section class="fin-part"><h2>Як користуватися двома пристроями</h2><ol class="fin-steps"><li>Вносьте записи там, де зручно.</li><li>Раз на тиждень або після важливих змін зробіть перенесення на другий пристрій і оберіть «Об’єднати».</li><li>Код — це ваші особисті дані. Надсилайте його лише собі й видаліть повідомлення після перенесення.</li></ol></section>`;
       el.classList.add('stack');
     },
     onInput(e) { if (e.target.id === 'sync-code') pasted = e.target.value; },

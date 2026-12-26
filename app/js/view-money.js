@@ -3,7 +3,10 @@
   const { ico, esc, eur, eur0, fmtDate, monthName, toast } = UI;
   const C = Store.CATS;
   let month = Store.ym(new Date());
-  const TABS = [['', 'Обзор', 'chart-pie'], ['tx', 'Операции', 'receipt'], ['plan', 'План', 'calculator'], ['pay', 'Платежи', 'repeat'], ['goals', 'Цели', 'target'], ['shop', 'Покупки', 'list-checks']];
+  const TABS = [['', 'Обзор'], ['tx', 'Операции'], ['plan', 'План'], ['pay', 'Платежи'], ['goals', 'Цели'], ['shop', 'Покупки']];
+  /* Свои рисунки раздела: монеты и записная книжка с полосами. */
+  ART.A.fincoin = '<circle class=\"y\" cx=\"44\" cy=\"34\" r=\"24\"/><circle class=\"ln\" cx=\"44\" cy=\"34\" r=\"17\"/><path class=\"ln\" d=\"M51 27c-9-7-17 0-17 7s8 14 17 7M30 31h14M30 37h14\"/><path class=\"r\" d=\"M58 60h46v9H58zM54 71h46v9H54z\"/><path class=\"n\" d=\"M60 49h46v9H60z\"/><path class=\"n\" d=\"M16 66h30v14H16z\"/><path class=\"p\" d=\"M22 71h18v4H22z\"/>';
+  ART.A.finplan = '<path class=\"p\" d=\"M24 8h72v74H24z\"/><path class=\"r\" d=\"M24 8h72v12H24z\"/><path class=\"y\" d=\"M34 30h48v9H34z\"/><path class=\"s\" d=\"M34 46h30v9H34z\"/><path class=\"r\" d=\"M34 62h40v9H34z\"/>';
 
   const shift = d => { const [y, m] = month.split('-').map(Number); month = Store.ym(new Date(y, m - 1 + d, 1)); App.refresh(); };
   const cat = k => C[k] || C.other;
@@ -14,7 +17,7 @@
       title: isNew ? 'Новая запись' : 'Изменить запись', draftKey: isNew && !(t && (t.amount || t.note)) ? 'tx' + (t && t.type ? '-' + t.type : '') : null,
       values: Object.assign({ type: 'exp', cat: 'food', date: month === Store.ym(new Date()) ? Store.today() : month + '-01', amount: '', note: '' }, t),
       fields: [
-        ...(isNew ? [{ type: 'html', html: `<button type="button" class="btn soft block" style="min-height:3.4rem;margin-bottom:.9rem" data-scan>${ico('camera')}<span>Снять чек — сумма впишется сама</span></button>` }] : []),
+        ...(isNew ? [{ type: 'html', html: `<button type="button" class="btn soft block" data-scan>${ico('camera')}<span>Снять чек — сумма впишется сама</span></button>` }] : []),
         { k: 'type', type: 'seg', options: [['exp', 'Расход'], ['inc', 'Доход']] },
         { k: 'amount', label: 'Сумма', type: 'money', big: true, required: true, autofocus: true },
         { k: 'cat', label: 'Категория', type: 'cat', catType: v => v.type },
@@ -27,32 +30,47 @@
   }
   App.addTx = txForm;
 
-  const txRow = t => `<button class="item" data-act="edit-tx" data-id="${t.id}">
-    <span class="badge-ico ${t.type === 'inc' ? 'green' : ''}">${ico(cat(t.cat).ic)}</span>
-    <span class="body"><b>${esc(t.note || cat(t.cat).n)}</b><span>${fmtDate(t.date)} · ${esc(cat(t.cat).n)}</span></span>
-    <span class="amt num ${t.type === 'inc' ? 'plus' : 'minus'}">${t.type === 'inc' ? '+' : '−'}${eur(t.amount)}</span></button>`;
-
-  function donut(byCat, total) {
-    const keys = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a]);
-    if (!total) return `<div class="empty">${ico('chart-pie')}<div>В этом месяце расходов пока нет.<br>Нажмите «Добавить», чтобы записать первую трату.</div></div>`;
-    const R = 42, L = 2 * Math.PI * R; let off = 0;
-    const arcs = keys.map(k => {
-      const len = byCat[k] / total * L;
-      const s = `<circle cx="50" cy="50" r="${R}" stroke="${cat(k).c}" stroke-dasharray="0 ${L}" data-dash="${Math.max(len - 1, .5)} ${L}" stroke-dashoffset="${-off}"/>`;
-      off += len; return s;
+  const plus = t => t.type === 'inc' ? '+' : '−';
+  const txRow = t => `<button class="fin-row" data-act="edit-tx" data-id="${t.id}">
+    <span class="body"><b>${esc(t.note || cat(t.cat).n)}</b>${t.note ? `<span>${esc(cat(t.cat).n)}</span>` : ''}</span>
+    <span class="amt num ${t.type === 'inc' ? 'fin-in' : ''}">${plus(t)}${eur(t.amount)}</span></button>`;
+  /** Записи по дням: у каждого дня крупное число, как на листке календаря (выходные — красным). */
+  function dayList(list) {
+    let day = '';
+    return list.map(t => {
+      if (t.date === day) return txRow(t);
+      day = t.date;
+      const [n, ...mon] = fmtDate(day).split(' '), wd = new Date(day + 'T12:00').getDay();
+      return `<h3 class="fin-day ${wd % 6 ? '' : 'red'}"><b>${n}</b><span>${mon.join(' ')}, ${fmtDate(day, { weekday: 'long' })}</span></h3>${txRow(t)}`;
     }).join('');
-    return `<div class="donut-wrap"><div class="donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" stroke="var(--bg-2)"/>${arcs}</svg>
-      <div class="mid"><small>расходы</small><b data-count="${total}" data-fmt="eur0"></b></div></div>
-      <div class="legend">${keys.map(k => `<div><i class="dot" style="background:${cat(k).c}"></i><span>${esc(cat(k).n)}</span><b class="num">${eur(byCat[k])}</b><small class="muted num">${Math.round(byCat[k] / total * 100)}%</small></div>`).join('')}</div></div>`;
   }
 
-  function columns() {
+  /** Листок с главной суммой: шапка, крупное число, под ним строки «название — сумма». rows: [название, сумма, 'plain' — без счёта]. */
+  const sheet = ({ head, label, sum, day, rows }) => `<section class="fin-sheet ${sum < 0 ? 'neg' : ''}">${head || ''}
+    <div class="fin-page"><div class="fin-lab">${label}</div><div class="left-sum num" data-count="${sum}"></div>${day ? `<div class="fin-perday">${day}</div>` : ''}
+    <dl class="fin-sum">${rows.map(r => `<div><dt>${r[0]}</dt><dd class="num" data-count="${r[1]}"></dd></div>`).join('')}</dl></div></section>`;
+
+  /** Куда уходят деньги: полоса на каждую категорию, подпись и сумма рядом — легенда не нужна. */
+  function spendBars(byCat, total) {
+    const keys = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a]);
+    if (!total) return `<div class="fin-empty">${ART.pic('money', 'y')}<div>В этом месяце расходов пока нет.<br>Нажмите «Потратил», чтобы записать первую трату.</div></div>`;
+    return `<div class="fin-bars">${keys.map(k => `<div><span>${esc(cat(k).n)}</span><b class="num">${eur(byCat[k])}</b><i class="fin-bar"><i data-w="${byCat[k] / byCat[keys[0]] * 100}"></i></i><small class="num">${Math.round(byCat[k] / total * 100)}%</small></div>`).join('')}</div>`;
+  }
+
+  /** Полгода: на каждый месяц две полосы с подписанной суммой. */
+  function halfYear() {
     const [y, m] = month.split('-').map(Number), ms = [];
     for (let i = 5; i >= 0; i--) ms.push(Store.ym(new Date(y, m - 1 - i, 1)));
     const data = ms.map(k => ({ k, ...Store.totals(k) })), max = Math.max(1, ...data.map(d => Math.max(d.inc, d.exp)));
-    return `<div class="cols">${data.map(d => `<div class="col" title="${monthName(d.k)}: доход ${eur(d.inc)}, расход ${eur(d.exp)}"><div class="pair"><i class="inc" data-h="${d.inc / max * 100}"></i><i class="exp" data-h="${d.exp / max * 100}"></i></div><small>${new Date(d.k + '-15').toLocaleDateString('ru-RU', { month: 'short' })}</small></div>`).join('')}</div>
-      <div class="row small muted" style="margin-top:.5rem"><span><i class="dot" style="background:var(--ok)"></i> доход</span><span><i class="dot" style="background:var(--primary)"></i> расход</span></div>`;
+    const line = (c, v) => `<div class="fin-line ${c}"><i data-w="${v / max * 100}"></i><span class="num">${eur0(v)}</span></div>`;
+    return `<div class="fin-key"><span><i class="inc"></i>доход</span><span><i class="exp"></i>расход</span></div>
+      <div class="fin-half">${data.map(d => `<div title="${monthName(d.k)}: доход ${eur(d.inc)}, расход ${eur(d.exp)}"><b>${new Date(d.k + '-15').toLocaleDateString('ru-RU', { month: 'short' })}</b><div>${line('inc', d.inc)}${line('exp', d.exp)}</div></div>`).join('')}</div>`;
   }
+
+  /** Шапка листка: месяц и стрелки. */
+  const monthHead = () => `<div class="fin-bind"><button data-act="prev" aria-label="Предыдущий месяц">${ico('chevron-left')}</button><b>${monthName(month)}</b><button data-act="next" aria-label="Следующий месяц">${ico('chevron-right')}</button></div>`;
+  // одинаковые две строки на каждой вкладке: записать вручную или по чеку
+  const addRows = () => `<div class="bands fin-add"><button class="band" data-act="add-tx">${ART.pic('money', 'y')}<span><b>Записать расход или доход</b></span></button><button class="band" data-go="scan">${ART.pic('receipt', 's')}<span><b>Сфотографировать чек</b></span></button></div>`;
 
   /** Сводка месяца — используется и на главной. */
   App.monthSummary = m => {
@@ -66,90 +84,81 @@
   const views = {
     ''(el) {
       const s = App.monthSummary(month), recent = Store.monthTx(month).slice(0, 5);
-      el.insertAdjacentHTML('beforeend', `
-        <div class="kpis stagger">
-          <div class="kpi"><small>${ico('trending-up')}Доходы</small><b data-count="${s.inc}"></b></div>
-          <div class="kpi"><small>${ico('trending-down')}Расходы</small><b data-count="${s.exp}"></b></div>
-          <div class="kpi ${s.free < 0 ? 'bad' : 'good'}"><small>${ico('wallet')}Свободно до конца месяца</small><b data-count="${s.free}"></b></div>
-          ${s.daysLeft ? `<div class="kpi ${s.perDay < 0 ? 'bad' : ''}"><small>${ico('calendar')}Можно тратить в день</small><b data-count="${s.perDay}"></b></div>` : ''}
-        </div>
-        ${s.pending.exp || s.pending.inc ? `<div class="note info">${ico('info')}<div>Учтены ещё не отмеченные регулярные платежи: ${s.pending.exp ? `к оплате <b>${eur(s.pending.exp)}</b>` : ''}${s.pending.exp && s.pending.inc ? ', ' : ''}${s.pending.inc ? `ожидается <b>${eur(s.pending.inc)}</b>` : ''}. <a href="#money/pay">Открыть платежи</a></div></div>` : ''}
+      el.insertAdjacentHTML('beforeend', `<div class="fin-two">
+        ${sheet({ head: monthHead(), label: 'Свободно до конца месяца', sum: s.free, day: s.daysLeft ? `Можно тратить в день <b class="num" data-count="${s.perDay}"></b>` : '', rows: [['Доходы', s.inc], ['Расходы', s.exp]] })}
+        <div class="stack">${addRows()}
         ${s.free < 0 ? `<div class="note red">${ico('triangle-alert')}<div>Расходы больше доходов на <b>${eur(-s.free)}</b>. Посмотрите раздел «План» — где можно сэкономить.</div></div>` : ''}
-        <div class="grid g2">
-          <div class="card"><h2>Куда уходят деньги</h2>${donut(s.byCat, s.exp)}</div>
-          <div class="card"><h2>Последние 6 месяцев</h2>${columns()}</div>
+        ${s.pending.exp || s.pending.inc ? `<div class="note info">${ico('info')}<div>Учтены ещё не отмеченные регулярные платежи: ${s.pending.exp ? `к оплате <b>${eur(s.pending.exp)}</b>` : ''}${s.pending.exp && s.pending.inc ? ', ' : ''}${s.pending.inc ? `ожидается <b>${eur(s.pending.inc)}</b>` : ''}. <a href="#money/pay">Открыть платежи</a></div></div>` : ''}</div></div>
+        <div class="fin-two">
+          <section class="fin-part"><h2>Куда уходят деньги</h2>${spendBars(s.byCat, s.exp)}</section>
+          <section class="fin-part"><h2>Последние 6 месяцев</h2>${halfYear()}</section>
         </div>
-        <div class="card"><div class="row"><h2 style="flex:1;margin:0">Последние записи</h2><a class="btn ghost sm" href="#money/tx">Все${ico('chevron-right')}</a></div>
-          <div class="list">${recent.map(txRow).join('') || `<div class="empty">Записей пока нет</div>`}</div></div>`);
+        <section class="fin-part"><h2>Последние записи</h2>
+          <div class="fin-list">${dayList(recent) || `<div class="empty">Записей пока нет</div>`}</div>
+          <a class="btn ghost block" href="#money/tx">Все${ico('chevron-right')}</a></section>`);
     },
 
     tx(el) {
-      const list = Store.monthTx(month); let day = '';
-      el.insertAdjacentHTML('beforeend', `<div class="card"><div class="list">${list.map(t => {
-        const h = t.date !== day ? `<div class="small muted" style="padding-top:.7rem;font-weight:700">${fmtDate(t.date, { weekday: 'long', day: 'numeric', month: 'long' })}</div>` : '';
-        day = t.date; return h + txRow(t);
-      }).join('') || `<div class="empty">${ico('receipt')}<div>За ${monthName(month)} записей нет</div></div>`}</div></div>
-      <div class="row"><button class="btn ghost" data-act="csv">${ico('download')}Сохранить таблицу (CSV для Excel)</button></div>`);
+      const list = Store.monthTx(month);
+      el.insertAdjacentHTML('beforeend', `<div class="fin-two">
+        <section class="fin-sheet">${monthHead()}<div class="fin-page"><div class="fin-list">${dayList(list) || `<div class="fin-empty">${ART.pic('receipt', 's')}<div>За ${monthName(month)} записей нет</div></div>`}</div></div></section>
+        <div class="stack">${addRows()}<button class="btn ghost block" data-act="csv">${ico('download')}Сохранить таблицу (CSV для Excel)</button></div></div>`);
     },
 
     plan(el) {
       const t = Store.totals(month), b = Store.s.budgets, keys = Store.catsOf('exp');
       const planned = keys.reduce((a, k) => a + (b[k] || 0), 0);
       el.insertAdjacentHTML('beforeend', `
-        <div class="kpis">
-          <div class="kpi"><small>План расходов на месяц</small><b data-count="${planned}"></b></div>
-          <div class="kpi"><small>Уже потрачено</small><b data-count="${t.exp}"></b></div>
-          <div class="kpi ${planned - t.exp < 0 ? 'bad' : 'good'}"><small>Осталось по плану</small><b data-count="${planned - t.exp}"></b></div>
-        </div>
-        <div class="card"><div class="row" style="margin-bottom:.4rem"><h2 style="flex:1;margin:0">Лимиты по категориям</h2><button class="btn soft sm" data-act="template">${ico('sparkles')}Заполнить по образцу</button></div>
-        <p class="muted small">Нажмите на строку и укажите, сколько вы планируете тратить в месяц. Полоса покажет, сколько уже израсходовано.</p>
-        ${keys.map(k => {
-          const lim = b[k] || 0, sp = t.byCat[k] || 0, pc = lim ? Math.min(100, sp / lim * 100) : 0;
-          const cls = lim && sp > lim ? 'over' : pc > 80 ? 'warn' : '';
-          return `<button class="plan-row item" style="display:block" data-act="limit" data-k="${k}">
-            <div class="hd"><i class="dot" style="background:${C[k].c}"></i><b>${C[k].n} <small class="muted de">${C[k].de}</small></b>
-            <span class="num">${eur(sp)}${lim ? ` <span class="muted">из ${eur0(lim)}</span>` : ''}</span>${lim && sp > lim ? '<span class="pill red">перерасход</span>' : !lim ? '<span class="pill amber">без лимита</span>' : ''}</div>
-            <div class="bar ${cls}"><i data-w="${lim ? pc : 0}"></i></div></button>`;
-        }).join('')}</div>`);
+        ${sheet({ head: monthHead(), label: 'Осталось по плану', sum: planned - t.exp, rows: [['План расходов на месяц', planned], ['Уже потрачено', t.exp]] })}
+        <section class="fin-part"><h2>Лимиты по категориям</h2>
+        <p>Нажмите на строку и укажите, сколько вы планируете тратить в месяц. Полоса покажет, сколько уже израсходовано.</p>
+        <button class="btn soft" data-act="template">Заполнить по образцу</button>
+        <div class="fin-list fin-plan">${keys.map(k => {
+          const lim = b[k] || 0, sp = t.byCat[k] || 0, pc = lim ? Math.min(100, sp / lim * 100) : 0, over = lim && sp > lim;
+          return `<button class="fin-row" data-act="limit" data-k="${k}">
+            <span class="body"><b>${C[k].n}</b><span class="de">${C[k].de}</span></span>
+            <span class="amt num">${eur(sp)}${lim ? `<small>из ${eur0(lim)}</small>` : '<small>без лимита</small>'}</span>
+            ${lim ? `<i class="fin-bar ${over ? 'over' : pc > 80 ? 'warn' : ''}"><i data-w="${pc}"></i></i>` : ''}${over ? '<span class="pill red">перерасход</span>' : ''}</button>`;
+        }).join('')}</div></section>${addRows()}`);
     },
 
     pay(el) {
       const list = Store.recurringFor(month), day = month === Store.ym(new Date()) ? new Date().getDate() : 0;
-      el.insertAdjacentHTML('beforeend', `
-        <div class="note info">${ico('info')}<div>Сюда внесите всё, что повторяется каждый месяц: пенсию, пособие, аренду, свет, телефон. Отметьте галочкой — и запись сама появится в операциях.</div></div>
-        <div class="card"><div class="list">${list.map(r => `<div class="item ${r.paid ? 'done' : ''}">
-          <button class="check ${r.paid ? 'on' : ''}" data-act="toggle-pay" data-id="${r.id}" aria-label="Отметить">${ico('check')}</button>
-          <button class="body" style="border:0;background:none;text-align:left;padding:0" data-act="edit-rec" data-id="${r.id}"><b>${esc(r.name)}</b>
-          <span>${r.day}-го числа · ${esc(cat(r.cat).n)} ${!r.paid && day && r.day < day ? '<span class="pill red">срок прошёл</span>' : !r.paid && day && r.day - day <= 3 ? '<span class="pill amber">скоро</span>' : ''}</span></button>
-          <span class="amt num ${r.type === 'inc' ? 'plus' : ''}">${r.type === 'inc' ? '+' : '−'}${eur(r.amount)}</span></div>`).join('')
-          || `<div class="empty">${ico('repeat')}<div>Регулярных платежей пока нет</div></div>`}</div></div>
-        <div class="row"><button class="btn" data-act="add-rec">${ico('plus')}Добавить платёж или доход</button></div>`);
+      el.insertAdjacentHTML('beforeend', `<section class="fin-sheet">${monthHead()}<div class="fin-page">
+        <p>Сюда внесите всё, что повторяется каждый месяц: пенсию, пособие, аренду, свет, телефон. Отметьте галочкой — и запись сама появится в операциях.</p>
+        <div class="fin-list">${list.map(r => `<div class="fin-row ${r.paid ? 'done' : ''}">
+          <button class="check ${r.paid ? 'on' : ''}" data-act="toggle-pay" data-id="${r.id}" aria-label="Отметить" aria-pressed="${!!r.paid}">${ico('check')}</button>
+          <button class="body" data-act="edit-rec" data-id="${r.id}"><b>${esc(r.name)}</b>
+          <span>${r.day}-го числа · ${esc(cat(r.cat).n)}</span>${!r.paid && day && r.day < day ? '<i class="pill red">срок прошёл</i>' : !r.paid && day && r.day - day <= 3 ? '<i class="pill amber">скоро</i>' : ''}</button>
+          <span class="amt num ${r.type === 'inc' ? 'fin-in' : ''}">${plus(r)}${eur(r.amount)}</span></div>`).join('')
+          || `<div class="fin-empty">${ART.pic('week', 's')}<div>Регулярных платежей пока нет</div></div>`}</div>
+        <button class="btn block fin-main" data-act="add-rec">${ico('plus')}Добавить платёж или доход</button></div></section>${addRows()}`);
     },
 
     goals(el) {
+      const L = Store.s.goals;
       el.insertAdjacentHTML('beforeend', `
-        <div class="grid g2">${Store.s.goals.map(g => {
-          const pc = Math.min(100, g.saved / g.target * 100);
-          return `<div class="card"><div class="row"><span class="badge-ico amber">${ico(pc >= 100 ? 'circle-check' : 'piggy-bank')}</span><div style="flex:1"><h3>${esc(g.name)}</h3><span class="muted small num">${eur(g.saved)} из ${eur(g.target)}</span></div><b class="num">${Math.round(pc)}%</b></div>
-          <div class="bar ${pc >= 100 ? '' : 'warn'}" style="margin:.8rem 0"><i data-w="${pc}"></i></div>
-          <div class="row"><button class="btn sm" data-act="goal-add" data-id="${g.id}">${ico('plus')}Отложить</button><button class="btn ghost sm" data-act="goal-edit" data-id="${g.id}">${ico('pencil')}Изменить</button></div></div>`;
-        }).join('')}</div>
-        ${Store.s.goals.length ? '' : `<div class="card empty">${ico('target')}<div>Копите на что-то важное — очки, подарок внукам, поездку?<br>Создайте цель и откладывайте понемногу.</div></div>`}
-        <div class="row"><button class="btn" data-act="goal-new">${ico('plus')}Новая цель</button></div>
-        <div class="note">${ico('info')}<div>Получателям Grundsicherung разрешено иметь сбережения в пределах <b>Schonvermögen</b> (см. «Пособия и льготы»). Крупные накопления нужно сообщать в Sozialamt.</div></div>`);
+        <section class="fin-part">${L.map(g => {
+          const pc = Math.min(100, g.saved / g.target * 100), full = pc >= 100;
+          return `<div class="fin-goal">${ART.pic('piggy', full ? 'y' : 's')}<div class="fin-goal-t"><h2>${esc(g.name)}</h2><b class="fin-pc num">${full ? ico('circle-check') : ''}${Math.round(pc)}%</b><span class="num">${eur(g.saved)} из ${eur(g.target)}</span></div>
+          <i class="fin-bar cells ${full ? 'full' : ''}"><i data-w="${pc}"></i></i>
+          <div class="btn-pair"><button class="btn" data-act="goal-add" data-id="${g.id}">${ico('plus')}Отложить</button><button class="btn ghost" data-act="goal-edit" data-id="${g.id}">Изменить</button></div></div>`;
+        }).join('') || `<div class="fin-empty">${ART.pic('piggy', 'y')}<div>Копите на что-то важное — очки, подарок внукам, поездку?<br>Создайте цель и откладывайте понемногу.</div></div>`}
+        <button class="btn block fin-main ${L.length ? 'soft' : ''}" data-act="goal-new">${ico('plus')}Новая цель</button></section>
+        <div class="note">${ico('info')}<div>Получателям Grundsicherung разрешено иметь сбережения в пределах <b>Schonvermögen</b> (см. «Пособия и льготы»). Крупные накопления нужно сообщать в Sozialamt.</div></div>${addRows()}`);
     },
 
     shop(el) {
       const list = Store.s.shopping, sum = list.reduce((a, x) => a + (x.price || 0), 0), got = list.filter(x => x.done);
       const gsum = got.reduce((a, x) => a + (x.price || 0), 0);
       el.insertAdjacentHTML('beforeend', `
-        <div class="kpis"><div class="kpi"><small>Весь список примерно</small><b data-count="${sum}"></b></div><div class="kpi"><small>Уже в корзине</small><b data-count="${gsum}"></b></div></div>
-        <div class="card"><div class="list">${list.map(x => `<div class="item ${x.done ? 'done' : ''}">
-          <button class="check ${x.done ? 'on' : ''}" data-act="shop-toggle" data-id="${x.id}" aria-label="Куплено">${ico('check')}</button>
-          <button class="body" style="border:0;background:none;text-align:left;padding:0" data-act="shop-edit" data-id="${x.id}"><b>${esc(x.name)}</b>${x.de ? `<span class="de">${esc(x.de)}</span>` : ''}</button>
-          <span class="amt num muted">${x.price ? eur(x.price) : ''}</span></div>`).join('') || `<div class="empty">${ico('list-checks')}<div>Список пуст. Составьте его заранее — так легче не купить лишнего.</div></div>`}</div></div>
-        <div class="row"><button class="btn" data-act="shop-add">${ico('plus')}Добавить товар</button>
-        ${got.length ? `<button class="btn accent" data-act="shop-done">${ico('receipt')}Купил — записать ${gsum ? eur(gsum) : ''} в расходы</button>` : ''}</div>`);
+        <section class="fin-part"><div class="fin-list">${list.map(x => `<div class="fin-row ${x.done ? 'done' : ''}">
+          <button class="check ${x.done ? 'on' : ''}" data-act="shop-toggle" data-id="${x.id}" aria-label="Куплено" aria-pressed="${!!x.done}">${ico('check')}</button>
+          <button class="body" data-act="shop-edit" data-id="${x.id}"><b>${esc(x.name)}</b>${x.de ? `<span class="de">${esc(x.de)}</span>` : ''}</button>
+          <span class="amt num">${x.price ? eur(x.price) : ''}</span></div>`).join('') || `<div class="fin-empty">${ART.pic('sheet', 's')}<div>Список пуст. Составьте его заранее — так легче не купить лишнего.</div></div>`}</div>
+        <button class="btn block fin-main ${got.length ? 'soft' : ''}" data-act="shop-add">${ico('plus')}Добавить товар</button>
+        ${list.length ? `<dl class="fin-sum"><div><dt>Весь список примерно</dt><dd class="num" data-count="${sum}"></dd></div><div><dt>Уже в корзине</dt><dd class="num" data-count="${gsum}"></dd></div></dl>` : ''}
+        ${got.length ? `<button class="btn block fin-main" data-act="shop-done">Купил — записать ${gsum ? eur(gsum) : ''} в расходы</button>` : ''}</section>${addRows()}`);
     },
   };
 
@@ -184,19 +193,17 @@
   function simpleMoney(el) {
     month = Store.ym(new Date());
     const s = App.monthSummary(month), recent = Store.monthTx(month).slice(0, 6), empty = !Store.s.tx.length && !Store.s.recurring.length;
-    el.innerHTML = `
-      <div class="card left-card ${s.free < 0 ? 'neg' : ''}"><div class="muted">Осталось до конца месяца</div>
-        <div class="left-sum num" data-count="${s.free}"></div>
-        ${s.daysLeft && s.free > 0 ? `<div class="left-day">Можно тратить в день: <b class="num">${eur(s.perDay)}</b></div>` : ''}
-        ${s.free < 0 ? `<div class="left-day">Расходы больше доходов на <b class="num">${eur(-s.free)}</b></div>` : ''}
-        <div class="muted small" style="margin-top:.5rem">Получено: ${eur(s.inc)} · Потрачено: ${eur(s.exp)}${s.pending.exp ? ` · Ещё заплатить: ${eur(s.pending.exp)}` : ''}</div></div>
+    const rows = [['Получено', s.inc], ['Потрачено', s.exp]]; if (s.pending.exp) rows.push(['Ещё заплатить', s.pending.exp]);
+    el.innerHTML = `<div class="fin-two">
+      ${sheet({ head: `<div class="fin-bind"><b>${monthName(month)}</b></div>`, label: 'Осталось до конца месяца', sum: s.free, rows,
+        day: s.free < 0 ? `Расходы больше доходов на <b class="num">${eur(-s.free)}</b>` : s.daysLeft && s.free > 0 ? `Можно тратить в день: <b class="num">${eur(s.perDay)}</b>` : '' })}
+      <div class="board fin-acts">
+        <button class="tile-pic" data-act="add-exp">${ART.pic('money', 'y')}<b>Потратил</b></button>
+        <button class="tile-pic" data-act="add-inc">${ART.pic('fincoin', 's')}<b>Получил деньги</b></button>
+        <button class="tile-pic wide" data-go="scan">${ART.pic('receipt', 't')}<b>Сфотографировать чек — сумма впишется сама</b></button></div></div>
       ${empty ? `<div class="note info">${ico('info')}<div>Запишите пенсию и пособие кнопкой «Получил деньги», а покупки — кнопкой «Потратил». Приложение покажет, сколько осталось.</div></div>` : ''}
-      <div class="btn-pair">
-        <button class="btn" style="min-height:4.6rem;font-size:1.15rem" data-act="add-exp">${ico('trending-down')}Потратил</button>
-        <button class="btn soft" style="min-height:4.6rem;font-size:1.15rem" data-act="add-inc">${ico('trending-up')}Получил деньги</button></div>
-      <button class="btn soft block" style="min-height:4rem;font-size:1.1rem" data-go="scan">${ico('camera')}Сфотографировать чек — сумма впишется сама</button>
-      <div class="card"><h2>Последние записи</h2><div class="list">${recent.map(txRow).join('') || `<div class="muted" style="padding:.6rem 0">Записей пока нет</div>`}</div></div>
-      <div class="row" style="justify-content:center"><button class="btn ghost" data-go="money/all">${ico('chart-pie')}Подробно: план, платежи, цели</button></div>`;
+      <section class="fin-part"><h2>Последние записи</h2><div class="fin-list">${dayList(recent) || `<p>Записей пока нет</p>`}</div></section>
+      <div class="bands"><button class="band" data-go="money/all">${ART.pic('finplan', 'n')}<span><b>Подробно: план, платежи, цели</b></span></button></div>`;
     el.classList.add('stack');
   }
 
@@ -206,11 +213,8 @@
       if (tab === '' && Store.s.settings.simple !== false) return simpleMoney(el);
       if (tab === 'all') tab = '';
       if (!views[tab]) tab = '';
-      el.innerHTML = `<div class="row" style="margin-bottom:.4rem"><div class="chips" style="flex:1;padding-bottom:.2rem">${TABS.map(t => `<button class="chip ${t[0] === tab ? 'on' : ''}" data-go="money/${t[0] || 'all'}">${ico(t[2])}${t[1]}</button>`).join('')}</div></div>
-        ${['goals', 'shop'].includes(tab) ? '' : `<div class="month-nav" style="margin-bottom:1rem"><button class="btn ghost icon sm" data-act="prev" aria-label="Предыдущий месяц">${ico('chevron-left')}</button><b>${monthName(month)}</b><button class="btn ghost icon sm" data-act="next" aria-label="Следующий месяц">${ico('chevron-right')}</button></div>`}`;
+      el.innerHTML = `<div class="fin-tabs">${TABS.map(t => `<button class="${t[0] === tab ? 'on' : ''}" ${t[0] === tab ? 'aria-current="page"' : ''} data-go="money/${t[0] || 'all'}">${t[1]}</button>`).join('')}</div>`;
       el.classList.add('stack');
-      // одинаковые две кнопки на каждой вкладке: записать вручную или по чеку
-      el.insertAdjacentHTML('beforeend', `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.7rem"><button class="btn" style="min-height:3.6rem" data-act="add-tx">${ico('plus')}Записать расход или доход</button><button class="btn soft" style="min-height:3.6rem" data-go="scan">${ico('camera')}Сфотографировать чек</button></div>`);
       views[tab](el);
     },
     actions: {

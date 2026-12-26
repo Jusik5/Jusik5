@@ -1,7 +1,7 @@
 /* Создано tools/build-uk.js — не править вручную. */
 /* Поездка: маршрут на поезде и автобусе, табло остановки, как сэкономить. Данные — trip-config.js, советы — data-travel.js. */
 (function () {
-  const { ico, esc } = UI;
+  const { ico, esc } = UI, { pic, row, nav } = App.town;
   const C = window.TRIP_CONFIG || {}, CITIES = window.PLACES.cities;
   const TRAIN = ['HIGHSPEED_RAIL', 'LONG_DISTANCE', 'NIGHT_RAIL'], LOCAL = ['REGIONAL_RAIL', 'REGIONAL_FAST_RAIL', 'SUBURBAN', 'METRO', 'SUBWAY', 'TRAM', 'BUS', 'FERRY', 'FUNICULAR'];
   const RAIL = TRAIN.concat(['REGIONAL_RAIL', 'REGIONAL_FAST_RAIL', 'SUBURBAN']);
@@ -138,7 +138,7 @@
   /* ---------- вид ---------- */
   const legIcon = m => m === 'WALK' ? 'footprints' : /BUS|COACH/.test(m) ? 'bus' : m === 'FERRY' ? 'sailboat' : 'train-front';
   const mins = i => Math.round((Date.parse(i.e) - Date.parse(i.s)) / 6e4);
-  const pl = t => t ? ` · платформа (Gleis/Steig) <b>${esc(t)}</b>` : '';
+  const pl = t => t ? `<span class="t-gl">платформа (Gleis/Steig) <b>${esc(t)}</b></span>` : '';
   const late = (now, plan) => { const d = Math.round((Date.parse(now) - Date.parse(plan)) / 6e4); return d > 0 ? ` <b class="t-late">+${d} хв</b>` : ''; };
   function legsHtml(it) {
     const L = it.legs; let h = '', prev = null;
@@ -148,10 +148,10 @@
         return;
       }
       if (prev) { const gap = Math.round((Date.parse(l.s) - Date.parse(prev.e)) / 6e4); h += `<li class="t-change ${gap < 8 ? 'warn' : ''}">${ico('repeat')}<div>Пересадка: ${dur(gap)}${prev.t !== l.f ? ', перейти на «' + esc(l.f) + '»' : ''}${gap < 8 ? '. <b>Часу мало</b>' : ''}</div></li>`; }
-      h += `<li class="t-leg">${ico(legIcon(l.m))}<div><div><b class="t-line">${esc(l.name || 'поїзд')}</b> <span lang="de">→ ${esc(l.head)}</span>${l.no ? ` <span class="muted small">№ ${esc(l.no)}</span>` : ''}${l.x ? ' <b class="t-late">скасовано</b>' : ''}</div>
-        <div><b>${hm(l.s)}</b>${late(l.s, l.ps)} <span lang="de">${esc(l.f)}</span>${pl(l.ft)}</div>
-        <div><b>${hm(l.e)}</b>${late(l.e, l.pe)} <span lang="de">${esc(l.t)}</span>${pl(l.tt)}</div>
-        <div class="muted small">у дорозі ${dur(mins(l))}${l.ag ? ' · ' + esc(l.ag) : ''}</div></div></li>`;
+      h += `<li class="t-leg"><div class="t-name">${ico(legIcon(l.m))}<b class="t-line">${esc(l.name || 'поїзд')}</b> <span lang="de">→ ${esc(l.head)}</span>${l.no ? ` <span class="muted">№ ${esc(l.no)}</span>` : ''}${l.x ? ' <b class="t-late">скасовано</b>' : ''}</div>
+        <div class="t-st"><span class="t-h"><b>${hm(l.s)}</b>${late(l.s, l.ps)}</span><span><b lang="de">${esc(l.f)}</b>${pl(l.ft)}</span></div>
+        <div class="t-st"><span class="t-h"><b>${hm(l.e)}</b>${late(l.e, l.pe)}</span><span><b lang="de">${esc(l.t)}</b>${pl(l.tt)}</span></div>
+        <div class="t-in">у дорозі ${dur(mins(l))}${l.ag ? ' · ' + esc(l.ag) : ''}</div></li>`;
       prev = l;
     });
     return `<ul class="t-legs">${h}</ul>`;
@@ -172,14 +172,14 @@
     if (p.kind === 'city') { const c = CITIES.find(c => c.id === (st.from || {}).city) || CITIES.find(c => c.id === window.PLACE_ID); return { main: 'місцевий квиток', sub: 'ціну покаже сайт або автомат перевізника', web: c && c.tr && c.tr[1] || buy.web, site: c && c.tr && c.tr[1] ? c.tr[0] : 'bahn.de' }; }
     return Object.assign({ main: 'ціна на сайті', sub: 'у цій поїздці можуть знадобитися різні квитки' }, buy);
   }
-  const priceHtml = (it, open) => { const p = priceOf(it); return `<div class="trip-price"><span class="tp-sum ${p.good ? 'good' : ''}"><b>${p.main}</b><small>${esc(p.sub)}</small></span>${p.web ? `<a class="btn" href="${esc(p.web)}" target="_blank" rel="noopener">${ico('ticket')}Купити</a>` : ''}</div>${open ? (p.more || []).filter(Boolean).map(x => `<p class="small muted" style="margin:.4rem 0 0">${esc(x)}</p>`).join('') + (p.web ? `<p class="small muted" style="margin:.4rem 0 0">Кнопка «Купити» відкриє ${esc(p.site)}. Оплата проходить там, застосунок не бачить даних картки.</p>` : '') : ''}`; };
+  const priceHtml = (it, open) => { const p = priceOf(it); return `<div class="trip-price"><span class="tp-sum ${p.good ? 'good' : ''}"><b>${p.main}</b><small>${esc(p.sub)}</small></span>${p.web ? `<a class="btn" href="${esc(p.web)}" target="_blank" rel="noopener">${ico('ticket')}Купити</a>` : ''}</div>${open ? (p.more || []).filter(Boolean).map(x => `<p class="tp-more">${esc(x)}</p>`).join('') + (p.web ? `<p class="tp-more">Кнопка «Купити» відкриє ${esc(p.site)}. Оплата проходить там, застосунок не бачить даних картки.</p>` : '') : ''}`; };
   function whoHtml() {
     const w = who(), sum = [people(w.n)].concat(w.old ? '65+' : [], w.bc ? 'BahnCard ' + w.bc : [], w.dt ? 'Deutschlandticket' : []).join(' · ');
-    return `<details class="acc trip-who" ${st.who ? 'open' : ''}><summary><span class="badge-ico">${ico('users')}</span><span>Хто їде та знижки<br><small class="muted">${sum}</small></span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">
+    return `<details class="tw-d trip-who" ${st.who ? 'open' : ''}><summary><span><b>Хто їде та знижки</b><small>${sum}</small></span><i class="pm" aria-hidden="true"></i></summary><div class="in">
       <div class="trip-when"><label class="field"><span>Скільки людей</span><select data-t="n">${[1, 2, 3, 4, 5].map(n => `<option ${w.n === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="field"><span>BahnCard</span><select data-t="bc">${[['', 'немає'], ['25', 'BahnCard 25'], ['50', 'BahnCard 50']].map(o => `<option value="${o[0]}" ${w.bc === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label></div>
       <label class="trip-calm"><input type="checkbox" data-t="old" ${w.old ? 'checked' : ''}><span>Усім, хто їде, 65 років або більше</span></label>
-      <label class="trip-calm"><input type="checkbox" data-t="dt" ${w.dt ? 'checked' : ''}><span>Усі мають Deutschlandticket</span></label><button class="btn ghost sm" data-go="trip/cards">${ico('ticket')}Як оформити знижку</button></div></details>`;
+      <label class="trip-calm"><input type="checkbox" data-t="dt" ${w.dt ? 'checked' : ''}><span>Усі мають Deutschlandticket</span></label><button class="btn ghost" data-go="trip/cards">${ico('ticket')}Як оформити знижку</button></div></details>`;
   }
   function itHtml(it, i, best) {
     const open = st.open === i, tags = [];
@@ -188,7 +188,7 @@
     if (best.few === it) tags.push('<span class="chip">менше пересадок</span>');
     if (it.flat) tags.push('<span class="chip good">підходить Deutschlandticket</span>');
     const nextDay = ymd(it.e) !== ymd(it.s);
-    return `<div class="card trip-it"><button class="trip-head" data-act="open" data-i="${i}" aria-expanded="${open}"><span class="trip-time">${hm(it.s)} – ${hm(it.e)}</span>${ico(open ? 'chevron-down' : 'chevron-right')}
+    return `<div class="card trip-it ${open ? 'open' : ''}"><button class="trip-head" data-act="open" data-i="${i}" aria-expanded="${open}"><span class="trip-time">${hm(it.s)} – ${hm(it.e)}</span>${ico(open ? 'chevron-down' : 'chevron-right')}
       <span class="trip-sub"><i>${dayText(it.s)}${nextDay ? ' → ' + dayText(it.e) : ''}</i><i>${dur(mins(it))}</i><i>${changes(it.n)}</i></span></button>
       <div class="trip-lines">${it.legs.filter(l => !l.w).map(l => `<span class="t-line">${esc(l.name || 'поїзд')}</span>`).join('<i>›</i>')}</div>
       ${tags.length ? `<div class="row trip-tags">${tags.join('')}</div>` : ''}
@@ -213,7 +213,7 @@
   }
 
   function resultsHtml() {
-    if (st.busy && !st.res) return `<div class="card"><p class="muted" style="margin:0">Шукаю поїзди й автобуси… Зазвичай це кілька секунд.</p></div>`;
+    if (st.busy && !st.res) return `<div class="card tw-busy">${pic('tram', 's')}<p>Шукаю поїзди й автобуси… Зазвичай це кілька секунд.</p></div>`;
     if (st.err && !st.res) return `<div class="note red">${ico('circle-alert')}<div>${st.err}</div></div><a class="btn soft" href="${esc(bahnUrl())}" target="_blank" rel="noopener">${ico('external-link')}Відкрити bahn.de</a>`;
     if (!st.res) return '';
     const l = st.res.list;
@@ -228,8 +228,8 @@
       ${l.map((it, i) => itHtml(it, i, best)).join('')}
       <button class="btn ghost trip-more" data-act="next" ${st.busy ? 'disabled' : ''}>Пізніше${ico('arrow-right')}</button>${st.err ? `<p class="muted">${st.err}</p>` : ''}
       <div class="card"><h2>Як заплатити менше</h2>${cheapHtml}${ch && ch !== 'none' ? priceHtml(ch, true) : ''}${landHtml()}${whenHtml()}
-        <div class="row"><a class="btn" href="${esc(bahnUrl(null, st.date > ymd(Date.now())))}" target="_blank" rel="noopener">${ico('piggy-bank')}Найдешевший поїзд дня</a><button class="btn ghost" data-go="trip/save">${ico('lightbulb')}Усі способи заощадити</button></div>
-        <p class="small muted" style="margin:.7rem 0 0">«Від» — найнижча ціна, а не ціна цього поїзда. Ціни перевірено 25 грудня 2026, 2-й клас. Якщо поля на bahn.de не заповнилися, впишіть міста самі.</p></div>`;
+        <div class="row"><a class="btn soft" href="${esc(bahnUrl(null, st.date > ymd(Date.now())))}" target="_blank" rel="noopener">${ico('piggy-bank')}Найдешевший поїзд дня</a><button class="btn ghost" data-go="trip/save">${ico('lightbulb')}Усі способи заощадити</button></div>
+        <p class="tw-src">«Від» — найнижча ціна, а не ціна цього поїзда. Ціни перевірено 25 грудня 2026, 2-й клас. Якщо поля на bahn.de не заповнилися, впишіть міста самі.</p></div>`;
   }
   /** Земельный билет, если обе точки — города одной земли. */
   function landHtml() {
@@ -253,16 +253,16 @@
 
   const TABS = [['', 'Маршрут', 'route'], ['board', 'Табло', 'clock'], ['save', 'Дешевше', 'piggy-bank'], ['help', 'Допомога', 'life-buoy']];
   const tabs = p => `<div class="trip-tabs">${TABS.map(t => `<button data-go="trip${t[0] ? '/' + t[0] : ''}" class="${p === t[0] || (p === 'cards' && t[0] === 'save') ? 'on' : ''}">${ico(t[2])}<span>${t[1]}</span></button>`).join('')}</div>`;
-  const srcLine = `<p class="muted small">Розклад: <a href="${esc(C.sources || '')}" target="_blank" rel="noopener">Transitous і перевізники</a>, карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>. Звідки й куди ви їдете, надсилається до цієї служби, ім’я та інші дані — ні. Перед виїздом звіртеся з табло на вокзалі.</p>`;
+  const srcLine = `<p class="tw-src">Розклад: <a href="${esc(C.sources || '')}" target="_blank" rel="noopener">Transitous і перевізники</a>, карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>. Звідки й куди ви їдете, надсилається до цієї служби, ім’я та інші дані — ні. Перед виїздом звіртеся з табло на вокзалі.</p>`;
   const spot = (k, label, p) => `<button class="trip-spot" data-act="spot" data-k="${k}"><small>${label}</small><b>${p ? esc(full(p)) : 'Натисніть, щоб обрати'}</b></button>`;
 
   function savedHtml() {
     const l = (Store.s.trips || []).filter(t => Date.parse(t.it.e) > Date.now() - 864e5); if (!l.length) return '';
-    return `<div class="card"><h2>Мої поїздки</h2>${l.map(t => `<details class="acc"><summary><span class="badge-ico green">${ico('train-front')}</span><span>${esc(t.from)} → ${esc(t.to)}<br><small class="muted">${dayText(t.it.s)}, ${hm(t.it.s)} – ${hm(t.it.e)}</small></span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">${legsHtml(t.it)}<p class="small muted">Збережено на пристрої, видно й без інтернету. Запізнення та зміну платформи дивіться на вокзалі.</p><button class="btn ghost sm" data-act="drop" data-id="${esc(t.id)}">${ico('trash-2')}Видалити</button></div></details>`).join('')}</div>`;
+    return `<div class="tw-list"><h2>Мої поїздки</h2>${l.map(t => row(`${esc(t.from)} → ${esc(t.to)}`, `${legsHtml(t.it)}<p>Збережено на пристрої, видно й без інтернету. Запізнення та зміну платформи дивіться на вокзалі.</p><button class="btn ghost" data-act="drop" data-id="${esc(t.id)}">${ico('trash-2')}Видалити</button>`, { k: 'train', g: 'y', p: `${dayText(t.it.s)}, ${hm(t.it.s)} – ${hm(t.it.e)}` })).join('')}</div>`;
   }
   function routeHtml() {
     const seg = (k, opts) => `<div class="seg" style="--seg:${opts.length > 2 ? 9 : 6.6}rem">${opts.map(o => `<button data-act="set" data-k="${k}" data-v="${o[0]}" class="${String(st[k]) === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
-    return `<div class="card"><div class="trip-ends"><div>${spot('from', 'Звідки', st.from)}${spot('to', 'Куди', st.to)}</div><button class="btn ghost icon" data-act="swap" aria-label="Поміняти місцями">${ico('arrow-up-down')}</button></div>
+    return `<div class="card trip-form"><div class="trip-ends"><div>${spot('from', 'Звідки', st.from)}${spot('to', 'Куди', st.to)}</div><button class="btn ghost icon" data-act="swap" aria-label="Поміняти місцями">${ico('arrow-up-down')}</button></div>
         ${seg('arrive', [['false', 'Виїхати'], ['true', 'Приїхати до']])}
         <div class="trip-when"><label class="field"><span>День</span><input type="date" data-t="date" value="${st.date}" min="${ymd(Date.now())}"></label><label class="field"><span>Час</span><input type="time" data-t="time" value="${st.time}"></label></div>
         ${seg('kind', [['all', 'Усі поїзди'], ['local', 'З Deutschlandticket'], ['bus', 'І далекі автобуси']])}
@@ -287,48 +287,57 @@
   }
   function boardHtml() {
     const r = bd.rows; let day = ymd(Date.now());
-    return `<div class="card">${spot('stop', 'Вокзал або зупинка', bd.stop)}
-        <div class="seg" style="--seg:6.6rem;margin-top:.7rem"><button data-act="rail" data-v="1" class="${bd.rail ? 'on' : ''}">Поїзди</button><button data-act="rail" data-v="" class="${bd.rail ? '' : 'on'}">Увесь транспорт</button></div>
+    return `<div class="card trip-form"><div class="trip-ends"><div>${spot('stop', 'Вокзал або зупинка', bd.stop)}</div></div>
+        <div class="seg" style="--seg:6.6rem"><button data-act="rail" data-v="1" class="${bd.rail ? 'on' : ''}">Поїзди</button><button data-act="rail" data-v="" class="${bd.rail ? '' : 'on'}">Увесь транспорт</button></div>
         <button class="btn trip-go" data-act="board" ${bd.busy ? 'disabled' : ''}>${ico('refresh-cw')}${bd.busy ? 'Завантажую…' : r ? 'Оновити' : 'Показати розклад'}</button></div>
       ${bd.err ? `<div class="note red">${ico('circle-alert')}<div>${bd.err}</div></div>` : ''}
-      ${r ? `<div class="card"><h2>Відправлення</h2>${r.length ? `<ul class="t-board">${r.map(x => { const d = ymd(x.t), head = d !== day ? `<li class="t-day">${dayText(x.t)}</li>` : ''; day = d; return head + `<li class="${x.x ? 'off' : ''}"><b class="t-at">${hm(x.p || x.t)}${x.x ? '' : late(x.t, x.p || x.t)}</b><span class="t-line">${esc(x.n)}</span><span class="t-to" lang="de">${esc(x.h)}</span>${x.x ? '<b class="t-late">скасовано</b>' : x.tr ? `<span class="t-pl">Gleis/Steig <b>${esc(x.tr)}</b></span>` : ''}</li>`; }).join('')}</ul><button class="btn ghost trip-more" data-act="boardmore" ${bd.busy ? 'disabled' : ''}>Показати ще${ico('arrow-right')}</button>` : `<p class="muted">Найближчих відправлень не знайшлося.${bd.rail ? ' Можливо, тут ходять лише автобуси — натисніть «Увесь транспорт».' : ''}</p>`}
-        <p class="small muted" style="margin:.7rem 0 0">Запізнення показано не для всіх перевізників: якщо їх немає, це ще не означає, що поїзд іде вчасно.</p></div>` : ''}`;
+      ${r ? `<div class="card tw-dep"><h2>Відправлення</h2>${r.length ? `<ul class="t-board">${r.map(x => { const d = ymd(x.t), head = d !== day ? `<li class="t-day">${dayText(x.t)}</li>` : ''; day = d; return head + `<li class="${x.x ? 'off' : ''}"><b class="t-at">${hm(x.p || x.t)}${x.x ? '' : late(x.t, x.p || x.t)}</b><span class="t-line">${esc(x.n)}</span><span class="t-to" lang="de">${esc(x.h)}</span>${x.x ? '<b class="t-late">скасовано</b>' : x.tr ? `<span class="t-pl">Gleis/Steig <b>${esc(x.tr)}</b></span>` : ''}</li>`; }).join('')}</ul><button class="btn ghost trip-more" data-act="boardmore" ${bd.busy ? 'disabled' : ''}>Показати ще${ico('arrow-right')}</button>` : `<p>Найближчих відправлень не знайшлося.${bd.rail ? ' Можливо, тут ходять лише автобуси — натисніть «Увесь транспорт».' : ''}</p>`}
+        <p class="tp-more">Запізнення показано не для всіх перевізників: якщо їх немає, це ще не означає, що поїзд іде вчасно.</p></div>` : ''}`;
   }
 
   /* ---------- советы ---------- */
   /* настоящее фото карты; автор и лицензия — под снимком */
   const photoHtml = ids => (ids || []).map(id => { const f = (window.CARD_PHOTOS || {})[id]; return f ? `<figure class="card-ph"><img src="img/cards/${esc(id)}.jpg" alt="${esc(f[uk ? 1 : 0])}" loading="lazy"><figcaption><b>${esc(f[uk ? 1 : 0])}</b><small>Джерело: <a href="${esc(f[4])}" target="_blank" rel="noopener">${esc(f[2])}, ${esc(f[3])}</a></small></figcaption></figure>` : ''; }).join('');
-  const tip = x => `<details class="acc"><summary><span class="badge-ico">${ico('circle-check')}</span><span>${esc(x.t)}${x.p ? `<br><small class="muted">${esc(x.p)}</small>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in"><p>${esc(x.x)}</p>${photoHtml(x.ph)}<div class="row">${UI.contactButtons({ phone: x.tel, web: x.web }, true)}</div></div></details>`;
-  const block = (title, list) => list && list.length ? `<div class="card"><h2>${title}</h2>${list.map(tip).join('')}</div>` : '';
+  const tip = x => row(esc(x.t), `<p>${esc(x.x)}</p>${photoHtml(x.ph)}<div class="row">${UI.contactButtons({ phone: x.tel, web: x.web }, false)}</div>`, { p: x.p && esc(x.p) });
+  const block = (title, list) => list && list.length ? `<div class="tw-list"><h2>${title}</h2>${list.map(tip).join('')}</div>` : '';
   function saveHtml() {
     const T = window.TRAVEL || {}, c = CITIES.find(x => x.id === window.PLACE_ID) || {}, mine = (T.laender || []).filter(x => x.id.split('-').includes(c.land)), rest = (T.laender || []).filter(x => !mine.includes(x));
-    return `<button class="tile" data-go="trip/cards" style="flex-direction:row;align-items:center;min-height:0;border-color:var(--accent)"><span class="badge-ico amber">${ico('ticket')}</span><span style="flex:1"><b>Як оформити знижку</b><br><span class="muted">Deutschlandticket, BahnCard, проїзні для літніх — крок за кроком</span></span>${ico('chevron-right')}</button>` + tipsHtml(T.tips || []) + block('Квитки та знижки', T.fares) + block('Денний квиток вашої землі', mine) + block('Квитки інших земель', rest) + cityHtml();
+    return nav([['trip/cards', 'Як оформити знижку', 'bahn', 'y', 'Deutschlandticket, BahnCard, проїзні для літніх — крок за кроком']]) + tipsHtml(T.tips || []) + block('Квитки та знижки', T.fares) + block('Денний квиток вашої землі', mine) + block('Квитки інших земель', rest) + cityHtml();
   }
-  const TG = [['cheap', 'Купити дешевше', 'piggy-bank'], ['family', 'З онуками та друзями', 'users'], ['calm', 'Їхати спокійніше', 'clock'], ['buy', 'Де і як купити квиток', 'ticket'], ['dt', 'Поради про Deutschlandticket', 'train-front'], ['bus', 'Далекий автобус', 'bus']];
-  const tipsHtml = l => `<div class="card"><h2>Прості поради</h2>${TG.map(([k, t, i]) => `<details class="acc trip-rest"><summary><span class="badge-ico green">${ico(i)}</span><span>${t}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">${l.filter(x => x.g === k).map(tip).join('')}</div></details>`).join('')}</div>`;
+  const TG = [['cheap', 'Купити дешевше', 'money', 's'], ['family', 'З онуками та друзями', 'people', 'y'], ['calm', 'Їхати спокійніше', 'clock', 's'], ['buy', 'Де і як купити квиток', 'machine', 'y'], ['dt', 'Поради про Deutschlandticket', 'tram', 's'], ['bus', 'Далекий автобус', 'bus', 'y']];
+  const tipsHtml = l => `<div class="tw-list"><h2>Прості поради</h2>${TG.map(([k, t, d, g]) => row(t, l.filter(x => x.g === k).map(tip).join(''), { k: d, g, cls: 'nest' })).join('')}</div>`;
   function cityHtml() {
     const l = CITIES.filter(c => c.tr).sort((a, b) => cityName(a).localeCompare(cityName(b), uk ? 'uk' : 'ru'));
-    return `<div class="card"><h2>Автобуси й трамваї за містами</h2><p class="muted small">Розклад будь-якої зупинки є на вкладці «Табло». Тут — сайти перевізників: квитки, ціни, зміни.</p><div class="list">${l.map(c => `<div class="item trip-city"><span class="body"><b>${esc(cityName(c))}</b><span>${esc(c.tr[0])}</span></span><button class="btn soft sm" data-act="citystop" data-id="${c.id}" aria-label="Табло">${ico('clock')}Табло</button>${c.tr[1] ? `<a class="btn ghost sm" href="${esc(c.tr[1])}" target="_blank" rel="noopener">${ico('globe')}Сайт</a>` : ''}</div>`).join('')}</div></div>`;
+    return `<div class="card"><h2>Автобуси й трамваї за містами</h2><p>Розклад будь-якої зупинки є на вкладці «Табло». Тут — сайти перевізників: квитки, ціни, зміни.</p><div class="list">${l.map(c => `<div class="item trip-city"><span class="body"><b>${esc(cityName(c))}</b><span>${esc(c.tr[0])}</span></span><button class="btn soft" data-act="citystop" data-id="${c.id}" aria-label="Табло">${ico('clock')}Табло</button>${c.tr[1] ? `<a class="btn ghost" href="${esc(c.tr[1])}" target="_blank" rel="noopener">${ico('globe')}Сайт</a>` : ''}</div>`).join('')}</div></div>`;
   }
   /* ---------- как оформить карты и проездные ---------- */
-  const CG = [['dticket', 'Проїзний по всій Німеччині', 'Deutschlandticket: автобус, трамвай, метро й місцеві поїзди', 'chip'], ['social', 'У мене допомога або малий дохід', 'проїзний дешевше з Grundsicherung та іншими виплатами', 'save'], ['senior', 'Мені більше 60 або 65 років', 'проїзні для літніх у вашій землі та місті', 'ride'], ['bahncard', 'Я їжджу далекими поїздами', 'BahnCard: знижка 25 або 50 % на квитки', 'station'], ['disability', 'У мене інвалідність', 'посвідчення й безплатний проїзд', 'pass']];
+  const CG = [['dticket', 'Проїзний по всій Німеччині', 'Deutschlandticket: автобус, трамвай, метро й місцеві поїзди', 'chip', 's'], ['social', 'У мене допомога або малий дохід', 'проїзний дешевше з Grundsicherung та іншими виплатами', 'money', 'y'], ['senior', 'Мені більше 60 або 65 років', 'проїзні для літніх у вашій землі та місті', 'old', 's'], ['bahncard', 'Я їжджу далекими поїздами', 'BahnCard: знижка 25 або 50 % на квитки', 'train', 'y'], ['disability', 'У мене інвалідність', 'посвідчення й безплатний проїзд', 'chair', 's']];
   const list = l => `<ul class="trip-docs">${l.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`;
-  const card = x => `<details class="acc" data-card="${esc(x.id)}"><summary><span>${esc(x.t)}${x.p ? `<br><b class="card-price">${esc(x.p)}</b>` : ''}</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">
-      ${x.who ? `<p>${esc(x.who)}</p>` : ''}${x.p2 ? `<p><b>${esc(x.p2)}</b></p>` : ''}${photoHtml(x.ph)}
+  /* сценка шага из данных → рисунок и поле */
+  const STEP = { desk: ['desk', 's'], station: ['desk', 'y'], amt: ['amt', 'y'], ask: ['talk', 's'], docs: ['docs', 's'], bank: ['chip', 'y'], proof: ['docs', 'y'], photo: ['photo', 'y'], form: ['form', 's'], online: ['laptop', 'y'], send: ['letters', 's'], arrive: ['letters', 'n'], chip: ['chip', 's'], phone: ['smart', 's'], call: ['phone', 'y'], talk: ['talk', 'y'], nophone: ['nophone', 's'], first: ['cal1', 's'], tenth: ['cal10', 'y'], cancel: ['cancel', 's'], pay: ['money', 'y'], save: ['money', 's'], ride: ['tram', 's'], check: ['check', 'y'], pass: ['pass', 's'], doctor: ['stetho', 's'], stamp: ['stamp', 's'], together: ['people', 'y'], wait: ['clock', 's'], think: ['talk', 'y'], lost: ['cancel', 'y'], machine: ['machine', 's'], licence: ['car', 's'], fake: ['fake', 'y'] };
+  const stepPic = k => pic(...(STEP[k] || STEP.form));
+  /* рисунок самой карты: на строке и на «билете» */
+  const CARD = { 'dticket-dticket-chipkarte': ['chip', 's'], 'dticket-dticket-online': ['smart', 'y'], 'dticket-dticket-pruefen': ['check', 's'], 'dticket-dticket-kuendigen': ['cancel', 'y'], 'bahncard-bahncard_probe': ['bahn', 's'] };
+  const cardPic = x => CARD[x.id] || (/bahncard/.test(x.id) ? ['bahn', 'y'] : /merkzeichen_b/.test(x.id) ? ['people', 'y'] : /wertmarke/.test(x.id) ? ['stamp', 's'] : /^disability/.test(x.id) ? ['pass', 's'] : /fuehrerschein/.test(x.id) ? ['car', 's'] : ['tram', 's']);
+  /** Цена на билете: сумма (или «Бесплатно» — первое длинное слово) крупно, остальное строкой ниже. */
+  const priceBig = p => { const m = String(p).match(/^(.*?€|\S{9,})\s*(.*)$/); return m ? `<b class="price">${esc(m[1])}</b>${m[2] ? `<span>${esc(m[2])}</span>` : ''}` : `<b class="price mid">${esc(p)}</b>`; };
+  const card = (x, one) => row(esc(x.t), `
+      ${x.p ? `<div class="tkt">${pic(...cardPic(x))}<p>${priceBig(x.p)}${x.p2 ? `<span class="p2">${esc(x.p2)}</span>` : ''}</p></div>` : ''}${x.who ? `<p class="tw-lead">${esc(x.who)}</p>` : ''}${!x.p && x.p2 ? `<p><b>${esc(x.p2)}</b></p>` : ''}
       ${x.docs ? `<h3>Візьміть із собою</h3>${list(x.docs)}` : ''}
-      ${x.steps ? `<h3>Що робити</h3><ol class="art-steps">${x.steps.map((d, i) => `<li><div class="art">${window.TRIP_ART((x.art || [])[i] || 'form')}<b>${i + 1}</b></div><p>${esc(d)}</p></li>`).join('')}</ol>` : ''}
-      ${x.say ? `<div class="trip-say"><small class="muted">Німецька фраза: покажіть її</small><b lang="de">${esc(x.say[0])}</b><span>${esc(x.say[1])}</span><div class="row"><button class="btn" data-show="${esc(x.say[0])}" data-hint="${esc(x.say[1])}">${ico('expand')}Показати великими літерами</button><button class="btn soft" data-say="${esc(x.say[0])}">${ico('volume-2')}Вимовити</button></div></div>` : ''}
-      ${x.warn ? `<div class="note warn">${ico('triangle-alert')}<div>${esc(x.warn)}</div></div>` : ''}
+      ${x.steps ? `<h3>Що робити</h3><ol class="tw-steps">${x.steps.map((d, i) => `<li><b class="n">${i + 1}</b><p>${esc(d)}</p>${stepPic((x.art || [])[i])}</li>`).join('')}</ol>` : ''}
+      ${x.say ? `<div class="tw-say"><small>Німецька фраза: покажіть її</small><b lang="de">${esc(x.say[0])}</b><span>${esc(x.say[1])}</span><div class="row"><button class="btn accent" data-show="${esc(x.say[0])}" data-hint="${esc(x.say[1])}">${ico('expand')}Показати великими літерами</button><button class="btn ghost" data-say="${esc(x.say[0])}">${ico('volume-2')}Вимовити</button></div></div>` : ''}
+      ${x.warn ? `<div class="tw-warn">${ico('triangle-alert')}<div>${esc(x.warn)}</div></div>` : ''}
+      ${photoHtml(x.ph)}
       ${x.end ? `<h3>Як скасувати</h3><p>${esc(x.end)}</p>` : ''}
-      ${x.more ? `<details class="card-more"><summary>Ще корисне${ico('chevron-down')}</summary>${list(x.more)}</details>` : ''}
-      <div class="row">${UI.contactButtons({ phone: x.tel, web: x.web }, true)}</div></div></details>`;
+      ${x.more ? row('Ще корисне', list(x.more), { cls: 'tw-plus' }) : ''}
+      <div class="row tw-go">${UI.contactButtons({ phone: x.tel, web: x.web }, false)}</div>`, { attr: `data-card="${esc(x.id)}"${one ? ' open' : ''}`, cls: 'tc', p: x.p && esc(x.p), k: group === 'senior' || group === 'social' ? '' : cardPic(x)[0], g: cardPic(x)[1] });
   function cardsHtml() {
     const D = window.CARDS || {}, land = (CITIES.find(x => x.id === window.PLACE_ID) || {}).land, g = CG.find(x => x[0] === group);
-    const foot = `<p class="muted small">Перевірено: ${esc(D.updated || '')}. Ціни перед оформленням уточніть у перевізника.</p>`;
-    if (!g) return `<h2 class="card-ask">Що вам підходить?</h2>${CG.map(([k, t, d, a]) => `<button class="tile card-pick" data-go="trip/cards/${k}"><span class="art">${window.TRIP_ART(a)}</span><span class="grow"><b>${t}</b><span class="muted">${d}</span></span>${ico('chevron-right')}</button>`).join('')}${foot}`;
+    const foot = `<p class="tw-src">Перевірено: ${esc(D.updated || '')}. Ціни перед оформленням уточніть у перевізника.</p>`;
+    if (!g) return `<h2 class="card-ask">Що вам підходить?</h2>${nav(CG.map(([k, t, d, a, f]) => ['trip/cards/' + k, t, a, f, d]))}${foot}`;
     const l = D[group] || [], mine = l.filter(x => !x.lands || x.lands.includes(land)), rest = l.filter(x => !mine.includes(x));
-    return `<div class="card">${group === 'senior' && mine.length ? '<h2>У вашій землі</h2>' : ''}${mine.map(card).join('') || '<p>Для вашої землі окремого проїзного не знайшлося. Запитайте в транспортній компанії вашого міста.</p>'}</div>
-      ${rest.length ? `<div class="card"><details class="acc trip-rest"><summary><span class="badge-ico">${ico('map-pin')}</span><span>Інші землі</span><span class="chev">${ico('chevron-down')}</span></summary><div class="in">${rest.map(card).join('')}</div></details></div>` : ''}<button class="btn ghost" data-go="trip/cards">${ico('arrow-left')}Інші знижки</button>${foot}`;
+    return `<div class="tw-list">${group === 'senior' && mine.length ? '<h2>У вашій землі</h2>' : ''}${mine.map(x => card(x, mine.length === 1)).join('') || '<p>Для вашої землі окремого проїзного не знайшлося. Запитайте в транспортній компанії вашого міста.</p>'}</div>
+      ${rest.length ? `<div class="tw-list">${row('Інші землі', rest.map(x => card(x)).join(''), { k: 'land', g: 's', cls: 'nest' })}</div>` : ''}<button class="btn ghost" data-go="trip/cards">${ico('arrow-left')}Інші знижки</button>${foot}`;
   }
   const helpHtml = () => block('Поїзд запізнився, скасований, потрібна допомога', (window.TRAVEL || {}).rights);
 
@@ -337,7 +346,7 @@
     if (!box || !box.isConnected) return;
     const v = document.getElementById('view'), y = v.scrollTop, T = window.TRAVEL || {};
     const off = !C.on && (tab === '' || tab === 'board') ? `<div class="note">${ico('info')}<div>Пошук розкладу в цій версії вимкнено. Відкрийте сайт перевізника.</div></div><a class="btn" href="https://www.bahn.de" target="_blank" rel="noopener">${ico('external-link')}Відкрити bahn.de</a>` : '';
-    box.innerHTML = tabs(tab) + (off || (tab === 'board' ? boardHtml() : tab === 'save' ? saveHtml() : tab === 'help' ? helpHtml() : tab === 'cards' ? cardsHtml() : routeHtml())) + (tab === '' || tab === 'board' ? srcLine : tab === 'cards' ? '' : `<p class="muted small">Перевірено: ${esc(T.updated || '')}. Ціни перед купівлею уточніть на сайті перевізника.</p>`);
+    box.innerHTML = tabs(tab) + (off || (tab === 'board' ? boardHtml() : tab === 'save' ? saveHtml() : tab === 'help' ? helpHtml() : tab === 'cards' ? cardsHtml() : routeHtml())) + (tab === '' || tab === 'board' ? srcLine : tab === 'cards' ? '' : `<p class="tw-src">Перевірено: ${esc(T.updated || '')}. Ціни перед купівлею уточніть на сайті перевізника.</p>`);
     v.scrollTop = y;
   }
   const textOf = it => `${full(st.from)} → ${full(st.to)}\n${dayText(it.s)}, ${hm(it.s)} – ${hm(it.e)}, ${changes(it.n)}\n` + it.legs.filter(l => !l.w).map(l => `${hm(l.s)} ${l.f}${l.ft ? ' (Gleis ' + l.ft + ')' : ''} — ${l.name} → ${l.head}\n${hm(l.e)} ${l.t}${l.tt ? ' (Gleis ' + l.tt + ')' : ''}`).join('\n');

@@ -229,11 +229,13 @@
       onMount(ov, close) {
         const box = ov.querySelector('#pl');
         const lands = () => {
+          const mb = box.closest('.mb'); if (mb) mb.scrollTop = 0;
           box.innerHTML = `<p>Оберіть федеральну землю — застосунок покаже адреси, телефони й правила для вашого місця.</p>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.6rem">${Object.entries(P.lands).map(([id, l]) => [id, l]).sort((a, b) => cmp(a[1], b[1])).map(([id, l]) => `<button class="btn soft" data-land="${id}" style="${big}">${esc(nm(l))}<span class="muted small">${esc(l.de)}</span></button>`).join('')}</div>`;
           box.querySelectorAll('[data-land]').forEach(b => { b.onclick = () => { land = b.dataset.land; cities(); }; });
         };
         const cities = () => {
+          const mb = box.closest('.mb'); if (mb) mb.scrollTop = 0;
           const list = P.cities.filter(c => c.land === land).sort(cmp);
           box.innerHTML = `<p><b>${esc(nm(P.lands[land]))}.</b> Оберіть своє місто:</p>
             <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.6rem">${list.map(c => `<button class="btn soft" data-city="${c.id}" style="${big}">${esc(nm(c))}<span class="muted small">${esc(c.de)}</span></button>`).join('')}</div>
@@ -244,6 +246,7 @@
           box.querySelector('[data-backland]').onclick = lands;
         };
         const other = () => {
+          const mb = box.closest('.mb'); if (mb) mb.scrollTop = 0;
           const list = P.cities.filter(c => c.land === land).sort(cmp);
           box.innerHTML = `<p>Докладні адреси є для великих міст. Напишіть своє місто чи селище й оберіть найближче велике місто — ми покажемо його лікарні та служби, а також усе, що діє в усій землі.</p>
             <label class="field"><span>Моє місто або селище</span><input id="pl-town" placeholder="наприклад, Bitburg" autocomplete="off"></label>

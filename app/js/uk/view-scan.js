@@ -250,44 +250,43 @@
   }
   function run(file) {
     const box = document.getElementById('scan-out'); if (!box) return;
-    box.innerHTML = `<div class="card" style="text-align:center"><div class="spin"></div><h2>Читаю чек…</h2><p class="muted">${br() && br().ocrAvailable ? 'Кілька секунд.' : 'Це триває від 10 секунд до хвилини. Застосунок на цей час завмирає — зачекайте, нічого не натискайте.'}</p></div>`;
-    box.scrollIntoView({ block: 'nearest' });
+    box.innerHTML = `<div class="fin-part scan-wait"><div class="spin"></div><h2>Читаю чек…</h2><p class="muted">${br() && br().ocrAvailable ? 'Кілька секунд.' : 'Це триває від 10 секунд до хвилини. Застосунок на цей час завмирає — зачекайте, нічого не натискайте.'}</p></div>`;
+    box.scrollIntoView({ block: 'center', behavior: 'instant' });
     // даём экрану успеть показать сообщение: распознавание занимает процессор целиком
     setTimeout(async () => {
       try { const r = await recognize(file); show(r); box.scrollIntoView({ block: 'start', behavior: 'instant' }); }
-      catch (e) { box.innerHTML = `<div class="note warn">${ico('triangle-alert')}<div><b>Не вдалося прочитати чек.</b> Сфотографуйте ще раз: чек розправити, покласти на темний стіл, знімати згори при доброму світлі. Або впишіть суму вручну.<div style="margin-top:.6rem"><button class="btn sm" data-act="manual">${ico('pencil')}Вписати вручну</button></div></div></div>`; }
+      catch (e) { box.innerHTML = `<div class="note warn">${ico('triangle-alert')}<div><b>Не вдалося прочитати чек.</b> Сфотографуйте ще раз: чек розправити, покласти на темний стіл, знімати згори при доброму світлі. Або впишіть суму вручну.<div style="margin-top:.6rem"><button class="btn" data-act="manual">Вписати вручну</button></div></div></div>`; }
     }, 120);
   }
   function show(r) {
     const p = App.parseReceipt(r.text), box = document.getElementById('scan-out'), C = Store.CATS;
     const cats = Store.catsOf('exp'), money = v => v.toFixed(2).replace('.', ','), pic = p.amount != null ? crop(r, p.row) : '';
-    box.innerHTML = `<div class="card"><h2>Перевірте і збережіть</h2>
+    box.innerHTML = `<div class="fin-part"><h2>Перевірте і збережіть</h2>
         ${p.amount == null ? `<div class="note warn">${ico('triangle-alert')}<div>Суму знайти не вдалося — впишіть її самі з чека (рядок «Summe» або «Zu zahlen»).</div></div>`
-          : `${pic ? `<p class="muted">Так цей рядок виглядає на чеку:</p><img class="scan-crop" src="${pic}" alt="Рядок чека із сумою">` : ''}
-          ${p.sure ? `<p class="muted">Звірте суму з чеком.</p>` : `<div class="note warn" style="margin-bottom:.8rem">${ico('triangle-alert')}<div><b>Я не впевнений у сумі.</b> Звірте її з чеком.</div></div>`}`}
-        <label class="field"><span>Сума, €</span><input id="sc-amount" inputmode="decimal" value="${p.amount != null ? money(p.amount) : ''}"></label>
-        ${p.options.length > 1 ? `<p class="muted" style="margin:0 0 .4rem">Не та сума? Натисніть на правильну:</p><div class="sum-pick">${p.options.map(v => `<button type="button" data-act="sum" data-v="${money(v)}" class="${v === p.amount ? 'on' : ''}">${money(v)} €</button>`).join('')}</div>` : ''}
+          : `${pic ? `<p>Так цей рядок виглядає на чеку:</p><img class="scan-crop" src="${pic}" alt="Рядок чека із сумою">` : ''}
+          ${p.sure ? `<p>Звірте суму з чеком.</p>` : `<div class="note warn">${ico('triangle-alert')}<div><b>Я не впевнений у сумі.</b> Звірте її з чеком.</div></div>`}`}
+        <label class="field big"><span>Сума, €</span><input id="sc-amount" inputmode="decimal" value="${p.amount != null ? money(p.amount) : ''}"></label>
+        ${p.options.length > 1 ? `<p>Не та сума? Натисніть на правильну:</p><div class="sum-pick">${p.options.map(v => `<button type="button" data-act="sum" data-v="${money(v)}" class="${v === p.amount ? 'on' : ''}">${money(v)} €</button>`).join('')}</div>` : ''}
         <div class="field"><span>Розділ: ${p.cat !== 'other' ? 'визначено за чеком' : 'оберіть самі'}</span></div>
         <input type="hidden" id="sc-cat" value="${p.cat}">
         <div class="catpick" id="sc-cats">${cats.map(k => `<button type="button" data-act="cat" data-v="${k}" class="${k === p.cat ? 'on' : ''}">${ico(C[k].ic)}${esc(C[k].n)}</button>`).join('')}</div>
         <div class="btn-pair"><label class="field"><span>Дата</span><input id="sc-date" type="date" value="${p.date || Store.today()}"></label>
         <label class="field"><span>Магазин</span><input id="sc-note" value="${esc(p.shop)}"></label></div>
-        <div class="row"><button class="btn" style="flex:1;min-height:3.6rem;font-size:1.1rem" data-act="save">${ico('check')}Зберегти витрату</button><button class="btn ghost" data-act="again">${ico('camera')}Інший чек</button></div></div>
-      ${p.items.length ? `<details class="card acc" style="padding:0 1.2rem"><summary><span class="badge-ico">${ico('receipt')}</span>Що в чеку: ${p.items.length} рядків<span class="chev">${ico('chevron-down')}</span></summary><div class="in"><table class="tbl">${p.items.map(l => `<tr><td>${esc(l.replace(/\s+\d{1,4}\s?[.,]\s?\d{2}.*$/, ''))}</td><td class="num" style="text-align:right;white-space:nowrap">${esc((l.match(/\d{1,4}\s?[.,]\s?\d{2}(?!\d)/) || [''])[0])}</td></tr>`).join('')}</table></div></details>` : ''}
-      <details class="card acc" style="padding:0 1.2rem"><summary><span class="badge-ico">${ico('image')}</span>Знімок і розпізнаний текст<span class="chev">${ico('chevron-down')}</span></summary><div class="in"><img src="${r.url}" alt="" style="max-width:100%;border-radius:.6rem"><pre style="white-space:pre-wrap;font-size:.8rem">${esc(r.text)}</pre></div></details>`;
+        <button class="btn block fin-main" data-act="save">Зберегти витрату</button><button class="btn ghost block" data-act="again">${ico('camera')}Інший чек</button></div>
+      ${p.items.length ? `<details class="fin-more"><summary><span>Що в чеку: ${p.items.length} рядків</span><i class="pm" aria-hidden="true"></i></summary><div class="in"><table class="tbl">${p.items.map(l => `<tr><td>${esc(l.replace(/\s+\d{1,4}\s?[.,]\s?\d{2}.*$/, ''))}</td><td class="num" style="text-align:right;white-space:nowrap">${esc((l.match(/\d{1,4}\s?[.,]\s?\d{2}(?!\d)/) || [''])[0])}</td></tr>`).join('')}</table></div></details>` : ''}
+      <details class="fin-more"><summary><span>Знімок і розпізнаний текст</span><i class="pm" aria-hidden="true"></i></summary><div class="in"><img src="${r.url}" alt="" style="max-width:100%"><pre style="white-space:pre-wrap;font-size:1rem">${esc(r.text)}</pre></div></details>`;
   }
 
   App.views.scan = {
     title: 'Чек',
     render(el) {
-      el.innerHTML = `<div class="card"><h2>Запишіть покупку за чеком</h2>
+      el.innerHTML = `<section class="fin-part scan-top">${ART.pic('receipt', 'y')}<div><h2>Запишіть покупку за чеком</h2>
           <p>Сфотографуйте чек — застосунок сам знайде суму, дату і магазин. Вам залишиться перевірити й натиснути «Зберегти».</p>
-          <div class="btn-pair">
-            <button class="btn" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="cam">${ico('camera')}Зняти чек</button>
-            <button class="btn soft" style="min-height:5rem;font-size:1.1rem;flex-direction:column" data-act="file">${ico('image')}Обрати фото</button></div>
-          <p class="muted small" style="margin-top:.8rem">Працює без інтернету. Знімок нікуди не надсилається.</p></div>
+          <button class="btn block fin-main" data-act="cam">${ico('camera')}Зняти чек</button>
+          <button class="btn ghost block" data-act="file">${ico('image')}Обрати фото</button>
+          <p>Працює без інтернету. Знімок нікуди не надсилається.</p></div></section>
         <div id="scan-out" class="stack"></div>
-        <div class="card flat"><h3>Щоб чек прочитався</h3><ol class="rules"><li>Розправте чек і покладіть на темний рівний стіл.</li><li>Знімайте згори, щоб чек займав майже весь кадр.</li><li>Добре світло, без тіні від руки й телефону.</li><li>Довгий чек можна зігнути: головне — низ із рядком «Summe».</li></ol></div>`;
+        <section class="fin-part"><h2>Щоб чек прочитався</h2><ol class="fin-steps"><li>Розправте чек і покладіть на темний рівний стіл.</li><li>Знімайте згори, щоб чек займав майже весь кадр.</li><li>Добре світло, без тіні від руки й телефону.</li><li>Довгий чек можна зігнути: головне — низ із рядком «Summe».</li></ol></section>`;
       el.classList.add('stack');
     },
     actions: {
