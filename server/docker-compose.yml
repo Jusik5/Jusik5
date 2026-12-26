@@ -25,6 +25,7 @@ services:
     environment: { DOMAIN: "${DOMAIN:?}" }
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
     depends_on: [chat]
+    logging: { driver: json-file, options: { max-size: 5m, max-file: "3" } }
     networks: [web]
   backup:
     # Копия базы раз в сутки. Файлов семь, по дню недели: новый заменяет прошлонедельный, поэтому удалённое через неделю исчезает и из копий.

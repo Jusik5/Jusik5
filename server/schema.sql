@@ -62,3 +62,7 @@ CREATE TABLE IF NOT EXISTS notices (
 CREATE INDEX IF NOT EXISTS notices_user ON notices (user_id) WHERE seen IS NULL;
 -- журнал решений модераторов
 CREATE TABLE IF NOT EXISTS modlog (id bigserial PRIMARY KEY, moder_code text NOT NULL, action text NOT NULL, target text NOT NULL, reason text NOT NULL DEFAULT '', created timestamptz NOT NULL DEFAULT now());
+-- добавлено после первой проверки
+ALTER TABLE users ADD COLUMN IF NOT EXISTS moder_key text;             -- отпечаток кода модератора: сменили код — права пропали у всех
+ALTER TABLE users ADD COLUMN IF NOT EXISTS left_chat boolean NOT NULL DEFAULT false; -- удалил себя, но заблокирован: строка исчезнет, когда кончится блокировка
+ALTER TABLE msgs ADD COLUMN IF NOT EXISTS checked boolean NOT NULL DEFAULT false;    -- модератор проверил и оставил: жалобы больше не скрывают само

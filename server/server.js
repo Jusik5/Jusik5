@@ -6,7 +6,7 @@ const R = require('./rules');
 types.setTypeParser(20, Number); // bigint → число: до 9·10¹⁵ точно
 const ROOMS = new Set(require('./rooms.json'));
 const REASONS = ['rude', 'fraud', 'ads', 'private', 'illegal', 'other'];
-const KEEP = { market: 60, talk: 180, report: 90, notice: 90, user: 365, log: 365 }; // дней
+const KEEP = { market: 60, talk: 180, report: 90, open: 180, notice: 90, user: 365, log: 365 }; // дней
 const isMarket = r => /^(flea|free)_/.test(r);
 
 class Err extends Error { constructor(status, code, extra) { super(code); this.status = status; this.body = Object.assign({ error: code }, extra); } }
@@ -28,6 +28,7 @@ async function createApp(opt) {
   await pool.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
   const gap = opt.gap == null ? 10 : opt.gap, waitMs = opt.waitMs || 25000, lim = new Limit(), waiters = new Map();
   const salt = crypto.randomBytes(16), ipKey = ip => crypto.createHmac('sha256', salt).update(ip).digest('base64').slice(0, 16);
+  const modKey = opt.modCode ? crypto.createHash('sha256').update('moder:' + opt.modCode).digest('base64').slice(0, 22) : '-';
   const hash = t => crypto.createHash('sha256').update(t).digest();
   const q = async (s, a) => (await pool.query(s, a)).rows;
 
@@ -49,15 +50,16 @@ async function createApp(opt) {
 
   const roomOf = r => { if (!ROOMS.has(r)) throw new Err(404, 'room'); return r; };
   const num = (v, bad) => { if (v == null || v === '') return bad; const n = Number(v); if (!Number.isSafeInteger(n) || n < 0) throw new Err(400, 'bad'); return n; };
-  const COLS = `m.id, m.name, m.place, m.text, m.photo, m.reply_to, m.created AS at, m.gone, u.code, u.moder, (m.user_id = $1) AS mine, r.name AS r_name, left(r.text, 120) AS r_text, r.gone AS r_gone`;
+  const COLS = `m.id, m.name, m.place, m.text, m.photo, m.reply_to, m.created AS at, m.gone, u.code, (u.moder AND u.moder_key = '${modKey}') AS moder, (m.user_id = $1) AS mine, (SELECT code FROM users WHERE id = r.user_id) AS r_code, r.name AS r_name, left(r.text, 120) AS r_text, r.gone AS r_gone`;
   const FROM = `FROM msgs m LEFT JOIN users u ON u.id = m.user_id LEFT JOIN msgs r ON r.id = m.reply_to AND r.room = m.room`;
   const show = m => m.gone ? { id: m.id, gone: m.gone } : { id: m.id, code: m.code || '', name: m.name, place: m.place, text: m.text, photo: m.photo || undefined, at: m.at, mine: m.mine || undefined, mod: m.moder || undefined,
-    reply: m.reply_to ? { id: m.reply_to, name: m.r_gone || !m.r_name ? '' : m.r_name, text: m.r_gone ? '' : m.r_text || '' } : undefined };
+    reply: m.reply_to ? { id: m.reply_to, name: m.r_gone || !m.r_name ? '' : m.r_name, text: m.r_gone ? '' : m.r_text || '', code: m.r_gone ? undefined : m.r_code || undefined } : undefined };
 
   async function auth(req) {
     const m = /^Bearer ([\w-]{43})$/.exec(req.headers.authorization || ''); if (!m) throw new Err(401, 'auth');
     const [u] = await q('SELECT * FROM users WHERE token_hash = $1', [hash(m[1])]); if (!u) throw new Err(401, 'auth');
-    u.blocked = u.blocked_until && u.blocked_until > new Date();
+    u.blocked = u.blocked_until && u.blocked_until > new Date(); u.moder = u.moder && u.moder_key === modKey;
+    if (u.left_chat) throw new Err(401, 'auth');
     lim.hit('u' + u.id, 240, 60000);
     return u;
   }
@@ -89,7 +91,7 @@ async function createApp(opt) {
     await closeReports(x, id, true);
   }
   async function block(x, touch, u, target, days, reason, wipe) {
-    const [t] = await x('SELECT id, code, moder FROM users WHERE id = $1', [target]); if (!t) throw new Err(404, 'user');
+    const [t] = await x('SELECT id, code, moder AND moder_key = $2 AS moder FROM users WHERE id = $1', [target, modKey]); if (!t) throw new Err(404, 'user');
     if (t.moder) throw new Err(400, 'moder');
     const [b] = await x(`UPDATE users SET blocked_until = now() + make_interval(days => $2::int), block_reason = $3 WHERE id = $1 RETURNING blocked_until`, [t.id, days, reason]);
     await x(`INSERT INTO notices (user_id, kind, reason, until) VALUES ($1,'blocked',$2,$3)`, [t.id, reason, b.blocked_until]);
@@ -99,8 +101,8 @@ async function createApp(opt) {
 
   const api = {
     async 'POST /v1/join'({ ip, body }) {
+      lim.hit('j' + ip, 30, 3600e3); // у мобильных операторов один адрес на многих, поэтому не строже
       const name = nameOf(body.name); if (body.agreed !== true) throw new Err(400, 'rules');
-      lim.hit('j' + ip, 20, 3600e3); // у мобильных операторов один адрес на многих, поэтому не строже
       const token = crypto.randomBytes(32).toString('base64url'), code = [...crypto.randomBytes(8)].map(b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
       await q('INSERT INTO users (code, token_hash, name, place) VALUES ($1,$2,$3,$4)', [code, hash(token), name, R.problem(R.line(body.place, 40)) ? '' : R.line(body.place, 40)]);
       return { token, code };
@@ -121,7 +123,8 @@ async function createApp(opt) {
     async 'GET /v1/me/export'({ user }) {
       lim.hit('e' + user.id, 5, 3600e3);
       return { name: user.name, place: user.place, code: user.code, created: user.created, last_seen: user.seen, blocked_until: user.blocked_until, block_reason: user.block_reason,
-        messages: await q('SELECT id, room, text, photo, created FROM msgs WHERE user_id = $1 AND gone IS NULL ORDER BY id', [user.id]),
+        messages: await q(`SELECT m.id, m.room, m.text, m.created, m.gone = 'auto' AS hidden, encode(p.data, 'base64') AS photo_jpeg FROM msgs m LEFT JOIN photos p ON p.msg_id = m.id WHERE m.user_id = $1 AND (m.gone IS NULL OR m.gone = 'auto') ORDER BY m.id`, [user.id]),
+        reports_about_me: await q('SELECT snapshot, reason, created, result FROM reports WHERE author_id = $1 ORDER BY id', [user.id]),
         reports: await q('SELECT snapshot, reason, comment, created, result FROM reports WHERE by_id = $1 ORDER BY id', [user.id]),
         decisions: await q('SELECT kind, reason, snippet, until, created FROM notices WHERE user_id = $1 ORDER BY id', [user.id]) };
     },
@@ -130,15 +133,16 @@ async function createApp(opt) {
       await change(async (x, touch) => {
         for (const m of await x('SELECT id, room FROM msgs WHERE user_id = $1 AND (gone IS NULL OR gone = \'auto\')', [user.id])) await erase(x, touch, m, 'self');
         // у заблокированного остаётся только обезличенная отметка о блокировке до её конца
-        if (user.blocked) await x(`UPDATE users SET name = '—', place = '' WHERE id = $1`, [user.id]); else await x('DELETE FROM users WHERE id = $1', [user.id]);
+        await x(`UPDATE reports SET name = '—' WHERE author_id = $1`, [user.id]);
+        if (user.blocked) { await x('DELETE FROM notices WHERE user_id = $1', [user.id]); await x(`UPDATE users SET name = '—', place = '', left_chat = true WHERE id = $1`, [user.id]); } else await x('DELETE FROM users WHERE id = $1', [user.id]);
       });
       return {};
     },
     async 'GET /v1/unread'({ user, query }) {
       const want = (query.get('rooms') || '').split(',').slice(0, 40).map(s => s.split(':')).filter(a => ROOMS.has(a[0]) && /^\d{1,15}$/.test(a[1] || ''));
-      if (!want.length) return {};
-      const rows = await q(`SELECT w.room, (SELECT count(*) FROM (SELECT 1 FROM msgs m WHERE m.room = w.room AND m.id > w.last AND m.gone IS NULL AND m.user_id IS DISTINCT FROM $3 LIMIT 100) z) AS n
-        FROM unnest($1::text[], $2::bigint[]) AS w(room, last)`, [want.map(a => a[0]), want.map(a => Number(a[1])), user.id]);
+      if (!want.length) return {}; const hide = (query.get('hide') || '').split(',').filter(c => /^[a-z0-9]{8}$/.test(c)).slice(0, 100);
+      const rows = await q(`SELECT w.room, (SELECT count(*) FROM (SELECT 1 FROM msgs m WHERE m.room = w.room AND m.id > w.last AND m.gone IS NULL AND m.user_id IS DISTINCT FROM $3 AND NOT EXISTS (SELECT 1 FROM users h WHERE h.id = m.user_id AND h.code = ANY($4)) LIMIT 100) z) AS n
+        FROM unnest($1::text[], $2::bigint[]) AS w(room, last)`, [want.map(a => a[0]), want.map(a => Number(a[1])), user.id, hide]);
       return Object.fromEntries(rows.map(r => [r.room, r.n]));
     },
     async 'GET /v1/rooms/:room'({ user, req, params, query }) {
@@ -194,10 +198,11 @@ async function createApp(opt) {
         const [m] = await x('SELECT * FROM msgs WHERE id = $1 FOR UPDATE', [id]); if (!m || m.gone) throw new Err(404, 'gone');
         if (m.user_id === user.id) throw new Err(400, 'own');
         const ins = await x('INSERT INTO reports (msg_id, author_id, by_id, room, name, snapshot, reason, comment) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING RETURNING id', [id, m.user_id, user.id, m.room, m.name, (m.photo ? '[фото] ' : '') + m.text, reason, comment]);
-        // три жалобы от участников со стажем больше суток — скрываем до решения модератора; уже оставленное модератором не скрываем
-        const [c] = await x(`SELECT count(*) AS n, bool_or(r.result = 'kept') AS kept FROM reports r JOIN users u ON u.id = r.by_id WHERE r.msg_id = $1 AND u.created < now() - $2 * interval '1 second'`, [id, opt.trust == null ? 86400 : opt.trust]);
-        const [a] = await x('SELECT moder FROM users WHERE id = $1', [m.user_id]);
-        if (ins.length && c.n >= 3 && !c.kept && !(a && a.moder)) {
+        // три жалобы от тех, кто сам пишет в чат больше суток, скрывают сообщение до решения модератора; проверенное модератором уже не скрывается
+        const [c] = await x(`SELECT count(*) AS n FROM reports r JOIN users u ON u.id = r.by_id WHERE r.msg_id = $1 AND u.created < now() - $2 * interval '1 second'
+          AND (SELECT count(*) FROM msgs z WHERE z.user_id = u.id AND z.gone IS DISTINCT FROM 'mod') >= $3 AND (SELECT count(*) FROM reports z WHERE z.by_id = u.id AND z.result = 'kept') < 5`, [id, opt.trust == null ? 86400 : opt.trust, opt.minMsgs == null ? 3 : opt.minMsgs]);
+        const [a] = await x('SELECT moder AND moder_key = $2 AS moder FROM users WHERE id = $1', [m.user_id, modKey]);
+        if (ins.length && c.n >= 3 && !m.checked && !(a && a.moder)) {
           await x(`UPDATE msgs SET gone = 'auto', rev = nextval('chat_rev') WHERE id = $1`, [id]); touch(m.room);
           if (m.user_id) await x(`INSERT INTO notices (user_id, kind, snippet) VALUES ($1,'hidden',$2)`, [m.user_id, snip(m)]);
         }
@@ -206,15 +211,15 @@ async function createApp(opt) {
     },
     /* --- модератор --- */
     async 'POST /v1/mod/login'({ user, body, ip }) {
-      lim.hit('m' + ip, 5, 3600e3); lim.hit('mu' + user.id, 5, 3600e3); lim.hit('mall', 50, 3600e3);
+      lim.hit('m' + ip, 5, 3600e3); lim.hit('mu' + user.id, 5, 3600e3);
       const a = hash(String(body.code || '')), ok = opt.modCode && opt.modCode.length >= 12 && crypto.timingSafeEqual(a, hash(opt.modCode)); if (!ok) throw new Err(403, 'code');
-      free(user); await q('UPDATE users SET moder = true WHERE id = $1', [user.id]); await log(q, user, 'login', user.code); return {};
+      free(user); await q('UPDATE users SET moder = true, moder_key = $2 WHERE id = $1', [user.id, modKey]); await log(q, user, 'login', user.code); return {};
     },
     async 'POST /v1/mod/logout'({ user }) { await q('UPDATE users SET moder = false WHERE id = $1', [user.id]); return {}; },
     async 'GET /v1/mod/reports'({ user }) {
       moder(user);
       return { reports: await q(`SELECT r.msg_id AS id, r.room, r.name, r.snapshot AS text, min(r.created) AS at, count(*) AS n, array_agg(DISTINCT r.reason) AS reasons, array_remove(array_agg(DISTINCT r.comment), '') AS comments, m.gone, coalesce(m.photo, false) AS photo, u.code, u.blocked_until,
-        (SELECT count(*) FROM reports z WHERE z.author_id = r.author_id AND z.result = 'removed') AS before
+        (SELECT count(DISTINCT z.msg_id) FROM reports z WHERE z.author_id = r.author_id AND z.result = 'removed') AS before
         FROM reports r LEFT JOIN msgs m ON m.id = r.msg_id LEFT JOIN users u ON u.id = r.author_id WHERE r.done IS NULL GROUP BY r.msg_id, r.room, r.name, r.snapshot, m.gone, m.photo, u.code, u.blocked_until, r.author_id ORDER BY min(r.created) LIMIT 50`) };
     },
     async 'GET /v1/mod/photo/:id'({ user, params }) { moder(user); const [p] = await q('SELECT data FROM photos WHERE msg_id = $1', [num(params.id)]); if (!p) throw new Err(404, 'gone'); return p.data; },
@@ -224,6 +229,7 @@ async function createApp(opt) {
       return change(async (x, touch) => {
         if (body.action === 'keep') {
           const [m] = await x('SELECT * FROM msgs WHERE id = $1 FOR UPDATE', [id]);
+          if (m) await x('UPDATE msgs SET checked = true WHERE id = $1', [id]);
           if (m && m.gone === 'auto') { await x(`UPDATE msgs SET gone = NULL, rev = nextval('chat_rev') WHERE id = $1`, [id]); touch(m.room); if (m.user_id) await x(`INSERT INTO notices (user_id, kind, snippet) VALUES ($1,'restored',$2)`, [m.user_id, snip(m)]); }
           await closeReports(x, id, false); await log(x, user, 'keep', id); return {};
         }
@@ -249,9 +255,9 @@ async function createApp(opt) {
   Object.defineProperty(api, 'open', { value: new Map() });
   const routes = Object.keys(api).map(k => { const [method, p] = k.split(' '), names = []; return { method, re: new RegExp('^' + p.replace(/:(\w+)/g, (_, n) => { names.push(n); return '([a-z0-9_]{1,60})'; }) + '$'), names, fn: api[k], open: k === 'POST /v1/join' }; });
 
-  const readBody = req => new Promise((ok, bad) => {
+  const readBody = (req, max) => new Promise((ok, bad) => {
     let n = 0; const parts = [];
-    req.on('data', d => { n += d.length; if (n > 620000) { bad(new Err(413, 'big')); req.removeAllListeners('data'); req.resume(); } else parts.push(d); });
+    req.on('data', d => { n += d.length; if (n > max) { bad(new Err(413, 'big')); req.removeAllListeners('data'); req.resume(); } else parts.push(d); });
     req.on('error', bad); req.on('aborted', () => bad(new Err(400, 'bad')));
     req.on('end', () => { try { const j = n ? JSON.parse(Buffer.concat(parts).toString('utf8')) : {}; if (!j || typeof j !== 'object' || Array.isArray(j)) throw 0; ok(j); } catch (e) { bad(new Err(400, 'bad')); } });
   });
@@ -271,7 +277,7 @@ async function createApp(opt) {
         const m = r.method === req.method && r.re.exec(url.pathname); if (!m) continue;
         const ctx = { req, ip, query: url.searchParams, params: Object.fromEntries(r.names.map((n, i) => [n, m[i + 1]])) };
         if (!r.open) ctx.user = await auth(req);
-        ctx.body = req.method === 'POST' ? await readBody(req) : {};
+        ctx.body = req.method === 'POST' ? await readBody(req, /^\/v1\/rooms\//.test(url.pathname) ? 620000 : 16000) : {};
         return reply(200, await r.fn(ctx));
       }
       throw new Err(404, 'path');
@@ -291,6 +297,8 @@ async function createApp(opt) {
     });
     await q(`DELETE FROM msgs WHERE gone IN ('self','mod') AND created < now() - interval '30 days' AND rev < (SELECT coalesce(max(rev), 0) FROM msgs) - 5000`);
     await q('DELETE FROM reports WHERE done < now() - make_interval(days => $1)', [KEEP.report]);
+    await q('DELETE FROM reports WHERE done IS NULL AND created < now() - make_interval(days => $1)', [KEEP.open]);
+    await q('DELETE FROM users WHERE left_chat AND (blocked_until IS NULL OR blocked_until < now())');
     await q('DELETE FROM notices WHERE created < now() - make_interval(days => $1)', [KEEP.notice]);
     await q('DELETE FROM modlog WHERE created < now() - make_interval(days => $1)', [KEEP.log]);
     await q('DELETE FROM users WHERE seen < current_date - $1::int AND (blocked_until IS NULL OR blocked_until < now()) AND NOT EXISTS (SELECT 1 FROM msgs m WHERE m.user_id = users.id AND m.gone IS NULL)', [KEEP.user]);

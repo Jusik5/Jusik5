@@ -9,7 +9,9 @@
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) { } };
   const joined = () => !!(me.token && me.agreed);
   let info = null, unread = {}, room = '', msgs = [], rev = 0, more = false, loop = null, net = true, photo = '', reply = null, ready = false;
-  const drafts = {}, photos = new Map();
+  const drafts = {}, atts = {}, photos = new Map(); let wake = () => { }, moved = '';
+  /* смена комнаты: текст, фото и ответ остаются в той комнате, где их начали */
+  const setRoom = p => { if (room) atts[room] = { photo, reply }; room = p; const a = atts[p] || {}; photo = a.photo || ''; reply = a.reply || null; document.body.classList.toggle('in-room', !!p); };
 
   async function api(method, path, body, signal) {
     let r; const ctl = new AbortController(), stop = () => ctl.abort(), t = setTimeout(stop, 40000); if (signal) { if (signal.aborted) stop(); signal.addEventListener('abort', stop); }
@@ -30,7 +32,11 @@
   };
   const day = s => new Date(s).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
   const far = s => new Date(s) - Date.now() > 2000 * 864e5;
-  function fail(e) {
+  /* почему сообщение не ушло: пишем над полем и не убираем, пока человек не начнёт исправлять */
+  const why = t => { const n = document.getElementById('chat-why'); if (!n) return false; n.hidden = !t; n.lastElementChild.textContent = t; return true; };
+  function fail(e, inRoom) {
+    const w = inRoom === true && (e.name === 'AbortError' || !e.code ? 'Повідомлення не надіслано: немає зв’язку із сервером. Текст збережено — натисніть «Надіслати» ще раз' : e.code !== 'blocked' && e.code !== 'auth' && (ERR[e.code] || 'Не вийшло. Спробуйте пізніше'));
+    if (w && why(w)) return;
     if (e.name === 'AbortError' || !e.code) { UI.toast('Не вийшло: немає зв’язку із сервером', 'wifi'); return; }
     if (e.code === 'blocked') { UI.modal({ title: 'Ви поки не можете писати', body: blockedHtml(e.data) }); return; }
     UI.toast(ERR[e.code] || 'Не вийшло. Спробуйте пізніше', 'info'); if (e.code === 'auth') App.refresh();
@@ -58,31 +64,44 @@
 
   /* --- сообщения --- */
   const timeOf = iso => { const d = new Date(iso); if (isNaN(d)) return ''; const t = d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' }) + ', ' + t; };
-  const quote = r => `<div class="msg-q">${r.name ? `<b>${esc(r.name)}</b> ${esc(r.text) || ico('image')}` : 'Повідомлення видалено'}</div>`;
+  const quote = r => `<div class="msg-q">${r.code && hidden().includes(r.code) ? 'Приховане повідомлення' : r.name ? `<b>${esc(r.name)}</b> ${esc(r.text) || ico('image')}` : 'Повідомлення видалено'}</div>`;
   const moder = () => !!(info && info.moder);
   const msgHtml = m => `<div class="msg ${m.mine ? 'mine' : ''}" data-id="${m.id}">
       <div class="msg-h"><b>${esc(m.name || '?')}</b>${m.mod ? '<span class="pill">модератор</span>' : ''}${m.place ? `<span class="muted">${esc(m.place)}</span>` : ''}<span class="muted small msg-time">${timeOf(m.at)}</span></div>
       ${m.reply ? quote(m.reply) : ''}${m.photo ? `<button class="msg-ph" data-act="photo" data-id="${m.id}" aria-label="Відкрити фото"><img class="msg-img" data-ph="${m.id}" alt="Фото"></button>` : ''}${m.text ? `<div class="msg-t">${esc(m.text)}</div>` : ''}
       <div class="msg-a">${m.mine ? `<button class="btn ghost sm" data-act="menu" data-id="${m.id}">${ico('trash-2')}Видалити</button>` : `<button class="btn ghost sm" data-act="reply" data-id="${m.id}">${ico('message-circle')}Відповісти</button><button class="btn ghost sm" data-act="menu" data-id="${m.id}">${ico('flag')}Скарга</button>`}</div></div>`;
-  const listHtml = () => { const v = msgs.filter(m => !hidden().includes(m.code) || !m.code); return (more ? `<button class="btn ghost" data-act="older">${ico('clock')}Показати старіші</button>` : '') + (v.length ? v.map(msgHtml).join('') : `<div class="empty">${ico('message-circle')}<div>${ready ? 'Повідомлень поки немає. Напишіть першим!' : 'Завантажую повідомлення…'}</div></div>`); };
+  const parts = () => {
+    const v = msgs.filter(m => !m.code || !hidden().includes(m.code)), l = more ? [['more', `<button class="btn ghost" data-act="older">${ico('clock')}Показати старіші</button>`]] : [];
+    return l.concat(v.length ? v.map(m => [String(m.id), msgHtml(m)]) : [['none', `<div class="empty">${ico('message-circle')}<div>${!ready ? 'Завантажую повідомлення…' : msgs.length ? 'Тут лише повідомлення людей, яких ви приховали' : 'Повідомлень поки немає. Напишіть першим!'}</div></div>`]]);
+  };
   const viewOf = b => new Promise((ok, bad) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = bad; f.readAsDataURL(b); });
-  function loadPhotos(box) {
-    box.querySelectorAll('img[data-ph]').forEach(async i => {
-      const id = i.dataset.ph, set = src => { const l = document.getElementById('chat-list'), low = l && l.scrollHeight - l.scrollTop - l.clientHeight < 80; i.onload = () => { if (low) l.scrollTop = l.scrollHeight; }; i.src = src; };
-      if (!photos.has(id)) photos.set(id, api('GET', '/v1/photo/' + id).then(viewOf)); if (photos.size > 60) photos.delete(photos.keys().next().value);
-      try { set(await photos.get(id)); } catch (e) { photos.delete(id); }
-    });
+  async function loadPhoto(i, n) {
+    const id = i.dataset.ph; if (!photos.has(id)) photos.set(id, api('GET', '/v1/photo/' + id).then(viewOf)); if (photos.size > 80) photos.delete(photos.keys().next().value);
+    try { i.src = await photos.get(id); } catch (e) { photos.delete(id); if (n < 4 && e.code !== 'gone') setTimeout(() => { if (i.isConnected) loadPhoto(i, n + 1); }, 4000 * (n + 1)); }
   }
+  /* фото загружаем, только когда до него долистали */
+  const eye = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { eye.unobserve(x.target); loadPhoto(x.target, 0); } }), { rootMargin: '400px' });
+  const isLow = box => box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  /* меняем только то, что изменилось: список не прыгает, а кнопка под пальцем остаётся на месте */
   function paint(down) {
-    const box = document.getElementById('chat-list'); if (!box) return;
-    const low = box.scrollHeight - box.scrollTop - box.clientHeight < 80, top = box.scrollTop;
-    box.innerHTML = listHtml(); box.scrollTop = down || low ? box.scrollHeight : top; loadPhotos(box);
-    if (low || down) seen(); const e = document.getElementById('chat-err'); if (e) e.hidden = net;
+    const box = document.getElementById('chat-list'); if (!box) return; const low = down || isLow(box), had = box.querySelectorAll('.msg').length;
+    const edge = box.getBoundingClientRect().top, keepEl = [...box.querySelectorAll('.msg')].find(e => e.getBoundingClientRect().bottom > edge && msgs.some(m => String(m.id) === e.dataset.id)), was = keepEl && keepEl.getBoundingClientRect().top, id = keepEl && keepEl.dataset.id;
+    const old = new Map([...box.children].map(e => [e._k, e])); let at = box.firstElementChild, fresh = false;
+    for (const [k, h] of parts()) {
+      let e = old.get(k);
+      if (!e || e._h !== h) { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstElementChild; n._k = k; n._h = h; if (e) { if (at === e) at = n; e.replaceWith(n); } else { if (Number(k) > (me.last && me.last[room] || 0)) fresh = true; box.insertBefore(n, at); } n.querySelectorAll('img[data-ph]').forEach(i => eye.observe(i)); e = n; }
+      else if (e !== at) box.insertBefore(e, at);
+      old.delete(k); at = e.nextElementSibling;
+    }
+    old.forEach(e => e.remove());
+    if (low) box.scrollTop = box.scrollHeight; else if (id) { const e = box.querySelector(`.msg[data-id="${id}"]`); if (e) box.scrollTop += e.getBoundingClientRect().top - was; }
+    const nb = document.getElementById('chat-new'); if (nb) { if (low) nb.hidden = true; else if (fresh && had) nb.hidden = false; }
+    if (low) seen(); const e = document.getElementById('chat-err'); if (e) e.hidden = net;
   }
-  const seen = () => { const l = msgs[msgs.length - 1]; if (!l || !room) return; me.last = me.last || {}; if ((me.last[room] || 0) < l.id) { me.last[room] = l.id; keep(); } delete unread[room]; };
+  const seen = () => { if (!room || !ready) return; const l = msgs[msgs.length - 1], id = l ? l.id : 0; me.last = me.last || {}; if (me.last[room] === undefined || me.last[room] < id) { me.last[room] = id; keep(); } delete unread[room]; };
   function merge(list) { for (const m of list) { const i = msgs.findIndex(x => x.id === m.id); if (m.gone) { if (i >= 0) msgs.splice(i, 1); msgs.forEach(x => { if (x.reply && x.reply.id === m.id) x.reply = { id: m.id, name: '', text: '' }; }); } else if (i >= 0) msgs[i] = m; else msgs.push(m); } msgs.sort((a, b) => a.id - b.id); }
   const stop = () => { if (loop) loop.abort(); loop = null; };
-  const sleep = (ms, sig) => new Promise(ok => { const t = setTimeout(ok, ms); sig.addEventListener('abort', () => { clearTimeout(t); ok(); }); });
+  const sleep = (ms, sig) => new Promise(ok => { const t = setTimeout(ok, ms); wake = () => { clearTimeout(t); ok(); }; sig.addEventListener('abort', () => { clearTimeout(t); ok(); }); });
   async function run(id) {
     stop(); const ctl = loop = new AbortController(), sig = ctl.signal; let n = 0;
     while (!sig.aborted) {
@@ -101,7 +120,8 @@
   /* --- решения модератора и число новых --- */
   async function check() {
     if (!on() || !joined()) return; const i = await api('GET', '/v1/me'); info = i; me.code = i.code; keep();
-    const want = Object.entries(me.last || {}).slice(-40).map(([r, l]) => r + ':' + l); unread = want.length ? await api('GET', '/v1/unread?rooms=' + want.join(',')) : {};
+    const want = Object.entries(me.last || {}).slice(-40).map(([r, l]) => r + ':' + l); unread = want.length ? await api('GET', '/v1/unread?rooms=' + want.join(',') + (hidden().length ? '&hide=' + hidden().slice(-100).join(',') : '')) : {};
+    if (place() && i.place !== place() && !i.blocked && moved !== place()) { moved = place(); api('POST', '/v1/me', { name: i.name || me.name, place: moved }).catch(() => { }); }
     return i;
   }
   const NOTE = { deleted: 'Модератор видалив ваше повідомлення', hidden: 'Ваше повідомлення приховано: на нього поскаржилися. Модератор перевірить його', restored: 'Модератор перевірив ваше повідомлення й повернув його в чат', blocked: 'Модератор закрив вам надсилання повідомлень', unblocked: 'Ви знову можете писати в чат', report_ok: 'Ви поскаржилися на повідомлення. Модератор погодився й видалив його', report_no: 'Ви поскаржилися на повідомлення. Модератор перевірив: правила не порушено' };
@@ -137,7 +157,7 @@
     <li><b>Нікому з чату не переказуйте гроші й не повідомляйте коди з СМС.</b> Модератор ніколи про це не просить.</li>
     <li>Повідомлення бачать усі користувачі застосунку. Свої повідомлення ви можете видалити будь-коли.</li>
     <li>Чат — не заміна лікарю, юристу чи відомству. У разі невідкладної ситуації телефонуйте <b>112</b>.</li>
-    <li>На погане повідомлення натисніть «Поскаржитися» — його перевірить модератор.</li></ul>`;
+    <li>На погане повідомлення натисніть «Скарга» — його перевірить модератор.</li></ul>`;
   const KEEPS = `<ul><li>Сервер зберігає ваше ім’я в чаті, місто, повідомлення та фото. Телефон, пошту й пароль чат не запитує.</li><li>Повідомлення видаляються самі через 180 днів, оголошення барахолки — через 60 днів.</li><li>Усе своє можна завантажити або видалити: унизу списку кімнат.</li></ul>`;
 
   function joinHtml() {
@@ -169,29 +189,41 @@
       el.querySelectorAll('img[data-mph]').forEach(async i => { try { i.src = await viewOf(await api('GET', '/v1/mod/photo/' + i.dataset.mph)); } catch (e) { i.remove(); } });
     } catch (e) { el.innerHTML = `<div class="card"><p>Не вдалося завантажити скарги.</p><button class="btn" data-act="again">Спробувати ще раз</button></div>`; }
   }
+  /* список комнат обновляем сам, не закрывая то, что человек открыл */
+  function redrawHome() {
+    const el = document.querySelector('#view .wrap'); if (!el || location.hash !== '#chat' || !joined() || document.querySelector('.overlay:not(.out)')) return;
+    const h = homeHtml(); if (el._h === h) { notices(); return; } const open = !!el.querySelector('details[open]'), f = document.activeElement, sel = f && el.contains(f) ? (f.dataset.go ? `[data-go="${f.dataset.go}"]` : f.dataset.act ? `[data-act="${f.dataset.act}"]` : '') : '';
+    el.innerHTML = h; el._h = h; if (open) el.querySelector('details').open = true; const g = sel && el.querySelector(sel); if (g) g.focus({ preventScroll: true }); notices();
+  }
+  const pollHome = () => { if (location.hash === '#chat' && on() && joined() && !document.hidden) check().then(() => { net = true; redrawHome(); }, e => { if (location.hash !== '#chat') return; if (e.code === 'auth') { App.refresh(); return; } net = false; const w = document.getElementById('chat-err'); if (w) w.hidden = false; }); };
+  setInterval(pollHome, 20000);
+  window.addEventListener('online', () => { if (room) run(room); else pollHome(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); pollHome(); } });
   const act = f => async btn => { if (btn && btn.disabled) return; if (btn) btn.disabled = true; try { await f(btn); } catch (e) { fail(e); } if (btn) btn.disabled = false; };
   const find = el => msgs.find(x => x.id === Number(el.dataset.id));
 
   App.views.chat = {
     title: p => p === 'mod' ? 'Скарги' : p ? roomName(p) : 'Чат',
     back: p => p ? 'chat' : null,
-    leave() { const t = document.getElementById('chat-text'); if (t && room) drafts[room] = t.value; stop(); room = ''; },
+    leave() { stop(); setRoom(''); },
+    onInput(e) { if (e.target.id === 'chat-text' && room) { drafts[room] = e.target.value; why(''); } },
     render(el, p) {
-      const t0 = document.getElementById('chat-text'); if (t0 && room) drafts[room] = t0.value; stop(); el.classList.add('stack');
+      stop(); el.classList.add('stack');
       if (!on()) {
         el.innerHTML = `<div class="card"><h2>${ico('message-circle')} Чат незабаром запрацює</h2><p>Тут можна буде спілкуватися з іншими користувачами «Опори»: у кімнаті свого міста, своєї землі та за темами — здоров’я, дозвілля, авто, барахолка, речі задарма.</p><p class="muted">Сервер для чату ще підключається. Щойно він запрацює, чат з’явиться після оновлення застосунку.</p></div>`;
         return;
       }
-      if (!joined()) { room = ''; el.innerHTML = joinHtml(); return; }
-      if (p === 'mod') { room = ''; modPage(el); return; }
-      if (!p) { room = ''; el.innerHTML = homeHtml(); const at = location.hash; check().then(() => { net = true; if (location.hash === at && !document.querySelector('.overlay:not(.out)')) { el.innerHTML = homeHtml(); notices(); } }, e => { if (e.code === 'auth') { App.refresh(); return; } net = false; const w = document.getElementById('chat-err'); if (w) w.hidden = false; }); return; }
+      if (!joined()) { setRoom(''); el.innerHTML = joinHtml(); return; }
+      if (p === 'mod') { setRoom(''); modPage(el); return; }
+      if (!p) { setRoom(''); const h = homeHtml(); el.innerHTML = h; el._h = h; pollHome(); return; }
       if (!/^(city|land|topic|flea|free)_[a-z0-9]+$/.test(p)) { App.go('chat'); return; }
-      if (room !== p) { room = p; msgs = []; rev = 0; more = false; ready = false; reply = null; photo = ''; }
-      el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden>${ico('wifi')}<div>Немає зв’язку із сервером. Перевірте інтернет — повідомлення з’являться, коли зв’язок повернеться.</div></div>${photoRoom(p) ? '<p class="small muted">Платіть лише під час зустрічі, коли річ у вас у руках.</p>' : ''}<div id="chat-list" class="chat-list" tabindex="0" aria-label="Повідомлення">${listHtml()}</div>
-        <div id="chat-att"></div><div class="chat-in"><textarea id="chat-text" rows="2" maxlength="1000" placeholder="Повідомлення…" aria-label="Повідомлення">${esc(drafts[p] || '')}</textarea>
-        <div class="chat-btns">${photoRoom(p) ? `<label class="btn ghost" tabindex="0">${ico('image')}Фото<input type="file" accept="image/*" data-chatphoto hidden></label>` : ''}<button class="btn" data-act="send">${ico('send')}Надіслати</button></div></div></div>`;
-      attach(); if (ready) paint(true); run(p); if (!info) check().catch(() => { });
-      const box = document.getElementById('chat-list'); box.addEventListener('scroll', () => { if (box.scrollHeight - box.scrollTop - box.clientHeight < 80) seen(); }, { passive: true });
+      if (room !== p) { setRoom(p); msgs = []; rev = 0; more = false; ready = false; }
+      el.classList.add('chat-full'); el.innerHTML = `<div class="card chat-room"><div id="chat-err" class="note warn" hidden>${ico('wifi')}<div>Немає зв’язку із сервером. Перевірте інтернет — повідомлення з’являться, коли зв’язок повернеться.</div></div>${photoRoom(p) ? '<p class="small muted">Платіть лише під час зустрічі, коли річ у вас у руках.</p>' : ''}<div id="chat-list" class="chat-list" tabindex="0" aria-label="Повідомлення"></div>
+        <button id="chat-new" class="btn soft sm" data-act="down" hidden>${ico('chevron-down')}Нові повідомлення</button><div id="chat-why" class="note warn" role="alert" hidden>${ico('info')}<div></div></div><div id="chat-att"></div><div class="chat-in"><textarea id="chat-text" rows="2" maxlength="1000" placeholder="Повідомлення…" aria-label="Повідомлення">${esc(drafts[p] || '')}</textarea>
+        <div class="chat-btns">${photoRoom(p) ? `<button class="btn ghost" data-act="pick" aria-label="Фото">${ico('image')}Фото</button><input type="file" accept="image/*" data-chatphoto hidden>` : ''}<button class="btn" data-act="send">${ico('send')}Надіслати</button></div></div></div>`;
+      attach(); paint(true); run(p); if (!info) check().catch(() => { });
+      const box = document.getElementById('chat-list'); let low = true; box.addEventListener('scroll', () => { low = isLow(box); if (low) { seen(); document.getElementById('chat-new').hidden = true; } }, { passive: true });
+      new ResizeObserver(() => { if (low) box.scrollTop = box.scrollHeight; }).observe(box);
       const f = el.querySelector('[data-chatphoto]');
       if (f) f.onchange = async () => { const file = f.files[0]; f.value = ''; if (!file) return; const r = room; try { const x = await shrink(file); if (room === r) { photo = x; attach(); } } catch (e) { UI.toast('Не вдалося прочитати фото', 'info'); } };
     },
@@ -208,18 +240,27 @@
       unhide() { me.hide = []; keep(); App.refresh(); },
       mine: act(async () => { UI.saveFile('opora-chat.json', 'application/json', JSON.stringify(await api('GET', '/v1/me/export'), null, 1)); }),
       leave() { UI.confirmBox('Видалити вас із чату? Усі ваші повідомлення та фото зникнуть у всіх. Повернути їх не можна.', 'Видалити', async () => { try { await api('DELETE', '/v1/me'); me = {}; keep(); info = null; unread = {}; UI.toast('Вас видалено з чату', 'check'); App.refresh(); } catch (e) { fail(e); } }); },
-      older: act(async () => { const r = await api('GET', `/v1/rooms/${room}?before=${msgs.length ? msgs[0].id : 0}`), b = document.getElementById('chat-list'), h = b.scrollHeight - b.scrollTop; msgs = r.msgs.concat(msgs); more = r.more; paint(false); b.scrollTop = b.scrollHeight - h; }),
+      older: act(async () => { const id = room, r = await api('GET', `/v1/rooms/${id}?before=${msgs.length ? msgs[0].id : 0}`); if (room !== id) return; msgs = r.msgs.filter(m => !msgs.some(x => x.id === m.id)).concat(msgs); more = r.more; paint(false); }),
+      down() { const b = document.getElementById('chat-list'); b.scrollTop = b.scrollHeight; }, pick() { document.querySelector('[data-chatphoto]').click(); },
       nophoto() { photo = ''; attach(); }, noreply() { reply = null; attach(); },
       reply(el) { reply = find(el) || null; attach(); const t = document.getElementById('chat-text'); if (t) t.focus(); },
       photo(el) { const i = el.querySelector('img'); if (i && i.src) UI.modal({ title: 'Фото', wide: true, body: `<img src="${esc(i.src)}" alt="Фото" style="display:block;max-width:100%;margin:auto">` }); },
       send(btn) {
         const t = document.getElementById('chat-text'), text = t.value.trim().slice(0, 1000), r = room; if (!text && !photo) { t.focus(); return; }
-        const go = act(async () => {
-          // ключ не меняется, пока сообщение не ушло: при обрыве связи повтор не создаст второе такое же
-          if (!me.key || me.keyFor !== r + text) { me.key = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); me.keyFor = r + text; }
-          await api('POST', '/v1/rooms/' + r, { text, key: me.key, reply: reply ? reply.id : undefined, photo: photo ? photo.split(',')[1] : undefined });
-          me.key = ''; drafts[r] = ''; if (room === r) { t.value = ''; photo = ''; reply = null; attach(); const b = document.getElementById('chat-list'); b.scrollTop = b.scrollHeight; }
-        });
+        why(''); const ph = photo, re = reply, sig = [r, text, re ? re.id : '', ph.length, ph.slice(-40)].join('|');
+        const go = async b => {
+          if (b.disabled) return; b.disabled = true; const label = b.innerHTML; b.textContent = 'Надсилаю…';
+          try {
+            // ключ не меняется, пока сообщение не ушло: при обрыве связи повтор не создаст второе такое же
+            if (!me.key || me.keyFor !== sig) { me.key = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); me.keyFor = sig; }
+            const j = await api('POST', '/v1/rooms/' + r, { text, key: me.key, reply: re ? re.id : undefined, photo: ph ? ph.split(',')[1] : undefined });
+            me.key = ''; const now = document.getElementById('chat-text'), same = room === r;
+            if ((drafts[r] || '').trim().slice(0, 1000) === text) { drafts[r] = ''; if (same && now) now.value = ''; }
+            if (same) { if (photo === ph) photo = ''; if (reply === re) reply = null; attach(); wake(); const l = document.getElementById('chat-list'); if (l) l.scrollTop = l.scrollHeight; setTimeout(() => { if (room === r && !msgs.some(m => m.id === j.id)) run(r); }, 2500); }
+            else if (atts[r] && atts[r].photo === ph) delete atts[r];
+          } catch (e) { fail(e, room === r); }
+          b.disabled = false; b.innerHTML = label;
+        };
         if (/(?:\+?\d[ ()/-]*){8,}/.test(text) && !/^(flea|free)_/.test(r)) UI.confirmBox('Схоже, у повідомленні є номер телефону. Його побачать усі користувачі. Усе одно надіслати?', 'Надіслати', () => go(btn)); else go(btn);
       },
       menu(el) {
