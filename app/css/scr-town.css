@@ -2,7 +2,7 @@
    Общие детали (tw-, tkt) строят App.town в view-housing.js и view-trip.js. */
 :is([data-route="trip"], [data-route="car"], [data-route="housing"], [data-route="telecom"], [data-route="events"]) { --pad: 1.6rem; }
 @media (max-width: 860px) { body[data-route] { --pad: 1rem; } } @media (max-width: 480px) { body[data-route] { --pad: .8rem; } }
-.price, .tw-d > summary b, .tw-steps .n, .tw-say > b, .trip-time, .t-at, .t-line, .tw-facts dd, .tw-leaf .hd, .tw-tel { font-family: var(--display); font-variation-settings: "FLAR" 100, "VOLM" 100; font-weight: 800; letter-spacing: -.012em; }
+.price, .tw-d > summary b, .tw-steps .n, .tw-say > b, .trip-time, .t-at, .t-line, .tw-facts dd, .tw-leaf .hd, .tw-tel { font-family: var(--display); font-variation-settings: var(--fv); font-weight: 800; letter-spacing: -.012em; }
 .tw-src { font-size: 1rem; color: var(--muted); } .tw-lead { font-size: 1.12rem; } .tw-h { margin-top: 1.6rem !important; }
 .tw-q { font-weight: 700; margin-bottom: .5rem; }
 

@@ -109,9 +109,9 @@
     onSave(v) { Object.assign(p, v); Store.save(); App.refresh(); UI.toast('Готово. Кнопка дзвінка тепер на головному екрані.'); } }); };
   /** Перелистнуть: старый листок отрывается, под ним — новый. */
   function flip(n) {
-    const p = document.getElementById('day-page'); if (!p) return; const old = p.cloneNode(true), fwd = n > day; day = Math.max(0, n); p.innerHTML = sheet(); mark();
+    const p = document.getElementById('day-page'); if (!p) return; const old = p.cloneNode(true), fwd = n > day; day = Math.max(0, n); p.innerHTML = sheet(); mark(); p.classList.remove('in-back'); if (!fwd) { void p.offsetWidth; p.classList.add('in-back'); }
     if (!fwd || !Store.s.settings.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    old.removeAttribute('id'); old.className = 'page torn'; old.setAttribute('aria-hidden', 'true'); old.inert = true; p.parentNode.appendChild(old); setTimeout(() => old.remove(), 450);
+    old.removeAttribute('id'); old.className = 'page torn'; old.setAttribute('aria-hidden', 'true'); old.inert = true; p.parentNode.appendChild(old); setTimeout(() => old.remove(), 480);
   }
 
   /** Главная: сегодняшний листок календаря и доска с рисунками. */
@@ -121,9 +121,10 @@
     const extra = [App.updateBanner ? App.updateBanner() : '', draftBlock(), firstSteps()].filter(Boolean).join('');
     el.innerHTML = `<div class="home"><section class="cal" aria-label="Сьогодні"><div class="bind"><span class="mark"><svg viewBox="0 0 120 90" aria-hidden="true">${ART.A.porta}</svg>Опора</span>${App.fontButton()}</div><div class="page" id="day-page">${sheet()}</div>${month()}</section>
       <nav class="board" aria-label="Головне">
-        ${p.contactPhone ? `<a class="tile-pic wide" href="${UI.telHref(p.contactPhone)}">${ART.pic('phone', 'y')}<b>Зателефонувати: ${esc(p.contactName || p.contactPhone)}</b></a>` : `<button class="tile-pic wide" data-act="contact">${ART.pic('phone', 'y')}<span><b>Зателефонувати близькій людині</b><small>впишіть номер один раз</small></span></button>`}
-        ${tile('talk', 'talk', 's', 'Переклад')}${tile('cat/papers', 'letters', 'n', 'Листи')}${tile('cat/health', 'health', 't', 'Здоров’я')}${tile('cat/money', 'money', 'y', 'Гроші')}${tile('cat/town', 'tram', 's', 'Місто')}${tile('chat', 'tea', 'n', 'Чат')}
-        <button class="tile-pic wide" data-go="after">${ART.pic('sheet', 'y')}<b>Що буде після 2028 року</b></button></nav></div>
+        <button class="say-hero" data-go="talk"><b>Перекладач</b><small>Скажіть — телефон перекладе німецькою і назад</small>${ART.pic('talk', 'h')}<i>${ico('mic')}Почати розмову</i></button>
+        ${p.contactPhone ? `<a class="tile-pic wide" href="${UI.telHref(p.contactPhone)}">${ART.pic('phone', 's')}<b>Зателефонувати: ${esc(p.contactName || p.contactPhone)}</b></a>` : `<button class="tile-pic wide" data-act="contact">${ART.pic('phone', 's')}<span><b>Зателефонувати близькій людині</b><small>впишіть номер один раз</small></span></button>`}
+        ${tile('cat/papers', 'letters', 'n', 'Листи')}${tile('cat/health', 'health', 's', 'Здоров’я')}${tile('cat/money', 'money', 's', 'Гроші')}${tile('cat/town', 'tram', 't', 'Місто')}${tile('chat', 'tea', 't', 'Чат')}${tile('german', 'book', 'n', 'Фрази')}
+        <button class="tile-pic wide" data-go="after">${ART.pic('sheet', 's')}<b>Що буде після 2028 року</b></button></nav></div>
       <div class="home-rest stack">${App.chatCard ? App.chatCard() : ''}${extra}
         <div class="sec-title"><h2>Часто потрібно</h2></div>
         <div class="bands">${often.map(t => `<button class="band" data-go="${t[0]}">${ART.pic(t[1], t[2])}<span><b>${t[3]}</b></span></button>`).join('')}</div>

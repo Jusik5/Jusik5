@@ -2,7 +2,7 @@
 (function () {
   const { ico, esc } = UI;
   /* Строка внизу экрана (на компьютере — сверху): [маршрут, название, значок]. Последняя кнопка — 112. */
-  const TABS = [['home', 'Сегодня', 'day'], ['search', 'Найти', 'find'], ['more', 'Меню', 'all']];
+  const TABS = [['home', 'Сегодня', 'day'], ['search', 'Найти', 'find'], ['talk', 'Перевод', 'bubbles'], ['more', 'Меню', 'all']];
 
   /* Шесть больших разделов: [id, название, рисунок, поле рисунка, подпись, пункты [маршрут, название, рисунок, подпись]]. */
   const SECTIONS = [
@@ -77,8 +77,8 @@
 
   function drawNav(route) {
     const root = route.split('/')[0], on = TABS.some(t => t[0] === root) || root === 'sos' ? root : 'more';
-    document.getElementById('tabs').innerHTML = TABS.map(t => `<button class="tab ${on === t[0] ? 'on' : ''}" data-go="${t[0]}" ${on === t[0] ? 'aria-current="page"' : ''}>${ART.st(t[2])}<span>${t[1]}</span></button>`).join('') +
-      `<button class="tab help ${on === 'sos' ? 'on' : ''}" data-go="sos" ${on === 'sos' ? 'aria-current="page"' : ''}><b>112</b><span>Помощь</span></button>`;
+    document.getElementById('tabs').innerHTML = TABS.map(t => `<button class="tab ${t[0] === 'talk' ? 'say' : ''} ${on === t[0] ? 'on' : ''}" data-go="${t[0]}" ${on === t[0] ? 'aria-current="page"' : ''}><span class="cap">${ART.st(t[2])}</span><span>${t[1]}</span></button>`).join('') +
+      `<button class="tab help ${on === 'sos' ? 'on' : ''}" data-go="sos" ${on === 'sos' ? 'aria-current="page"' : ''}><span class="cap"><b>112</b></span><span>Помощь</span></button>`;
   }
   /* Ширина в «буквах», а не в точках: при крупных буквах экран считается узким. */
   function fit() {
@@ -119,6 +119,8 @@
     const route = decodeURIComponent(location.hash.slice(1)) || 'home';
     const box = document.getElementById('view'), backTo = goingBack ? scrolls[route] || 0 : 0;
     if (shown) scrolls[shown] = box.scrollTop;
+    // направление движения: вглубь — справа, назад — слева, между вкладками — на месте
+    document.documentElement.dataset.nav = goingBack ? 'back' : !shown || shown === route || TABS.some(t => t[0] === route) || route === 'sos' ? 'tab' : 'fwd';
     shown = route; goingBack = false; track(route);
     const [name, ...rest] = route.split('/');
     const view = App.views[name] || App.views.home;
@@ -131,6 +133,7 @@
     document.getElementById('top').innerHTML =
       (inner ? `<button class="back" data-back>${ART.st('back')}<span>Назад</span></button>${App.fontButton()}` : '') +
       `<h1 class="${name === 'home' ? 'sr' : ''}">${esc(title)}</h1><span id="top-extra" class="row"></span>`;
+    const head = document.getElementById('top'); head.classList.remove('enter'); void head.offsetWidth; head.classList.add('enter');
     document.title = title + ' — Опора';
     drawNav(route); document.body.dataset.route = name;
     el.innerHTML = '<div class="wrap enter"></div>';
