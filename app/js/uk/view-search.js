@@ -27,13 +27,14 @@
     (window.GLOSSARY || []).forEach(g => out.push({ kind: 'Фрази німецькою', icon: 'volume-2', title: g[0], sub: g[1], say: g[0].split(' / ')[0].replace(/\(.*\)/, '').trim(), hay: (g[0] + ' ' + g[1]).toLowerCase() }));
     return out;
   }
+  const shy = s => esc(s).replace(/(ungs|kosten|behinderten)(?=[a-zäöüß]{5})/g, '$1&shy;');
   function results() {
-    if (q.length < 2) return `<section class="pp-hero find">${ART.pic('glass', 'y')}<div><p>Почніть друкувати: наприклад,</p><div class="find-ex">${['зубний', 'Miete', 'продовжити', 'аптека'].map(w => `<button class="btn ghost" data-act="ex">${w}</button>`).join('')}</div></div></section>`;
+    if (q.length < 2) return `<section class="pp-hero find">${ART.pic('glass', 's')}<div><p>Почніть друкувати: наприклад,</p><div class="find-ex">${['зубний', 'Miete', 'продовжити', 'аптека'].map(w => `<button class="btn ghost" data-act="ex">${w}</button>`).join('')}</div></div></section>`;
     index = index || build();
     const words = q.toLowerCase().split(/\s+/).filter(Boolean), hit = index.filter(x => words.every(w => x.hay.includes(w)));
     if (!hit.length) return `<p class="find-no">Нічого не знайдено. Спробуйте інше слово — коротше або німецькою.</p>`;
     const kinds = ORDER.filter(k => hit.some(x => x.kind === k));
-    return kinds.map(k => { const list = hit.filter(x => x.kind === k); const a = DRAW[k] || ['sheet', 's']; return `<section class="find-g"><div class="find-h">${ART.pic(a[0], a[1])}<h2>${esc(k)}</h2><span>${list.length}</span></div>${list.slice(0, 8).map(x => `<button class="find-i" ${x.say ? `data-say="${esc(x.say)}"` : `data-go="${x.go}"`}><span><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>${ico(x.say ? 'volume-2' : 'chevron-right')}</button>`).join('')}</section>`; }).join('');
+    return kinds.map(k => { const list = hit.filter(x => x.kind === k); const a = DRAW[k] || ['sheet', 's']; return `<section class="find-g"><div class="find-h">${ART.pic(a[0], a[1])}<h2>${esc(k)}</h2><span>${list.length}</span></div>${list.slice(0, 8).map(x => `<button class="find-i" ${x.say ? `data-say="${esc(x.say)}"` : `data-go="${x.go}"`}><span><b>${shy(x.title)}</b>${x.sub ? `<small>${shy(x.sub)}</small>` : ''}</span>${ico(x.say ? 'volume-2' : 'chevron-right')}</button>`).join('')}</section>`; }).join('');
   }
   App.views.search = {
     title: 'Пошук', back: 'home',

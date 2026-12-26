@@ -279,7 +279,7 @@
   App.views.scan = {
     title: 'Чек',
     render(el) {
-      el.innerHTML = `<section class="fin-part scan-top">${ART.pic('receipt', 'y')}<div><h2>Запишите покупку по чеку</h2>
+      el.innerHTML = `<section class="fin-part scan-top">${ART.pic('receipt', 's')}<div><h2>Запишите покупку по чеку</h2>
           <p>Сфотографируйте чек — приложение само найдёт сумму, дату и магазин. Вам останется проверить и нажать «Сохранить».</p>
           <button class="btn block fin-main" data-act="cam">${ico('camera')}Снять чек</button>
           <button class="btn ghost block" data-act="file">${ico('image')}Выбрать фото</button>

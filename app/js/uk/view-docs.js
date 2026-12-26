@@ -4,6 +4,8 @@
   const SAMPLE_ADDR = window.PLACE.trier ? 'Saarstraße 10, 54290 Trier' : `Musterstraße 10, ${window.PLACE.plz} ${window.PLACE.de}`;
   const { ico, esc } = UI;
   const T = () => window.TEMPLATES;
+  /** Длинные немецкие слова переносятся по частям. */
+  const shy = s => esc(s).replace(/(ungs|kosten|behinderten|[Rr]enten|Krankenhaus|Pflege|Schwer)(?=[a-zäöüß]{5})/g, '$1&shy;');
   const docs = () => (Store.s.docs = Store.s.docs || {});
   const deDate = () => new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
@@ -77,7 +79,7 @@
       const saved = picksOf(O, v, k), fills = (v._br || {})[k] || {};
       // без сохранённого выбора (старые записи): отмечаем вариант, только если поле в точности равно ему
       const isOn = (d, i) => saved ? saved.includes(i) : val.trim() === d;
-      const card = (o, i) => `<button type="button" class="opt ${O.multi ? 'many' : ''} ${isOn(o[0], i) ? 'on' : ''}" aria-pressed="${isOn(o[0], i)}" data-act="opt" data-k="${k}" data-i="${i}"><span class="opt-mark">${ico('check')}</span><span class="opt-body"><b>${esc(o[1])}</b><small>${esc(o[0])}</small></span></button>`;
+      const card = (o, i) => `<button type="button" class="opt ${O.multi ? 'many' : ''} ${isOn(o[0], i) ? 'on' : ''}" aria-pressed="${isOn(o[0], i)}" data-act="opt" data-k="${k}" data-i="${i}"><span class="opt-mark">${ico('check')}</span><span class="opt-body"><b>${shy(o[1])}</b><small>${shy(o[0])}</small></span></button>`;
       const first = O.o.slice(0, SHOWN), rest = O.o.slice(SHOWN), restOn = rest.some((o, i) => isOn(o[0], i + SHOWN));
       const own = val.trim() && !saved && !O.o.some(o => o[0] === val.trim());
       return `<div class="field choice" data-choice="${k}" data-multi="${O.multi || ''}"><span>${esc(label)}</span>
@@ -208,13 +210,13 @@
       const t = T().find(x => x.id === p);
       if (t) renderTemplate(el, t);
       else if (p === 'forms') {
-        const fold = (n, html, open) => `<details class="pp-fold" ${open ? 'open' : ''}><summary><span><b>${esc(n)}</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">${html}</div></details>`;
-        el.innerHTML = `<h2 class="pp-h">10 правил</h2><ol class="pp-nums pp-sec">${window.FORM_RULES.map(r => `<li><span>${r}</span></li>`).join('')}</ol>
+        const fold = (n, html, open) => `<details class="pp-fold" ${open ? 'open' : ''}><summary><span><b>${esc(n)}</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">${html.replace(/Pflegeversicherung/g, 'Pflege&shy;versicherung')}</div></details>`;
+        el.innerHTML = `<h2 class="pp-h">10 правил</h2><ol class="pp-nums pp-sec">${window.FORM_RULES.map(r => `<li><span>${r.replace('Eingangsstempel', 'Eingangs&shy;stempel')}</span></li>`).join('')}</ol>
           ${(window.FORM_GUIDES || []).length ? `<h2 class="pp-h">Головні анкети крок за кроком</h2><div class="pp-folds">${window.FORM_GUIDES.map(g => fold(g.n, g.html)).join('')}</div>` : ''}
           <h2 class="pp-h">Словник анкети: що означає графа</h2><div class="pp-folds">${window.FORM_FIELDS.map((g, i) => fold(g.n, `<div class="tbl-wrap"><table class="tbl words"><tr><th>В анкеті</th><th>Переклад</th><th>Що писати</th></tr>${g.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table></div>`, !i)).join('')}</div>`;
       } else {
         el.innerHTML = `<p class="pp-lead">Виберіть лист, впишіть свої дані — застосунок складе текст <b>німецькою</b>. Залишиться роздрукувати і підписати. Ваші дані підставляються з «Моєї картки».</p>
-          <div class="bands one">${window.DOC_GROUPS.map(g => { const l = T().filter(t => t.g === g[0]), a = ART_G[g[0]] || ['letters', 's']; return `<details ${openG === g[0] ? 'open' : ''} data-grp="${g[0]}"><summary>${ART.pic(a[0], a[1])}<span><b>${esc(g[1]).replace('Ausländerbehörde', 'Ausländer&shy;behörde')}</b><small>${count(l.length)}</small></span><i class="pm" aria-hidden="true"></i></summary><div class="doc-list">${l.map(t => `<button data-go="docs/${t.id}"><b>${esc(t.n)}</b><span class="de">${esc(t.subj)}</span></button>`).join('')}</div></details>`; }).join('')}
+          <div class="bands one">${window.DOC_GROUPS.map(g => { const l = T().filter(t => t.g === g[0]), a = ART_G[g[0]] || ['letters', 's']; return `<details ${openG === g[0] ? 'open' : ''} data-grp="${g[0]}"><summary>${ART.pic(a[0], a[1])}<span><b>${esc(g[1]).replace('Ausländerbehörde', 'Ausländer&shy;behörde')}</b><small>${count(l.length)}</small></span><i class="pm" aria-hidden="true"></i></summary><div class="doc-list">${l.map(t => `<button data-go="docs/${t.id}"><b>${shy(t.n)}</b><span class="de">${shy(t.subj)}</span></button>`).join('')}</div></details>`; }).join('')}
           <button class="band" data-go="docs/forms">${ART.pic('pen', 'y')}<span><b>Як заповнювати анкети</b><small>правила і словник: що означає кожна графа</small></span></button></div>
           ${App.flowHtml ? App.flowHtml('letter') : ''}`;
         el.querySelectorAll('[data-grp]').forEach(d => d.addEventListener('toggle', () => { if (d.open) openG = d.dataset.grp; else if (openG === d.dataset.grp) openG = ''; }));

@@ -33,7 +33,7 @@
     ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}" ${wide ? 'style="width:min(46rem,100%)"' : ''}>
       <div class="mh"><h2 tabindex="-1">${esc(title)}</h2><button class="modal-x" data-close aria-label="Закрыть">${ico('x')}</button></div>
       <div class="mb">${body}</div>${footer ? `<div class="mf">${footer}</div>` : ''}</div>`;
-    const close = () => { ov.classList.add('out'); document.removeEventListener('keydown', onKey); setTimeout(() => { ov.remove(); if (from && from.isConnected && document.activeElement === document.body) from.focus({ preventScroll: true }); }, 200); };
+    const close = () => { ov.classList.add('out'); document.removeEventListener('keydown', onKey); setTimeout(() => { ov.remove(); if (from && from.isConnected && document.activeElement === document.body) from.focus({ preventScroll: true }); }, 260); };
     const onKey = e => { if (e.key === 'Escape') close(); };
     ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) close(); });
     document.addEventListener('keydown', onKey);

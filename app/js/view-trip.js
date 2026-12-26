@@ -1,6 +1,6 @@
 /* Поездка: маршрут на поезде и автобусе, табло остановки, как сэкономить. Данные — trip-config.js, советы — data-travel.js. */
 (function () {
-  const { ico, esc } = UI, { pic, row, nav } = App.town;
+  const { ico, esc } = UI, { pic, row, nav, shy } = App.town;
   const C = window.TRIP_CONFIG || {}, CITIES = window.PLACES.cities;
   const TRAIN = ['HIGHSPEED_RAIL', 'LONG_DISTANCE', 'NIGHT_RAIL'], LOCAL = ['REGIONAL_RAIL', 'REGIONAL_FAST_RAIL', 'SUBURBAN', 'METRO', 'SUBWAY', 'TRAM', 'BUS', 'FERRY', 'FUNICULAR'];
   const RAIL = TRAIN.concat(['REGIONAL_RAIL', 'REGIONAL_FAST_RAIL', 'SUBURBAN']);
@@ -323,7 +323,7 @@
   const card = (x, one) => row(esc(x.t), `
       ${x.p ? `<div class="tkt">${pic(...cardPic(x))}<p>${priceBig(x.p)}${x.p2 ? `<span class="p2">${esc(x.p2)}</span>` : ''}</p></div>` : ''}${x.who ? `<p class="tw-lead">${esc(x.who)}</p>` : ''}${!x.p && x.p2 ? `<p><b>${esc(x.p2)}</b></p>` : ''}
       ${x.docs ? `<h3>Возьмите с собой</h3>${list(x.docs)}` : ''}
-      ${x.steps ? `<h3>Что делать</h3><ol class="tw-steps">${x.steps.map((d, i) => `<li><b class="n">${i + 1}</b><p>${esc(d)}</p>${stepPic((x.art || [])[i])}</li>`).join('')}</ol>` : ''}
+      ${x.steps ? `<h3>Что делать</h3><ol class="tw-steps">${x.steps.map((d, i) => `<li><b class="n">${i + 1}</b><p>${shy(esc(d))}</p>${stepPic((x.art || [])[i])}</li>`).join('')}</ol>` : ''}
       ${x.say ? `<div class="tw-say"><small>Немецкая фраза: покажите её</small><b lang="de">${esc(x.say[0])}</b><span>${esc(x.say[1])}</span><div class="row"><button class="btn accent" data-show="${esc(x.say[0])}" data-hint="${esc(x.say[1])}">${ico('expand')}Показать крупно</button><button class="btn ghost" data-say="${esc(x.say[0])}">${ico('volume-2')}Произнести</button></div></div>` : ''}
       ${x.warn ? `<div class="tw-warn">${ico('triangle-alert')}<div>${esc(x.warn)}</div></div>` : ''}
       ${photoHtml(x.ph)}

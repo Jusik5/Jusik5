@@ -113,7 +113,7 @@
 
   function show(a, url) {
     last = a; const box = document.getElementById('brief-out'); if (!box) return;
-    if (a.empty) { box.innerHTML = `<section class="pp-hero br-bad">${ART.pic('glass', 'y')}<div><h2>Текст не прочитался.</h2><p>Сфотографируйте ещё раз: лист расправить, положить на стол у окна, снимать сверху, чтобы вся страница была в кадре и буквы были чёткими.</p></div></section>`; return; }
+    if (a.empty) { box.innerHTML = `<section class="pp-hero br-bad">${ART.pic('glass', 's')}<div><h2>Текст не прочитался.</h2><p>Сфотографируйте ещё раз: лист расправить, положить на стол у окна, снимать сверху, чтобы вся страница была в кадре и буквы были чёткими.</p></div></section>`; return; }
     const s0 = a.signals[0], L = a.level, dl = a.deadline, n = dl ? daysTo(dl) : null;
     const head = a.missed && L !== 'red' ? 'Срок из письма уже прошёл' : L === 'red' ? 'Срочно: в письме есть срок или требование' : L === 'yellow' ? 'Нужно что-то сделать' : 'Похоже, это письмо для сведения';
     const sub = s0 ? s0.what : L === 'green' ? 'Требований и сроков в тексте не найдено. Но распознавание может ошибаться — если сомневаетесь, покажите письмо консультанту.' : '';
@@ -152,7 +152,7 @@
     render(el) {
       el.innerHTML = `<div class="br-ask"><h2>Пришло письмо на немецком</h2>
           <p>Сфотографируйте страницу — приложение подскажет главное: <b>от кого</b> письмо, <b>срочно ли</b> это и <b>до какого числа</b> нужно ответить.</p></div>
-        <div class="br-pick"><button class="cam" data-act="cam">${ART.pic('camera', 'y')}<b>Снять письмо</b></button>
+        <div class="br-pick"><button class="cam" data-act="cam">${ART.pic('camera', 's')}<b>Снять письмо</b></button>
           <button data-act="file">${ART.pic('frame', 's')}<b>Выбрать фото</b></button>
           <details class="pp-fold"><summary><span><b>Письмо пришло по электронной почте</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">
             <label class="field"><span>Скопируйте текст письма и вставьте сюда</span><textarea id="brief-text" rows="6" placeholder="Sehr geehrte Frau …"></textarea></label>

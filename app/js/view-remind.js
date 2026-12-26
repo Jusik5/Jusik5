@@ -132,7 +132,7 @@
       el.classList.add('pp');
       if (p === 'setup') { el.innerHTML = setupHtml(); return; }
       if (!App.remindReady()) {
-        el.innerHTML = `<section class="pp-hero">${ART.pic('bell', 'y')}<div><h2>Приложение подскажет, что и когда подать</h2><p>Ответьте на несколько простых вопросов о себе. После этого здесь и на главной странице появится список дел: какое письмо отправить, до какого числа, и кнопка с готовым текстом.</p>
+        el.innerHTML = `<section class="pp-hero">${ART.pic('bell', 's')}<div><h2>Приложение подскажет, что и когда подать</h2><p>Ответьте на несколько простых вопросов о себе. После этого здесь и на главной странице появится список дел: какое письмо отправить, до какого числа, и кнопка с готовым текстом.</p>
           <button class="btn main" data-go="remind/setup">Начать — это 3 минуты${ico('arrow-right')}</button></div></section>`;
         return;
       }

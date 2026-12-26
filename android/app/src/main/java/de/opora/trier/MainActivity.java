@@ -134,6 +134,23 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        /** Полосы телефона вверху и внизу — в цвет светлого или тёмного вида приложения. */
+        @JavascriptInterface
+        public void bars(boolean dark) {
+            runOnUiThread(() -> {
+                android.view.Window w = getWindow();
+                android.view.View d = w.getDecorView();
+                int f = d.getSystemUiVisibility(), light = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                w.setStatusBarColor(dark ? 0xFF111B33 : 0xFFE6F1FB);
+                if (android.os.Build.VERSION.SDK_INT >= 27) {
+                    light |= android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                    w.setNavigationBarColor(dark ? 0xFF1C2745 : 0xFFFFFFFF);
+                }
+                d.setSystemUiVisibility(dark ? f & ~light : f | light);
+            });
+        }
+
+
         @JavascriptInterface
         public void speak(String text) {
             runOnUiThread(() -> {

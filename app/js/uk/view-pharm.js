@@ -73,11 +73,11 @@
         ${S.length > 6 ? `<div class="folds sy-all">${App.fold('Усі скарги списком', `<div class="sy">${S.slice(6).map((s, i) => symBtn(s, i + 6)).join('')}</div>`)}</div>` : ''}
         <div class="bands">${App.band('dir/med', 'signpost', 's', 'Аптеки та чергова аптека')}${App.band('german/pharmacy', 'talk', 'y', 'Фрази «В аптеці»')}
           <a class="band sos" href="tel:0613119240">${ART.pic('phone', 's')}<span><b>Отруєння: <span class="nowrap">06131 19240</span></b></span></a></div>
-        ${App.headPic('Без рецепта — за розділами', 'pills', 'y')}
+        ${App.headPic('Без рецепта — за розділами', 'pills', 't')}
         <div class="folds"><div class="card">${P.intro}</div>${accs(P.groups, false, param)}</div>
         ${App.headPic('За рецептом — за розділами', 'stetho', 's')}
         <div class="folds"><div class="card">${R.intro}</div>${accs(R.groups, true, param)}</div>
-        ${App.headPic('Як отримати рецепт', 'docs', 'y')}
+        ${App.headPic('Як отримати рецепт', 'docs', 's')}
         <div class="card">${App.stepsHtml(R.how)}<p>${esc(R.colors)}</p></div>
         <h2 class="hh">П’ять правил</h2>
         <div class="card"><ol class="steps rules5">${P.rules.map(r => `<li>${r}</li>`).join('')}</ol></div>

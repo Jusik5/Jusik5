@@ -89,7 +89,7 @@
     const old = new Map([...box.children].map(e => [e._k, e])); let at = box.firstElementChild, fresh = false;
     for (const [k, h] of parts()) {
       let e = old.get(k);
-      if (!e || e._h !== h) { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstElementChild; n._k = k; n._h = h; if (e) { if (at === e) at = n; e.replaceWith(n); } else { if (Number(k) > (me.last && me.last[room] || 0)) fresh = true; box.insertBefore(n, at); } n.querySelectorAll('img[data-ph]').forEach(i => eye.observe(i)); e = n; }
+      if (!e || e._h !== h) { const t = document.createElement('template'); t.innerHTML = h.trim(); const n = t.content.firstElementChild; n._k = k; n._h = h; if (e) { if (at === e) at = n; e.replaceWith(n); } else { if (Number(k) > (me.last && me.last[room] || 0)) { fresh = true; if (had) n.classList.add('in'); } box.insertBefore(n, at); } n.querySelectorAll('img[data-ph]').forEach(i => eye.observe(i)); e = n; }
       else if (e !== at) box.insertBefore(e, at);
       old.delete(k); at = e.nextElementSibling;
     }
@@ -214,7 +214,7 @@
     render(el, p) {
       stop(); el.classList.add('stack');
       if (!on()) {
-        el.innerHTML = `<div class="card lead-card"><div class="chat-strip">${[['porta', 'y'], ['tea', 'n'], ['lamp', 's'], ['gift', 's'], ['car', 'y'], ['tree', 't']].map(x => ART.pic(x[0], x[1])).join('')}</div><div><h2>Чат скоро заработает</h2><p>Здесь можно будет общаться с другими пользователями «Опоры»: в комнате своего города, своей земли и по темам — здоровье, досуг, авто, барахолка, вещи даром.</p><p><b>Сервер для чата ещё подключается.</b> Как только он заработает, чат появится после обновления приложения.</p></div></div>`;
+        el.innerHTML = `<div class="card lead-card"><div class="chat-strip">${[['porta', 's'], ['tea', 'n'], ['lamp', 't'], ['gift', 't'], ['car', 's'], ['tree', 'n']].map(x => ART.pic(x[0], x[1])).join('')}</div><div><h2>Чат скоро заработает</h2><p>Здесь можно будет общаться с другими пользователями «Опоры»: в комнате своего города, своей земли и по темам — здоровье, досуг, авто, барахолка, вещи даром.</p><p><b>Сервер для чата ещё подключается.</b> Как только он заработает, чат появится после обновления приложения.</p></div></div>`;
         return;
       }
       if (!joined()) { setRoom(''); el.innerHTML = joinHtml(); return; }

@@ -28,11 +28,13 @@
     pin: '<path class="p" d="M4 40l32-10 48 10 32-10v44L84 84 36 74 4 84z"/><path class="ln" d="M36 32v41M84 42v41M14 58c12-8 30 10 44 2s28-12 46-4"/><path class="r" d="M60 4c13 0 22 9 22 21 0 14-14 24-22 39-8-15-22-25-22-39C38 13 47 4 60 4z"/><circle class="p" cx="60" cy="25" r="8"/>',
   };
   const pic = (k, g) => OWN[k] ? `<span class="pic g-${g || 's'}" aria-hidden="true"><svg viewBox="0 0 120 90">${OWN[k]}</svg></span>` : ART.pic(k, g);
+  /** Длинные немецкие слова (Deutschland|ticket) переносятся по частям, а не посреди слога. */
+  const shy = s => String(s).replace(/([A-Za-zÄÖÜäöüß]{5,})(?=(ticket|karte|kasten|werkstatt|versicherung|ausweis|bestätigung|bescheinigung|center))/gi, '$1\u00AD').replace(/60plus(?=P)|Partner(?=Abo)|Mietschulden(?=frei)/g, '$&\u00AD');
   /** Раскрывающаяся строка: рисунок (если нужен), название, крупная цена под ним. o: k, g — рисунок и поле; p — цена; attr, cls. */
-  const row = (t, inner, o) => `<details class="tw-d ${o && o.cls || ''}" ${o && o.attr || ''}><summary>${o && o.k ? pic(o.k, o.g) : ''}<span><b>${t}</b>${o && o.p ? `<small>${o.p}</small>` : ''}</span><i class="pm" aria-hidden="true"></i></summary><div class="in">${inner}</div></details>`;
+  const row = (t, inner, o) => `<details class="tw-d ${o && o.cls || ''}" ${o && o.attr || ''}><summary>${o && o.k ? pic(o.k, o.g) : ''}<span><b>${shy(t)}</b>${o && o.p ? `<small>${shy(o.p)}</small>` : ''}</span><i class="pm" aria-hidden="true"></i></summary><div class="in">${inner}</div></details>`;
   /** Полосы-переходы: [куда, название, рисунок, поле, пояснение]. */
-  const nav = l => `<div class="bands">${l.map(x => `<button class="band" data-go="${x[0]}">${pic(x[2], x[3])}<span><b>${x[1]}</b>${x[4] ? `<small>${x[4]}</small>` : ''}</span>${ico('chevron-right')}</button>`).join('')}</div>`;
-  App.town = { pic, row, nav };
+  const nav = l => `<div class="bands">${l.map(x => `<button class="band" data-go="${x[0]}">${pic(x[2], x[3])}<span><b>${shy(x[1])}</b>${x[4] ? `<small>${shy(x[4])}</small>` : ''}</span></button>`).join('')}</div>`;
+  App.town = { pic, row, nav, shy };
 
   const st = { n: 1, kalt: '', nk: '', heiz: '', qm: '' };
   const num = v => parseFloat(String(v).replace(',', '.')) || 0;
@@ -84,7 +86,7 @@
         ${nav([['docs', 'Письма для поиска жилья', 'letters', 'n'], ['dir/wohnen', 'Где искать: адреса', 'pin', 's'], ['docs/umzug', 'Согласие на переезд', 'docs', 'y']])}
         <div class="card"><h2>Письмо в жилищную фирму</h2><p>Нажмите на фирму — откроется готовое письмо «прошу внести меня в список» с её адресом. Останется вписать свои данные и отправить.</p><div class="list">${((window.DIRECTORY.cats.find(c => c.id === 'wohnen') || {}).items || []).filter(p => p.rcp).map(p => `<button class="item" data-letter="wohn-such:${p.rcp}"><span class="body"><b lang="de">${esc(p.name)}</b><span>${esc(p.addr || p.phone || '')}${(window.RECIPIENT_MAIL || {})[p.rcp] ? ' · ' + esc(window.RECIPIENT_MAIL[p.rcp]) : ''}</span></span>${ico('chevron-right')}</button>`).join('')}</div></div>
         ${App.flowHtml ? App.flowHtml('wohnung') : ''}
-        <div class="tw-list">${H.sections.map(g => row(esc(g.n), `${g.steps ? App.stepsHtml(g.steps) : ''}${g.html || ''}`, { k: (SEC[g.ic] || ['docs', 's'])[0], g: (SEC[g.ic] || ['docs', 's'])[1] })).join('')}</div>
+        <div class="tw-list">${H.sections.map(g => row(esc(g.n), `${g.steps ? App.stepsHtml(g.steps) : ''}${g.html || ''}`.replace(/(^|>)[^<]+/g, shy), { k: (SEC[g.ic] || ['docs', 's'])[0], g: (SEC[g.ic] || ['docs', 's'])[1] })).join('')}</div>
         <p class="tw-src">Проверено: ${esc(H.updated)}. Это справка, а не решение ведомства: точные суммы для вашего случая даёт только Sozialamt.</p>`;
       el.classList.add('stack');
     },

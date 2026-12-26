@@ -9,7 +9,7 @@
   const pill = s => ST[s] ? `<span class="af-st ${ST[s][1]}">${ST[s][0]}</span>` : '';
   const tel = t => esc(t).replace(/\+\d[\d -]{8,}\d/g, n => `<a href="tel:${n.replace(/[^\d+]/g, '')}">${n}</a>`);
   const sources = l => l && l.length ? `<p class="after-src">Источник: ${l.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(', ')}</p>` : '';
-  const item = x => `<details class="pp-fold" data-after="${esc(x.id)}"><summary><span><b>${esc(x.t).replace('Niederlassungserlaubnis', 'Niederlassungs&shy;erlaubnis')}</b>${pill(x.s)}</span><i class="pm" aria-hidden="true"></i></summary><div class="in">
+  const item = x => `<details class="pp-fold" data-after="${esc(x.id)}"><summary><span><b>${esc(x.t).replace(/(Niederlassungs|Migrations|Verbraucher)(?=[a-z])/g, '$1&shy;')}</b>${pill(x.s)}</span><i class="pm" aria-hidden="true"></i></summary><div class="in">
       ${x.x.split(/(?<=[.!?]) (?=[«§]|\p{Lu})/u).reduce((a, s, i) => { if (/^[^ ]+( [^ ]+)?:/.test(s) || i % 2 === 0) a.push(s); else a[a.length - 1] += ' ' + s; return a; }, []).map(s => `<p>${tel(s)}</p>`).join('')}
       ${GO[x.go] ? `<div class="row"><button class="btn soft" data-go="${x.go}">${ico(GO[x.go][1])}${GO[x.go][0]}</button></div>` : ''}<p class="after-src">Дата новости или проверки: ${esc(x.d || A.updated)}</p>${sources(x.src)}</div></details>`;
   const loc = (d, o) => d.toLocaleDateString('ru-RU', o), until = () => new Date(A.until + 'T12:00:00');
@@ -44,12 +44,12 @@
         return;
       }
       el.innerHTML = `<div class="aft"><div>${sheet()}
-        <section class="pp-sec pp-navy"><h2>Решено</h2><p class="af-big">${esc(A.short[0])}</p>${A.untilT.split(/(?<=[.]) (?=\p{Lu})/u).map(x => `<p>${esc(x)}</p>`).join('')}${sources(A.untilSrc)}</section>
+        <section class="pp-sec pp-tint"><h2>Решено</h2><p class="af-big">${esc(A.short[0])}</p>${A.untilT.split(/(?<=[.]) (?=\p{Lu})/u).map(x => `<p>${esc(x)}</p>`).join('')}${sources(A.untilSrc)}</section>
         <section class="pp-sec"><h2>Коротко</h2><ul class="af-short">${A.short.slice(1).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section></div>
         <div><h2 class="pp-h">Что сделать сейчас</h2><div class="pp-folds">${A.todo.map(item).join('')}</div>
         <h2 class="pp-h">Подробнее</h2><div class="bands">${PARTS.map(x => `<button class="band" data-go="after/${x[0]}">${ART.pic(x[3], x[4])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}
           <button class="band" data-go="p24">${ART.pic('card', 's')}<span><b>§ 24: статус и права сейчас</b></span></button></div>
-        <section class="pp-warn">${ART.pic('phone', 'y')}<div><h2>Осторожно, мошенники</h2>${A.scam.split(/(?<=[.]) (?=\p{Lu})/u).map(x => `<p>${esc(x)}</p>`).join('')}${sources(A.scamSrc)}</div></section></div></div>${foot()}`;
+        <section class="pp-warn">${ART.pic('phone', 't')}<div><h2>Осторожно, мошенники</h2>${A.scam.split(/(?<=[.]) (?=\p{Lu})/u).map(x => `<p>${esc(x)}</p>`).join('')}${sources(A.scamSrc)}</div></section></div></div>${foot()}`;
     },
   };
 })();

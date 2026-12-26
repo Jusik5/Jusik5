@@ -53,7 +53,7 @@
   /** Куда уходят деньги: полоса на каждую категорию, подпись и сумма рядом — легенда не нужна. */
   function spendBars(byCat, total) {
     const keys = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a]);
-    if (!total) return `<div class="fin-empty">${ART.pic('money', 'y')}<div>В этом месяце расходов пока нет.<br>Нажмите «Записать расход или доход», чтобы записать первую трату.</div></div>`;
+    if (!total) return `<div class="fin-empty">${ART.pic('money', 's')}<div>В этом месяце расходов пока нет.<br>Нажмите «Записать расход или доход», чтобы записать первую трату.</div></div>`;
     return `<div class="fin-bars">${keys.map(k => `<div><span>${esc(cat(k).n)}</span><b class="num">${eur(byCat[k])}</b><i class="fin-bar"><i data-w="${byCat[k] / byCat[keys[0]] * 100}"></i></i><small class="num">${Math.round(byCat[k] / total * 100)}%</small></div>`).join('')}</div>`;
   }
 
@@ -70,7 +70,7 @@
   /** Шапка листка: месяц и стрелки. */
   const monthHead = () => `<div class="fin-bind"><button data-act="prev" aria-label="Предыдущий месяц">${ico('chevron-left')}</button><b>${monthName(month)}</b><button data-act="next" aria-label="Следующий месяц">${ico('chevron-right')}</button></div>`;
   // одинаковые две строки на каждой вкладке: записать вручную или по чеку
-  const addRows = () => `<div class="bands fin-add"><button class="band" data-act="add-tx">${ART.pic('money', 'y')}<span><b>Записать расход или доход</b></span></button><button class="band" data-go="scan">${ART.pic('receipt', 's')}<span><b>Сфотографировать чек</b></span></button></div>`;
+  const addRows = () => `<div class="bands fin-add"><button class="band" data-act="add-tx">${ART.pic('money', 'n')}<span><b>Записать расход или доход</b></span></button><button class="band" data-go="scan">${ART.pic('receipt', 's')}<span><b>Сфотографировать чек</b></span></button></div>`;
 
   /** Сводка месяца — используется и на главной. */
   App.monthSummary = m => {
@@ -85,7 +85,7 @@
     ''(el) {
       const s = App.monthSummary(month), recent = Store.monthTx(month).slice(0, 5);
       el.insertAdjacentHTML('beforeend', `<div class="fin-two">
-        ${sheet({ head: monthHead(), label: 'Свободно до конца месяца', sum: s.free, day: s.daysLeft ? `Можно тратить в день <b class="num" data-count="${s.perDay}"></b>` : '', rows: [['Доходы', s.inc], ['Расходы', s.exp]] })}
+        ${sheet({ head: monthHead(), label: 'Свободно до конца месяца', sum: s.free, day: s.daysLeft && s.free > 0 ? `Можно тратить в день <b class="num" data-count="${s.perDay}"></b>` : '', rows: [['Доходы', s.inc], ['Расходы', s.exp]] })}
         <div class="stack">${addRows()}
         ${s.free < 0 ? `<div class="note red">${ico('triangle-alert')}<div>Расходы больше доходов на <b>${eur(-s.free)}</b>. Посмотрите раздел «План» — где можно сэкономить.</div></div>` : ''}
         ${s.pending.exp || s.pending.inc ? `<div class="note info">${ico('info')}<div>Учтены ещё не отмеченные регулярные платежи: ${s.pending.exp ? `к оплате <b>${eur(s.pending.exp)}</b>` : ''}${s.pending.exp && s.pending.inc ? ', ' : ''}${s.pending.inc ? `ожидается <b>${eur(s.pending.inc)}</b>` : ''}. <a href="#money/pay">Открыть платежи</a></div></div>` : ''}</div></div>
@@ -140,10 +140,10 @@
       el.insertAdjacentHTML('beforeend', `
         <section class="fin-part">${L.map(g => {
           const pc = Math.min(100, g.saved / g.target * 100), full = pc >= 100;
-          return `<div class="fin-goal">${ART.pic('piggy', full ? 'y' : 's')}<div class="fin-goal-t"><h2>${esc(g.name)}</h2><b class="fin-pc num">${full ? ico('circle-check') : ''}${Math.round(pc)}%</b><span class="num">${eur(g.saved)} из ${eur(g.target)}</span></div>
-          <i class="fin-bar cells ${full ? 'full' : ''}"><i data-w="${pc}"></i></i>
+          return `<div class="fin-goal">${ART.pic('piggy', 's')}<div class="fin-goal-t"><h2>${esc(g.name)}</h2><b class="fin-pc num">${full ? ico('circle-check') : ''}${Math.round(pc)}%</b><span class="num">${eur(g.saved)} из ${eur(g.target)}</span></div>
+          <i class="fin-bar"><i data-w="${pc}"></i></i>
           <div class="btn-pair"><button class="btn" data-act="goal-add" data-id="${g.id}">${ico('plus')}Отложить</button><button class="btn ghost" data-act="goal-edit" data-id="${g.id}">Изменить</button></div></div>`;
-        }).join('') || `<div class="fin-empty">${ART.pic('piggy', 'y')}<div>Копите на что-то важное — очки, подарок внукам, поездку?<br>Создайте цель и откладывайте понемногу.</div></div>`}
+        }).join('') || `<div class="fin-empty">${ART.pic('piggy', 's')}<div>Копите на что-то важное — очки, подарок внукам, поездку?<br>Создайте цель и откладывайте понемногу.</div></div>`}
         <button class="btn block fin-main ${L.length ? 'soft' : ''}" data-act="goal-new">${ico('plus')}Новая цель</button></section>
         <div class="note">${ico('info')}<div>Получателям Grundsicherung разрешено иметь сбережения в пределах <b>Schonvermögen</b> (см. «Пособия и льготы»). Крупные накопления нужно сообщать в Sozialamt.</div></div>${addRows()}`);
     },
@@ -155,7 +155,7 @@
         <section class="fin-part"><div class="fin-list">${list.map(x => `<div class="fin-row ${x.done ? 'done' : ''}">
           <button class="check ${x.done ? 'on' : ''}" data-act="shop-toggle" data-id="${x.id}" aria-label="Куплено" aria-pressed="${!!x.done}">${ico('check')}</button>
           <button class="body" data-act="shop-edit" data-id="${x.id}"><b>${esc(x.name)}</b>${x.de ? `<span class="de">${esc(x.de)}</span>` : ''}</button>
-          <span class="amt num">${x.price ? eur(x.price) : ''}</span></div>`).join('') || `<div class="fin-empty">${ART.pic('sheet', 's')}<div>Список пуст. Составьте его заранее — так легче не купить лишнего.</div></div>`}</div>
+          <span class="amt num">${x.price ? eur(x.price) : ''}</span></div>`).join('') || `<div class="fin-empty">${ART.pic('receipt', 's')}<div>Список пуст. Составьте его заранее — так легче не купить лишнего.</div></div>`}</div>
         <button class="btn block fin-main ${got.length ? 'soft' : ''}" data-act="shop-add">${ico('plus')}Добавить товар</button>
         ${list.length ? `<dl class="fin-sum"><div><dt>Весь список примерно</dt><dd class="num" data-count="${sum}"></dd></div><div><dt>Уже в корзине</dt><dd class="num" data-count="${gsum}"></dd></div></dl>` : ''}
         ${got.length ? `<button class="btn block fin-main" data-act="shop-done">Купил — записать ${gsum ? eur(gsum) : ''} в расходы</button>` : ''}</section>${addRows()}`);
@@ -198,9 +198,9 @@
       ${sheet({ head: `<div class="fin-bind"><b>${monthName(month)}</b></div>`, label: 'Осталось до конца месяца', sum: s.free, rows,
         day: s.free < 0 ? `Расходы больше доходов на <b class="num">${eur(-s.free)}</b>` : s.daysLeft && s.free > 0 ? `Можно тратить в день: <b class="num">${eur(s.perDay)}</b>` : '' })}
       <div class="board fin-acts">
-        <button class="tile-pic" data-act="add-exp">${ART.pic('money', 'y')}<b>Потратил</b></button>
-        <button class="tile-pic" data-act="add-inc">${ART.pic('fincoin', 's')}<b>Получил деньги</b></button>
-        <button class="tile-pic wide" data-go="scan">${ART.pic('receipt', 't')}<b>Сфотографировать чек — сумма впишется сама</b></button></div></div>
+        <button class="tile-pic" data-act="add-exp">${ART.pic('money', 's')}<b>Потратил</b></button>
+        <button class="tile-pic" data-act="add-inc">${ART.pic('fincoin', 't')}<b>Получил деньги</b></button>
+        <button class="tile-pic wide" data-go="scan">${ART.pic('receipt', 's')}<b>Сфотографировать чек — сумма впишется сама</b></button></div></div>
       ${empty ? `<div class="note info">${ico('info')}<div>Запишите пенсию и пособие кнопкой «Получил деньги», а покупки — кнопкой «Потратил». Приложение покажет, сколько осталось.</div></div>` : ''}
       <section class="fin-part"><h2>Последние записи</h2><div class="fin-list">${dayList(recent) || `<p>Записей пока нет</p>`}</div></section>
       <div class="bands"><button class="band" data-go="money/all">${ART.pic('finplan', 'n')}<span><b>Подробно: план, платежи, цели</b></span></button></div>`;

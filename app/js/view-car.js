@@ -15,7 +15,7 @@
 
   function form() {
     const c = car(), seg = (k, opts) => `<div class="seg" style="margin:0;--seg:${2 + Math.max(...opts.map(o => String(o[1]).length)) * .58}rem">${opts.map(o => `<button data-act="pick" data-k="${k}" data-v="${o[0]}" class="${String(c[k] || '') === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`;
-    return `<div class="card">${pic('car', 'y')}<p class="tw-lead">Заполните один раз — приложение покажет советы именно для вашей машины и напомнит о техосмотре. Данные остаются только на этом устройстве.</p>
+    return `<div class="card">${pic('car', 's')}<p class="tw-lead">Заполните один раз — приложение покажет советы именно для вашей машины и напомнит о техосмотре. Данные остаются только на этом устройстве.</p>
       <label class="field"><span>Марка</span><select data-c="brand"><option value="">— выберите —</option>${BRANDS.map(b => `<option ${c.brand === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}<option value="other" ${c.brand === 'other' ? 'selected' : ''}>Другая марка</option></select></label>
       <label class="field"><span>Модель (необязательно)</span><input data-c="model" value="${esc(c.model || '')}" placeholder="например, Golf"></label>
       <label class="field"><span>Год выпуска (первой регистрации)</span><input data-c="year" inputmode="numeric" maxlength="4" value="${esc(c.year || '')}" placeholder="2012"></label>
@@ -58,10 +58,10 @@
         <button class="btn ghost" data-act="edit">${ico('pencil')}Изменить</button></div></div>
         ${huHtml}${mt != null && mt >= 0 ? `<button class="btn" data-act="remind">${ico('bell')}Напомнить за месяц до техосмотра</button>` : ''}</div>
       <h2 class="tw-h">Сервис рядом</h2><div class="bands">
-        ${b ? `<a class="band" href="${map(b + ' Vertragswerkstatt ' + city)}" target="_blank" rel="noopener">${pic('wrench', 'y')}<span><b>Официальный сервис ${esc(b)}</b><small>на карте рядом с ${esc(city)}</small></span>${ico('chevron-right')}</a>` : ''}
-        <a class="band" href="${map('freie Kfz-Werkstatt ' + city)}" target="_blank" rel="noopener">${pic('gears', 's')}<span><b>Свободные мастерские</b><small>обычно дешевле — для машин после гарантии</small></span>${ico('chevron-right')}</a>
-        <a class="band" href="${map('TÜV DEKRA Prüfstelle ' + city)}" target="_blank" rel="noopener">${pic('shield', 'n')}<span><b>Техосмотр: TÜV, DEKRA, GTÜ</b><small>пункты проверки рядом</small></span>${ico('chevron-right')}</a>
-        <a class="band" href="${map('Reifenservice ' + city)}" target="_blank" rel="noopener">${pic('wheel', 'y')}<span><b>Шиномонтаж</b><small>смена и хранение шин</small></span>${ico('chevron-right')}</a></div>
+        ${b ? `<a class="band" href="${map(b + ' Vertragswerkstatt ' + city)}" target="_blank" rel="noopener">${pic('wrench', 'y')}<span><b>Официальный сервис ${esc(b)}</b><small>на карте рядом с ${esc(city)}</small></span></a>` : ''}
+        <a class="band" href="${map('freie Kfz-Werkstatt ' + city)}" target="_blank" rel="noopener">${pic('gears', 's')}<span><b>Свободные мастерские</b><small>обычно дешевле — для машин после гарантии</small></span></a>
+        <a class="band" href="${map('TÜV DEKRA Prüfstelle ' + city)}" target="_blank" rel="noopener">${pic('shield', 'n')}<span><b>Техосмотр: TÜV, DEKRA, GTÜ</b><small>пункты проверки рядом</small></span></a>
+        <a class="band" href="${map('Reifenservice ' + city)}" target="_blank" rel="noopener">${pic('wheel', 'y')}<span><b>Шиномонтаж</b><small>смена и хранение шин</small></span></a></div>
       ${d ? `<div class="card"><h2>${esc(b)}: помощь и гарантия</h2>
         ${d.hotline ? `<p>${ico('phone')} Помощь при поломке: <b class="num tw-tel">${esc(d.hotline)}</b> <button class="btn ghost icon" data-copy="${esc(d.hotline)}" aria-label="Скопировать">${ico('copy')}</button><br><span class="muted">${esc(T(d, 'hotline'))}</span></p>` : ''}
         ${T(d, 'warranty') ? `<p><b>Гарантия:</b> ${esc(T(d, 'warranty'))}</p>` : ''}${T(d, 'tip') ? `<p><b>Совет:</b> ${esc(T(d, 'tip'))}</p>` : ''}

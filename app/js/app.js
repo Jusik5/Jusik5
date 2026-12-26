@@ -69,6 +69,8 @@
   function applySettings() {
     const s = Store.s.settings, h = document.documentElement;
     h.dataset.font = s.font; h.dataset.theme = s.theme; h.dataset.motion = s.motion ? 'on' : 'off'; fit();
+    const dark = s.theme === 'dark', tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = dark ? '#111b33' : '#e6f1fb';
+    if (window.AndroidBridge && AndroidBridge.bars) AndroidBridge.bars(dark);
     document.querySelectorAll('[data-fontbtn]').forEach(b => { b.setAttribute('aria-label', fontText()[1]); b.querySelector('span').textContent = fontText()[0]; });
   }
   App.applySettings = applySettings;

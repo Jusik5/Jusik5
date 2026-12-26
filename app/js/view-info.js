@@ -16,15 +16,15 @@
     render(el, p) {
       const c = window.PHRASES.find(x => x.id === p);
       if (c) el.innerHTML = `<div class="card">${c.list.map(phraseRow).join('')}</div>`;
-      else if (p === 'words') el.innerHTML = `<div class="card"><div class="tbl-wrap"><table class="tbl">${window.GLOSSARY.map(g => `<tr><td><b lang="de">${esc(g[0])}</b> <button aria-label="Прослушать: ${esc(g[0])}" class="btn ghost sm icon" style="min-height:1.9rem;width:1.9rem" data-say="${esc(g[0].split(' / ')[0].replace(/\(.*\)/, '').trim())}">${ico('volume-2')}</button></td><td>${esc(g[1])}</td></tr>`).join('')}</table></div></div>`;
-      else if (p === 'numbers') el.innerHTML = `<div class="grid g4">${window.NUMBERS.map(n => `<button class="tile" data-say="${n[1]}" style="min-height:0"><b style="font-size:1.6rem" class="num">${n[0]}</b><b style="color:var(--primary)">${n[1]}</b><span>[${n[2]}]</span></button>`).join('')}</div>
+      else if (p === 'words') el.innerHTML = `<div class="card"><div class="tbl-wrap"><table class="tbl">${window.GLOSSARY.map(g => `<tr><td><b lang="de">${esc(g[0])}</b> <button aria-label="Прослушать: ${esc(g[0])}" class="btn soft icon" data-say="${esc(g[0].split(' / ')[0].replace(/\(.*\)/, '').trim())}">${ico('volume-2')}</button></td><td>${esc(g[1])}</td></tr>`).join('')}</table></div></div>`;
+      else if (p === 'numbers') el.innerHTML = `<div class="grid g4">${window.NUMBERS.map(n => `<button class="tile" data-say="${n[1]}"><b class="num">${n[0]}</b><b>${n[1]}</b><span>[${n[2]}]</span></button>`).join('')}</div>
         <div class="note info">${ico('info')}<div>Двузначные числа немцы говорят «наоборот»: 25 — <b>fünfundzwanzig</b> («пять и двадцать»). Если диктуют цену или телефон, попросите написать: «Können Sie das bitte aufschreiben?»</div></div>`;
       else el.innerHTML = `<label class="search">${ico('search')}<input id="gq" type="search" placeholder="Найти фразу" value="${esc(gq)}" autocomplete="off"></label>
         <div id="gres" class="card" ${gq ? '' : 'hidden'}>${gq ? findPhrases(gq).map(phraseRow).join('') : ''}</div>
-        <div id="gcats" ${gq ? 'hidden' : ''}><div class="grid g3 stagger">${window.PHRASES.map(x => `<button class="tile" data-go="german/${x.id}">${ART.pic(...(TOPIC[x.id] || ['book', 's']))}<b>${esc(x.n)}</b><span>${x.list.length} фраз</span></button>`).join('')}
-          <button class="tile" data-go="german/words">${ART.pic('abc', 'n')}<b>Слова из писем</b><span>Bescheid, Frist, Antrag…</span></button>
-          <button class="tile" data-go="german/numbers">${ART.pic('numbers', 's')}<b>Числа</b><span>цены, время, телефоны</span></button></div>
-          <div class="note info" style="margin-top:1rem">${ico('volume-2')}<div>Нажмите на любую фразу — она прозвучит по-немецки (голос записан заранее, интернет не нужен). Кнопка со стрелками покажет фразу крупно: можно просто показать экран собеседнику.</div></div></div>`;
+        <div id="gcats" ${gq ? 'hidden' : ''}><div class="bands">${window.PHRASES.map(x => App.band('german/' + x.id, ...(TOPIC[x.id] || ['book', 's']), esc(x.n), `${x.list.length} фраз`)).join('')}
+          ${App.band('german/words', 'abc', 'n', 'Слова из писем', 'Bescheid, Frist, Antrag…')}
+          ${App.band('german/numbers', 'numbers', 's', 'Числа', 'цены, время, телефоны')}</div>
+          <div class="note info">${ico('volume-2')}<div>Нажмите на любую фразу — она прозвучит по-немецки (голос записан заранее, интернет не нужен). Кнопка со стрелками покажет фразу крупно: можно просто показать экран собеседнику.</div></div></div>`;
       el.classList.add('stack');
     },
     onInput(e) {
@@ -38,14 +38,14 @@
   };
 
   const acc = (list, open) => `<div class="folds">${list.map((g, i) => App.fold(esc(g.n), (g.steps ? App.stepsHtml(g.steps) : '') + (g.html || ''), `${(open === true && i === 0) || (g.id && open === g.id) ? 'open' : ''} ${g.id ? `id="g-${g.id}"` : ''}`)).join('')}</div>`;
-  /** Цифры раздела: первая — билетом с рисунком, остальные — строками. */
-  const facts = (F, pic) => `<div class="tick">${ART.pic(...pic)}<div><b class="v ${F[0].v.split(' ').some(w => w.length > 6) ? 'long' : ''}">${App.soft(esc(F[0].v))}</b><b>${App.soft(esc(F[0].n))}</b><span>${App.soft(esc(F[0].note || ''))}</span></div></div>
-    ${F.length > 1 ? `<div class="facts">${F.slice(1).map(f => `<div><b>${App.soft(esc(f.n))}</b><b class="v">${App.soft(esc(f.v))}</b><span>${App.soft(esc(f.note || ''))}</span></div>`).join('')}</div>` : ''}`;
+  /** Цифры раздела: первая — крупно с рисунком, остальные — строками той же группы. */
+  const facts = (F, pic) => `<div class="figs"><div class="tick">${ART.pic(...pic)}<div><b class="v ${F[0].v.split(' ').some(w => w.length > 6) ? 'long' : ''}">${App.soft(esc(F[0].v))}</b><b>${App.soft(esc(F[0].n))}</b><span>${App.soft(esc(F[0].note || ''))}</span></div></div>
+    ${F.length > 1 ? `<div class="facts">${F.slice(1).map(f => `<div><b>${App.soft(esc(f.n))}</b><b class="v">${App.soft(esc(f.v))}</b><span>${App.soft(esc(f.note || ''))}</span></div>`).join('')}</div>` : ''}</div>`;
   /* рисунки разделов и ссылок: [рисунок, поле] */
   const VP = { city: ['porta', 's'], p24: ['docs', 's'], kur: ['spa', 's'], lux: ['bus', 's'], save: ['piggy', 's'], auto: ['car', 's'], clubs: ['people', 's'], post: ['parcel', 's'], jobs: ['work', 's'], news: ['paper', 's'] };
   const LP = { 'dir/sights': ['porta', 'y'], 'dir/church': ['bell', 's'], 'dir/cheap': ['gift', 'n'], 'dir/ua': ['signpost', 'y'], 'docs/forms': ['pen', 's'], 'dir/kur': ['spa', 's'], 'dir/help': ['desk', 'y'], 'dir/lux': ['signpost', 'y'], 'dir/igel': ['tree', 's'], 'dir/move': ['bus', 'n'], benefits: ['money', 'y'], 'dir/auto': ['signpost', 's'], 'dir/sto': ['wrench', 'y'], };
   const linkPic = (go, i) => LP[go] || (/^docs/.test(go) ? ['letters', 'n'] : /^german/.test(go) ? ['talk', 's'] : ['signpost', 'syn'[i % 3]]);
-  const GP = [['stetho', 's'], ['letters', 'n'], ['money', 'y'], ['health', 's']];
+  const GP = [['stetho', 's'], ['letters', 'n'], ['money', 's'], ['health', 't']];
 
   App.views.guides = {
     title: 'Как поступить',
@@ -96,7 +96,7 @@
         const B = window[key];
         if (!B) { el.innerHTML = `<div class="empty">${ART.pic('porta', 's')}<div>Этого раздела нет для вашего города. Город можно поменять в настройках.</div></div>`; el.classList.add('hs'); return; }
         const pic = VP[name] || ['sheet', 's'];
-        el.innerHTML = `${B.facts && B.facts.length ? facts(B.facts, pic) + (B.intro ? `<p>${B.intro}</p>` : '') : B.intro ? App.lead(pic[0], pic[1], B.intro) : ''}
+        el.innerHTML = `${B.facts && B.facts.length ? facts(B.facts, pic) + (B.intro ? `<p>${App.softHtml(B.intro)}</p>` : '') : B.intro ? App.lead(pic[0], pic[1], B.intro) : ''}
           ${(B.links || []).length ? `<div class="bands">${B.links.map((l, i) => { const d = linkPic(l[0], i); return App.band(l[0], d[0], d[1], esc(l[1])); }).join('')}</div>` : ''}
           ${B.flow && App.flowHtml ? App.flowHtml(B.flow) : ''}
           ${acc(B.sections)}

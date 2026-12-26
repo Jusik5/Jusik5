@@ -114,7 +114,7 @@
 
   function show(a, url) {
     last = a; const box = document.getElementById('brief-out'); if (!box) return;
-    if (a.empty) { box.innerHTML = `<section class="pp-hero br-bad">${ART.pic('glass', 'y')}<div><h2>Текст не прочитався.</h2><p>Сфотографуйте ще раз: аркуш розправити, покласти на стіл біля вікна, знімати згори, щоб уся сторінка була в кадрі й літери були чіткими.</p></div></section>`; return; }
+    if (a.empty) { box.innerHTML = `<section class="pp-hero br-bad">${ART.pic('glass', 's')}<div><h2>Текст не прочитався.</h2><p>Сфотографуйте ще раз: аркуш розправити, покласти на стіл біля вікна, знімати згори, щоб уся сторінка була в кадрі й літери були чіткими.</p></div></section>`; return; }
     const s0 = a.signals[0], L = a.level, dl = a.deadline, n = dl ? daysTo(dl) : null;
     const head = a.missed && L !== 'red' ? 'Строк із листа вже минув' : L === 'red' ? 'Терміново: у листі є строк або вимога' : L === 'yellow' ? 'Треба щось зробити' : 'Схоже, це лист для відома';
     const sub = s0 ? s0.what : L === 'green' ? 'Вимог і строків у тексті не знайдено. Але розпізнавання може помилятися — якщо сумніваєтеся, покажіть лист консультанту.' : '';
@@ -153,7 +153,7 @@
     render(el) {
       el.innerHTML = `<div class="br-ask"><h2>Надійшов лист німецькою</h2>
           <p>Сфотографуйте сторінку — застосунок підкаже головне: <b>від кого</b> лист, <b>чи терміново</b> це і <b>до якого числа</b> треба відповісти.</p></div>
-        <div class="br-pick"><button class="cam" data-act="cam">${ART.pic('camera', 'y')}<b>Зняти лист</b></button>
+        <div class="br-pick"><button class="cam" data-act="cam">${ART.pic('camera', 's')}<b>Зняти лист</b></button>
           <button data-act="file">${ART.pic('frame', 's')}<b>Обрати фото</b></button>
           <details class="pp-fold"><summary><span><b>Лист надійшов електронною поштою</b></span><i class="pm" aria-hidden="true"></i></summary><div class="in">
             <label class="field"><span>Скопіюйте текст листа і вставте сюди</span><textarea id="brief-text" rows="6" placeholder="Sehr geehrte Frau …"></textarea></label>

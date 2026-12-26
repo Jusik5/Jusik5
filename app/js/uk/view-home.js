@@ -109,7 +109,7 @@
     onSave(v) { Object.assign(p, v); Store.save(); App.refresh(); UI.toast('Готово. Кнопка дзвінка тепер на головному екрані.'); } }); };
   /** Перелистнуть: старый листок отрывается, под ним — новый. */
   function flip(n) {
-    const p = document.getElementById('day-page'); if (!p) return; const old = p.cloneNode(true), fwd = n > day; day = Math.max(0, n); p.innerHTML = sheet(); mark(); p.classList.remove('in-back'); if (!fwd) { void p.offsetWidth; p.classList.add('in-back'); }
+    const p = document.getElementById('day-page'); if (!p) return; const old = p.cloneNode(true), fwd = n > day; day = Math.max(0, n); const had = p.contains(document.activeElement); p.innerHTML = sheet(); mark(); if (had) { const f = p.querySelector('.flip .fwd'); if (f) f.focus({ preventScroll: true }); } p.classList.remove('in-back'); if (!fwd) { void p.offsetWidth; p.classList.add('in-back'); }
     if (!fwd || !Store.s.settings.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     old.removeAttribute('id'); old.className = 'page torn'; old.setAttribute('aria-hidden', 'true'); old.inert = true; p.parentNode.appendChild(old); setTimeout(() => old.remove(), 480);
   }
