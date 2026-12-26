@@ -3,7 +3,7 @@
 .hs.stack > * + * { margin-top: 1.4rem; } .hs p { margin: 0 0 .7rem; } .hs p:last-child { margin-bottom: 0; } .hs > p { max-width: 44rem; }
 .hs .src { color: var(--muted); font-size: 1rem; }
 @media (min-width: 481px) and (max-width: 860px) { .hs { --side: .1rem; } }
-@media (min-width: 861px) { .hs { --side: 1.6rem; --bleed: 0rem; } }
+@media (min-width: 861px) { .hs { --side: 0rem; --bleed: 0rem; } }
 /* бумажные полосы — от края до края экрана */
 #view > .hs > .card, #view > .hs > .bands, #view > .hs > .folds, .hs :is(.lead, .tick, .facts, .lines, .sos-num, .hh), #view > .hs > .sy, #view > .hs .grid > .place, .hs #cats .bands { margin-left: calc(-1 * var(--bleed)); margin-right: calc(-1 * var(--bleed)); }
 #view > .hs > .card, #view > .hs .grid > .place { padding: 1.1rem; }

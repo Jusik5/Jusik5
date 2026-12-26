@@ -27,7 +27,7 @@
       ['news', 'Що змінюється у 2027 році', 'paper', 'ціни, допомога, строки']]],
     ['money', 'Гроші', 'money', 'y', 'витрати, чеки, заощадження', [
       ['money', 'Мої гроші', 'money', 'скільки залишилося до кінця місяця'],
-      ['scan', 'Чек: сфотографувати', 'receipt', 'застосунок сам знайде суму'],
+      ['scan', 'Записати чек', 'receipt', 'застосунок сам знайде суму'],
       ['save', 'Як заощаджувати', 'piggy', 'знижки, безкоштовне, поради'],
       ['trip/cards', 'Знижки на проїзд: як оформити', 'ticket', 'Deutschlandticket, BahnCard, пільги'],
       ['jobs', 'Підробіток', 'work', 'варіанти та правила']]],
@@ -65,9 +65,12 @@
   App.SECTIONS = SECTIONS;
   let current = null;
 
+  /* надпись на кнопке говорит, что произойдёт: после самых крупных букв снова идут обычные */
+  const fontText = () => Number(Store.s.settings.font) === 2 ? ['Звичайні', 'Звичайні літери'] : ['Більші', 'Більші: збільшити літери'];
   function applySettings() {
     const s = Store.s.settings, h = document.documentElement;
     h.dataset.font = s.font; h.dataset.theme = s.theme; h.dataset.motion = s.motion ? 'on' : 'off'; fit();
+    document.querySelectorAll('[data-fontbtn]').forEach(b => { b.setAttribute('aria-label', fontText()[1]); b.querySelector('span').textContent = fontText()[0]; });
   }
   App.applySettings = applySettings;
   /** Кнопка «A+»: обычные → крупные → очень крупные буквы и снова по кругу. */
@@ -83,12 +86,13 @@
     const w = innerWidth / parseFloat(getComputedStyle(document.documentElement).fontSize);
     document.body.classList.toggle('tight', w < 19); document.body.classList.toggle('desk', innerWidth > 860 && w >= 40);
   }
-  App.fontButton = c => `<button class="abc ${c || ''}" data-fontbtn aria-label="Розмір літер"><b aria-hidden="true">Аа</b><span>Більші</span></button>`;
+  App.fontButton = c => `<button class="abc ${c || ''}" data-fontbtn aria-label="${fontText()[1]}"><b aria-hidden="true">Аа</b><span>${fontText()[0]}</span></button>`;
 
   /* Путь пользователя по экранам: «Назад» всегда возвращает на предыдущий экран. */
-  const trail = [];
+  const trail = [], scrolls = {};
+  let shown = '', goingBack = false;
   function track(route) {
-    if (route === 'home') { trail.length = 0; trail.push('home'); return; }
+    if (route === 'home') { openSec.clear(); trail.length = 0; trail.push('home'); return; }
     if (trail[trail.length - 2] === route) trail.pop();
     else if (trail[trail.length - 1] !== route) { trail.push(route); if (trail.length > 60) trail.shift(); }
   }
@@ -103,6 +107,7 @@
   App.back = () => {
     const route = decodeURIComponent(location.hash.slice(1)) || 'home';
     if (route === 'home') return false;
+    goingBack = true;
     if (trail.length > 1) { trail.pop(); App.go(trail[trail.length - 1]); }
     else { const par = parentOf(route); trail.length = 0; trail.push(par); App.go(par); }
     return true;
@@ -113,7 +118,9 @@
 
   function render() {
     const route = decodeURIComponent(location.hash.slice(1)) || 'home';
-    track(route);
+    const box = document.getElementById('view'), backTo = goingBack ? scrolls[route] || 0 : 0;
+    if (shown) scrolls[shown] = box.scrollTop;
+    shown = route; goingBack = false; track(route);
     const [name, ...rest] = route.split('/');
     const view = App.views[name] || App.views.home;
     if (current && current !== view && current.leave) current.leave();
@@ -124,12 +131,12 @@
     const inner = name !== 'home';
     document.getElementById('top').innerHTML =
       (inner ? `<button class="back" data-back>${ART.st('back')}<span>Назад</span></button>${App.fontButton()}` : '') +
-      `<h1 ${name === 'home' ? 'hidden' : ''}>${esc(title)}</h1><span id="top-extra" class="row"></span>`;
+      `<h1 class="${name === 'home' ? 'sr' : ''}">${esc(title)}</h1><span id="top-extra" class="row"></span>`;
     document.title = title + ' — Опора';
     drawNav(route); document.body.dataset.route = name;
     el.innerHTML = '<div class="wrap enter"></div>';
     view.render(el.firstChild, param); markGerman(el);
-    el.scrollTop = 0;
+    el.scrollTop = backTo;
     UI.animateCounts(el);
   }
   /** Перерисовать текущий экран без прокрутки вверх и без анимации появления. */
@@ -161,9 +168,9 @@
   document.addEventListener('input', e => { if (current && current.onInput) current.onInput(e); });
   window.addEventListener('hashchange', render); window.addEventListener('resize', fit);
   // открыта клавиатура телефона — нижние вкладки прячем, чтобы поле и кнопки были видны
-  let fullH = window.innerHeight, fullW = window.innerWidth;
+  let fullH = window.innerHeight, fullW = document.documentElement.clientWidth;
   const keyboard = () => {
-    if (window.innerWidth !== fullW) { fullW = window.innerWidth; fullH = window.innerHeight; }
+    if (document.documentElement.clientWidth !== fullW) { fullW = document.documentElement.clientWidth; fullH = window.innerHeight; }
     fullH = Math.max(fullH, window.innerHeight);
     const f = document.activeElement, open = !!f && /^(INPUT|TEXTAREA)$/.test(f.tagName) && fullH - window.innerHeight > 120;
     document.body.classList.toggle('kbd', open);
@@ -192,17 +199,19 @@
     },
   };
   /* «Меню»: шесть разделов раскрываются на месте. */
+  const openSec = new Set();
   App.views.more = {
     title: 'Усі розділи',
     back: 'home',
     render(el, open) {
       const dark = Store.s.settings.theme === 'dark';
-      el.innerHTML = `<div class="bands">${SECTIONS.map(s => `<details name="menu" ${open === s[0] ? 'open' : ''}><summary>${ART.pic(s[2], s[3])}<span><b>${s[1]}</b><small>${s[4]}</small></span><i class="pm" aria-hidden="true"></i></summary>
+      el.innerHTML = `<div class="bands">${SECTIONS.map(s => `<details data-sec="${s[0]}" ${open === s[0] || openSec.has(s[0]) ? 'open' : ''}><summary>${ART.pic(s[2], s[3])}<span><b>${s[1]}</b><small>${s[4]}</small></span><i class="pm" aria-hidden="true"></i></summary>
           <ul>${s[5].map(i => `<li><button data-go="${i[0]}">${i[1]}</button></li>`).join('')}</ul></details>`).join('')}
         <button class="band" data-go="after">${ART.pic('sheet', 'n')}<span><b>Після 2028 року</b><small>що чекає українців у Німеччині</small></span></button>
         <button class="band" data-go="settings">${ART.pic('gears', 't')}<span><b>Налаштування</b><small>мова, місто, перенесення на інший пристрій</small></span></button></div>
         <div class="set">${App.fontButton()}<button data-act="theme"><b class="half" aria-hidden="true"></b><span>${dark ? 'Світлий вигляд' : 'Темний вигляд'}</span></button></div>
         <p class="dev-line">Розробник застосунку: Nephrite Group LTD</p>`;
+      el.querySelectorAll('[data-sec]').forEach(d => d.addEventListener('toggle', () => openSec[d.open ? 'add' : 'delete'](d.dataset.sec)));
     },
     actions: { theme() { const s = Store.s.settings; s.theme = s.theme === 'dark' ? 'light' : 'dark'; Store.save(); applySettings(); App.refresh(); } },
   };

@@ -1,6 +1,6 @@
 /* Справочник Трира и окрестностей. Проверено по официальным сайтам 24.12.2026.
    Поля: id, name, addr, phone, web, hours, note, tag, ru (говорят по-русски), kw (слова для поиска). */
-window.APP_VERSION = '1.17.0';
+window.APP_VERSION = '1.18.0';
 window.DIRECTORY = {
   updated: '24 декабря 2026',
   cats: [

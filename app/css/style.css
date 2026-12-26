@@ -741,7 +741,7 @@ body.kbd #tabs { display: none; }
 .talk-type .btn { min-width: 0; padding: .3rem .5rem; }
 @media (max-width: 860px) {
   .talk-dock { padding: .45rem .8rem .5rem; }
-  body[data-route="talk"] #top h1 { display: none; }
+  body[data-route="talk"] #top h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 .item .fav, .place .fav { min-width: 2.4rem; min-height: 2.4rem; }
 @media (max-width: 400px) { .talk-tools .btn:not(.icon) .ico { display: none; } }

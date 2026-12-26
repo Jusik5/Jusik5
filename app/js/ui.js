@@ -16,24 +16,30 @@
     const el = document.createElement('div');
     el.className = 'toast'; el.innerHTML = ico(icon) + '<span>' + esc(msg) + '</span>';
     document.getElementById('toast-root').appendChild(el);
-    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, 2600);
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, Math.max(3200, msg.length * 75));
   }
 
   /* ---- модальные окна ---- */
+  /* Пока открыто окно, экран под ним недоступен для клавиатуры и чтения вслух. */
+  let watched = false;
+  function lockUnder() {
+    const root = document.getElementById('modal-root'), sync = () => { document.getElementById('app').inert = !!root.querySelector('.overlay:not(.out)'); };
+    if (!watched) { watched = true; new MutationObserver(sync).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); }
+  }
   function modal({ title, body, footer, onMount, wide }) {
     const root = document.getElementById('modal-root');
-    const ov = document.createElement('div');
+    const ov = document.createElement('div'), from = document.activeElement; lockUnder();
     ov.className = 'overlay';
     ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}" ${wide ? 'style="width:min(46rem,100%)"' : ''}>
-      <div class="mh"><h2>${esc(title)}</h2><button class="modal-x" data-close aria-label="Закрыть">${ico('x')}</button></div>
+      <div class="mh"><h2 tabindex="-1">${esc(title)}</h2><button class="modal-x" data-close aria-label="Закрыть">${ico('x')}</button></div>
       <div class="mb">${body}</div>${footer ? `<div class="mf">${footer}</div>` : ''}</div>`;
-    const close = () => { ov.classList.add('out'); document.removeEventListener('keydown', onKey); setTimeout(() => ov.remove(), 200); };
+    const close = () => { ov.classList.add('out'); document.removeEventListener('keydown', onKey); setTimeout(() => { ov.remove(); if (from && from.isConnected && document.activeElement === document.body) from.focus({ preventScroll: true }); }, 200); };
     const onKey = e => { if (e.key === 'Escape') close(); };
     ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) close(); });
     document.addEventListener('keydown', onKey);
     root.appendChild(ov);
     if (onMount) onMount(ov, close);
-    const f = ov.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 350);
+    const f = ov.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 350); else setTimeout(() => { if (ov.isConnected && !ov.contains(document.activeElement)) ov.querySelector('.mh h2').focus({ preventScroll: true }); }, 0);
     return close;
   }
 
@@ -49,8 +55,8 @@
   function showBig(de, hint) {
     const root = document.getElementById('modal-root'), ov = document.createElement('div');
     const n = de.length, size = n < 30 ? 3.2 : n < 60 ? 2.6 : n < 110 ? 2.1 : n < 180 ? 1.7 : 1.4, word = Math.max(...de.split(/\s+/).map(w => w.length));
-    ov.className = 'overlay bigshow';
-    ov.innerHTML = `<div class="bigshow-in"><div class="bigshow-text" style="font-size:min(${size}rem, ${Math.round(135 / word)}vw)">${esc(de)}</div>
+    lockUnder(); ov.className = 'overlay bigshow';
+    ov.innerHTML = `<div class="bigshow-in"><div class="bigshow-text" lang="de" style="font-size:max(1.6rem, min(${size}rem, ${Math.round(135 / word)}vw))">${esc(de)}</div>
       ${hint ? `<div class="bigshow-hint">${esc(hint)}</div>` : ''}
       <div class="bigshow-bar"><button class="btn" data-say="${esc(de)}" >${ico('volume-2')}Произнести вслух</button><button class="btn ghost" data-close >${ico('x')}Закрыть</button></div></div>`;
     const close = () => { document.removeEventListener('keydown', onKey); ov.remove(); };
@@ -72,7 +78,7 @@
     const draw = f => {
       const val = v[f.k] == null ? '' : v[f.k];
       if (f.type === 'html') return f.html;
-      if (f.type === 'seg') return `<div class="seg" data-seg="${f.k}">${f.options.map(o => `<button type="button" data-v="${esc(o[0])}" class="${String(val) === String(o[0]) ? 'on' : ''}">${esc(o[1])}</button>`).join('')}</div>`;
+      if (f.type === 'seg') return `<div class="seg" data-seg="${f.k}">${f.options.map(o => `<button type="button" data-v="${esc(o[0])}" aria-pressed="${String(val) === String(o[0])}" class="${String(val) === String(o[0]) ? 'on' : ''}">${esc(o[1])}</button>`).join('')}</div>`;
       if (f.type === 'cat') return `<div class="field"><span>${esc(f.label)}</span></div><div class="catpick" data-cat="${f.k}"></div>`;
       let inp;
       if (f.type === 'select') inp = `<select name="${f.k}">${f.options.map(o => `<option value="${esc(o[0])}" ${String(val) === String(o[0]) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
@@ -92,13 +98,13 @@
           const keys = Store.catsOf(type);
           if (!keys.includes(v[f.k])) v[f.k] = keys[0];
           box.classList.toggle('long', keys.some(k => Store.CATS[k].n.split(' ').some(w => w.length > 10)));
-          box.innerHTML = keys.map(k => `<button type="button" data-v="${k}" class="${v[f.k] === k ? 'on' : ''}">${ico(Store.CATS[k].ic)}${esc(Store.CATS[k].n)}</button>`).join('');
+          box.innerHTML = keys.map(k => `<button type="button" data-v="${k}" aria-pressed="${v[f.k] === k}" class="${v[f.k] === k ? 'on' : ''}">${ico(Store.CATS[k].ic)}${esc(Store.CATS[k].n)}</button>`).join('');
         });
         drawCats();
         el.addEventListener('click', e => {
           const b = e.target.closest('[data-seg] button, [data-cat] button'); if (!b) return;
           const box = b.parentElement; v[box.dataset.seg || box.dataset.cat] = b.dataset.v;
-          box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+          box.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
           if (box.dataset.seg) drawCats();
         });
         const submit = () => {

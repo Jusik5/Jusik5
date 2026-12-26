@@ -21,8 +21,8 @@
     ['bank', 'До банку або на пошту', 'Паспорт або картка § 24 — Ausweis\nБанківська картка — Bankkarte\nДовідка про реєстрацію — Meldebescheinigung\nЛист, через який ідете — Schreiben'],
     ['wohn', 'Оглядати квартиру', 'Паспорт або картка § 24 — Ausweis\nРішення про допомогу — Bescheid\nДовідка, що немає боргів за оренду — Mietschuldenfreiheitsbescheinigung\nБланк для власника: ціни для Sozialamt — Mietangebot\nТелефон, щоб сфотографувати квартиру'],
   ];
-  const eventForm = e => UI.form({
-    title: e ? 'Змінити запис' : 'Нова зустріч (Termin)', values: e || { date: Store.today() }, draftKey: e ? null : 'event',
+  const eventForm = (e, date) => UI.form({
+    title: e ? 'Змінити запис' : 'Нова зустріч (Termin)', values: e || { date: date || '' }, draftKey: e ? null : 'event',
     fields: [
       { k: 'title', label: 'Що', required: true, autofocus: true, placeholder: 'наприклад: Hausarzt, Sozialamt' },
       { k: 'date', label: 'Дата', type: 'date', required: true }, { k: 'time', label: 'Час', type: 'time' },
@@ -31,23 +31,23 @@
         return { note: !old || BRING.some(x => x[2] === old) ? b[2] : old.includes(b[2]) ? old : old + '\n' + b[2] }; } },
       { k: 'note', label: 'Що взяти з собою', type: 'textarea', placeholder: 'паспорт, Versichertenkarte, лист…' },
     ],
-    onSave(v) { Store.upsert('events', v); App.refresh(); },
+    onSave(v) { Store.upsert('events', v); App.refresh(); UI.toast('Записано: ' + fmtDate(v.date) + (v.time ? ', ' + v.time : '')); },
     onDelete: e ? v => { Store.remove('events', v.id); App.refresh(); } : null,
   });
-  const evActions = { 'add-event': () => eventForm(), 'edit-event': el => eventForm(Store.s.events.find(x => x.id === el.dataset.id)) };
+  const evActions = { contact: () => contactForm(), 'add-event': el => eventForm(null, el && el.dataset.date), 'edit-event': el => eventForm(Store.s.events.find(x => x.id === el.dataset.id)) };
 
   /** «Первые шаги»: короткий список, пока человек не настроил главное. */
   function firstSteps() {
     const p = Store.s.profile, steps = [
       [!!(p.name && p.address), 'Вписати ім’я та адресу', 'card', 'для листів і виклику швидкої'],
-      [!!p.contactPhone, 'Вписати телефон близької людини', 'card', 'з’явиться кнопка швидкого дзвінка'],
+      [!!p.contactPhone, 'Вписати телефон близької людини', '@contact', 'з’явиться кнопка швидкого дзвінка'],
       [App.remindReady(), 'Відповісти на запитання про себе', 'remind/setup', 'застосунок нагадає про строки'],
       [Store.s.tx.length > 0 || Store.s.recurring.length > 0, 'Записати пенсію та допомогу', 'money', 'побачите, скільки можна витрачати'],
     ], done = steps.filter(x => x[0]).length;
     if (done === steps.length || Store.s.settings.stepsHidden) return '';
     return `<div class="card steps-card"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">Перші кроки</h2><span class="pill">${done} з ${steps.length}</span><button class="btn ghost icon sm" data-act="hide-steps" aria-label="Сховати">${ico('x')}</button></div>
       <div class="bar" style="margin:.7rem 0 .3rem"><i style="width:${done / steps.length * 100}%"></i></div>
-      <div class="list">${steps.map(x => `<button class="item ${x[0] ? 'done' : ''}" data-go="${x[2]}"><span class="check ${x[0] ? 'on' : ''}">${ico('check')}</span><span class="body"><b>${x[1]}</b><span>${x[3]}</span></span>${x[0] ? '' : ico('chevron-right')}</button>`).join('')}</div></div>`;
+      <div class="list">${steps.map(x => `<button class="item ${x[0] ? 'done' : ''}" ${x[2] === '@contact' ? 'data-act="contact"' : `data-go="${x[2]}"`}><span class="check ${x[0] ? 'on' : ''}">${ico('check')}</span><span class="body"><b>${x[1]}</b><span>${x[3]}</span></span>${x[0] ? '' : ico('chevron-right')}</button>`).join('')}</div></div>`;
   }
 
   /** Письмо начато, но не распечатано и не отправлено — предложить продолжить (две недели). */
@@ -75,17 +75,18 @@
   }
   /** Листок календаря: число, что за день, встречи и срочные дела. */
   function sheet() {
-    const d = addD(day), iso = Store.ymd(d), red = window.HOLIDAY(d, window.PLACE.land) || d.getDay() % 6 === 0, today = Store.today();
+    const d = addD(day), iso = Store.ymd(d), red = window.HOLIDAY(d, window.PLACE.land) || d.getDay() % 6 === 0, today = Store.today(), todays = upcoming().filter(e => e.date === today);
     const ev = e => `<button class="next" data-act="edit-event" data-id="${e.id}"><span><b>${day || e.date === today ? esc(e.time || '') + (e.time ? ' ' : '') + esc(e.title) : UI.cap(fmt(new Date(e.date + 'T12:00'), { weekday: 'long' })) + (e.time ? ', ' + esc(e.time) : '')}</b>${day || e.date === today ? esc(e.place || '') : esc(e.title)}</span>${day ? '' : `<i>${inDays(Math.round((new Date(e.date + 'T12:00') - addD(0)) / 864e5))}</i>`}</button>`;
     const rem = r => `<button class="next" data-go="${r.tpl ? 'docs/' + r.tpl : r.go || 'remind'}"><span><b>${esc(r.title)}</b>${r.due ? 'до ' + fmtDate(r.due) : 'зробити зараз'}</span>${r.lvl === 'soon' ? '' : '<i class="hot">терміново</i>'}</button>`;
-    const evs = day ? Store.s.events.filter(e => e.date === iso).sort((a, b) => (a.time || '').localeCompare(b.time || '')) : upcoming().slice(0, 2);
+    const evs = day ? Store.s.events.filter(e => e.date === iso).sort((a, b) => (a.time || '').localeCompare(b.time || '')) : todays.length > 1 ? todays : upcoming().slice(0, 2);
     const list = urgent(), rems = day ? App.remindReady() ? App.reminders().filter(r => r.due === iso) : [] : list.slice(0, 2), note = dayNote(d);
     const parts = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' }).formatToParts(d);
     return `<div class="date ${red ? 'red' : ''}"><b class="big-n">${d.getDate()}</b><p><span class="mon">${(parts.find(x => x.type === 'month') || {}).value}</span><span class="wd">${fmt(d, { weekday: 'long' })}</span></p></div>
       ${note ? `<p class="day-note">${note}</p>` : ''}${evs.map(ev).join('')}${rems.map(rem).join('')}
       ${!day && list.length > 2 ? `<button class="next more" data-go="remind"><span><b>Усі термінові справи: ${list.length}</b></span></button>` : ''}
       ${!evs.length && !rems.length ? `<p class="day-note">Зустрічей і термінових справ немає.</p>` : ''}
-      <div class="flip">${day ? `<button data-act="day" data-n="${day - 1}">${day === 1 ? 'Сьогодні' : 'Назад'}</button>` : '<button data-act="add-event">Записати зустріч</button>'}<button class="fwd" data-act="day" data-n="${day + 1}">${day ? 'Далі' : 'Завтра'}</button></div>`;
+      ${day ? `<button class="next more" data-act="add-event" data-date="${iso}"><span><b>Записати зустріч на цей день</b></span></button>` : ''}
+      <div class="flip">${day > 1 ? `<button data-act="day" data-n="${day - 1}">Раніше</button>` : ''}${day ? '<button data-act="day" data-n="0">Сьогодні</button>' : '<button data-act="add-event">Записати зустріч</button>'}<button class="fwd" data-act="day" data-n="${day + 1}">${day ? 'Пізніше' : 'Завтра'}</button></div>`;
   }
   /** Месяц целиком — только на широком экране. */
   function month() {
@@ -95,21 +96,32 @@
     for (let i = 1; i <= n; i++) { const d = new Date(y, m, i, 12); s += `<button data-act="day" data-n="${i - now.getDate()}" class="${d.getDay() % 6 === 0 || window.HOLIDAY(d, window.PLACE.land) ? 'h' : ''} ${i === now.getDate() ? 'now' : ''} ${has.has(Store.ymd(d)) ? 'ev' : ''}" ${i < now.getDate() ? 'disabled' : ''}>${i}</button>`; }
     return `<div class="month">${s}</div>`;
   }
+  /** Отметить в месяце открытый листок. */
+  const mark = () => document.querySelectorAll('.month button').forEach(b => { const on = +b.dataset.n === day; b.classList.toggle('sel', on && day > 0); if (on) b.setAttribute('aria-current', 'date'); else b.removeAttribute('aria-current'); });
+  /* Приложение осталось открытым до следующего дня — показать новый листок. */
+  let drawnFor = '';
+  const newDay = () => { if (!document.hidden && drawnFor && drawnFor !== Store.today() && document.getElementById('day-page') && !document.querySelector('.overlay:not(.out)')) { day = 0; App.refresh(); } };
+  document.addEventListener('visibilitychange', newDay); window.addEventListener('focus', newDay); setInterval(newDay, 60000);
+  /** Телефон близкого: короткая анкета из двух строк. */
+  const contactForm = () => { const p = Store.s.profile; UI.form({
+    title: 'Кому дзвонити', values: { contactName: p.contactName || '', contactPhone: p.contactPhone || '' },
+    fields: [{ k: 'contactName', label: 'Ім’я', placeholder: 'син Іван', autofocus: true }, { k: 'contactPhone', label: 'Номер телефону', type: 'tel', required: true, placeholder: '+49 …' }],
+    onSave(v) { Object.assign(p, v); Store.save(); App.refresh(); UI.toast('Готово. Кнопка дзвінка тепер на головному екрані.'); } }); };
   /** Перелистнуть: старый листок отрывается, под ним — новый. */
   function flip(n) {
-    const p = document.getElementById('day-page'); if (!p) return; const old = p.cloneNode(true), fwd = n > day; day = Math.max(0, n); p.innerHTML = sheet();
+    const p = document.getElementById('day-page'); if (!p) return; const old = p.cloneNode(true), fwd = n > day; day = Math.max(0, n); p.innerHTML = sheet(); mark();
     if (!fwd || !Store.s.settings.motion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     old.removeAttribute('id'); old.className = 'page torn'; old.setAttribute('aria-hidden', 'true'); old.inert = true; p.parentNode.appendChild(old); setTimeout(() => old.remove(), 450);
   }
 
   /** Главная: сегодняшний листок календаря и доска с рисунками. */
   function calendarHome(el) {
-    const p = Store.s.profile, tile = (r, k, g, t) => `<button class="tile-pic" data-go="${r}">${ART.pic(k, g)}<b>${t}</b></button>`; day = 0;
+    const p = Store.s.profile, tile = (r, k, g, t) => `<button class="tile-pic" data-go="${r}">${ART.pic(k, g)}<b>${t}</b></button>`; drawnFor = Store.today();
     const often = [['brief', 'glass', 's', 'Надійшов лист'], ['guides/termin', 'clock', 'y', 'Запис до лікаря'], ['pharm', 'pills', 't', 'Що турбує?'], ['scan', 'receipt', 'n', 'Записати чек'], ['trip', 'ticket', 'y', 'Поїзд і автобус'], ['events', 'week', 's', 'Мої зустрічі']];
     const extra = [App.updateBanner ? App.updateBanner() : '', draftBlock(), firstSteps()].filter(Boolean).join('');
     el.innerHTML = `<div class="home"><section class="cal" aria-label="Сьогодні"><div class="bind"><span class="mark"><svg viewBox="0 0 120 90" aria-hidden="true">${ART.A.porta}</svg>Опора</span>${App.fontButton()}</div><div class="page" id="day-page">${sheet()}</div>${month()}</section>
       <nav class="board" aria-label="Головне">
-        ${p.contactPhone ? `<a class="tile-pic wide" href="${UI.telHref(p.contactPhone)}">${ART.pic('phone', 'y')}<b>Зателефонувати: ${esc(p.contactName || p.contactPhone)}</b></a>` : `<button class="tile-pic wide" data-go="card">${ART.pic('phone', 'y')}<span><b>Зателефонувати близькій людині</b><small>впишіть номер один раз</small></span></button>`}
+        ${p.contactPhone ? `<a class="tile-pic wide" href="${UI.telHref(p.contactPhone)}">${ART.pic('phone', 'y')}<b>Зателефонувати: ${esc(p.contactName || p.contactPhone)}</b></a>` : `<button class="tile-pic wide" data-act="contact">${ART.pic('phone', 'y')}<span><b>Зателефонувати близькій людині</b><small>впишіть номер один раз</small></span></button>`}
         ${tile('talk', 'talk', 's', 'Переклад')}${tile('cat/papers', 'letters', 'n', 'Листи')}${tile('cat/health', 'health', 't', 'Здоров’я')}${tile('cat/money', 'money', 'y', 'Гроші')}${tile('cat/town', 'tram', 's', 'Місто')}${tile('chat', 'tea', 'n', 'Чат')}
         <button class="tile-pic wide" data-go="after">${ART.pic('sheet', 'y')}<b>Що буде після 2028 року</b></button></nav></div>
       <div class="home-rest stack">${App.chatCard ? App.chatCard() : ''}${extra}
@@ -119,10 +131,10 @@
   }
 
   App.views.home = {
-    title: 'Сьогодні',
+    title: 'Сьогодні', leave() { day = 0; },
     render(el) {
       // Главная одна для обоих видов; в полном виде ниже добавляются деньги, встречи, платежи, фраза и совет дня.
-      calendarHome(el);
+      calendarHome(el); setTimeout(mark, 0);
       if (Store.s.settings.simple !== false) return;
       const now = new Date(), m = Store.ym(now), s = App.monthSummary(m);
       const all = window.PHRASES.flatMap(c => c.list), ph = all[Math.floor(now / 864e5) % all.length];

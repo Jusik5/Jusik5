@@ -6,26 +6,26 @@
 
   const phraseRow = p => `<div class="phrase"><div class="body tap" data-say="${esc(p[0])}" role="button" tabindex="0" title="Натисніть, щоб прослухати"><span class="de">${esc(p[0])}</span><span class="pr">[${esc(p[2])}]</span><span class="ru">${esc(p[1])}</span></div>
     <button class="btn ghost icon" data-show="${esc(p[0])}" data-hint="${esc(p[1])}" aria-label="Показати співрозмовнику на весь екран">${ico('expand')}</button>
-    <button class="btn soft icon" data-say="${esc(p[0])}" aria-label="Прослухати">${ico('volume-2')}</button></div>`;
+    <button class="btn soft icon" data-say="${esc(p[0])}" aria-label="Прослухати: ${esc(p[0])}">${ico('volume-2')}</button></div>`;
   const findPhrases = q => { const w = q.toLowerCase(); return window.PHRASES.flatMap(c => c.list).filter(p => (p[0] + ' ' + p[1]).toLowerCase().includes(w)); };
 
   /* рисунки тем разговорника */
-  const TOPIC = { basic: ['talk', 'y'], sos: ['ambulance', 'n'], doctor: ['stetho', 's'], pharmacy: ['pills', 't'], amt: ['amt', 'y'], shop: ['money', 's'], bus: ['bus', 'n'], bank: ['card', 'y'], home: ['house', 's'], tel: ['phone', 'y'] };
+  const TOPIC = { basic: ['talk', 'y'], auto: ['car', 's'], sos: ['ambulance', 'n'], doctor: ['stetho', 's'], pharmacy: ['pills', 't'], amt: ['amt', 'y'], shop: ['money', 's'], bus: ['bus', 'n'], bank: ['card', 'y'], home: ['house', 's'], tel: ['phone', 'y'] };
   App.views.german = {
     title: p => { const c = window.PHRASES.find(x => x.id === p); return c ? c.n : p === 'words' ? 'Слова з листів' : p === 'numbers' ? 'Числа' : 'Німецька мова'; },
     back: p => p ? 'german' : null,
     render(el, p) {
       const c = window.PHRASES.find(x => x.id === p);
       if (c) el.innerHTML = `<div class="card">${c.list.map(phraseRow).join('')}</div>`;
-      else if (p === 'words') el.innerHTML = `<div class="card"><div class="tbl-wrap"><table class="tbl">${window.GLOSSARY.map(g => `<tr><td><b>${esc(g[0])}</b> <button class="btn ghost sm icon" style="min-height:1.9rem;width:1.9rem" data-say="${esc(g[0].split(' / ')[0].replace(/\(.*\)/, '').trim())}">${ico('volume-2')}</button></td><td>${esc(g[1])}</td></tr>`).join('')}</table></div></div>`;
+      else if (p === 'words') el.innerHTML = `<div class="card"><div class="tbl-wrap"><table class="tbl">${window.GLOSSARY.map(g => `<tr><td><b lang="de">${esc(g[0])}</b> <button aria-label="Прослухати: ${esc(g[0])}" class="btn ghost sm icon" style="min-height:1.9rem;width:1.9rem" data-say="${esc(g[0].split(' / ')[0].replace(/\(.*\)/, '').trim())}">${ico('volume-2')}</button></td><td>${esc(g[1])}</td></tr>`).join('')}</table></div></div>`;
       else if (p === 'numbers') el.innerHTML = `<div class="grid g4">${window.NUMBERS.map(n => `<button class="tile" data-say="${n[1]}" style="min-height:0"><b style="font-size:1.6rem" class="num">${n[0]}</b><b style="color:var(--primary)">${n[1]}</b><span>[${n[2]}]</span></button>`).join('')}</div>
         <div class="note info">${ico('info')}<div>Двозначні числа німці називають «навпаки»: 25 — <b>fünfundzwanzig</b> («п’ять і двадцять»). Якщо диктують ціну чи телефон, попросіть написати: «Können Sie das bitte aufschreiben?»</div></div>`;
-      else el.innerHTML = `<label class="search">${ico('search')}<input id="gq" type="search" placeholder="Знайти фразу українською чи німецькою" value="${esc(gq)}" autocomplete="off"></label>
+      else el.innerHTML = `<label class="search">${ico('search')}<input id="gq" type="search" placeholder="Знайти фразу" value="${esc(gq)}" autocomplete="off"></label>
         <div id="gres" class="card" ${gq ? '' : 'hidden'}>${gq ? findPhrases(gq).map(phraseRow).join('') : ''}</div>
         <div id="gcats" ${gq ? 'hidden' : ''}><div class="grid g3 stagger">${window.PHRASES.map(x => `<button class="tile" data-go="german/${x.id}">${ART.pic(...(TOPIC[x.id] || ['book', 's']))}<b>${esc(x.n)}</b><span>${x.list.length} фраз</span></button>`).join('')}
           <button class="tile" data-go="german/words">${ART.pic('abc', 'n')}<b>Слова з листів</b><span>Bescheid, Frist, Antrag…</span></button>
           <button class="tile" data-go="german/numbers">${ART.pic('numbers', 's')}<b>Числа</b><span>ціни, час, телефони</span></button></div>
-          <div class="note info" style="margin-top:1rem">${ico('volume-2')}<div>Натисніть на будь-яку фразу — вона прозвучить німецькою (голос записано заздалегідь, інтернет не потрібен). Кнопка з оком покаже фразу великими літерами: можна просто показати екран співрозмовникові.</div></div></div>`;
+          <div class="note info" style="margin-top:1rem">${ico('volume-2')}<div>Натисніть на будь-яку фразу — вона прозвучить німецькою (голос записано заздалегідь, інтернет не потрібен). Кнопка зі стрілками покаже фразу великими літерами: можна просто показати екран співрозмовнику.</div></div></div>`;
       el.classList.add('stack');
     },
     onInput(e) {
@@ -60,7 +60,7 @@
     },
   };
 
-  const tariffTable = list => list.map(o => `<div class="card"><div class="row"><h3 style="flex:1">${esc(o.name)}</h3>${o.net ? `<span class="pill">мережа: ${esc(o.net)}</span>` : ''}</div>
+  const tariffTable = list => list.map(o => `<div class="card"><div class="row"><h3 aria-level="2" style="flex:1">${esc(o.name)}</h3>${o.net ? `<span class="pill">мережа: ${esc(o.net)}</span>` : ''}</div>
     <div class="tbl-wrap"><table class="tbl plans"><tr><th>Тариф</th><th>Ціна</th><th>Інтернет</th><th>Дзвінки</th></tr>${o.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="num nowrap">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
     ${o.note ? `<p class="small" style="margin-top:.5rem">${o.note}</p>` : ''}
     <div class="row">${o.where ? `<span class="small muted" style="flex:1">${ico('shopping-cart')} ${esc(o.where)}</span>` : ''}<a class="btn ghost sm" href="${esc(o.web)}" target="_blank" rel="noopener">${ico('globe')}Сайт</a></div></div>`).join('');
@@ -69,7 +69,7 @@
     title: p => p === 'net' ? 'Домашній інтернет' : p === 'abroad' ? 'Дзвінки за кордон' : 'Зв’язок та інтернет',
     render(el, p) {
       const T = window.TELECOM, tab = ['net', 'abroad'].includes(p) ? p : '';
-      el.innerHTML = `<div class="chips">${[['', 'Мобільний зв’язок', 'smartphone'], ['abroad', 'Дзвінки за кордон', 'globe'], ['net', 'Домашній інтернет', 'wifi']].map(t => `<button class="chip ${t[0] === tab ? 'on' : ''}" data-go="telecom${t[0] ? '/' + t[0] : ''}">${ico(t[2])}${t[1]}</button>`).join('')}</div>
+      el.innerHTML = `<div class="chips">${[['', 'Мобільний зв’язок', 'smartphone'], ['abroad', 'Дзвінки за кордон', 'globe'], ['net', 'Домашній інтернет', 'wifi']].map(t => `<button aria-pressed="${t[0] === tab}" class="chip ${t[0] === tab ? 'on' : ''}" data-go="telecom${t[0] ? '/' + t[0] : ''}">${ico(t[2])}${t[1]}</button>`).join('')}</div>
         <div class="note">${ico('info')}<div>${T.intro[tab || 'mobile']}</div></div>
         <div class="grid g2 stagger">${tariffTable(tab === 'net' ? T.internet : tab === 'abroad' ? T.abroad : T.mobile)}</div>
         <div class="card"><h2>Поради</h2><ul class="in" style="padding-left:1.2rem;margin:0">${T.tips[tab || 'mobile'].map(t => `<li>${t}</li>`).join('')}</ul></div>

@@ -5,11 +5,11 @@ window.AFTER = {
  "untilT": "Це рішення ЄС уже ухвалено. Важливо: це початок березня, а не кінець 2028 року. Картки в Німеччині поки продовжено до 4 березня 2027 року. Їх продовження до 2028 року вже готують.",
  "untilSrc": [
   [
-   "Решение Совета ЕС 2026/1912",
+   "Рішення Ради ЄС 2026/1912",
    "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng"
   ],
   [
-   "BMI (МВД Германии)",
+   "BMI (МВС Німеччини)",
    "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/DE/2026/08/anderung-aufenthalt-ukrainer.html"
   ],
   [
@@ -49,11 +49,11 @@ window.AFTER = {
    "d": "30.07.2026",
    "src": [
     [
-     "Решение Совета ЕС 2026/1912",
+     "Рішення Ради ЄС 2026/1912",
      "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng"
     ],
     [
-     "BMI (МВД Германии)",
+     "BMI (МВС Німеччини)",
      "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/DE/2026/08/anderung-aufenthalt-ukrainer.html"
     ]
    ]
@@ -79,7 +79,7 @@ window.AFTER = {
    "d": "05.10.2026",
    "src": [
     [
-     "BMI, письмо землям 05.10.2026",
+     "BMI, лист землям 05.10.2026",
      "https://www.ggua.de/fileadmin/downloads/Ukraine/6._Laenderschreiben_zur_Verlaengerung_des_voruebergehenden_Schutzes__003_.pdf"
     ]
    ]
@@ -92,7 +92,7 @@ window.AFTER = {
    "d": "05.08.2026",
    "src": [
     [
-     "Решение Совета ЕС 2026/1912",
+     "Рішення Ради ЄС 2026/1912",
      "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng"
     ],
     [
@@ -100,11 +100,11 @@ window.AFTER = {
      "https://www.asyl.net/view/verlaengerung-des-voruebergehenden-schutzes-fuer-personen-aus-der-ukraine-im-amtsblatt-erschienen"
     ],
     [
-     "BMI (МВД Германии)",
+     "BMI (МВС Німеччини)",
      "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/DE/2026/08/anderung-aufenthalt-ukrainer.html"
     ],
     [
-     "Европейская комиссия, 10.12.2026",
+     "Європейська комісія, 10.12.2026",
      "https://home-affairs.ec.europa.eu/news/commission-adopts-revised-guidelines-temporary-protection-displaced-persons-ukraine-2026-12-10_en"
     ]
    ]
@@ -117,11 +117,11 @@ window.AFTER = {
    "d": "30.07.2026",
    "src": [
     [
-     "Решение Совета ЕС 2026/1912",
+     "Рішення Ради ЄС 2026/1912",
      "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng"
     ],
     [
-     "BMI, письмо землям 05.10.2026",
+     "BMI, лист землям 05.10.2026",
      "https://www.ggua.de/fileadmin/downloads/Ukraine/6._Laenderschreiben_zur_Verlaengerung_des_voruebergehenden_Schutzes__003_.pdf"
     ]
    ]
@@ -221,11 +221,11 @@ window.AFTER = {
    "d": "30.07.2026",
    "src": [
     [
-     "Решение Совета ЕС 2026/1912",
+     "Рішення Ради ЄС 2026/1912",
      "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng"
     ],
     [
-     "Предложение Комиссии COM(2026) 345",
+     "Пропозиція Комісії COM(2026) 345",
      "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52026PC0345"
     ]
    ]
@@ -238,7 +238,7 @@ window.AFTER = {
    "d": "16.09.2025",
    "src": [
     [
-     "Рекомендация Совета ЕС C/2025/5129",
+     "Рекомендація Ради ЄС C/2025/5129",
      "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng"
     ]
    ]
@@ -251,7 +251,7 @@ window.AFTER = {
    "d": "16.09.2025",
    "src": [
     [
-     "Рекомендация Совета ЕС C/2025/5129",
+     "Рекомендація Ради ЄС C/2025/5129",
      "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng"
     ]
    ]
@@ -264,7 +264,7 @@ window.AFTER = {
    "d": "16.09.2025",
    "src": [
     [
-     "Рекомендация Совета ЕС C/2025/5129",
+     "Рекомендація Ради ЄС C/2025/5129",
      "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng"
     ]
    ]
@@ -281,7 +281,7 @@ window.AFTER = {
      "https://www.innenministerkonferenz.de/IMK/DE/termine/to-beschluesse/2026-06-19_DOK/Freie_Beschl%C3%BCsse.pdf?__blob=publicationFile&v=1"
     ],
     [
-     "Комитет регионов ЕС",
+     "Комітет регіонів ЄС",
      "https://www.cor.europa.eu/en/news/displaced-ukrainians-eu-regions-and-cities-call-safe-future"
     ],
     [
@@ -298,7 +298,7 @@ window.AFTER = {
    "d": "21.08.2026",
    "src": [
     [
-     "BMI (МВД Германии)",
+     "BMI (МВС Німеччини)",
      "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/DE/2026/08/anderung-aufenthalt-ukrainer.html"
     ],
     [
@@ -319,7 +319,7 @@ window.AFTER = {
    "d": "12.11.2026",
    "src": [
     [
-     "SVR (экспертный совет)",
+     "SVR (експертна рада)",
      "https://www.svr-migration.de/presse/wege-aus-dem-voruebergehenden-schutz-fuer-ukrainische-gefluechtete/"
     ],
     [
@@ -336,11 +336,11 @@ window.AFTER = {
    "d": "17.03.2026",
    "src": [
     [
-     "Совет ЕС, документ 7053/26",
+     "Рада ЄС, документ 7053/26",
      "https://data.consilium.europa.eu/doc/document/ST-7053-2026-INIT/en/pdf"
     ],
     [
-     "Решение Совета ЕС 2026/1912",
+     "Рішення Ради ЄС 2026/1912",
      "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng"
     ]
    ]
@@ -478,7 +478,7 @@ window.AFTER = {
      "https://www.bamf.de/juedische-zuwanderung"
     ],
     [
-     "BAMF, памятка",
+     "BAMF, пам’ятка",
      "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/JuedischeZuwanderer/merkblatt-ukraine-sonderverfahren-en.pdf?__blob=publicationFile&v=6"
     ],
     [
@@ -554,7 +554,7 @@ window.AFTER = {
    "d": "16.12.2026",
    "src": [
     [
-     "Еврокомиссия, рекомендации C(2026) 8871",
+     "Єврокомісія, рекомендації C(2026) 8871",
      "https://home-affairs.ec.europa.eu/document/revised-operational-guidelines-temporary-protection_en"
     ]
    ]
@@ -770,7 +770,7 @@ window.AFTER = {
      "https://dejure.org/gesetze/AufenthG/10.html"
     ],
     [
-     "BMI, письмо землям 05.10.2026",
+     "BMI, лист землям 05.10.2026",
      "https://www.ggua.de/fileadmin/downloads/Ukraine/6._Laenderschreiben_zur_Verlaengerung_des_voruebergehenden_Schutzes__003_.pdf"
     ],
     [
@@ -911,7 +911,7 @@ window.AFTER = {
    "d": "30.07.2026",
    "src": [
     [
-     "Решение Совета ЕС 2026/1912",
+     "Рішення Ради ЄС 2026/1912",
      "https://eur-lex.europa.eu/eli/dec_impl/2026/1912/oj/eng"
     ]
    ]
@@ -924,7 +924,7 @@ window.AFTER = {
    "d": "05.10.2026",
    "src": [
     [
-     "BMI, письмо землям 05.10.2026",
+     "BMI, лист землям 05.10.2026",
      "https://www.ggua.de/fileadmin/downloads/Ukraine/6._Laenderschreiben_zur_Verlaengerung_des_voruebergehenden_Schutzes__003_.pdf"
     ]
    ]
@@ -982,7 +982,7 @@ window.AFTER = {
    "d": "16.09.2025",
    "src": [
     [
-     "Рекомендация Совета ЕС C/2025/5129",
+     "Рекомендація Ради ЄС C/2025/5129",
      "https://eur-lex.europa.eu/eli/C/2025/5129/oj/eng"
     ]
    ]

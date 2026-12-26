@@ -30,7 +30,7 @@
   P.hide = ['lux', 'city', 'dir/kur', 'dir/sto'];
 
   /* ---------- 1. Тексты: убрать местное для Трира, остальное переписать на свой город ---------- */
-  const STRONG = /Trier[-–]|Trierer|Trier-Land|\d{5} Trier|trier\.de|-trier|trier-|Трир[а-я]*[-–]|Трір[а-яіїє]*[-–]|Luxemb|Люксембург|Wasserbillig|\bIgel\b|\bKonz\b|Конц|Saarburg|Саарбург|Schweich|Hermeskeil|Ruwer|Mutterhaus|Brüderkrankenhaus|Barmherzigen Brüder|\bSWT\b|trilan|Ehrang|Tarforst|Pfalzel|Viehmarkt|Hauptmarkt|Porta Nigra|A\.R\.T\.|Rheinland-Pfalz|Рейнланд-Пфальц|\bRLP\b|rlp\.de|\b0651\b|\b06131\b|\b0651[-\s\d]|01805 065100|Mosel|Мозел|Eifel|Айфел|Bitburg|Wittlich|SolidarKarte|Solidarkarte|\bVRT\b|SparKarte|Speyer|Шпайер|Mainz|Майнц|Saarbr|Bernkastel|Hunsrück|Хунсрюк|gbt\b|WOGEBE|GEWOGE|\bbvt\b|Aachener Siedlungs|Kürenz|Heiligkreuz|Mariahof|Zewen|Feyen|Olewig|Euren|Biewer|Quint/;
+  const STRONG = /Eurener|Trier[-–]|Trierer|Trier-Land|\d{5} Trier|trier\.de|-trier|trier-|Трир[а-я]*[-–]|Трір[а-яіїє]*[-–]|Luxemb|Люксембург|Wasserbillig|\bIgel\b|\bKonz\b|Конц|Saarburg|Саарбург|Schweich|Hermeskeil|Ruwer|Mutterhaus|Brüderkrankenhaus|Barmherzigen Brüder|\bSWT\b|trilan|Ehrang|Tarforst|Pfalzel|Viehmarkt|Hauptmarkt|Porta Nigra|A\.R\.T\.|Rheinland-Pfalz|Рейнланд-Пфальц|\bRLP\b|rlp\.de|\b0651\b|\b06131\b|\b0651[-\s\d]|01805 065100|Mosel|Мозел|Eifel|Айфел|Bitburg|Wittlich|SolidarKarte|Solidarkarte|\bVRT\b|SparKarte|Speyer|Шпайер|Mainz|Майнц|Saarbr|Bernkastel|Hunsrück|Хунсрюк|gbt\b|WOGEBE|GEWOGE|\bbvt\b|Aachener Siedlungs|Kürenz|Heiligkreuz|Mariahof|Zewen|Feyen|Olewig|Euren|Biewer|Quint/;
   const ruLoc = city.ruIn.replace(/^(во|в|у)\s+/, ''), ukLoc = city.ukIn.replace(/^(у|в)\s+/, '');
   const WEAK = [
     [/в Трире и (его )?окрестностях/g, city.ruIn], [/в Трире и районе/g, city.ruIn], [/в Трире/g, city.ruIn], [/во? Трире/g, city.ruIn], [/Трире/g, ruLoc],
@@ -77,6 +77,8 @@
     .forEach(k => { if (W[k] != null) W[k] = clean(W[k], true); });
   /* Разговорник, слова и письма: только переписать название города */
   const weakDeep = x => typeof x === 'string' ? weak(x) : Array.isArray(x) ? x.map(weakDeep) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, weakDeep(v)])) : x;
+  /* пояснения к письмам: предложения с адресами Трира убрать, а не переписывать на чужой город */
+  (W.TEMPLATES || []).forEach(t => ['ru', 'tip'].forEach(k => { if (t[k]) t[k] = fix(t[k]) || ''; }));
   ['PHRASES', 'GLOSSARY', 'TEMPLATES', 'DOC_GROUPS', 'FORM_FIELDS', 'DOC_TR'].forEach(k => { if (W[k] != null) W[k] = weakDeep(W[k]); });
 
   /* ---------- 2. Справочник ---------- */
@@ -110,7 +112,8 @@
   (pack ? pack.items : []).forEach((x, i) => { const c = items[x.cat] ? x.cat : 'help'; items[c].push(Object.assign(toItem(x, i, 'c' + city.id + '-'), { role: x.role })); });
   (lp ? lp.items || [] : []).forEach((x, i) => items.land.push(toItem(x, i, 'l' + city.land + '-')));
   /* дежурные номера земли: стоматолог, центр отравлений, штрафы */
-  if (lp && lp.zahn && lp.zahn.phone) items.med.push({ id: 'l-zahn', name: L('Дежурный стоматолог (Zahnärztlicher Notdienst)', 'Черговий стоматолог (Zahnärztlicher Notdienst)'), phone: lp.zahn.phone, web: lp.zahn.web || '', note: lp.zahn[UK ? 'uk' : 'ru'] || '' });
+  const digits = s => String(s || '').replace(/\D/g, '');
+  if (lp && lp.zahn && lp.zahn.phone && !items.med.some(x => digits(x.phone) === digits(lp.zahn.phone))) items.med.push({ id: 'l-zahn', name: L('Дежурный стоматолог (Zahnärztlicher Notdienst)', 'Черговий стоматолог (Zahnärztlicher Notdienst)'), phone: lp.zahn.phone, web: lp.zahn.web || '', note: lp.zahn[UK ? 'uk' : 'ru'] || '' });
   if (lp && lp.gift && lp.gift.phone) items.med.push({ id: 'l-gift', name: L('Центр отравлений', 'Центр отруєнь') + ` (${lp.gift.name || 'Giftnotruf'})`, phone: lp.gift.phone, note: L('Если кто-то проглотил лекарство, химию, ядовитое растение. Круглосуточно.', 'Якщо хтось проковтнув ліки, хімію, отруйну рослину. Цілодобово.') });
   if (lp && lp.zbs && lp.zbs.block) items.auto.push({ id: 'l-zbs', name: L('Штрафы: ', 'Штрафи: ') + lp.zbs.block.split('\n')[0], addr: (lp.zbs.block || '').split('\n').slice(1).join(', '), note: lp.zbs[UK ? 'uk' : 'ru'] || '' });
   Object.entries(NATIONAL).forEach(([c, ids]) => ids.forEach(id => { const p = oItem(id); if (p) { const r = clean(p, false); if (r) items[c].push(r); } }));

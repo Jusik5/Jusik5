@@ -53,7 +53,7 @@
   /** Куда уходят деньги: полоса на каждую категорию, подпись и сумма рядом — легенда не нужна. */
   function spendBars(byCat, total) {
     const keys = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a]);
-    if (!total) return `<div class="fin-empty">${ART.pic('money', 'y')}<div>В этом месяце расходов пока нет.<br>Нажмите «Потратил», чтобы записать первую трату.</div></div>`;
+    if (!total) return `<div class="fin-empty">${ART.pic('money', 'y')}<div>В этом месяце расходов пока нет.<br>Нажмите «Записать расход или доход», чтобы записать первую трату.</div></div>`;
     return `<div class="fin-bars">${keys.map(k => `<div><span>${esc(cat(k).n)}</span><b class="num">${eur(byCat[k])}</b><i class="fin-bar"><i data-w="${byCat[k] / byCat[keys[0]] * 100}"></i></i><small class="num">${Math.round(byCat[k] / total * 100)}%</small></div>`).join('')}</div>`;
   }
 

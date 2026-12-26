@@ -76,7 +76,7 @@
       const saved = picksOf(O, v, k), fills = (v._br || {})[k] || {};
       // без сохранённого выбора (старые записи): отмечаем вариант, только если поле в точности равно ему
       const isOn = (d, i) => saved ? saved.includes(i) : val.trim() === d;
-      const card = (o, i) => `<button type="button" class="opt ${O.multi ? 'many' : ''} ${isOn(o[0], i) ? 'on' : ''}" data-act="opt" data-k="${k}" data-i="${i}"><span class="opt-mark">${ico('check')}</span><span class="opt-body"><b>${esc(o[1])}</b><small>${esc(o[0])}</small></span></button>`;
+      const card = (o, i) => `<button type="button" class="opt ${O.multi ? 'many' : ''} ${isOn(o[0], i) ? 'on' : ''}" aria-pressed="${isOn(o[0], i)}" data-act="opt" data-k="${k}" data-i="${i}"><span class="opt-mark">${ico('check')}</span><span class="opt-body"><b>${esc(o[1])}</b><small>${esc(o[0])}</small></span></button>`;
       const first = O.o.slice(0, SHOWN), rest = O.o.slice(SHOWN), restOn = rest.some((o, i) => isOn(o[0], i + SHOWN));
       const own = val.trim() && !saved && !O.o.some(o => o[0] === val.trim());
       return `<div class="field choice" data-choice="${k}" data-multi="${O.multi || ''}"><span>${esc(label)}</span>
@@ -175,12 +175,17 @@
   /** Письмо отправлено, распечатано или сохранено — больше не предлагать «продолжить». */
   function done() { const d = docs(), t = current(); if (d._last && t && d._last.id === t.id) { delete d._last; Store.save(); } }
   /** Русские буквы в немецком письме — частая ошибка: предупреждаем до печати и отправки. */
-  function cyr() {
+  function cyr(go) {
     const text = document.getElementById('letter').textContent, m = text.match(/[\u0400-\u04FF]+/g), br = text.match(/\[[^\]\n]{1,40}\]/);
-    if (m) UI.toast('В письме остались русские буквы: «' + m[0].slice(0, 20) + '». Ведомство их не прочитает — замените латинскими.', 'triangle-alert');
-    else if (br) UI.toast('В письме осталось незаполненное место: ' + br[0] + '. Впишите туда свои данные.', 'triangle-alert');
-    else if (/…/.test(text)) UI.toast('В письме остались пропуски «…» — проверьте, всё ли вы заполнили.', 'info');
-    return !!(m || br);
+    const why = m ? 'В письме остались русские буквы: «' + m[0].slice(0, 20) + '». Ведомство их не прочитает — замените латинскими.' : br ? 'В письме осталось незаполненное место: ' + br[0] + '. Впишите туда свои данные.' : '';
+    if (why) { UI.modal({ title: 'Письмо ещё не готово', body: `<p>${esc(why)}</p>`,
+      footer: '<button class="btn ghost" data-any>Всё равно продолжить</button><button class="btn" data-fix>Исправить</button>',
+      onMount(el, close) {
+        el.querySelector('[data-any]').onclick = () => { close(); go(); };
+        el.querySelector('[data-fix]').onclick = () => { close(); const bad = m ? m[0] : br[0], f = [...document.querySelectorAll('#view input, #view textarea')].find(x => x.value.includes(bad)) || document.querySelector('#view [data-br]') || document.querySelector('#view [data-f]'); if (f) setTimeout(() => { f.scrollIntoView({ block: 'center' }); f.focus(); }, 250); };
+      } }); return; }
+    if (/…/.test(text)) UI.toast('В письме остались пропуски «…» — проверьте, всё ли вы заполнили.', 'info');
+    go();
   }
 
   function sendMail(gmail) {
@@ -221,15 +226,15 @@
       const br = e.target.closest('[data-br]'); if (br) { compose(br.closest('[data-choice]'), false); return; }
       const own = e.target.closest('textarea[data-own]');
       if (own) { const box = own.closest('[data-choice]'), t = current(), v = docs()[t.id] = docs()[t.id] || {};
-        box.querySelectorAll('.opt.on').forEach(x => x.classList.remove('on')); box.querySelector('[data-brbox]').innerHTML = ''; (v._pk = v._pk || {})[box.dataset.choice] = []; }
+        box.querySelectorAll('.opt.on').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); box.querySelector('[data-brbox]').innerHTML = ''; (v._pk = v._pk || {})[box.dataset.choice] = []; }
       if (e.target.matches && e.target.matches('[data-f="az"]') && !e.target.value.trim()) { const t = current(), d = docs(); if (d._az) delete d._az[t.to]; }
       const pre = e.target.closest('[data-preset]');
       if (pre) { const inp = document.querySelector(`#view [data-f="${pre.dataset.preset}"]`); if (pre.value) inp.value = pre.value; }
       if (e.target.closest('[data-f],[data-p],[data-preset]')) sync();
     },
     actions: {
-      mail: () => { cyr(); sendMail(false); done(); }, gmail: () => { cyr(); sendMail(true); done(); },
-      print: () => { cyr(); done(); UI.print(); },
+      mail: () => cyr(() => { sendMail(false); done(); }), gmail: () => cyr(() => { sendMail(true); done(); }),
+      print: () => cyr(() => { done(); UI.print(); }),
       copy: () => { UI.copy(document.getElementById('letter').textContent); },
       /** Нажали на готовый вариант. solo — вариант, который не сочетается ни с чем; x — группы, из которых можно выбрать только один. */
       opt(b) {
@@ -240,6 +245,7 @@
           if (solo.includes(i)) all.forEach(x => drop(+x.dataset.i)); else solo.forEach(drop);
           (O.x || []).forEach(g => { if (g.includes(i)) g.forEach(n => { if (n !== i) drop(n); }); });
           b.classList.add('on'); if (dropped) UI.toast('Этот вариант не сочетается с отмеченным раньше — прежний снят.', 'info'); }
+        all.forEach(x => x.setAttribute('aria-pressed', x.classList.contains('on')));
         compose(box, true);
       },
       tr() {
@@ -248,14 +254,13 @@
         document.querySelector('#tr-btn span').textContent = on ? 'Скрыть перевод' : 'Показать перевод под каждым абзацем';
         if (on && !(window.DOC_TR || {})[t.id]) UI.toast('Для этого письма перевода абзацев пока нет — показаны только пояснения к частям.', 'info');
       },
-      pdf() {
-        cyr(); const t = current(), text = document.getElementById('letter').textContent, r = window.makePdf(text);
+      pdf() { cyr(() => {
+        const t = current(), text = document.getElementById('letter').textContent, r = window.makePdf(text);
         if (r.bad) UI.toast('В письме есть буквы, которых нет в немецком шрифте (например, русские): в PDF вместо них стоит «?». Замените их латинскими и скачайте ещё раз.', 'triangle-alert');
-        UI.saveBytes(`${t.id}-${Store.today()}.pdf`, 'application/pdf', r.bytes); done();
+        UI.saveBytes(`${t.id}-${Store.today()}.pdf`, 'application/pdf', r.bytes); done(); });
       },
-      share() {
-        cyr(); const t = current();
-        UI.shareText('Посмотрите, пожалуйста, правильно ли я заполнил(а) письмо «' + t.n + '»:\n\n' + document.getElementById('letter').textContent);
+      share() { cyr(() => { const t = current();
+        UI.shareText('Посмотрите, пожалуйста, правильно ли я заполнил(а) письмо «' + t.n + '»:\n\n' + document.getElementById('letter').textContent); });
       },
     },
   };

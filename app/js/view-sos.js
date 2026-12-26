@@ -81,7 +81,7 @@
       print: () => UI.print(),
       edit: () => UI.form({
         title: 'Моя карточка', values: Store.s.profile,
-        fields: FIELDS.map(f => ({ k: f[0], label: f[1] ? `${f[2]} — ${f[1]}` : f[2], type: f[3] ? 'textarea' : 'text', placeholder: f[0] === 'birth' ? '31.12.1950' : f[0] === 'addressSay' ? (Store.s.profile.address ? window.deToCyr(Store.s.profile.address) : '') : f[0] === 'floor' ? '2. Stock, Klingel Petrenko' : '' }))
+        fields: FIELDS.map(f => ({ k: f[0], label: f[1] ? `${f[2]} — ${f[1]}` : f[2], type: f[3] ? 'textarea' : /phone/i.test(f[0]) ? 'tel' : 'text', placeholder: f[0] === 'birth' ? '31.12.1950' : f[0] === 'addressSay' ? (Store.s.profile.address ? window.deToCyr(Store.s.profile.address) : '') : f[0] === 'floor' ? '2. Stock, Klingel Petrenko' : '' }))
           .concat([{ type: 'html', html: `<details class="acc" style="margin-top:.4rem"><summary>${ico('circle-help')}Где на карте кассы номер страховки<span class="chev">${ico('chevron-down')}</span></summary><div class="in">${window.PICS.egk}<p class="muted small">Номер страховки (Versichertennummer) — буква и девять цифр на лицевой стороне карты. Это рисунок-схема, не настоящая карта.</p></div></details>` }]),
         onSave(v) { const old = Store.s.profile;
           if ((v.address || '') !== (old.address || '') && (v.addressSay || '') === (old.addressSay || '')) v.addressSay = '';

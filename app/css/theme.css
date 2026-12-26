@@ -45,7 +45,7 @@ h1 { font-size: 1.95rem; } h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; }
   #tabs { border-bottom-width: 3px; } .tab { flex: none; gap: .6rem; min-height: 4rem; padding: 0 1.6rem; font-size: 1.1rem; } .tab.help { margin-left: auto; }
   #top, #view > .wrap { width: 100%; max-width: 66rem; margin: 0 auto; } #top { padding: .8rem 1.6rem .6rem; }
 }
-@media (max-width: 860px) and (max-height: 430px) { .tab { flex-direction: row; gap: .4rem; min-height: 2.7rem; } .tab .st { width: 1.3rem; height: 1.3rem; } #top { flex-wrap: nowrap; } #top h1 { order: 0; flex: 1 1 0; padding: 0; } #top .back { margin-right: .3rem; } .back, .abc { min-height: 2.6rem; } }
+@media (min-width: 520px) and (max-width: 860px) and (max-height: 430px) { .tab { flex-direction: row; gap: .4rem; min-height: 2.7rem; } .tab .st { width: 1.3rem; height: 1.3rem; } #top { flex-wrap: nowrap; } #top h1 { order: 0; flex: 1 1 0; padding: 0; } #top .back { margin-right: .3rem; } .back, .abc { min-height: 2.6rem; } }
 
 /* ---------- главная: листок календаря и доска ---------- */
 body[data-route="home"] #view { padding: 0; } body[data-route="home"] #view > .wrap { max-width: none; }
@@ -110,9 +110,27 @@ body.desk .board { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-templa
 .tight h1 { font-size: 1.55rem; } .tight .big-n { font-size: 5rem; } .tight .mon { font-size: 1.3rem; } .tight .wd { font-size: 1.1rem; } .tight .date { gap: .6rem; } .tight .tile-pic b { font-size: 1.12rem; padding: .5rem .5rem .6rem; hyphens: auto; } .tight .tile-pic .pic { height: 5.2rem; } .tight .tile-pic.wide .pic { width: 5.6rem; height: auto; min-height: 4.6rem; }
 .tight .band .pic, .tight .bands summary .pic { width: 4.4rem; padding: .3rem; } .tight .band, .tight .bands summary { gap: .7rem; padding-right: .6rem; } .tight .band b, .tight .bands summary b { font-size: 1.1rem; hyphens: auto; } .tight .mark { font-size: 1.25rem; } .tight .mark svg { width: 1.9rem; } .tight .bind { padding-left: .6rem; } .tight .abc, .tight .back { gap: .3rem; }
 /* на компьютере заголовок и содержимое — по одной линии */
-@media (min-width: 861px) { #view > .wrap:not(.hs) { max-width: 62.8rem; } body[data-route="home"] #view > .wrap { max-width: none; } }
+@media (min-width: 861px) { #view > .wrap { max-width: 62.8rem; } body[data-route="home"] #view > .wrap { max-width: none; } }
 .bands { border-bottom: 0; }
 .g-n svg .tn + .tp { fill: #17264f; }
 @media (max-width: 860px) and (max-height: 430px) { #top .abc { order: 6; margin-left: auto; } }
 .bigshow-text { grid-template-columns: minmax(0, 1fr); }
 @media print { .card { border: 0; } }
+
+/* ---------- правки после проверки ---------- */
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0 !important; white-space: nowrap; }
+.mh h2:focus { outline: none; }
+.tile-pic b { overflow-wrap: break-word; hyphens: auto; } .band b, .bands summary b { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+@media (max-width: 480px) { .tile-pic.wide .pic { width: 6.4rem; } .tile-pic.wide > b, .tile-pic.wide > span:last-child { padding: .7rem .7rem .7rem .8rem; } .tile-pic.wide b { font-size: 1.28rem; } }
+body.desk .tile-pic.wide .pic { height: auto; min-height: 6.2rem; align-self: stretch; }
+.month .sel { outline: 3px solid var(--rule); outline-offset: -3px; }
+@media (max-width: 600px) { .hs .tbl, .hs .tbl :is(tbody, tr, td) { display: block; } .hs .tbl tr:first-child:has(th) { display: none; } .hs .tbl tr { padding: .8rem 0; border-bottom: 2px solid var(--line); } .hs .tbl tr:last-child { border-bottom: 0; } .hs .tbl td { border: 0; padding: .1rem 0; } }
+@media (max-width: 480px) { .hs .facts > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 519px) and (max-height: 430px) { .tab { min-height: 3.2rem; } }
+@media (max-width: 860px) and (max-height: 430px) { #top h1:not(.sr) { font-size: 1.1rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+body.kbd #top h1 { display: none; }
+[data-theme="dark"] body[data-route="telecom"] #view .chip.on { background: #f1f4f8; color: #17213a; }
+@media (max-width: 420px) { .flow .flow-in .pic { width: 5.6rem; } }
+#view :is(p, li, td, .in) > a:not([class]) { padding-block: .5rem; }
+.field input::placeholder, .search input::placeholder { text-overflow: ellipsis; }
+@media print { #app .hs .idcard dl { display: block; } #app .hs .idcard dl > div { display: grid; grid-template-columns: 34% 1fr; gap: 0 4mm; padding: 1.3mm 0; break-inside: avoid; border-bottom: 1px solid #999; } #app .hs .idcard dt { font-size: 9.5pt; color: #000; } #app .hs .idcard dd { font-size: 11.5pt; line-height: 1.2; color: #000; } #app .idcard .hd, #app .idcard .hd * { color: #b52c17; background: none; } }

@@ -5,11 +5,12 @@
   let q = '', index = null;
   /* вид находок → рисунок и поле */
   const DRAW = { 'Розділи': ['signpost', 'y'], 'Готові листи': ['letters', 'n'], 'Інструкції': ['book', 'y'], 'Аптека': ['pills', 't'], 'Адреси і телефони': ['phonebook', 's'], 'Після 2028 року': ['sheet', 'n'], 'Поїздки': ['tram', 's'], 'Фрази німецькою': ['talk', 's'] };
+  const ORDER = ['Розділи', 'Адреси і телефони', 'Готові листи', 'Інструкції', 'Аптека', 'Після 2028 року', 'Поїздки', 'Фрази німецькою'];
   const strip = h => String(h || '').replace(/<[^>]+>/g, ' ');
 
   function build() {
-    const out = [], add = (kind, icon, title, sub, go, text) => out.push({ kind, icon, title, sub, go, hay: (title + ' ' + (sub || '') + ' ' + (text || '')).toLowerCase() });
-    (App.SECTIONS || []).forEach(x => x[5].forEach(n => add('Розділи', 'menu', n[1], n[3], n[0], x[1] + ' ' + x[4]))); add('Розділи', 'settings', 'Налаштування', 'мова, місто, розмір літер', 'settings', '');
+    const out = [], nameOf = r => { const v = App.views[r.split('/')[0]] || {}; return typeof v.title === 'string' ? v.title : ''; }, add = (kind, icon, title, sub, go, text) => out.push({ kind, icon, title, sub, go, hay: (title + ' ' + (sub || '') + ' ' + (text || '')).toLowerCase() });
+    (App.SECTIONS || []).forEach(x => x[5].forEach(n => add('Розділи', 'menu', n[1], n[3], n[0], x[1] + ' ' + x[4] + ' ' + nameOf(n[0])))); add('Розділи', 'pen', 'Як заповнювати анкети', 'правила і словник', 'docs/forms', 'листи анкета'); add('Розділи', 'settings', 'Налаштування', 'мова, місто, розмір літер', 'settings', '');
     (window.TEMPLATES || []).forEach(t => add('Готові листи', 'notebook-pen', t.n, t.subj, 'docs/' + t.id, t.ru + ' ' + ((window.DOC_MORE || {})[t.id] || {}).what));
     (window.GUIDES || []).forEach(s => s.items.forEach(g => add('Інструкції', g.ic || 'file-text', g.n, s.n, g.id ? 'guides/' + g.id : 'guides', strip(g.html) + ' ' + (g.steps || []).map(x => strip(x.t) + ' ' + (x.say || '')).join(' '))));
     (window.PROCEDURES || []).forEach(g => add('Інструкції', g.ic, g.n, '', 'sos', (g.steps || []).map(x => strip(x.t)).join(' ')));
@@ -17,7 +18,7 @@
     window.PHARM && window.PHARM.groups.forEach(g => g.items.forEach(m => add('Аптека', 'pill', m[0], strip(m[2]), 'pharm/' + g.id, m[1] + ' ' + g.n + ' ' + strip(m[3]))));
     window.RX && window.RX.groups.forEach(g => g.items.forEach(m => add('Аптека', 'pill', m[0] + ' (за рецептом)', strip(m[2]), 'pharm/' + g.id, m[1] + ' ' + g.n + ' ' + strip(m[3]))));
     (window.SYMPTOMS || []).forEach(s => add('Аптека', 'stethoscope', s.n, 'Що прийняти і коли до лікаря', 'pharm/q=' + s.n, s.kw));
-    window.DIRECTORY.cats.forEach(c => c.items.forEach(p => add('Адреси і телефони', c.ic, p.name, [p.addr, p.phone].filter(Boolean).join(' · '), 'dir/' + c.id, [p.note, p.kw, p.tag, c.n].join(' '))));
+    window.DIRECTORY.cats.forEach(c => c.items.forEach(p => add('Адреси і телефони', c.ic, p.name, [p.addr, p.phone].filter(Boolean).join(' · '), 'dir/' + c.id + '/' + p.id, [p.note, p.kw, p.tag, c.n].join(' ')) && p.phone && (out[out.length - 1].tel = p.phone)));
     const F = window.AFTER; if (F) { add('Після 2028 року', 'flag', 'Що буде після 2028 року', F.short[0], 'after', F.untilT + ' тимчасовий захист продовження'); ['todo', 'ways', 'decided', 'discussed', 'money', 'return', 'help'].forEach(k => F[k].forEach(x => add('Після 2028 року', 'flag', x.t, '', k === 'todo' ? 'after' : 'after/' + k, x.x))); }
     const T = window.TRAVEL || {};
     const K = window.CARDS || {}; ['dticket', 'social', 'senior', 'bahncard', 'disability'].forEach(k => (K[k] || []).forEach(x => add('Поїздки', 'ticket', x.t, x.p, 'trip/cards/' + k, (x.who || '') + ' ' + (x.steps || []).join(' '))));
@@ -31,7 +32,7 @@
     index = index || build();
     const words = q.toLowerCase().split(/\s+/).filter(Boolean), hit = index.filter(x => words.every(w => x.hay.includes(w)));
     if (!hit.length) return `<p class="find-no">Нічого не знайдено. Спробуйте інше слово — коротше або німецькою.</p>`;
-    const kinds = [...new Set(hit.map(x => x.kind))];
+    const kinds = ORDER.filter(k => hit.some(x => x.kind === k));
     return kinds.map(k => { const list = hit.filter(x => x.kind === k); const a = DRAW[k] || ['sheet', 's']; return `<section class="find-g"><div class="find-h">${ART.pic(a[0], a[1])}<h2>${esc(k)}</h2><span>${list.length}</span></div>${list.slice(0, 8).map(x => `<button class="find-i" ${x.say ? `data-say="${esc(x.say)}"` : `data-go="${x.go}"`}><span><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>${ico(x.say ? 'volume-2' : 'chevron-right')}</button>`).join('')}</section>`; }).join('');
   }
   App.views.search = {
