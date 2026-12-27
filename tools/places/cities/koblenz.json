@@ -269,6 +269,41 @@
    "src": "https://www.arzt-auskunft.de/arzt/urologie/koblenz/oliver-dueck-9731021"
   },
   {
+   "cat": "rudoc",
+   "role": "",
+   "name": "Vitalij Bagirov (Ransbach-Baumbach)",
+   "label_ru": "кожный врач, аллерголог",
+   "label_uk": "шкірний лікар, алерголог",
+   "tag": "Hautarzt, Allergologe",
+   "addr": "Mühlenweg 2, 56235 Ransbach-Baumbach",
+   "phone": "02623 926777",
+   "hours_ru": "Пн, Вт 7:30–17, Ср 7:30–18, Чт по договорённости; только по записи",
+   "hours_uk": "Пн, Вт 7:30–17, Ср 7:30–18, Чт за домовленістю; лише за записом",
+   "lang": [
+    "ru",
+    "uk"
+   ],
+   "note_ru": "Русский и украинский указаны в справочнике врачей. Новых пациентов по карте кассы принимают.",
+   "note_uk": "Російську й українську зазначено в довіднику лікарів. Нових пацієнтів за карткою каси приймають.",
+   "src": "https://www.bagirov.de/"
+  },
+  {
+   "cat": "rudoc",
+   "role": "",
+   "name": "Natalia Buharina",
+   "label_ru": "стоматолог",
+   "label_uk": "стоматологиня",
+   "tag": "Zahnärztin",
+   "addr": "Friedrich-Ebert-Ring 50, 56068 Koblenz",
+   "phone": "0261 1335610",
+   "lang": [
+    "ru"
+   ],
+   "note_ru": "Русский язык указан только в старом списке — уточните при записи.",
+   "note_uk": "Російську мову зазначено лише в старому списку — уточніть під час запису.",
+   "src": "https://www.arzt-auskunft.de/arzt/zahnaerztin/koblenz-altstadt/natalia-buharina-3306191"
+  },
+  {
    "cat": "ru",
    "role": "",
    "name": "DRK Ukraine-Hilfe Koblenz",
@@ -645,6 +680,32 @@
    "note_ru": "Для людей с маленьким доходом, в здании Familienbildungsstätte. Обязательно запишитесь по телефону и спросите, идёт ли приём сейчас. Возьмите письма и справку о доходе.",
    "note_uk": "Для людей із невеликим доходом, у будівлі Familienbildungsstätte. Обов’язково запишіться телефоном і запитайте, чи триває прийом зараз. Візьміть листи й довідку про дохід.",
    "src": "https://jm.rlp.de/fileadmin/05/Publikationen/Broschueren/Anw_Beratungsstellen.pdf"
+  },
+  {
+   "cat": "help",
+   "role": "",
+   "label_ru": "психологическая помощь беженцам",
+   "label_uk": "психологічна допомога біженцям",
+   "name": "IN TERRA – Psychosoziales Zentrum Rhein-Mosel-Ahr (Caritas)",
+   "addr": "St.-Veit-Straße 14, 56727 Mayen",
+   "phone": "02651 98690",
+   "mail": "psz@caritas-rma.de",
+   "note_ru": "Находится в Майене. Бесплатно помогают людям, пережившим войну и бегство: беседы с психологом, при необходимости с переводчиком. Принимают ли с § 24 и есть ли места, спросите по телефону.",
+   "note_uk": "Розташований у Маєні. Безкоштовно допомагають людям, які пережили війну і втечу: розмови з психологом, за потреби з перекладачем. Чи приймають із § 24 і чи є місця, запитайте телефоном.",
+   "src": "https://psychosoziale-zentren.org/projekte/psz-rlp/"
+  },
+  {
+   "cat": "help",
+   "role": "",
+   "label_ru": "психологическая помощь беженцам",
+   "label_uk": "психологічна допомога біженцям",
+   "name": "Psychosoziales Zentrum Westerwald (Diakonie)",
+   "addr": "Vorderer Rebstock 50, 56410 Montabaur",
+   "phone": "02602 106870",
+   "mail": "psz.westerwald@regionale-diakonie.de",
+   "note_ru": "Находится в Монтабауре. Бесплатно помогают людям, пережившим войну и бегство: беседы с психологом, при необходимости с переводчиком. Принимают ли с § 24 и есть ли места, спросите по телефону.",
+   "note_uk": "Розташований у Монтабаурі. Безкоштовно допомагають людям, які пережили війну і втечу: розмови з психологом, за потреби з перекладачем. Чи приймають із § 24 і чи є місця, запитайте телефоном.",
+   "src": "https://psychosoziale-zentren.org/projekte/psz-rlp/"
   },
   {
    "cat": "cheap",

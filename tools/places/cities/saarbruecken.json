@@ -605,6 +605,18 @@
    "src": "https://www.diakonie-saar.de/ich-brauche-hilfe/oekumenische-bahnhofsmission"
   },
   {
+   "cat": "help",
+   "role": "",
+   "label_ru": "психологическая помощь беженцам",
+   "label_uk": "психологічна допомога біженцям",
+   "name": "Psychosoziales Zentrum Saarland (DRK)",
+   "addr": "Hochstraße 110, 66115 Saarbrücken",
+   "phone": "0681 9764254",
+   "note_ru": "Бесплатно помогают людям, пережившим войну и бегство: беседы с психологом, при необходимости с переводчиком. Принимают ли с § 24 и есть ли места, спросите по телефону.",
+   "note_uk": "Безкоштовно допомагають людям, які пережили війну і втечу: розмови з психологом, за потреби з перекладачем. Чи приймають із § 24 і чи є місця, запитайте телефоном.",
+   "src": "https://www.lv-saarland.drk.de/angebote/migration-und-integration/hilfen-fuer-traumatisierte-fluechtlinge/psychosoziales-zentrum-psz.html"
+  },
+  {
    "cat": "cheap",
    "role": "",
    "name": "Tafel Saarbrücken e.V.",

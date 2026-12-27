@@ -163,6 +163,22 @@
    "web": "https://www.frauenaerzte-in-mainz.de"
   },
   {
+   "cat": "rudoc",
+   "role": "",
+   "name": "Dr. med. Ludmilla Kitzler",
+   "label_ru": "глазной врач",
+   "label_uk": "окулістка",
+   "tag": "Augenärztin",
+   "addr": "Holzhofstraße 3, 55116 Mainz",
+   "phone": "06131 223036",
+   "lang": [
+    "ru"
+   ],
+   "note_ru": "Русский язык указан в справочнике врачей. Язык и приём новых пациентов уточните по телефону. При записи назовите фамилию врача.",
+   "note_uk": "Російську мову зазначено в довіднику лікарів. Мову й прийом нових пацієнтів уточніть телефоном. Під час запису назвіть прізвище лікарки.",
+   "src": "https://www.arzt-auskunft.de/arzt/augenheilkunde/mainz/dr-ludmilla-kitzler-989609"
+  },
+  {
    "cat": "ru",
    "role": "",
    "name": "Ukrainischer Verein Mainz e.V.",
@@ -589,6 +605,18 @@
    "note_ru": "Помогают тем, у кого нет медицинской страховки или нет денег на лечение. Время приёма уточните по телефону.",
    "note_uk": "Допомагають тим, хто не має медичної страховки або грошей на лікування. Час прийому уточніть телефоном.",
    "src": "https://www.mainz.de/verzeichnisse/vereinsverzeichnis/Armut_und_Gesundheit_in_Deutschland_e.V"
+  },
+  {
+   "cat": "help",
+   "role": "",
+   "label_ru": "психологическая помощь беженцам",
+   "label_uk": "психологічна допомога біженцям",
+   "name": "Psychosoziales Zentrum für Flucht und Trauma (Caritas Mainz)",
+   "addr": "117er Ehrenhof 3, 55118 Mainz",
+   "phone": "06131 907460",
+   "note_ru": "Бесплатно помогают людям, пережившим войну и бегство: беседы с психологом, при необходимости с переводчиком. Принимают ли с § 24 и есть ли места, спросите по телефону.",
+   "note_uk": "Безкоштовно допомагають людям, які пережили війну і втечу: розмови з психологом, за потреби з перекладачем. Чи приймають із § 24 і чи є місця, запитайте телефоном.",
+   "src": "https://www.caritas-mainz.de/caritas-vor-ort/mainz/cbjz-st.-nikolaus/psychosoziale-zentrum-fuer-flucht-und-trauma"
   },
   {
    "cat": "cheap",

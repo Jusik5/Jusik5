@@ -817,8 +817,8 @@
  "ticket": {
   "company": "Stadtwerke Remscheid (VRR)",
   "web": "https://www.stadtwerke-remscheid.de/deutschlandticket/",
-  "ru": "Получателям Grundsicherung и других пособий выгоден DeutschlandTicket Sozial: все автобусы и региональные поезда по всей Германии. Stadtwerke указывают цену 2026 года 53 € в месяц (обычный — 63 €), а сайт VRR уже показывает новую цену 56,80 € (обычный — 66,80 €). Только для поездок по городу есть SozialTicket: 46,40 € в месяц по абонементу или 52,80 € на один месяц. Возьмите в Sozialamt справку Berechtigungsnachweis и оформите билет в MobilCenter, Alleestraße 72. Перед покупкой уточните цену.",
-  "uk": "Отримувачам Grundsicherung та інших виплат вигідний DeutschlandTicket Sozial: усі автобуси та регіональні поїзди по всій Німеччині. Stadtwerke вказують ціну 2026 року 53 € на місяць (звичайний — 63 €), а сайт VRR уже показує нову ціну 56,80 € (звичайний — 66,80 €). Лише для поїздок містом є SozialTicket: 46,40 € на місяць за абонементом або 52,80 € на один місяць. Візьміть у Sozialamt довідку Berechtigungsnachweis і оформіть квиток у MobilCenter, Alleestraße 72. Перед купівлею уточніть ціну.",
+  "ru": "Получателям Grundsicherung и других пособий выгоден DeutschlandTicket Sozial: все автобусы и региональные поезда по всей Германии. С 1 января 2027 года он стоит 56,80 € в месяц (обычный — 66,80 €). Только для поездок по городу есть SozialTicket: 46,40 € в месяц по абонементу или 52,80 € на один месяц. Возьмите в Sozialamt справку Berechtigungsnachweis и оформите билет в MobilCenter, Alleestraße 72.",
+  "uk": "Отримувачам Grundsicherung та інших виплат вигідний DeutschlandTicket Sozial: усі автобуси та регіональні поїзди по всій Німеччині. З 1 січня 2027 року він коштує 56,80 € на місяць (звичайний — 66,80 €). Лише для поїздок містом є SozialTicket: 46,40 € на місяць за абонементом або 52,80 € на один місяць. Візьміть у Sozialamt довідку Berechtigungsnachweis і оформіть квиток у MobilCenter, Alleestraße 72.",
   "src": "https://www.vrr.de/de/tickets-tarife/ticketuebersicht/deutschlandticket-sozial/"
  },
  "umwelt": {

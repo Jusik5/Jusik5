@@ -249,6 +249,24 @@
    "src": "https://www.arzt-auskunft.de/arzt/psychiatrie-und-psychotherapie/kaiserslautern/nevena-slavkova-kostova-5022647"
   },
   {
+   "cat": "rudoc",
+   "role": "",
+   "name": "Larissa Günther (Zahnarztpraxis Günther & Bisanz)",
+   "label_ru": "стоматолог",
+   "label_uk": "стоматологиня",
+   "tag": "Zahnärztin",
+   "addr": "Richard-Wagner-Straße 3, 67655 Kaiserslautern",
+   "phone": "0631 4145632",
+   "hours_ru": "запись по телефону: Пн–Пт 8–12",
+   "hours_uk": "запис телефоном: Пн–Пт 8–12",
+   "lang": [
+    "ru"
+   ],
+   "note_ru": "На сайте практики указано: говорят по-русски. Есть лифт.",
+   "note_uk": "На сайті практики зазначено: розмовляють російською. Є ліфт.",
+   "src": "http://zahnaerztin-guenther.de/"
+  },
+  {
    "cat": "ru",
    "role": "",
    "name": "Jüdische Kultusgemeinde der Rheinpfalz, Gemeindehaus Kaiserslautern",
@@ -660,6 +678,19 @@
    "note_ru": "Независимая консультация для людей с инвалидностью и их родных: права, помощь, вспомогательные средства. Время уточните по телефону.",
    "note_uk": "Незалежна консультація для людей з інвалідністю та їхніх рідних: права, допомога, допоміжні засоби. Час уточніть телефоном.",
    "src": "https://aelter-werden-in-kaiserslautern.de/beratungsangebote/"
+  },
+  {
+   "cat": "help",
+   "role": "",
+   "label_ru": "психологическая помощь беженцам",
+   "label_uk": "психологічна допомога біженцям",
+   "name": "Psychosoziales Zentrum Westpfalz (DRK)",
+   "addr": "Zollamtstraße 7-9, 67663 Kaiserslautern",
+   "phone": "0631 80093108",
+   "mail": "psz@kv-kls.drk.de",
+   "note_ru": "Бесплатно помогают людям, пережившим войну и бегство: беседы с психологом, при необходимости с переводчиком. Принимают ли с § 24 и есть ли места, спросите по телефону. Приём бывает и в Pirmasens.",
+   "note_uk": "Безкоштовно допомагають людям, які пережили війну і втечу: розмови з психологом, за потреби з перекладачем. Чи приймають із § 24 і чи є місця, запитайте телефоном. Прийом буває і в Pirmasens.",
+   "src": "https://www.drk-kl.de/angebote/migration-integration-fluechtlingshilfe/psychosoziales-zentrum-westpfalz.html"
   },
   {
    "cat": "cheap",

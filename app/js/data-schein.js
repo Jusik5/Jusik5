@@ -2,8 +2,9 @@
 (function () {
   window.RECIPIENTS.kreis = 'Kreisverwaltung Trier-Saarburg\n– Sozialamt –\nWilly-Brandt-Platz 1\n54290 Trier';
   window.RECIPIENTS.abhkreis = 'Kreisverwaltung Trier-Saarburg\n– Ausländerbehörde –\nWilly-Brandt-Platz 1\n54290 Trier';
+  window.RECIPIENTS.lsjv = 'Landesamt für Soziales, Jugend und Versorgung\nMoltkestraße 19\n54292 Trier'; window.RECIPIENT_MAIL.lsjv = 'poststelle-tr@lsjv.rlp.de';
   /* Готовые адреса для выбора в письме: [ключ, подпись] */
-  window.RECIPIENT_LIST = [['soz', 'Sozialamt города Трир'], ['gesund', 'Трир: карта здоровья и талоны'], ['kreis', 'Sozialamt района Trier-Saarburg'], ['abh', 'Ausländerbehörde города Трир'], ['abhkreis', 'Ausländerbehörde района'], ['wohn', 'Трир: справка WBS'], ['rf', 'Beitragsservice (сбор за ТВ)'], ['kk', 'Моя больничная касса'], ['free', 'Другой адрес — впишу сам']];
+  window.RECIPIENT_LIST = [['soz', 'Sozialamt города Трир'], ['gesund', 'Трир: карта здоровья и талоны'], ['kreis', 'Sozialamt района Trier-Saarburg'], ['abh', 'Ausländerbehörde города Трир'], ['abhkreis', 'Ausländerbehörde района'], ['lsjv', 'Инвалидность: Landesamt в Трире'], ['wohn', 'Трир: справка WBS'], ['rf', 'Beitragsservice (сбор за ТВ)'], ['kk', 'Моя больничная касса'], ['free', 'Другой адрес — впишу сам']];
 
   window.TEMPLATES.push({ id: 'schein-genehm', g: 'med', to: 'kreis', n: 'Лечение по талону: попросить согласие заранее (очки, гимнастика, больница)', subj: 'Antrag auf vorherige Genehmigung einer ärztlich verordneten Leistung',
     ru: 'Для тех, кто лечится по бумажному талону от Sozialamt. Очки, слуховой аппарат, ортопедические изделия, лечебную гимнастику, плановую больницу и уход на дому оплачивают, только если ведомство согласилось ЗАРАНЕЕ.',

@@ -33,8 +33,8 @@
 
   /* Группы внутри категорий: врачи по специальности, медицина по виду помощи. */
   const GROUPS = {
-    rudoc: [['Семейный врач (Hausarzt)', ['plattes', 'steffen', 'ruwer-ha', 'schulteis', 'sharifi']], ['Стоматолог (Zahnarzt)', ['koch-za', 'almousa', 'fedosenko']], ['Женский врач (Frauenarzt)', ['razen', 'ismayilova']],
-      ['Невролог (Neurologe)', ['gabelia']], ['Глазной врач (Augenarzt)', ['lanz']], ['Уролог (Urologe)', ['maertins']], ['Лечебная гимнастика (Physiotherapie)', ['konrad']]],
+    rudoc: [['Семейный врач (Hausarzt)', ['plattes', 'steffen', 'ruwer-ha', 'schulteis', 'brueck', 'parth', 'sharifi']], ['Стоматолог (Zahnarzt)', ['koch-za', 'almousa', 'fedosenko']], ['Женский врач (Frauenarzt)', ['razen', 'ismayilova', 'petkova', 'sottile']],
+      ['Невролог (Neurologe)', ['gabelia']], ['Психиатр, психотерапевт', ['yakovlev', 'simon']], ['Желудок, кишечник (Gastroenterologe)', ['kutchukhidze', 'yudashkin']], ['Ортопед (Orthopäde)', ['truszkowski']], ['Глазной врач (Augenarzt)', ['lanz']], ['Уролог (Urologe)', ['maertins']], ['Лечебная гимнастика (Physiotherapie)', ['konrad']]],
     med: [['Больницы', ['mh-mitte', 'mh-nord', 'bk', 'saarburg-kh']], ['Дежурные врачи — ночью и в выходные', ['bereitschaft', 'zahn-not', 'augen-not', 'gift']], ['Аптеки', ['apo-not', 'loewen-apo']]],
   };
   const GR = () => window.DIR_GROUPS || GROUPS;
