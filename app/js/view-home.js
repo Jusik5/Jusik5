@@ -118,7 +118,7 @@
     const p = Store.s.profile, tile = (r, k, g, t) => `<button class="tile-pic" data-go="${r}">${ART.pic(k, g)}<b>${t}</b></button>`; drawnFor = Store.today();
     const often = [['brief', 'glass', 's', 'Пришло письмо'], ['guides/termin', 'clock', 'y', 'Запись к врачу'], ['pharm', 'pills', 't', 'Что беспокоит?'], ['scan', 'receipt', 'n', 'Записать чек'], ['trip', 'ticket', 'y', 'Поезд и автобус'], ['events', 'week', 's', 'Мои встречи']];
     const extra = [App.updateBanner ? App.updateBanner() : '', draftBlock(), firstSteps()].filter(Boolean).join('');
-    el.innerHTML = `<div class="home"><section class="cal" aria-label="Сегодня"><div class="bind"><span class="mark"><svg viewBox="0 0 120 90" aria-hidden="true">${ART.A.porta}</svg>Опора</span>${App.fontButton()}</div><div class="page" id="day-page">${sheet()}</div>${month()}</section>
+    el.innerHTML = `<div class="home"><section class="cal" aria-label="Сегодня"><div class="bind"><span class="mark"><img src="img/mark.webp" alt="" width="224" height="245">Опора</span>${App.fontButton()}</div><div class="page" id="day-page">${sheet()}</div>${month()}</section>
       <nav class="board" aria-label="Главное">
         <button class="say-hero" data-go="talk"><b>Переводчик</b><small>Скажите — телефон переведёт на немецкий и обратно</small>${ART.pic('talk', 'h')}<i>${ico('mic')}Начать разговор</i></button>
         ${p.contactPhone ? `<a class="tile-pic wide" href="${UI.telHref(p.contactPhone)}">${ART.pic('phone', 's')}<b>Позвонить: ${esc(p.contactName || p.contactPhone)}</b></a>` : `<button class="tile-pic wide" data-act="contact">${ART.pic('phone', 's')}<span><b>Позвонить близкому</b><small>впишите номер один раз</small></span></button>`}
@@ -171,7 +171,7 @@
     title: 'Встречи и приёмы', back: 'home',
     render(el) {
       const up = upcoming(), past = Store.s.events.filter(e => e.date < Store.today()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
-      el.innerHTML = `<div class="card"><h2>Предстоящие</h2><div class="list">${up.map(eventRow).join('') || `<div class="empty">${ico('calendar')}<div>Ничего не запланировано</div></div>`}</div></div>
+      el.innerHTML = `<div class="card"><h2>Предстоящие</h2><div class="list">${up.map(eventRow).join('') || `<div class="empty">${ART.pic('week', 'h')}<div>Ничего не запланировано</div></div>`}</div></div>
         <div class="row"><button class="btn" data-act="add-event">${ico('plus')}Добавить встречу</button></div>
         ${past.length ? `<div class="card flat"><h2>Прошедшие</h2><div class="list">${past.map(eventRow).join('')}</div></div>` : ''}
         <div class="note info">${ico('info')}<div>В Германии на приём (Termin) принято приходить на 5–10 минут раньше. Если не можете прийти — обязательно позвоните и отмените: «Ich muss meinen Termin leider absagen».</div></div>`;

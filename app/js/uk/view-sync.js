@@ -3,8 +3,6 @@
 (function () {
   const { ico, esc } = UI;
   const PREFIX = 'OPORA1:';
-  /* рисунок: телефон и компьютер */
-  ART.A.syncpair = '<path class="n" d="M44 14h68v48H44z"/><path class="p" d="M50 20h56v36H50z"/><path class="n" d="M70 62h16v10H70zM58 72h40v6H58z"/><path class="r" d="M8 24h32v56H8z"/><path class="p" d="M13 31h22v38H13z"/><circle class="p" cx="24" cy="74.5" r="2.5"/><path class="y" d="M22 42h50v-9l18 15-18 15v-9H22z"/>';
   let incoming = null, pasted = '';
 
   const b64 = bytes => { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };

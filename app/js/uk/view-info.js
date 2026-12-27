@@ -31,7 +31,7 @@
     onInput(e) {
       if (e.target.id !== 'gq') return; gq = e.target.value.trim();
       const r = document.getElementById('gres'); r.hidden = !gq; document.getElementById('gcats').hidden = !!gq;
-      if (gq) r.innerHTML = findPhrases(gq).map(phraseRow).join('') || '<div class="empty">Не знайдено</div>';
+      if (gq) r.innerHTML = findPhrases(gq).map(phraseRow).join('') || '<div class="empty">' + ART.pic('search', 'h') + 'Не знайдено</div>';
     },
     actions: {
       show: el => UI.modal({ title: 'Покажіть співрозмовникові', wide: true, body: `<div class="show-big">${esc(el.dataset.t)}</div><p class="muted" style="text-align:center">${esc(el.dataset.r)}</p>`, footer: `<span class="spacer"></span><button class="btn" data-say="${esc(el.dataset.t)}">${ico('volume-2')}Прослухати</button>` }),

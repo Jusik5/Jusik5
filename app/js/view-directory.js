@@ -29,7 +29,7 @@
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return allPlaces().filter(([p, c]) => { const hay = [p.name, p.note, p.addr, p.tag, c.n, p.kw, p.ru ? 'русский русскоговорящий russisch' : ''].join(' ').toLowerCase(); return words.every(w => hay.includes(w)); });
   };
-  const results = () => { const r = search(query); return r.map(([p, c]) => placeCard(p, c)).join('') || `<div class="empty">${ico('search')}<div>Ничего не найдено. Попробуйте другое слово — по-русски или по-немецки.</div></div>`; };
+  const results = () => { const r = search(query); return r.map(([p, c]) => placeCard(p, c)).join('') || `<div class="empty">${ART.pic('search', 's')}<div>Ничего не найдено. Попробуйте другое слово — по-русски или по-немецки.</div></div>`; };
 
   /* Группы внутри категорий: врачи по специальности, медицина по виду помощи. */
   const GROUPS = {

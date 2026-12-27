@@ -72,7 +72,7 @@
       <div class="msg-a">${m.mine ? `<button class="msg-b" data-act="menu" data-id="${m.id}">${ico('trash-2')}Удалить</button>` : `<button class="msg-b" data-act="reply" data-id="${m.id}">${ico('message-circle')}Ответить</button><button class="msg-b" data-act="menu" data-id="${m.id}">${ico('flag')}Жалоба</button>`}</div></div>`;
   const parts = () => {
     const v = msgs.filter(m => !m.code || !hidden().includes(m.code)), l = more ? [['more', `<button class="btn ghost" data-act="older">${ico('clock')}Показать более старые</button>`]] : [];
-    return l.concat(v.length ? v.map(m => [String(m.id), msgHtml(m)]) : [['none', `<div class="empty">${ico('message-circle')}<div>${!ready ? 'Загружаю сообщения…' : msgs.length ? 'Здесь только сообщения людей, которых вы скрыли' : 'Сообщений пока нет. Напишите первым!'}</div></div>`]]);
+    return l.concat(v.length ? v.map(m => [String(m.id), msgHtml(m)]) : [['none', `<div class="empty">${ART.pic(ready ? 'talk' : 'wait', 'h')}<div>${!ready ? 'Загружаю сообщения…' : msgs.length ? 'Здесь только сообщения людей, которых вы скрыли' : 'Сообщений пока нет. Напишите первым!'}</div></div>`]]);
   };
   const viewOf = b => new Promise((ok, bad) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = bad; f.readAsDataURL(b); });
   async function loadPhoto(i, n) {

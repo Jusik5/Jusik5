@@ -12,10 +12,11 @@ h1 { font-size: 1.95rem; } h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; }
 /* ---------- рисунки ---------- */
 .st { width: 1.75rem; height: 1.75rem; fill: currentColor; flex: none; }
 .pic { display: flex; align-items: center; justify-content: center; overflow: hidden; } .pic svg { width: 100%; height: 100%; display: block; }
-:is(.pic, .mark) svg .n { fill: var(--n); } :is(.pic, .mark) svg .r { fill: var(--r); } :is(.pic, .mark) svg .y { fill: var(--y); } :is(.pic, .mark) svg .s { fill: var(--s); } .pic svg .p { fill: var(--p); }
+.pic svg .n { fill: var(--n); } .pic svg .r { fill: var(--r); } .pic svg .y { fill: var(--y); } .pic svg .s { fill: var(--s); } .pic svg .p { fill: var(--p); }
 .pic svg :is(.ln, .lr, .ly, .lp) { fill: none; stroke: var(--n); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .pic svg .lr { stroke: var(--r); stroke-width: 6; } .pic svg .ly { stroke: var(--y); stroke-width: 4; } .pic svg .lp { stroke: var(--p); }
 .pic svg text { font: 800 26px Commissioner, sans-serif; font-variation-settings: var(--fv); } .pic svg .tn { fill: var(--n); } .pic svg .tr { fill: var(--r); } .pic svg .tp { fill: var(--p); } .pic svg text.sm { font-size: 19px; }
+.empty > .pic { height: 7.5rem; margin: 0 auto .8rem; }
 .g-n { background: var(--pic-n); } .g-y { background: var(--pic-y); } .g-s { background: var(--pic-s); } .g-t { background: var(--pic-t); } .g-h { background: none; }
 /* поля рисунков пастельные; на голубом поле голубые детали — белые */
 .g-s svg { --s: #fff; }
@@ -57,7 +58,7 @@ body[data-route="home"] #view { padding: 0; } body[data-route="home"] #view > .w
 .home { padding: calc(1rem + env(safe-area-inset-top)) 1rem 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
 .cal { position: relative; background: var(--surface); overflow: clip; border-radius: var(--r-xl); box-shadow: var(--lift); }
 .bind { background: var(--pic-s); color: #22315c; display: flex; align-items: center; justify-content: space-between; min-height: 3.6rem; padding: 0 .55rem 0 1.1rem; font-weight: 700; } .bind .abc { background: rgba(255, 255, 255, .55); min-height: 2.6rem; }
-.mark { display: flex; align-items: center; gap: .5rem; font-size: 1.5rem; } .mark svg { width: 2.6rem; height: 2rem; --n: #3a4d88; --y: #fff; --s: #f8c45a; }
+.mark { display: flex; align-items: center; gap: min(.5rem, 1.6vw); font-size: min(1.5rem, 6.6vw); } .mark img { width: min(2.9rem, 12.5vw); height: auto; margin: -.35rem 0; }
 .page { background: var(--surface); padding: 1.5rem 1.2rem 1.1rem; position: relative; display: flex; flex-direction: column; min-height: 17rem; }
 /* отверстия перекидного календаря */
 .page::before { content: ""; position: absolute; left: 0; right: 0; top: .5rem; height: .55rem; background: var(--bg-2); -webkit-mask: var(--saw); mask: var(--saw); }
@@ -129,7 +130,7 @@ body.desk .say-hero { padding: 1.5rem 1.8rem; } body.desk .say-hero b { grid-col
 .overlay { background: rgba(13, 21, 40, .45); } @media (max-width: 860px) { .modal { border-radius: 1.9rem 1.9rem 0 0; animation: sheet-in .5s var(--ease) both; } .modal .mh::before { content: ""; position: absolute; left: 50%; top: .5rem; width: 2.6rem; height: .3rem; margin-left: -1.3rem; border-radius: 1rem; background: var(--line); } .modal .mh { position: relative; padding-top: 1.4rem; } .overlay.out .modal { animation: sheet-out .26s cubic-bezier(.4, 0, 1, 1) both; } } @keyframes sheet-out { to { transform: translateY(100%); } }
 .after-top { background: var(--surface); color: var(--ink); border-radius: var(--r-xl); padding: 1.2rem 1.2rem; } .after-top b { color: var(--danger); font-family: var(--display); font-variation-settings: var(--fv); font-weight: 800; }
 .enter > *, .stagger > * { animation: none; }
-#splash { background: linear-gradient(180deg, #e6f1fb, #f6f3fb 60%, #fdf5f1); color: #22315c; } .splash-logo img { border-radius: 1.7rem; box-shadow: 0 14px 34px rgba(70, 100, 160, .22); } .splash-dev { opacity: 1; color: #525f88; }
+#splash { background: linear-gradient(180deg, #e6f1fb, #f6f3fb 60%, #fdf5f1); color: #22315c; } .splash-logo { width: auto; height: auto; } .splash-logo img { width: min(17rem, 68vw, 46vh); height: auto; border-radius: 0; box-shadow: none; } .splash-dev { opacity: 1; color: #525f88; }
 
 /* мало места или крупные буквы */
 .tight h1 { font-size: 1.55rem; } .tight .big-n { font-size: 5rem; } .tight .mon { font-size: 1.3rem; } .tight .wd { font-size: min(1.1rem, 5.2vw); } .tight .date { gap: .6rem; } .tight .tile-pic b { font-size: 1.12rem; padding: .5rem .5rem .6rem; hyphens: auto; } .tight .tile-pic .pic { height: 5.2rem; } .tight .tile-pic.wide .pic { width: 5.6rem; height: auto; min-height: 4.6rem; } .tight .home, .tight .home-rest { padding-left: .7rem; padding-right: .7rem; } .tight .board, .tight .home { gap: .7rem; } .tight .say-hero { padding: .9rem .9rem 1rem; } .tight .say-hero b { font-size: 1.55rem; } .tight .say-hero small { grid-column: 1 / -1; font-size: 1rem; } .tight .say-hero .pic { display: none; } .tight .flip { flex-wrap: wrap; } .tight .page { padding-left: .9rem; padding-right: .9rem; }

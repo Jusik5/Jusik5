@@ -5,9 +5,6 @@
   const C = Store.CATS;
   let month = Store.ym(new Date());
   const TABS = [['', 'Огляд'], ['tx', 'Операції'], ['plan', 'План'], ['pay', 'Платежі'], ['goals', 'Цілі'], ['shop', 'Покупки']];
-  /* Свои рисунки раздела: монеты и записная книжка с полосами. */
-  ART.A.fincoin = '<circle class=\"y\" cx=\"44\" cy=\"34\" r=\"24\"/><circle class=\"ln\" cx=\"44\" cy=\"34\" r=\"17\"/><path class=\"ln\" d=\"M51 27c-9-7-17 0-17 7s8 14 17 7M30 31h14M30 37h14\"/><path class=\"r\" d=\"M58 60h46v9H58zM54 71h46v9H54z\"/><path class=\"n\" d=\"M60 49h46v9H60z\"/><path class=\"n\" d=\"M16 66h30v14H16z\"/><path class=\"p\" d=\"M22 71h18v4H22z\"/>';
-  ART.A.finplan = '<path class=\"p\" d=\"M24 8h72v74H24z\"/><path class=\"r\" d=\"M24 8h72v12H24z\"/><path class=\"y\" d=\"M34 30h48v9H34z\"/><path class=\"s\" d=\"M34 46h30v9H34z\"/><path class=\"r\" d=\"M34 62h40v9H34z\"/>';
 
   const shift = d => { const [y, m] = month.split('-').map(Number); month = Store.ym(new Date(y, m - 1 + d, 1)); App.refresh(); };
   const cat = k => C[k] || C.other;

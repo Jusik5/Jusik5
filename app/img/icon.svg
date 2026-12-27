@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Знак «Опоры»: Порта Нигра, как в app/js/art.js (рисунок porta), только жёлтая на синем. Две краски, без градиентов -->
-  <rect width="512" height="512" fill="#17264f"/>
-  <g id="gate" transform="translate(4 59) scale(4.2)">
-    <path fill="#f3b72e" d="M12 24c0-9 8-14 17-14s17 5 17 14v60H12zM74 32c0-9 8-14 17-14s17 5 17 14v52H74zM44 40h32v44H44z"/>
-    <path fill="#17264f" d="M19 30h7v11h-7zM32 30h7v11h-7zM19 48h7v11h-7zM32 48h7v11h-7zM19 66h7v11h-7zM32 66h7v11h-7zM81 38h7v11h-7zM94 38h7v11h-7zM81 57h7v11h-7zM94 57h7v11h-7zM49 84V67a5 5 0 0110 0v17zM62 84V67a5 5 0 0110 0v17zM50 47h7v9h-7zM63 47h7v9h-7z"/>
-  </g>
-</svg>
