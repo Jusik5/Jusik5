@@ -62,10 +62,15 @@ day:'<path d="M7 3h14a4 4 0 0 1 4 4v1H3V7a4 4 0 0 1 4-4zM3 10h22v11a4 4 0 0 1-4 
 find:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M18 18l6 6" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/>',
 all:'<path d="M5.5 3h5A2.5 2.5 0 0 1 13 5.5v5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 3 10.500v-5A2.500 2.500 0 0 1 5.500 3zM18 3h5a2.500 2.500 0 0 1 2.500 2.500v5A2.500 2.500 0 0 1 23 13h-5a2.500 2.500 0 0 1-2.500-2.500v-5A2.500 2.500 0 0 1 18 3zM5.500 15.500h5A2.500 2.500 0 0 1 13 18v5a2.500 2.500 0 0 1-2.500 2.500h-5A2.500 2.500 0 0 1 3 23v-5a2.500 2.500 0 0 1 2.500-2.500zM18 15.500h5a2.500 2.500 0 0 1 2.500 2.500v5a2.500 2.500 0 0 1-2.500 2.500h-5a2.500 2.500 0 0 1-2.500-2.500v-5a2.500 2.500 0 0 1 2.500-2.500z"/>',
 back:'<path d="M17 6l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
-  bubbles:'<path d="M6 3h11a4 4 0 0 1 4 4v1h-6a5 5 0 0 0-5 5v3l-4 3.4V16a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/><path d="M15 10h7a4 4 0 0 1 4 4v4a4 4 0 0 1-3 3.9V26l-4.6-4H15a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/>',
+bubbles:'<path d="M6 3h11a4 4 0 0 1 4 4v1h-6a5 5 0 0 0-5 5v3l-4 3.4V16a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/><path d="M15 10h7a4 4 0 0 1 4 4v4a4 4 0 0 1-3 3.9V26l-4.6-4H15a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/>',
 say:'<path d="M3 10h6l8-6v20l-8-6H3zM20 9c4 2 4 8 0 10v-3c1-1 1-3 0-4zM21 4c8 3 8 17 0 20v-3c5-3 5-11 0-14z"/>',
 tel:'<path d="M8 2L3 6c-1 9 10 20 19 20l4-5-6-5-4 3c-3-1-6-4-7-7l3-4z"/>'};
-const pic = (k, g) => `<span class="pic g-${g || 's'}" aria-hidden="true"><svg viewBox="0 0 120 90">${A[k] || A.sheet}</svg></span>`;
+/* Объёмные рисунки: img/pic/<имя>.webp, нарезаны tools/cut-pics.py. Надписи — поверх, живым текстом на языке приложения. */
+const R = { letters: '', health: '', money: '', tram: '', tea: '', phone: '',
+  talk: `<text class="tn" x="${YES.length > 2 ? 44 : 44}" y="42" text-anchor="middle" style="font-size:${YES.length > 2 ? 23 : 28}px">${YES}</text><text class="tp" x="91" y="59" text-anchor="middle" style="font-size:20px">Ja</text>`,
+  book: '<text class="tr" x="39" y="42" text-anchor="middle" style="font-size:20px" transform="rotate(3 39 42)">Аа</text><text class="tn" x="82" y="41" text-anchor="middle" style="font-size:20px" transform="rotate(-3 82 41)">ß</text>',
+  sheet: '<text class="tr" x="55" y="52" text-anchor="middle" style="font-size:27px">4</text><text class="tn" x="54" y="70" text-anchor="middle" style="font-size:16px">2028</text>' };
+const pic = (k, g) => `<span class="pic g-${g || 's'}${k in R ? ' vol' : ''}" aria-hidden="true"><svg viewBox="0 0 120 90">${k in R ? `<image href="img/pic/${k}.webp" width="120" height="90"/>${R[k]}` : A[k] || A.sheet}</svg></span>`;
 const st = k => `<svg class="st" viewBox="0 0 28 28" aria-hidden="true">${S[k]}</svg>`;
 window.ART = { A, pic, st };
 })();
